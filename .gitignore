@@ -1,7 +1,25 @@
+# dependencies
 node_modules/
-dist/
+
+# Next.js / build output
+.next/
+out/
 build/
+dist/
+next-env.d.ts
+*.tsbuildinfo
+
+# tests
+coverage/
+test-results/
+playwright-report/
+
+# env (keep the example)
 .env
 .env.*
+!.env.example
+
+# misc
 *.log
 .DS_Store
+__pycache__/

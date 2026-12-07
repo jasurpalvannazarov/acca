@@ -1,6 +1,6 @@
 ---
 name: design-check
-description: Design check for UI work — catches the generic "AI-made" look and token drift on the screens a build changed. Use automatically once at the end of building a UI feature (AGENTS.md → Design check), or when the developer runs /design-check NN. Runs the free design lint, then audits only the changed screens against context/design.md, with screenshots for web/desktop when a dev server is reachable. Read-only — returns findings split into safe fixes and decisions; never edits files.
+description: Design check for UI work — catches the generic "AI-made" look and token drift on the screens a build changed. Use automatically once at the end of building a UI feature (AGENTS.md → Design check), or when the developer runs /design-check NN. Runs the free design lint, then audits only the changed screens against context/ui.md, with screenshots for web/desktop when a dev server is reachable. Read-only — returns findings split into safe fixes and decisions; never edits files.
 argument-hint: "FEAT-NN [--base <git-ref>] [paths…]"
 context: fork
 agent: general-purpose
@@ -8,7 +8,7 @@ model: sonnet
 effort: medium
 background: false
 disallowed-tools: Edit, Write, NotebookEdit
-allowed-tools: Bash(python3 "${CLAUDE_SKILL_DIR}/scripts/design_lint.py" *)
+allowed-tools: Bash(python "${CLAUDE_SKILL_DIR}/scripts/design_lint.py" *)
 ---
 
 # Design check
@@ -23,22 +23,21 @@ changes vs `HEAD`) or explicit paths.
 
 ## Token budget (hard limits — this check must stay cheap)
 
-- Read only: `context/design.md`, the Tokens/Typography/Spacing sections of
-  `context/ui-context.md`, `context/ui-rules.md` → "Do not", the feature file, and the
-  changed UI files. Never scan the whole repo.
+- Read only: `context/ui.md`, the feature file, and the changed UI files. Never scan the
+  whole repo.
 - At most 5 screens, at most 2 screenshots per screen (phone + desktop), 1× scale.
 - At most 10 audit findings (steps 4–5), most visible first. Lint findings are not repeated
   one by one: give one Safe-fix line per file ("apply the lint fixes in `path`: …").
 
 ## Steps
 
-**1. Direction.** Read `context/design.md`. If § Design direction is still `TBD`, stop and
+**1. Direction.** Read `context/ui.md`. If §1 Design direction is still `TBD`, stop and
 return verdict `blocked: design direction not set` — never judge against your own taste.
 
 **2. Tier 1 — lint (free).** Run:
 
 ```bash
-python3 "${CLAUDE_SKILL_DIR}/scripts/design_lint.py" --base <base>   # or: … <paths>
+python "${CLAUDE_SKILL_DIR}/scripts/design_lint.py" --base <base>   # or: … <paths>
 ```
 
 Keep its errors and warnings for the report. Its file list is your scope: the changed UI
@@ -47,10 +46,11 @@ files. If it says "no UI files to check", return verdict `pass — no UI changes
 **3. Screens.** From the changed files, find the screens they render (route/page files, or
 the page that uses a changed component). Read those files and the changed components only.
 
-**4. Code audit** against `design.md`:
-- § Banned patterns — each one present is a finding.
-- § Design direction — fonts, accent use, density, radius, shadow, icon set, motion.
-- The recipe for this kind of screen (list, detail, form, feedback) — structure, primary
+**4. Code audit** against `ui.md`:
+- §6 Banned patterns — each one present is a finding.
+- §2 UI libraries — any component or icon not from shadcn/ui, ReUI, Radix or lucide-react is a finding.
+- §1 Design direction — fonts, accent use, density, radius, shadow, motion.
+- The §7 recipe for this kind of screen (list, detail, form, feedback) — structure, primary
   action placement, loading / empty / error / success states.
 - Hierarchy: one primary action per view, a clear title, consistent spacing on the scale.
 
@@ -59,14 +59,14 @@ the page that uses a changed component). Read those files and the changed compon
 screenshot each screen with the project's Playwright, if installed:
 
 ```bash
-pnpm exec playwright screenshot --viewport-size=390,844 <url> /tmp/dc-<screen>-phone.png
-pnpm exec playwright screenshot --viewport-size=1440,900 <url> /tmp/dc-<screen>-desktop.png
+npx playwright screenshot --viewport-size=390,844 <url> dc-<screen>-phone.png
+npx playwright screenshot --viewport-size=1440,900 <url> dc-<screen>-desktop.png
 ```
 
-(`npx playwright` / `npm exec` if the project uses npm.) Look at them: alignment, rhythm,
-hierarchy, contrast, does it match the Design direction or look like a default template.
-Never start a dev server or install anything. No server, no Playwright, or a mobile app
-(Flutter, React Native) → write `Visual: not checked — <reason>` and rely on the code audit.
+Write screenshots to the session's temp/scratch folder, never into the repo. Look at them:
+alignment, rhythm, hierarchy, contrast, does it match the Design direction or look like a
+default template. Never start a dev server or install anything. No server or no Playwright
+→ write `Visual: not checked — <reason>` and rely on the code audit.
 
 **6. Classify each finding.**
 - **Safe fix** — restores what the docs already decide, no change to the look's intent:
@@ -74,7 +74,7 @@ Never start a dev server or install anything. No server, no Playwright, or a mob
   empty / error state per the recipe, emoji → icon from the set, contrast via an existing
   token. Give the exact change.
 - **Decision** — changes the look or the content: layout, colour or font choice, hierarchy,
-  removing or adding an element, copy, anything design.md does not settle. Give 2 options
+  removing or adding an element, copy, anything ui.md does not settle. Give 2 options
   and a recommendation.
 
 ## Return exactly this

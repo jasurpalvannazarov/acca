@@ -9,7 +9,7 @@ before finishing. Sessions resume from this file, not from chat history.
 
 > The single next action. Every stage updates this line as its last step.
 
-- Write `context/features/NN-<module>.md` from `_template.md`, then build it or run `/review NN`.
+- Run `/setup` to fill the project overview, auth, design direction and the feature list.
 
 ---
 
@@ -28,6 +28,8 @@ Statuses: `todo` · `in-progress` · `done` (derived from the capability checkbo
 Append-only, newest first. One dated line per significant event (build, review, solve,
 scope change), with the gates that ran.
 
+- 2026-12-07: project shaped as one Next.js app (UI + backend) with Postgres + Redis in Docker;
+  UI limited to shadcn/ui, ReUI, Radix; context merged into ui.md, backend.md, standards.md, memory.md.
 - 2026-12-05: kit migrated to the build → /review → /solve workflow (`features/`, `bugs.md`).
   Capability counts are as written in the specs, not yet verified by `/review`.
 

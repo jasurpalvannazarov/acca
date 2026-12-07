@@ -21,7 +21,7 @@ _2–3 sentences: the product, who it is for, and the core problem it solves._
 
 | Surface | Tech | Who uses it |
 | --- | --- | --- |
-| _e.g. Web app_ | _e.g. Next.js_ | _e.g. end users_ |
+| Web app (UI + backend in one) | Next.js — see `architecture.md` | TBD |
 
 ## Core user flow
 

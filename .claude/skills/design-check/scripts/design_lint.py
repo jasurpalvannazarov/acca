@@ -14,7 +14,7 @@ Exit code 1 when any `error` is found; `warn` never fails.
 Suppress one line with a reason:  // design-lint-ignore: <reason>
 Token/theme files (where raw values belong) are skipped for value rules; extend the list
 with `.design-lint.json` → {"token_files": ["src/styles/brand.css"], "allow_fonts": ["Inter"]}.
-Fonts named on the `- Fonts:` line of context/design.md are allowed automatically.
+Fonts named on the `- Fonts:` line of context/ui.md are allowed automatically.
 """
 import argparse
 import fnmatch
@@ -52,11 +52,11 @@ RULES = [
     ("tw-arbitrary-size", "warn", re.compile(r"\b(?:[pm][trblxy]?|gap|space-[xy]|w|h|min-w|max-w|min-h|max-h|top|left|right|bottom|inset|rounded|text|leading|tracking)-\[\d+(?:\.\d+)?(?:px|rem|em)\]"),
      "arbitrary size off the scale — use the spacing/type scale", "web", False),
     ("gradient", "warn", re.compile(r"(?:\bbg-(?:gradient|linear|radial|conic)-|\blinear-gradient\(|\bradial-gradient\(|\bLinearGradient\b)"),
-     "gradient — allowed only if design.md → Design direction asks for it", "all", True),
+     "gradient — allowed only if ui.md → Design direction asks for it", "all", True),
     ("gradient-text", "error", re.compile(r"\bbg-clip-text\b|background-clip:\s*text"),
-     "gradient text is a banned AI pattern (design.md → Banned patterns)", "web", False),
+     "gradient text is a banned AI pattern (ui.md → Banned patterns)", "web", False),
     ("glass", "warn", re.compile(r"\bbackdrop-blur\b|backdrop-filter:|\bBackdropFilter\b"),
-     "glassmorphism — allowed only if design.md → Design direction asks for it", "all", False),
+     "glassmorphism — allowed only if ui.md → Design direction asks for it", "all", False),
     ("inline-style", "warn", re.compile(r"\bstyle=\{\{|\bstyle=\"(?!\s*\")|:style=\""),
      "inline style — use classes/tokens", "web", False),
     ("important", "warn", re.compile(r"!important\b"),
@@ -64,7 +64,7 @@ RULES = [
     ("z-index", "warn", re.compile(r"\bz-\[?\d{3,}\]?|z-index:\s*\d{3,}"),
      "huge z-index — use the z-index scale", "web", False),
     ("emoji-icon", "warn", EMOJI,
-     "emoji in UI — use the icon set from design.md", "all", False),
+     "emoji in UI — use the icon set from ui.md", "all", False),
     ("dart-raw-color", "error", re.compile(r"\bColor\(0x[0-9A-Fa-f]{6,8}\)|\bColor\.fromARGB\(|\bColor\.fromRGBO\("),
      "raw Color — use the theme (Theme.of(context).colorScheme / app tokens)", "dart", True),
     ("dart-material-color", "error", re.compile(r"\bColors\.(?!transparent\b)[a-z]\w*"),
@@ -109,7 +109,7 @@ def is_ui(path):
 
 def allowed_fonts(cfg):
     fonts = set(cfg.get("allow_fonts", []))
-    design = Path("context/design.md")
+    design = Path("context/ui.md")
     if design.exists():
         m = re.search(r"^- Fonts:\s*(.+)$", design.read_text(encoding="utf-8"), re.M)
         if m and "TBD" not in m.group(1):
@@ -141,7 +141,7 @@ def lint(path, token_globs, fonts_ok):
             for font in BANNED_FONTS:
                 if re.search(rf"\b{re.escape(font)}\b", fm.group(1) + line) and font not in fonts_ok:
                     findings.append((path, n, "error", "default-font",
-                                     f"'{font}' is a default AI font — pick fonts in design.md → Design direction (- Fonts:)"))
+                                     f"'{font}' is a default AI font — pick fonts in ui.md → Design direction (- Fonts:)"))
                     break
     return findings
 

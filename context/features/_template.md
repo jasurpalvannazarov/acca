@@ -6,7 +6,7 @@
 - Feature ID: FEAT-NN
 - Status: todo
 - Depends on: FEAT-MM | none
-- App: `<app>`
+- App: `acca`
 - Out of scope: anything ambiguous you explicitly do NOT want built (and which feature owns it)
 
 ## Goal
@@ -22,8 +22,8 @@ One or two sentences: who can do what when this feature is done.
 
 ## Contract
 
-Endpoints (method, path, status codes), tables (from `context/database.md`), error codes,
-events; or for UI: API endpoints used, routes, shared components.
+Server Actions and Route Handlers (name/path, status codes), Prisma models (from
+`context/backend.md` §6), Redis keys; for UI: routes, actions used, shadcn/ReUI components.
 
 ## Notes
 
@@ -31,7 +31,8 @@ Rules and edge cases that remove guesswork: validation, permissions, statuses, w
 
 ## Implementation home
 
-Where the code lives, per `context/architecture.md` (folder, files, test files).
+Where the code lives, per `context/architecture.md`: `src/features/<feature>/`, routes in
+`src/app/…`, tests in `test/features/<feature>/`.
 
 ## Check log
 
