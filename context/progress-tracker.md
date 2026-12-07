@@ -9,7 +9,7 @@ before finishing. Sessions resume from this file, not from chat history.
 
 > The single next action. Every stage updates this line as its last step.
 
-- Answer BUG-01-a/b/c and BUG-02-a/b (needs-decision), then `/review 01` and `/review 02`.
+- Answer BUG-01-a/b/c, BUG-02-a/b and BUG-03-a/b (needs-decision), then `/review 01`…`/review 03`.
 
 ---
 
@@ -21,7 +21,7 @@ Statuses: `todo` · `in-progress` · `done` (derived from the capability checkbo
 | ------- | ----- | ------ | ------------------------ | --------- | ------- |
 | FEAT-01 | Auth | in-progress | 7/9 | 3 | 2026-12-07 |
 | FEAT-02 | Courses & modules | in-progress | 5/7 | 2 | 2026-12-07 |
-| FEAT-03 | Practice questions | todo | 0/8 | 0 | 2026-12-07 |
+| FEAT-03 | Practice questions | in-progress | 6/8 | 2 | 2026-12-07 |
 | FEAT-04 | Mock exams | todo | 0/9 | 0 | 2026-12-07 |
 | FEAT-05 | Dashboard | todo | 0/6 | 0 | 2026-12-07 |
 | FEAT-06 | FA question bank | todo | 0/5 | 0 | 2026-12-07 |
@@ -35,6 +35,9 @@ Statuses: `todo` · `in-progress` · `done` (derived from the capability checkbo
 Append-only, newest first. One dated line per significant event (build, review, solve,
 scope change), with the gates that ran.
 
+- 2026-12-07: build FEAT-03 — all 8 capabilities built and tested; 6/8 ticked (Practice mode and Practice summary wait
+  on BUG-03-a/b, both recommended keep). Gates: lint ✓ typecheck ✓ build ✓ vitest 86/86 ✓ playwright 21/21 ✓ design lint
+  0 errors; design-check once → pass, 2 needs-decision. exceljs added (approved). kit_check run.
 - 2026-12-07: build FEAT-02 — all 7 capabilities built and tested; 5/7 ticked (Course page and Module reading view
   wait on BUG-02-a/b). Gates: lint ✓ typecheck ✓ build ✓ vitest 57/57 ✓ playwright 15/15 ✓ design lint 0 errors;
   design-check once → 5 safe fixes applied, 2 needs-decision. Recipes (ui.md §7) approved. kit_check run.

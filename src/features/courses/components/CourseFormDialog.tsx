@@ -29,6 +29,7 @@ type Props = { course?: { id: string; title: string; description: string | null 
 
 export function CourseFormDialog({ course }: Props): React.JSX.Element {
   const t = useTranslations("courses");
+  const tc = useTranslations("common");
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [serverError, setServerError] = useState<string | null>(null);
@@ -104,7 +105,7 @@ export function CourseFormDialog({ course }: Props): React.JSX.Element {
             </Button>
             <DialogClose asChild>
               <Button type="button" variant="outline" className="h-11">
-                {t("cancel")}
+                {tc("cancel")}
               </Button>
             </DialogClose>
           </DialogFooter>

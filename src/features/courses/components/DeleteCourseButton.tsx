@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { deleteCourseAction } from "@/features/courses/actions";
-import { ConfirmDeleteButton } from "@/features/courses/components/ConfirmDeleteButton";
+import { ConfirmDeleteButton } from "@/components/ConfirmDeleteButton";
 
 export function DeleteCourseButton({ course, redirectTo }: { course: { id: string; title: string }; redirectTo?: string }): React.JSX.Element {
   const t = useTranslations("courses");

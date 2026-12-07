@@ -5,6 +5,8 @@ Every bug for this app. `/review` adds bugs, `/solve` fixes them, the developer 
 
 | Bug | Feature | Severity | Status |
 | --- | --- | --- | --- |
+| BUG-03-b | FEAT-03 | minor | needs-decision |
+| BUG-03-a | FEAT-03 | minor | needs-decision |
 | BUG-02-b | FEAT-02 | minor | needs-decision |
 | BUG-02-a | FEAT-02 | minor | needs-decision |
 | BUG-01-c | FEAT-01 | minor | needs-decision |
@@ -12,6 +14,30 @@ Every bug for this app. `/review` adds bugs, `/solve` fixes them, the developer 
 | BUG-01-a | FEAT-01 | minor | needs-decision |
 
 <!-- Bug blocks go below this line, newest first. -->
+
+### BUG-03-b — Practice summary is a plain line
+
+- Feature: FEAT-03 · Capability: Practice summary at the end
+- Severity: minor
+- Status: needs-decision
+- Found: 2026-12-07 by design-check
+- Where: `src/features/practice/components/PracticeSession.tsx` (summary block)
+- Expected: a calm result screen (ui.md §1)
+- Actual: "X of Y correct" in large text, no bar or pass/fail colour. A) keep it plain · B) add the Progress bar for correct/total. Recommendation: A.
+- Decision:
+- Fix:
+
+### BUG-03-a — Case scenario sits in its own panel above the question
+
+- Feature: FEAT-03 · Capability: Practice mode on the module page
+- Severity: minor
+- Status: needs-decision
+- Found: 2026-12-07 by design-check
+- Where: `src/features/practice/components/PracticeSession.tsx` (case `<details>`)
+- Expected: no stacked card look (ui.md §6 bans cards inside cards)
+- Actual: the scenario is a separate tinted panel above the question panel (siblings, not nested). A) keep · B) merge into one panel with a divider. Recommendation: A.
+- Decision:
+- Fix:
 
 ### BUG-02-b — Module notes sit inside a bordered card
 

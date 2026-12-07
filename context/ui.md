@@ -181,8 +181,8 @@ Updated by the build after every new shared or feature component; checked before
 - Purpose: deletes a course after confirmation
 - Used by: /courses, /courses/[courseId]
 
-### ConfirmDeleteButton
-- Path: `src/features/courses/components/ConfirmDeleteButton.tsx`
+### ConfirmDeleteButton (see the moved entry below)
+- Path: `src/components/ConfirmDeleteButton.tsx`
 - Built on: shadcn alert-dialog, button
 - Purpose: icon button + AlertDialog that names what is deleted
 - Used by: course and module deletes
@@ -205,8 +205,8 @@ Updated by the build after every new shared or feature component; checked before
 - Purpose: create / edit a module with Markdown notes
 - Used by: modules/new, modules/[moduleId]/edit
 
-### ModuleNotes
-- Path: `src/features/courses/components/ModuleNotes.tsx`
+### ModuleNotes (now Markdown, see below)
+- Path: `src/components/Markdown.tsx`
 - Built on: react-markdown + remark-gfm
 - Purpose: renders notes as Markdown (no raw HTML)
 - Used by: module reading view
@@ -228,6 +228,54 @@ Updated by the build after every new shared or feature component; checked before
 - Built on: shadcn skeleton, button
 - Purpose: shared loading and error states for route segments
 - Used by: every loading.tsx / error.tsx
+
+### QuestionList
+- Path: `src/features/practice/components/QuestionList.tsx`
+- Built on: shadcn badge, button
+- Purpose: question rows with type badge, option count, edit/delete
+- Used by: modules/[moduleId]/questions
+
+### QuestionForm
+- Path: `src/features/practice/components/QuestionForm.tsx`
+- Built on: shadcn select, radio-group, checkbox, field, input, textarea
+- Purpose: create / edit a question of the four editable types
+- Used by: questions/new, questions/[questionId]/edit
+
+### DeleteQuestionButton
+- Path: `src/features/practice/components/DeleteQuestionButton.tsx`
+- Built on: ConfirmDeleteButton
+- Purpose: delete a question after confirmation
+- Used by: QuestionList
+
+### ImportForm
+- Path: `src/features/practice/components/ImportForm.tsx`
+- Built on: shadcn input, table, badge, alert
+- Purpose: file upload, per-row preview, all-or-nothing save
+- Used by: questions/import
+
+### PracticeSession
+- Path: `src/features/practice/components/PracticeSession.tsx`
+- Built on: shadcn radio-group, checkbox, input, progress; Markdown
+- Purpose: one question at a time, server-marked feedback, summary
+- Used by: modules/[moduleId]/practice
+
+### ModuleCrumbs
+- Path: `src/features/practice/components/ModuleCrumbs.tsx`
+- Built on: Breadcrumbs
+- Purpose: breadcrumbs for pages under a module
+- Used by: questions, import, practice pages
+
+### ConfirmDeleteButton (moved)
+- Path: `src/components/ConfirmDeleteButton.tsx`
+- Built on: shadcn alert-dialog, button
+- Purpose: shared confirm-before-delete (moved from courses in FEAT-03)
+- Used by: courses, practice
+
+### Markdown (moved)
+- Path: `src/components/Markdown.tsx`
+- Built on: react-markdown + remark-gfm
+- Purpose: shared Markdown renderer, no raw HTML (was ModuleNotes)
+- Used by: module reading view, case scenarios
 
 ## 6. Banned patterns (the generic "AI-made" look)
 

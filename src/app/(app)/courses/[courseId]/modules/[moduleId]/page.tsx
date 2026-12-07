@@ -1,12 +1,13 @@
-import { ArrowLeftIcon, ArrowRightIcon, PencilIcon } from "lucide-react";
+import { ArrowLeftIcon, ArrowRightIcon, ListChecksIcon, PencilIcon, PlayIcon } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { Button } from "@/components/ui/button";
 import { CompletionToggle } from "@/features/courses/components/CompletionToggle";
-import { ModuleNotes } from "@/features/courses/components/ModuleNotes";
+import { Markdown } from "@/components/Markdown";
 import { getModule, NotFoundError } from "@/features/courses/service";
+import { countPracticeQuestions } from "@/features/practice/service";
 import { requirePageUser } from "@/lib/auth";
 
 type Params = Promise<{ courseId: string; moduleId: string }>;
@@ -15,11 +16,14 @@ export default async function ModulePage({ params }: { params: Params }): Promis
   const { courseId, moduleId } = await params;
   const user = await requirePageUser();
   const t = await getTranslations("courses");
+  const tp = await getTranslations("practice");
   const courseModule = await getModule(user.id, courseId, moduleId).catch((error: unknown) => {
     if (error instanceof NotFoundError) notFound();
     throw error;
   });
   const base = `/courses/${courseModule.courseId}`;
+  const moduleBase = `${base}/modules/${courseModule.id}`;
+  const questionCount = await countPracticeQuestions(user.id, courseModule.id);
   return (
     <article className="flex flex-col gap-6">
       <Breadcrumbs
@@ -29,6 +33,20 @@ export default async function ModulePage({ params }: { params: Params }): Promis
       <div className="flex flex-wrap items-start justify-between gap-4">
         <h1 className="min-w-0 flex-1 basis-80 font-heading text-3xl font-semibold tracking-tight">{courseModule.title}</h1>
         <div className="flex flex-wrap gap-2">
+          {questionCount > 0 ? (
+            <Button asChild className="h-11 px-4">
+              <Link href={`${moduleBase}/practice`}>
+                <PlayIcon aria-hidden="true" />
+                {tp("practise", { count: questionCount })}
+              </Link>
+            </Button>
+          ) : null}
+          <Button asChild variant="outline" className="h-11 px-4">
+            <Link href={`${moduleBase}/questions`}>
+              <ListChecksIcon aria-hidden="true" />
+              {tp("questions")}
+            </Link>
+          </Button>
           <CompletionToggle moduleId={courseModule.id} completed={courseModule.completed} />
           <Button asChild variant="outline" size="icon" className="size-11">
             <Link href={`${base}/modules/${courseModule.id}/edit`} aria-label={t("editItem", { title: courseModule.title })}>
@@ -38,7 +56,7 @@ export default async function ModulePage({ params }: { params: Params }): Promis
         </div>
       </div>
       <div className="rounded-lg border border-border bg-card p-6 md:p-8">
-        {courseModule.notes.trim() ? <ModuleNotes notes={courseModule.notes} /> : <p className="text-muted-foreground">{t("noNotes")}</p>}
+        {courseModule.notes.trim() ? <Markdown source={courseModule.notes} /> : <p className="text-muted-foreground">{t("noNotes")}</p>}
       </div>
       <nav className="flex flex-wrap justify-between gap-3" aria-label={t("modules")}>
         {courseModule.previous ? (

@@ -27,7 +27,7 @@ type Props = {
 };
 
 export function ConfirmDeleteButton({ label, title, description, onConfirm }: Props): React.JSX.Element {
-  const t = useTranslations("courses");
+  const t = useTranslations("common");
   const [open, setOpen] = useState(false);
   const [pending, startTransition] = useTransition();
 

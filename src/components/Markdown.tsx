@@ -35,11 +35,11 @@ const components: Components = {
   ),
 };
 
-export function ModuleNotes({ notes }: { notes: string }): React.JSX.Element {
+export function Markdown({ source }: { source: string }): React.JSX.Element {
   return (
     <div className="max-w-prose text-base">
       <ReactMarkdown remarkPlugins={[remarkGfm]} components={components}>
-        {notes}
+        {source}
       </ReactMarkdown>
     </div>
   );

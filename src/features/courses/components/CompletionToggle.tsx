@@ -29,7 +29,7 @@ export function CompletionToggle({ moduleId, completed }: { moduleId: string; co
   return (
     <Button
       type="button"
-      variant={completed ? "outline" : "default"}
+      variant="outline"
       className="h-11 px-4"
       aria-pressed={completed}
       disabled={pending}

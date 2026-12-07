@@ -20,6 +20,7 @@ type Props = { courseId: string; courseModule?: { id: string; title: string; not
 
 export function ModuleForm({ courseId, courseModule }: Props): React.JSX.Element {
   const t = useTranslations("courses");
+  const tc = useTranslations("common");
   const router = useRouter();
   const [serverError, setServerError] = useState<string | null>(null);
   const form = useForm<ModuleInput>({
@@ -82,7 +83,7 @@ export function ModuleForm({ courseId, courseModule }: Props): React.JSX.Element
           {isSubmitting ? t("saving") : courseModule ? t("save") : t("createModule")}
         </Button>
         <Button asChild variant="outline" className="h-11 px-5">
-          <Link href={backHref}>{t("cancel")}</Link>
+          <Link href={backHref}>{tc("cancel")}</Link>
         </Button>
       </div>
     </form>

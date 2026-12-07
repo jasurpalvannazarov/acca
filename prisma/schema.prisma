@@ -21,6 +21,7 @@ model User {
   settings      UserSettings?
   courses       Course[]
   completions   ModuleCompletion[]
+  practiceAttempts PracticeAttempt[]
 
   @@unique([email])
   @@map("user")
@@ -106,6 +107,8 @@ model Module {
   notes       String             @default("") @db.Text
   position    Int
   completions ModuleCompletion[]
+  questions   Question[]
+  cases       QuestionCase[]
   createdAt   DateTime           @default(now()) @map("created_at") @db.Timestamptz
   updatedAt   DateTime           @updatedAt @map("updated_at") @db.Timestamptz
 
@@ -125,4 +128,83 @@ model ModuleCompletion {
 
   @@unique([userId, moduleId])
   @@map("module_completions")
+}
+
+// ---------- 03 practice ----------
+
+enum QuestionType {
+  SINGLE
+  MULTIPLE
+  NUMBER
+  TRUE_FALSE
+  WRITTEN
+}
+
+model QuestionCase {
+  id         String     @id @default(cuid())
+  moduleId   String     @map("module_id")
+  module     Module     @relation(fields: [moduleId], references: [id], onDelete: Cascade)
+  title      String
+  scenario   String     @db.Text
+  position   Int
+  externalId String?    @unique @map("external_id")
+  questions  Question[]
+  createdAt  DateTime   @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt  DateTime   @updatedAt @map("updated_at") @db.Timestamptz
+
+  @@map("question_cases")
+}
+
+model Question {
+  id           String            @id @default(cuid())
+  moduleId     String            @map("module_id")
+  module       Module            @relation(fields: [moduleId], references: [id], onDelete: Cascade)
+  caseId       String?           @map("case_id")
+  case         QuestionCase?     @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  type         QuestionType      @default(SINGLE)
+  prompt       String            @db.Text
+  marks        Int               @default(2)
+  numberAnswer Decimal?          @map("number_answer") @db.Decimal(18, 4)
+  modelAnswer  String?           @map("model_answer") @db.Text
+  markingGuide Json?             @map("marking_guide")
+  explanation  String?           @db.Text
+  position     Int
+  externalId   String?           @unique @map("external_id")
+  options      QuestionOption[]
+  attempts     PracticeAttempt[]
+  createdAt    DateTime          @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt    DateTime          @updatedAt @map("updated_at") @db.Timestamptz
+
+  @@index([moduleId, position])
+  @@map("questions")
+}
+
+model QuestionOption {
+  id         String   @id @default(cuid())
+  questionId String   @map("question_id")
+  question   Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  text       String
+  isCorrect  Boolean  @default(false) @map("is_correct")
+  position   Int
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt  DateTime @updatedAt @map("updated_at") @db.Timestamptz
+
+  @@unique([questionId, position])
+  @@map("question_options")
+}
+
+model PracticeAttempt {
+  id                String   @id @default(cuid())
+  userId            String   @map("user_id")
+  user              User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  questionId        String   @map("question_id")
+  question          Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  selectedOptionIds String[] @default([]) @map("selected_option_ids")
+  numberAnswer      Decimal? @map("number_answer") @db.Decimal(18, 4)
+  isCorrect         Boolean  @map("is_correct")
+  createdAt         DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt         DateTime @updatedAt @map("updated_at") @db.Timestamptz
+
+  @@index([userId, questionId])
+  @@map("practice_attempts")
 }

@@ -9,7 +9,7 @@ import { useTransition } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { deleteModuleAction, moveModuleAction } from "@/features/courses/actions";
-import { ConfirmDeleteButton } from "@/features/courses/components/ConfirmDeleteButton";
+import { ConfirmDeleteButton } from "@/components/ConfirmDeleteButton";
 
 type Props = { courseId: string; courseModule: { id: string; title: string }; isFirst: boolean; isLast: boolean };
 

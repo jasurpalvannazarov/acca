@@ -193,6 +193,7 @@ Better Auth tables (`user`, `session`, `account`, `verification`) — generated 
 
 Dated, newest first: what changed and which feature asked for it.
 
+- 2026-12-07 `20261207141031_practice` — enum `QuestionType`; `questions` (incl. marks, case, WRITTEN fields, `external_id` unique), `question_options` (unique question + position), `question_cases`, `practice_attempts` — FEAT-03
 - 2026-12-07 `20261207123658_courses` — `courses`, `modules` (unique course_id + position), `module_completions` (unique user_id + module_id); cascades from user and course — FEAT-02
 - 2026-12-07 `20261207113752_auth` — Better Auth tables (`user`, `session`, `account`; generated with the `auth` CLI 1.7.30) + `user_settings` with enum `Locale` — FEAT-01
 
@@ -219,3 +220,7 @@ one (reuse over duplicate).
 | Server Action | `createCourseAction`, `updateCourseAction`, `deleteCourseAction` (`src/features/courses/actions.ts`) | owner | FEAT-02 | course CRUD (delete cascades) |
 | Server Action | `createModuleAction`, `updateModuleAction`, `deleteModuleAction`, `moveModuleAction` | owner | FEAT-02 | module CRUD and ordering |
 | Server Action | `setModuleCompletedAction` | owner | FEAT-02 | mark a module complete / not complete |
+| Server Action | `createQuestionAction`, `updateQuestionAction`, `deleteQuestionAction` (`src/features/practice/actions.ts`) | owner | FEAT-03 | question CRUD (four types) |
+| Server Action | `answerQuestionAction` | owner | FEAT-03 | mark on the server, save PracticeAttempt, return feedback |
+| Server Action | `previewImportAction`, `confirmImportAction` (FormData: moduleId, file ≤ 2 MB) | owner | FEAT-03 | question import preview / all-or-nothing save |
+| Route Handler | `GET /api/questions/import-template` | owner (401 otherwise) | FEAT-03 | .xlsx import template |

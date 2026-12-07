@@ -24,6 +24,14 @@ entry instead of duplicating it.
 - `notFound()` on a streamed route (one with loading.tsx) returns status 200 with the not-found screen; e2e tests
   assert the screen, not the status. `src/app/not-found.tsx` is translated.
 - The variable name `module` is banned by Next's ESLint rule (`no-assign-module-variable`); use `courseModule`.
+- Shared UI used by several features lives in `src/components/` (ConfirmDeleteButton, Markdown); features never
+  import each other's components. Shared button texts are in the `common` message namespace.
+- Practice never sends correct answers to the client: `getPracticeQuestions` selects options without `isCorrect`;
+  `answerQuestion` marks on the server with `src/lib/marking.ts` and only then returns the answer.
+- Import parsing is split: `parseImportRows` (pure, `schema.ts`, tested on string tables) and `readTable`
+  (exceljs, `service.ts`). exceljs types want its own Buffer (= ArrayBuffer): pass `new Uint8Array(bytes).buffer`.
+- Server Action uploads above 1 MB need `experimental.serverActions.bodySizeLimit` (set to 3mb for the 2 MB import).
+- shadcn Select's trigger height comes from `data-[size=default]:h-8`; override with `data-[size=default]:h-11`.
 - Better Auth rate limit is on in dev too: more than 3 sign-ins per 10 s from one IP → 429; keep e2e
   sign-ins few.
 
@@ -42,4 +50,6 @@ Small implementation decisions — decision, why, date.
   into it, the switch writes both; 2026-12-07.
 - Generated Dialog and AlertDialog overlays come with a backdrop blur
   (tracked in BUG-01-c); 2026-12-07.
+- Question `external_id` is unique globally (single-user app), which satisfies "unique per user"; 2026-12-07.
+- RHF in React 19 lint: use `useWatch`, not `form.watch` (react-hooks/incompatible-library); 2026-12-07.
 - Generated shadcn files are excluded from ESLint (they are never hand-edited); 2026-12-07.

@@ -8,7 +8,11 @@ const nextConfig: NextConfig = {
   cacheComponents: false,
   // AGENTS.md is the project's own agent contract; Next.js must not write into it.
   agentRules: false,
-  experimental: { agentUpgrade: false },
+  experimental: {
+    agentUpgrade: false,
+    // Question import uploads files up to 2 MB through a Server Action (default limit is 1 MB).
+    serverActions: { bodySizeLimit: "3mb" },
+  },
   turbopack: {
     rules: {
       "*.css": {

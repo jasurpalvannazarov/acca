@@ -1,7 +1,7 @@
 # Feature 03 — Practice questions
 
 - Feature ID: FEAT-03
-- Status: todo
+- Status: in-progress
 - Depends on: FEAT-02
 - App: `acca`
 - Out of scope: written-answer and case-based questions, partial marks, timed practice (that is FEAT-04), PDF/Word import
@@ -14,13 +14,13 @@ every answer is saved.
 
 ## Capabilities
 
-- [ ] Questions list on a module (edit mode) — prompt, type, option count, empty state with "Add question" and "Import"
-- [ ] Create and edit a question — type (single choice, multiple response, number entry, true/false), prompt, the inputs that type needs (`backend.md` integrity rules), optional explanation; invalid input shows inline errors
-- [ ] Delete a question with confirmation
-- [ ] Import questions — download the template (.xlsx), upload a .xlsx or .csv file (max 2 MB, 500 rows) into the module, see a preview with every row's errors, then save all rows in one transaction (nothing saved if any row is invalid)
+- [x] Questions list on a module (edit mode) — prompt, type, option count, empty state with "Add question" and "Import" — evidence: `questions/page.tsx`, `QuestionList.tsx`, `listQuestions`; e2e "an empty module offers to add or import questions"
+- [x] Create and edit a question — type (single choice, multiple response, number entry, true/false), prompt, the inputs that type needs (`backend.md` integrity rules), optional explanation; invalid input shows inline errors — evidence: `QuestionForm.tsx`, `questionInputSchema`; `test/features/practice/schema.spec.ts`, e2e "questions of all four types are created, with inline validation", "a question can be edited"
+- [x] Delete a question with confirmation — evidence: `DeleteQuestionButton.tsx` + shared `ConfirmDeleteButton`; e2e "a question is deleted after confirmation"
+- [x] Import questions — download the template (.xlsx), upload a .xlsx or .csv file (max 2 MB, 500 rows) into the module, see a preview with every row's errors, then save all rows in one transaction (nothing saved if any row is invalid) — evidence: `ImportForm.tsx`, `previewImport`/`confirmImport`, `parseImportRows`, `GET /api/questions/import-template`; service spec (real exceljs: template .xlsx, CSV, all-or-nothing), actions spec (type/size), route spec (401), e2e import test
 - [ ] Practice mode on the module page — one question at a time with the input its type needs (radio, checkboxes, number field, True/False), submit
-- [ ] Feedback after submit — correct/incorrect state, the correct option highlighted, the explanation shown
-- [ ] Each answer is saved as a PracticeAttempt with `isCorrect` computed on the server by the shared all-or-nothing marking function (tests cover every type)
+- [x] Feedback after submit — correct/incorrect state, the correct option highlighted, the explanation shown — evidence: `PracticeSession.tsx` feedback state; e2e practice test (correct/incorrect, correct answer and explanation shown)
+- [x] Each answer is saved as a PracticeAttempt with `isCorrect` computed on the server by the shared all-or-nothing marking function (tests cover every type) — evidence: `answerQuestion` + `src/lib/marking.ts`; `test/lib/marking.spec.ts` (every type), service spec (attempt saved, answers revealed only after marking)
 - [ ] Practice summary at the end — correct / total for this session, with "practise again"
 
 ## Contract
