@@ -22,9 +22,10 @@ Statuses: `todo` · `in-progress` · `done` (derived from the capability checkbo
 | FEAT-01 | Auth | in-progress | 7/9 | 3 | 2026-12-07 |
 | FEAT-02 | Courses & modules | todo | 0/7 | 0 | 2026-12-07 |
 | FEAT-03 | Practice questions | todo | 0/8 | 0 | 2026-12-07 |
-| FEAT-04 | Mock exams | todo | 0/8 | 0 | 2026-12-07 |
+| FEAT-04 | Mock exams | todo | 0/9 | 0 | 2026-12-07 |
 | FEAT-05 | Dashboard | todo | 0/6 | 0 | 2026-12-07 |
 | FEAT-06 | FA question bank | todo | 0/5 | 0 | 2026-12-07 |
+| FEAT-07 | FR question bank | todo | 0/4 | 0 | 2026-12-07 |
 
 
 ---
@@ -34,6 +35,8 @@ Statuses: `todo` · `in-progress` · `done` (derived from the capability checkbo
 Append-only, newest first. One dated line per significant event (build, review, solve,
 scope change), with the gates that ran.
 
+- 2026-12-07: scope — FEAT-07 FR (F7) question bank: 10 mocks, A 15 × 2 · B 3 × 10 · C 2 × 20, 180 min;
+  new WRITTEN question type (model answer + marking guide, self-marked), section C (FEAT-04 +1 capability).
 - 2026-12-07: build FEAT-01 — all 9 capabilities built and tested; 7/9 ticked (Sign-in and App shell wait on
   BUG-01-a/b/c decisions); gates: lint ✓ typecheck ✓ build ✓ vitest 37/37 ✓ playwright 8/8 ✓
   design lint 0 errors (5 warnings, all in shadcn-generated files); design-check once → 3 needs-decision
@@ -75,6 +78,4 @@ Questions waiting for the developer, with the options and the recommendation.
   server errors in one destructive Alert above the primary button; one primary button, full width on auth.
   Feedback — inline errors for forms, Sonner toast only for background failures (language, sign-out),
   skeletons for loading segments. Options: A) approve as written · B) change. Recommendation: A.
-- **Add the F7 (Financial Reporting, FR) course** (asked 2026-12-07): like FEAT-06 for FA — needs a decision
-  on scope: A) FR question bank with N mocks in the real FR format (Section A 15 OTs × 2, Section B
-  3 OT cases × 10, Section C 2 × 20 constructed-response) · B) FR course shell only, questions later.
+- _F7 course: answered 2026-12-07 — FEAT-07, 10 full FR mocks in the real exam format (Section C written parts self-marked)._

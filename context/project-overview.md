@@ -43,9 +43,10 @@ weak areas and the days left to the exam. The interface is in Uzbek, Russian and
 - Every record belongs to the owner's user ID (ownership checked on every read and write).
 - Interface languages: Uzbek (default), Russian, English; switched in the header and saved per
   user. Course, module and question content is shown exactly as written (not translated).
-- Four question types: single choice (2–6 options, exactly one correct), multiple response
+- Five question types: single choice (2–6 options, exactly one correct), multiple response
   (3–6 options, at least two correct), number entry (one numeric answer), true/false (two
-  fixed options, one correct).
+  fixed options, one correct), and written answer (FR Section C: free text, then a model answer
+  and a marking guide; the owner awards the marks point by point after submitting).
 - Marking is all or nothing, as in the ACCA computer-based exam: a multiple-response answer
   scores only when every selected option is correct and none is missing; a number answer
   scores only when it equals the stored answer after removing spaces, commas and `$`.
@@ -53,10 +54,16 @@ weak areas and the days left to the exam. The interface is in Uzbek, Russian and
   then saved all at once (nothing is saved if any row is invalid).
 - Every question carries marks (default 2). A case question (ACCA "multi-task question") is a
   scenario — text and tables — with several parts; each part is a question with its own marks.
-- Mock exams have Section A (single questions) and Section B (case questions). A full FA mock
-  follows the real computer-based exam: Section A 35 questions × 2 marks, Section B two
-  15-mark case questions (one consolidation, one accounts preparation), 120 minutes, 100
-  marks, pass mark 50%. Mock exams are timed and auto-scored; the timer is enforced on the server.
+- Mock exams have sections A, B and C, each holding single questions or case questions. Every
+  mock follows its real computer-based exam, pass mark 50%, 100 marks:
+  - FA (F3): A 35 questions × 2 marks · B two 15-mark cases (one consolidation, one accounts
+    preparation) · 120 minutes.
+  - FR (F7): A 15 questions × 2 marks · B three 10-mark cases of five 2-mark questions · C two
+    20-mark constructed-response cases (one preparation of financial statements, one analysis and
+    interpretation) · 180 minutes.
+  Mock exams are timed and auto-scored; written parts are self-marked against the marking guide
+  after submission, and the result is final once every written part is marked. The timer is
+  enforced on the server.
 - Deletes are permanent (after a confirmation dialog) and cascade to child records.
 - Exam date countdown is in days, in the user's local date.
 
@@ -68,6 +75,7 @@ weak areas and the days left to the exam. The interface is in Uzbek, Russian and
 - FEAT-04 Mock exams — Section A/B, build from module questions, timed attempt, auto-score by marks, review, history
 - FEAT-05 Dashboard — course progress, recent scores, weak areas, exam-date countdown
 - FEAT-06 FA question bank — 10 original full FA mocks (Section A + B) in `prisma/data/fa/`, loaded by the seed
+- FEAT-07 FR question bank — FR (F7) course and 10 original full FR mocks (Sections A, B, C) in `prisma/data/fr/`, loaded by the seed
 
 ## Out of scope
 

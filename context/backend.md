@@ -115,7 +115,9 @@ Better Auth tables (`user`, `session`, `account`, `verification`) — generated 
 | Model | Field | Type | Null | Default | Notes |
 | --- | --- | --- | --- | --- | --- |
 | Question | moduleId | String | no | — | FK module, cascade |
-| Question | type | enum QuestionType (`SINGLE`, `MULTIPLE`, `NUMBER`, `TRUE_FALSE`) | no | `SINGLE` | |
+| Question | type | enum QuestionType (`SINGLE`, `MULTIPLE`, `NUMBER`, `TRUE_FALSE`, `WRITTEN`) | no | `SINGLE` | |
+| Question | modelAnswer | Text | yes | null | `WRITTEN` only: Markdown model answer |
+| Question | markingGuide | Json | yes | null | `WRITTEN` only: `[{ point, marks }]`, marks add up to `Question.marks` |
 | Question | prompt | Text | no | — | |
 | Question | marks | Int | no | 2 | 1–20; points for a fully correct answer |
 | Question | caseId | String | yes | null | FK QuestionCase, cascade; set = a part of a case question |
@@ -148,7 +150,7 @@ Better Auth tables (`user`, `session`, `account`, `verification`) — generated 
 | MockExam | externalId | String | yes | null | e.g. `FA-M01`; unique per user |
 | MockExamQuestion | mockExamId, questionId | String | no | — | unique pair; FK cascade |
 | MockExamQuestion | position | Int | no | — | |
-| MockExamQuestion | section | enum ExamSection (`A`, `B`) | no | `A` | case parts are in `B` |
+| MockExamQuestion | section | enum ExamSection (`A`, `B`, `C`) | no | `A` | case parts are in `B` or `C` |
 | ExamAttempt | userId, mockExamId | String | no | — | FK cascade |
 | ExamAttempt | startedAt / endsAt | DateTime | no | — | endsAt = startedAt + duration (server time) |
 | ExamAttempt | submittedAt | DateTime | yes | null | null = in progress |
@@ -156,6 +158,9 @@ Better Auth tables (`user`, `session`, `account`, `verification`) — generated 
 | ExamAnswer | examAttemptId, questionId | String | no | — | unique pair; FK cascade |
 | ExamAnswer | selectedOptionIds | String[] | no | `{}` | empty and `numberAnswer` null = unanswered |
 | ExamAnswer | numberAnswer | Decimal(18,4) | yes | null | NUMBER questions only |
+| ExamAnswer | textAnswer | Text | yes | null | WRITTEN questions only |
+| ExamAnswer | awardedPoints | Int[] | no | `{}` | WRITTEN: indexes of the marking-guide points the owner awarded |
+| ExamAnswer | marked | Boolean | no | true | false until a WRITTEN answer is self-marked |
 | ExamAnswer | isCorrect | Boolean | no | false | |
 
 ### Integrity rules (HARD)
@@ -163,14 +168,17 @@ Better Auth tables (`user`, `session`, `account`, `verification`) — generated 
 - Options per question type (validated in the service, in a transaction):
   `SINGLE` 2–6 options, exactly one correct · `MULTIPLE` 3–6 options, at least two correct ·
   `TRUE_FALSE` exactly two options (True, False — labels translated in the UI), one correct ·
-  `NUMBER` no options and a `numberAnswer`.
+  `NUMBER` no options and a `numberAnswer` · `WRITTEN` no options, a `modelAnswer` and a
+  `markingGuide` whose marks add up to the question's marks.
 - Marking is all or nothing: MULTIPLE is correct only when the chosen set equals the correct
   set; NUMBER is correct only when the answer (spaces, commas and `$` removed) equals
   `numberAnswer`. One shared function in `src/lib/` marks both practice and exam answers.
 - Question import saves every row in one transaction or none.
 - A case's parts all live in the case's module; a mock exam that contains one part contains
   every part of that case, in order, in Section B.
-- Scores are marks: a question scores its `marks` when fully correct, otherwise 0. The
+- Scores are marks: a question scores its `marks` when fully correct, otherwise 0. A WRITTEN
+  answer scores the sum of the awarded guide points; the attempt's score is final once every
+  WRITTEN answer is marked. The
   attempt's `total` is the sum of the exam's question marks; pass = score ÷ total ≥ `passPercent`.
 - Seeding is idempotent: rows with an `externalId` are updated, never duplicated.
 - Every read/write checks the row belongs to the current user (via `userId` or its course).

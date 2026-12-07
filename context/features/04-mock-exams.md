@@ -4,7 +4,7 @@
 - Status: todo
 - Depends on: FEAT-03
 - App: `acca`
-- Out of scope: written answers, negative marking, partial marks, pausing an attempt
+- Out of scope: negative marking, partial marks on objective questions, AI marking of written answers, pausing an attempt
 
 ## Goal
 
@@ -19,7 +19,8 @@ countdown, get an automatic score, review every answer, and see past attempts.
 - [ ] Start an attempt — server records `startedAt`/`endsAt`; the exam screen shows Section A then Section B, one question at a time with its marks and the input its type needs; a case part shows its scenario beside it; navigation and a countdown
 - [ ] Answers save as the owner goes; answers after `endsAt` are rejected by the server
 - [ ] Submit (or time runs out) — the server scores the attempt with the shared all-or-nothing marking (`src/lib/marking.ts`) and stores score/total
-- [ ] Results page — marks and % overall and per section (A / B), pass or fail against `passPercent`, time taken, and every question with the given and correct answer and the explanation
+- [ ] Written answers (FR Section C) — a text box during the attempt; after submit the model answer and marking guide are shown, the owner ticks the points earned, and the score updates
+- [ ] Results page — marks and % overall and per section (A / B / C), pass or fail against `passPercent`, time taken, and every question with the given and correct answer and the explanation
 - [ ] Attempt history per mock exam — date, score, duration
 
 ## Contract
