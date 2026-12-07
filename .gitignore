@@ -1,7 +1,25 @@
+# dependencies
 node_modules/
-dist/
-build/
+
+# Next.js / build output (root only — .claude/skills/build/ must stay tracked)
+/.next/
+/out/
+/build/
+/dist/
+next-env.d.ts
+*.tsbuildinfo
+
+# tests
+/coverage/
+/test-results/
+/playwright-report/
+
+# env (keep the example)
 .env
 .env.*
+!.env.example
+
+# misc
 *.log
 .DS_Store
+__pycache__/

@@ -30,7 +30,7 @@ unclear?
 **c. Decide: alone or with the developer.** Ask the developer first (options, trade-offs,
 your recommendation) when the fix would:
 - change behaviour the spec describes, or the spec is the cause;
-- change the API contract, the database schema (`context/database.md`), an error code or a job;
+- change the API contract, the database schema (`context/backend.md` §6), an error code or a job;
 - touch security, auth, permissions, personal data or money;
 - have more than one reasonable fix, or need more than the files near `Where`.
 
@@ -52,14 +52,14 @@ identical attempt.
 - Feature file: re-tick `[x]` the capability the bug unticked, if it has no other open bug;
   add a Check log entry `### <date> — /solve: BUG-NN-x solved`; recompute `Status`.
 - `context/progress-tracker.md`: the FEAT-NN row and one Session notes line.
-- `context/memory/patterns.md` or `decisions.md`: only if the fix taught something new.
+- `context/memory.md`: only if the fix taught something new.
 
 ## 3. Finish
 
 Set `## Next` in `context/progress-tracker.md`: `Run /review NN to confirm` after fixes, or
 `Answer the decision on BUG-NN-x` if any is `needs-decision`.
 
-Run `python3 .claude/skills/build/scripts/kit_check.py` and fix any error this run caused.
+Run `python .claude/skills/build/scripts/kit_check.py` and fix any error this run caused.
 
 Report per bug: solved / needs-decision (with the question) / not reproduced / stuck (with
 the diagnosis). Then stop.

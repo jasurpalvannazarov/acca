@@ -28,17 +28,16 @@ Stop and report (change nothing) if:
 
 Warn, but continue, if:
 - a `Depends on: FEAT-MM` feature is not `done` in `context/progress-tracker.md`;
-- the spec conflicts with the context files (a table not in `database.md`, an endpoint not
-  in `api-context.md`, a rule in `*-rules.md` or `project-standards.md`). Conflicts are
+- the spec conflicts with the context files (a table or endpoint not in `backend.md`, a rule
+  in `ui.md`, `backend.md` or `standards.md`). Conflicts are
   questions for the developer; never edit the spec to resolve them.
 
 ## 3. Read
 
 `AGENTS.md` (§2–§5), the whole feature file (`## Contract`, `## Notes`,
 `## Implementation home`), `context/architecture.md` (where code lives, the commands, the
-test structure), `context/project-standards.md`, the matching `*-rules.md` + `*-context.md`,
-`context/database.md` (API) or `context/design.md` (UI), and `context/bugs.md` (to continue
-numbering and avoid duplicates).
+test structure), `context/standards.md`, `context/backend.md` (server) and/or
+`context/ui.md` (UI), and `context/bugs.md` (to continue numbering and avoid duplicates).
 
 ## 4. Check in three layers
 
@@ -46,7 +45,7 @@ numbering and avoid duplicates).
 Scope: changed files and the tests related to this feature; one heavy check at a time.
 Install dependencies first if they are missing. A failing gate is a `critical` bug.
 UI features: run the design lint (gate 8) on the feature's UI files —
-`python3 .claude/skills/design-check/scripts/design_lint.py <paths>`. Each error is an
+`python .claude/skills/design-check/scripts/design_lint.py <paths>`. Each error is an
 `important` bug. `/review` never runs the `design-check` skill itself (cost); suggest
 `/design-check NN` in the report when the screens look generic.
 
@@ -67,7 +66,7 @@ the endpoint, render the screen):
 **3. Standards.** `AGENTS.md` §5 gates 6–7: placement and test structure per
 `architecture.md`; file naming; input validation; the response envelope; auth on
 protected routes and ownership checks; error codes from the shared constants; schema per
-`database.md` (API); tokens only, `design.md` §1 Design direction, §2 Banned patterns and the screen recipes,
+`backend.md` (server); only shadcn/ui, ReUI and Radix, tokens only, `ui.md` §1 Design direction, §6 Banned patterns and §7 screen recipes,
 loading/empty/error states, a11y basics (UI). Duplicated operational mechanics (`AGENTS.md` §5 gate 6) are an
 `important` bug.
 
@@ -110,7 +109,7 @@ In `context/progress-tracker.md` (re-read before writing): the FEAT-NN row with 
 `Run /solve NN` when bugs are open, otherwise `Build the [ ] capabilities of FEAT-NN`, or
 `FEAT-NN is done` when everything is `[x]` with no open bug.
 
-Run `python3 .claude/skills/build/scripts/kit_check.py --feature NN` and fix any error this review caused.
+Run `python .claude/skills/build/scripts/kit_check.py --feature NN` and fix any error this review caused.
 
 Report: the gates line, `x/total available`, the kit-check result, the not-built list, the bug list with
 severities, and warnings. Then stop. Do not build, do not fix.

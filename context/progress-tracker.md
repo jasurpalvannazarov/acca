@@ -9,7 +9,7 @@ before finishing. Sessions resume from this file, not from chat history.
 
 > The single next action. Every stage updates this line as its last step.
 
-- Write `context/features/NN-<module>.md` from `_template.md`, then build it or run `/review NN`.
+- Start Docker Desktop, then `build FEAT-01`.
 
 ---
 
@@ -19,6 +19,11 @@ Statuses: `todo` · `in-progress` · `done` (derived from the capability checkbo
 
 | Feature | Title | Status | Capabilities ([x]/total) | Open bugs | Updated |
 | ------- | ----- | ------ | ------------------------ | --------- | ------- |
+| FEAT-01 | Auth | todo | 0/8 | 0 | 2026-12-07 |
+| FEAT-02 | Courses & modules | todo | 0/7 | 0 | 2026-12-07 |
+| FEAT-03 | Practice questions | todo | 0/7 | 0 | 2026-12-07 |
+| FEAT-04 | Mock exams | todo | 0/8 | 0 | 2026-12-07 |
+| FEAT-05 | Dashboard | todo | 0/6 | 0 | 2026-12-07 |
 
 
 ---
@@ -28,6 +33,14 @@ Statuses: `todo` · `in-progress` · `done` (derived from the capability checkbo
 Append-only, newest first. One dated line per significant event (build, review, solve,
 scope change), with the gates that ran.
 
+- 2026-12-07: open questions answered with the recommendations — react-markdown + remark-gfm;
+  Redis for Better Auth secondary storage + sign-in rate limiting (FEAT-01 +1 capability);
+  screen recipes proposed during FEAT-01/02; hosting chosen before the first release.
+- 2026-12-07: /setup — personal ACCA exam-prep app; overview, auth (Better Auth email + password,
+  single user), design direction "Quiet study", DB conventions (cuid, hard delete) and schema;
+  FEAT-01…05 written. kit_check run.
+- 2026-12-07: project shaped as one Next.js app (UI + backend) with Postgres + Redis in Docker;
+  UI limited to shadcn/ui, ReUI, Radix; context merged into ui.md, backend.md, standards.md, memory.md.
 - 2026-12-05: kit migrated to the build → /review → /solve workflow (`features/`, `bugs.md`).
   Capability counts are as written in the specs, not yet verified by `/review`.
 
@@ -36,3 +49,5 @@ scope change), with the gates that ran.
 ## Open questions
 
 Questions waiting for the developer, with the options and the recommendation.
+
+- _(none — all answered 2026-12-07; see architecture.md → Decisions log)_
