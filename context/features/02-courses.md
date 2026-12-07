@@ -31,8 +31,9 @@ Markdown notes, read a module comfortably, and mark it complete.
 ## Notes
 
 - Validation: title 1–120 chars, description ≤ 500, notes may be empty.
-- Markdown rendering needs the pending library decision (`architecture.md` → Markdown).
-- Notes are rendered safely — no raw HTML execution.
+- Markdown is rendered with `react-markdown` + `remark-gfm` (tables, lists, strikethrough);
+  raw HTML in notes is not rendered.
+- Propose the list, detail and form recipes (`ui.md` §7) for approval before building those screens.
 
 ## Implementation home
 

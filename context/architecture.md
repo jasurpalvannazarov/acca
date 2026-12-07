@@ -14,10 +14,10 @@ One Next.js app holds the UI and the backend. There is no separate API project.
 | UI | shadcn/ui + ReUI + Radix UI, Tailwind CSS v4, lucide-react icons | the only UI libraries (see `ui.md`) |
 | Database | PostgreSQL 17 (Docker image `postgres:17-alpine`) | persistence |
 | ORM | Prisma (`prisma/schema.prisma`, `prisma/migrations/`) | queries + migrations |
-| Cache | Redis 7 (Docker image `redis:7-alpine`) via `ioredis` | cache, rate limits, sessions if needed |
+| Cache | Redis 7 (Docker image `redis:7-alpine`) via `ioredis` | Better Auth secondary storage (session cache) + sign-in rate limiting |
 | Validation | Zod | every input boundary |
 | Auth | Better Auth — email + password, sessions in Postgres via its Prisma adapter, httpOnly cookie | identity |
-| Markdown | proposed: `react-markdown` (+ `remark-gfm`) — PENDING developer approval | rendering module notes |
+| Markdown | `react-markdown` + `remark-gfm` (no raw HTML) | rendering module notes |
 | Testing | Vitest (unit/integration) + Playwright (e2e) | tests |
 | Package manager | npm | — |
 
@@ -27,7 +27,8 @@ Only these. Adding any other dependency needs developer approval (`standards.md`
 
 - `docker-compose.yml` runs **only** `postgres` and `redis`. The app runs on the host
   with `npm run dev`; it is not containerised.
-- Environments: local development only for now; production hosting TBD (decided before release).
+- Environments: local development only for now; production hosting is chosen before the
+  first release to `main` (not needed for the MVP build).
 - `.env` (never committed) holds `DATABASE_URL`, `REDIS_URL`, `BETTER_AUTH_SECRET` and
   `BETTER_AUTH_URL`; `.env.example` lists every
   variable with a local default. `src/lib/env.ts` validates them with Zod at startup.
@@ -120,3 +121,6 @@ Locked decisions agents must not re-litigate. One line each: decision, why.
 - 2026-12-07: UI limited to shadcn/ui, ReUI and Radix — one consistent component system.
 - 2026-12-07: Prisma as the ORM; npm as the package manager.
 - 2026-12-07: Better Auth with email + password; single user — sign-up closes once an account exists.
+- 2026-12-07: `react-markdown` + `remark-gfm` for module notes (approved after /setup).
+- 2026-12-07: Redis is used for Better Auth secondary storage and sign-in rate limiting; Postgres stays the source of truth.
+- 2026-12-07: screen recipes (`ui.md` §7) are proposed by FEAT-01/02 for approval as the first screens are built.

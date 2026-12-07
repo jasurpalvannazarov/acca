@@ -120,7 +120,9 @@ Findings for `design-check` and `/review` unless §1 allows them:
 
 ## 7. Screen recipes
 
-Filled in `/setup` or before the first screen of each kind.
+Decided 2026-12-07: the build of FEAT-01 (shell, auth forms, feedback) and FEAT-02 (list,
+detail, forms) proposes each recipe for developer approval before building that kind of
+screen, then writes the approved recipe here. Later features reuse them.
 
 - **Shell:** TBD — which shells exist (public, auth, app) and what each holds; live in `src/components/layout/`.
 - **List page:** TBD — search/filters → table (shadcn/ReUI data table) → pagination; empty state copy; row actions.

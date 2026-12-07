@@ -58,6 +58,9 @@ Route Handler status codes: 200/201 success · 400 validation · 401 unauthentic
 - How server code gets the current user: `auth.api.getSession({ headers: await headers() })`
   wrapped once in `src/lib/auth.ts` as `requireUser()` (redirects / 401 when signed out).
 - Better Auth's own tables are generated with its CLI — never hand-written.
+- Redis is Better Auth's `secondaryStorage` (session lookups) and backs its rate limiter
+  (`rateLimit.storage = "secondary-storage"`); sign-in/sign-up are rate-limited per IP.
+  If Redis is down, auth falls back to the Postgres session — sign-in must still work.
 - Every app table has a `userId`; services filter every query by it.
 
 ## 6. Database (PostgreSQL + Prisma)
@@ -162,6 +165,8 @@ Dated, newest first: what changed and which feature asked for it.
 
 | Key pattern | TTL | Purpose | Feature |
 | --- | --- | --- | --- |
+| Better Auth secondary-storage keys (set by Better Auth, prefixed `acca:auth:`) | session expiry | session cache | FEAT-01 |
+| Better Auth rate-limit keys (prefixed `acca:auth:`) | rate-limit window | sign-in / sign-up rate limiting | FEAT-01 |
 
 ## 8. Endpoint registry (living)
 

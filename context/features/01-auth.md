@@ -19,6 +19,7 @@ app page is private. Includes the project foundation the first build needs.
 - [ ] Sign-in (`/sign-in`) with valid credentials starts a session (httpOnly cookie) and lands on `/dashboard`; wrong credentials show an inline error
 - [ ] Sign-out from the app shell ends the session and returns to `/sign-in`
 - [ ] Every app route redirects to `/sign-in` when signed out, and `requireUser()` returns 401 in actions/handlers
+- [ ] Redis-backed auth — Better Auth uses Redis as secondary storage, and repeated sign-in attempts from one IP are rate-limited (429); sign-in still works when Redis is down
 - [ ] App shell (`src/components/layout/`) — sidebar with Dashboard, Courses, Mock exams; header with theme toggle and sign-out
 
 ## Contract
@@ -33,6 +34,8 @@ app page is private. Includes the project foundation the first build needs.
 - Password: minimum 8 characters (Better Auth setting).
 - The sign-up closure is checked on the server in the same request that creates the user.
 - Signed-in users visiting `/sign-in` or `/sign-up` go to `/dashboard`.
+- Rate-limit window and attempt count: Better Auth defaults unless the developer sets them.
+- Propose the shell, auth-form and feedback recipes (`ui.md` §7) for approval before building those screens.
 
 ## Implementation home
 

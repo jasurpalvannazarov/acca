@@ -9,7 +9,7 @@ before finishing. Sessions resume from this file, not from chat history.
 
 > The single next action. Every stage updates this line as its last step.
 
-- Answer the open questions below (Markdown library first), then `build FEAT-01`.
+- Start Docker Desktop, then `build FEAT-01`.
 
 ---
 
@@ -19,7 +19,7 @@ Statuses: `todo` · `in-progress` · `done` (derived from the capability checkbo
 
 | Feature | Title | Status | Capabilities ([x]/total) | Open bugs | Updated |
 | ------- | ----- | ------ | ------------------------ | --------- | ------- |
-| FEAT-01 | Auth | todo | 0/7 | 0 | 2026-12-07 |
+| FEAT-01 | Auth | todo | 0/8 | 0 | 2026-12-07 |
 | FEAT-02 | Courses & modules | todo | 0/7 | 0 | 2026-12-07 |
 | FEAT-03 | Practice questions | todo | 0/7 | 0 | 2026-12-07 |
 | FEAT-04 | Mock exams | todo | 0/8 | 0 | 2026-12-07 |
@@ -33,6 +33,9 @@ Statuses: `todo` · `in-progress` · `done` (derived from the capability checkbo
 Append-only, newest first. One dated line per significant event (build, review, solve,
 scope change), with the gates that ran.
 
+- 2026-12-07: open questions answered with the recommendations — react-markdown + remark-gfm;
+  Redis for Better Auth secondary storage + sign-in rate limiting (FEAT-01 +1 capability);
+  screen recipes proposed during FEAT-01/02; hosting chosen before the first release.
 - 2026-12-07: /setup — personal ACCA exam-prep app; overview, auth (Better Auth email + password,
   single user), design direction "Quiet study", DB conventions (cuid, hard delete) and schema;
   FEAT-01…05 written. kit_check run.
@@ -47,14 +50,4 @@ scope change), with the gates that ran.
 
 Questions waiting for the developer, with the options and the recommendation.
 
-1. **Markdown library (blocks FEAT-02 notes view).** Rendering notes needs a library outside
-   the stack. A: `react-markdown` + `remark-gfm` (safe by default, no raw HTML) · B: plain
-   text notes, no Markdown. **Recommend A.**
-2. **What is Redis used for?** No feature needs it yet. A: Better Auth secondary storage +
-   sign-in rate limiting (FEAT-01) · B: keep the service but unused until a feature needs it ·
-   C: remove Redis from the stack. **Recommend A.**
-3. **Screen recipes (`ui.md` §7) are TBD** — list, detail, form and feedback patterns. A: let
-   FEAT-01/02 propose them for approval as the first screens are built · B: settle them now.
-   **Recommend A.**
-4. **Production hosting** (`architecture.md` → Infrastructure) — not needed until the first
-   release to `main`.
+- _(none — all answered 2026-12-07; see architecture.md → Decisions log)_
