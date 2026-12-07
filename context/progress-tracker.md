@@ -34,6 +34,10 @@ Statuses: `todo` · `in-progress` · `done` (derived from the capability checkbo
 Append-only, newest first. One dated line per significant event (build, review, solve,
 scope change), with the gates that ran.
 
+- 2026-12-07: FEAT-06 data written — `prisma/data/fa/mock-01.json` … `mock-10.json` (10 original FA mocks:
+  350 Section A questions + 20 Section B cases, 100 marks each). Checked with an ad-hoc script (counts,
+  marks, option rules, answer indexes, unique ids and prompts, every number answer shown in its
+  explanation): 0 errors. Capabilities stay unticked until the build adds the Zod test and the seed.
 - 2026-12-07: scope — FA exam format (Section A 35 × 2, Section B 2 × 15 cases, 120 min); marks,
   case questions and exam sections added to the schema; FEAT-06 FA question bank (10 original mocks
   as JSON in `prisma/data/fa/`). kit_check run.
