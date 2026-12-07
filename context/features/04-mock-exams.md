@@ -1,7 +1,7 @@
 # Feature 04 — Mock exams
 
 - Feature ID: FEAT-04
-- Status: todo
+- Status: in-progress
 - Depends on: FEAT-03
 - App: `acca`
 - Out of scope: negative marking, partial marks on objective questions, AI marking of written answers, pausing an attempt
@@ -13,15 +13,15 @@ countdown, get an automatic score, review every answer, and see past attempts.
 
 ## Capabilities
 
-- [ ] Mock exams list (`/mock-exams`) — title, course, question count, duration, best score; empty state
-- [ ] Create a mock exam — title, course, duration (minutes), and questions either drawn at random (N from the course) or hand-picked
-- [ ] Edit and delete a mock exam with confirmation
+- [x] Mock exams list (`/mock-exams`) — title, course, question count, duration, best score; empty state — evidence: `mock-exams/page.tsx`, `MockExamList.tsx`, `listMockExams`; e2e "an empty list offers to create a mock exam…", "…the list shows the best score"
+- [x] Create a mock exam — title, course, duration (minutes), and questions either drawn at random (N from the course) or hand-picked — evidence: `MockExamForm.tsx`, `QuestionPicker.tsx`, `createMockExam` (random: N single questions + K whole cases; sections A/B/C by `orderExamQuestions`); schema spec, service spec (own course only, foreign ids refused), e2e "a hand-picked exam puts the single question in A and the written case in C"
+- [x] Edit and delete a mock exam with confirmation — evidence: `edit/page.tsx`, `updateMockExam` (question set locked once attempts exist), `DeleteMockExamButton.tsx`; service spec, e2e "an exam with attempts keeps its questions when edited, and delete asks first"
 - [ ] Start an attempt — server records `startedAt`/`endsAt`; the exam screen shows Section A then Section B, one question at a time with its marks and the input its type needs; a case part shows its scenario beside it; navigation and a countdown
-- [ ] Answers save as the owner goes; answers after `endsAt` are rejected by the server
-- [ ] Submit (or time runs out) — the server scores the attempt with the shared all-or-nothing marking (`src/lib/marking.ts`) and stores score/total
-- [ ] Written answers (FR Section C) — a text box during the attempt; after submit the model answer and marking guide are shown, the owner ticks the points earned, and the score updates
+- [x] Answers save as the owner goes; answers after `endsAt` are rejected by the server — evidence: `ExamSession.tsx` (immediate for choices, 0.7 s after typing), `saveAnswer` → `AttemptClosedError`; service spec (late answer and unknown option rejected), actions spec, e2e "answers are kept across a reload…"
+- [x] Submit (or time runs out) — the server scores the attempt with the shared all-or-nothing marking (`src/lib/marking.ts`) and stores score/total — evidence: `submitAttempt` (idempotent; expired attempts submitted on open), client auto-submit at 0:00; service spec (every type, already-submitted no-op, expired attempt), e2e "submitting scores the attempt…"
+- [x] Written answers (FR Section C) — a text box during the attempt; after submit the model answer and marking guide are shown, the owner ticks the points earned, and the score updates — evidence: `ExamQuestionView.tsx` (textarea), `WrittenMarking.tsx`, `markWrittenAnswer`; service spec, e2e "self-marking a written answer updates the score and the pass mark"
 - [ ] Results page — marks and % overall and per section (A / B / C), pass or fail against `passPercent`, time taken, and every question with the given and correct answer and the explanation
-- [ ] Attempt history per mock exam — date, score, duration
+- [x] Attempt history per mock exam — date, score, duration — evidence: `AttemptHistory.tsx`, `getMockExam`; e2e "the attempt appears in the history…"
 
 ## Contract
 

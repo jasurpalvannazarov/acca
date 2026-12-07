@@ -277,6 +277,72 @@ Updated by the build after every new shared or feature component; checked before
 - Purpose: shared Markdown renderer, no raw HTML (was ModuleNotes)
 - Used by: module reading view, case scenarios
 
+### MockExamList
+- Path: `src/features/mock-exams/components/MockExamList.tsx`
+- Built on: shadcn button
+- Purpose: mock exam rows (course, question count, duration, best score), edit/delete; empty state
+- Used by: /mock-exams
+
+### MockExamForm
+- Path: `src/features/mock-exams/components/MockExamForm.tsx`
+- Built on: shadcn field, input, select, radio-group, alert
+- Purpose: create / edit a mock exam; random draw (N questions + K cases) or hand-picked; locked note once attempts exist
+- Used by: /mock-exams/new, /mock-exams/[examId]/edit
+
+### QuestionPicker
+- Path: `src/features/mock-exams/components/QuestionPicker.tsx`
+- Built on: shadcn checkbox, badge
+- Purpose: scrollable checklists of a course's single questions (by module) and whole cases
+- Used by: MockExamForm
+
+### DeleteMockExamButton
+- Path: `src/features/mock-exams/components/DeleteMockExamButton.tsx`
+- Built on: ConfirmDeleteButton
+- Purpose: delete a mock exam and its attempts after confirmation
+- Used by: /mock-exams, /mock-exams/[examId]
+
+### StartAttemptButton
+- Path: `src/features/mock-exams/components/StartAttemptButton.tsx`
+- Built on: shadcn button
+- Purpose: start or resume an attempt, then open the exam screen
+- Used by: /mock-exams/[examId], results page
+
+### AttemptHistory
+- Path: `src/features/mock-exams/components/AttemptHistory.tsx`
+- Built on: shadcn table, badge
+- Purpose: attempts with date, score, time taken, status and a link to results / continue
+- Used by: /mock-exams/[examId]
+
+### ExamSession
+- Path: `src/features/mock-exams/components/ExamSession.tsx`
+- Built on: shadcn button, alert-dialog
+- Purpose: exam screen — server-timed countdown, autosave, question navigation by section, submit
+- Used by: /mock-exams/[examId]/attempts/[attemptId]
+
+### ExamQuestionView
+- Path: `src/features/mock-exams/components/ExamQuestionView.tsx`
+- Built on: shadcn radio-group, checkbox, input, textarea, field; Markdown
+- Purpose: one exam question with its input; a case scenario beside it on wide screens
+- Used by: ExamSession
+
+### ResultsSummary
+- Path: `src/features/mock-exams/components/ResultsSummary.tsx`
+- Built on: shadcn badge, progress, alert
+- Purpose: marks and %, pass/fail, time taken, per-section bars, unmarked-written notice
+- Used by: results page
+
+### ResultQuestionItem
+- Path: `src/features/mock-exams/components/ResultQuestionItem.tsx`
+- Built on: Markdown, WrittenMarking
+- Purpose: one question's result: given vs correct answer and explanation, or written answer + model answer
+- Used by: results page
+
+### WrittenMarking
+- Path: `src/features/mock-exams/components/WrittenMarking.tsx`
+- Built on: shadcn checkbox, button
+- Purpose: tick the marking-guide points earned; saves and rescores on the server
+- Used by: ResultQuestionItem
+
 ## 6. Banned patterns (the generic "AI-made" look)
 
 Findings for `design-check` and `/review` unless §1 allows them:

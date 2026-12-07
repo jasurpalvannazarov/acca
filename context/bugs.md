@@ -5,6 +5,9 @@ Every bug for this app. `/review` adds bugs, `/solve` fixes them, the developer 
 
 | Bug | Feature | Severity | Status |
 | --- | --- | --- | --- |
+| BUG-04-c | FEAT-04 | minor | needs-decision |
+| BUG-04-b | FEAT-04 | minor | needs-decision |
+| BUG-04-a | FEAT-04 | minor | needs-decision |
 | BUG-03-b | FEAT-03 | minor | needs-decision |
 | BUG-03-a | FEAT-03 | minor | needs-decision |
 | BUG-02-b | FEAT-02 | minor | needs-decision |
@@ -14,6 +17,42 @@ Every bug for this app. `/review` adds bugs, `/solve` fixes them, the developer 
 | BUG-01-a | FEAT-01 | minor | needs-decision |
 
 <!-- Bug blocks go below this line, newest first. -->
+
+### BUG-04-c — Results items hold bordered boxes inside the bordered list
+
+- Feature: FEAT-04 · Capability: Results page
+- Severity: minor
+- Status: needs-decision
+- Found: 2026-12-07 by design-check
+- Where: `src/features/mock-exams/components/ResultQuestionItem.tsx` (answer box, model answer, marking guide)
+- Expected: no cards inside cards (ui.md §6)
+- Actual: each item in the bordered results list holds two or three more bordered boxes. A) keep the outer panel; inner blocks borderless with a muted label, border/tint only for correct/incorrect · B) keep as is. Recommendation: A.
+- Decision:
+- Fix:
+
+### BUG-04-b — Accent used beyond the one primary action on the exam screen
+
+- Feature: FEAT-04 · Capability: Start an attempt
+- Severity: minor
+- Status: needs-decision
+- Found: 2026-12-07 by design-check
+- Where: `src/features/mock-exams/components/ExamSession.tsx` (question buttons), `ExamQuestionView.tsx` (selected option)
+- Expected: the accent marks the primary action, focus, active nav and progress (ui.md §1)
+- Actual: the current question (solid accent), answered questions (accent border + tint) and the selected option (accent border) all use the accent beside the Submit button. A) solid accent only for the current question; answered = neutral `bg-muted` + check icon; selected option = `border-foreground/40` · B) keep. Recommendation: A.
+- Decision:
+- Fix:
+
+### BUG-04-a — "Pass" badge uses the accent colour
+
+- Feature: FEAT-04 · Capability: Results page
+- Severity: minor
+- Status: needs-decision
+- Found: 2026-12-07 by design-check
+- Where: `src/features/mock-exams/components/ResultsSummary.tsx`, `AttemptHistory.tsx` (Badge `variant="default"`)
+- Expected: states use the semantic success/destructive tokens (ui.md §1)
+- Actual: Pass is the blue accent badge; Fail is destructive. A) success styling (`bg-success text-success-foreground` on the Badge) · B) keep the accent. Recommendation: A.
+- Decision:
+- Fix:
 
 ### BUG-03-b — Practice summary is a plain line
 

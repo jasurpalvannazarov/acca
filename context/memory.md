@@ -35,6 +35,14 @@ entry instead of duplicating it.
 - Better Auth rate limit is on in dev too: more than 3 sign-ins per 10 s from one IP → 429; keep e2e
   sign-ins few.
 
+- Mock exam timing: the server stores `endsAt`; the client countdown adds the server/client clock offset from
+  `serverNow`. Expired attempts are submitted whenever they are next read (`getAttemptSession`, `getAttemptResult`,
+  `startAttempt`), so no background job is needed.
+- Autosave indicator: only show "Saved" when the pending queue is empty — a slower earlier save can otherwise report
+  "Saved" while a newer edit still waits (found by the mock-exam e2e test).
+- E2E data the UI cannot create (WRITTEN questions) is inserted with `pg` by `insertWrittenCase` in `test/e2e/helpers.ts`.
+- Prettier has no config file; format with `--print-width 120` (standards.md line width).
+
 ## Decisions
 
 Small implementation decisions — decision, why, date.
@@ -53,3 +61,9 @@ Small implementation decisions — decision, why, date.
 - Question `external_id` is unique globally (single-user app), which satisfies "unique per user"; 2026-12-07.
 - RHF in React 19 lint: use `useWatch`, not `form.watch` (react-hooks/incompatible-library); 2026-12-07.
 - Generated shadcn files are excluded from ESLint (they are never hand-edited); 2026-12-07.
+- Mock exam random draw = N single questions (Section A) + K whole cases; a case with a WRITTEN part goes to Section C,
+  other cases to B (`orderExamQuestions`); 2026-12-07.
+- Once a mock exam has attempts its question set and course are locked (title, duration, pass mark still editable),
+  so past results stay stable without copying questions into attempts; 2026-12-07.
+- Results page and attempt history read sections from `MockExamQuestion`, answers from `ExamAnswer`; an empty written
+  answer scores 0 and needs no self-marking; 2026-12-07.

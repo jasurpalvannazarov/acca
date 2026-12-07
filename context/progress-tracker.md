@@ -9,7 +9,7 @@ before finishing. Sessions resume from this file, not from chat history.
 
 > The single next action. Every stage updates this line as its last step.
 
-- Answer BUG-01-a/b/c, BUG-02-a/b and BUG-03-a/b (needs-decision), then `/review 01`…`/review 03`.
+- Answer the design decisions BUG-01…BUG-04 (needs-decision), then `/review 01`…`/review 04`.
 
 ---
 
@@ -22,7 +22,7 @@ Statuses: `todo` · `in-progress` · `done` (derived from the capability checkbo
 | FEAT-01 | Auth | in-progress | 7/9 | 3 | 2026-12-07 |
 | FEAT-02 | Courses & modules | in-progress | 5/7 | 2 | 2026-12-07 |
 | FEAT-03 | Practice questions | in-progress | 6/8 | 2 | 2026-12-07 |
-| FEAT-04 | Mock exams | todo | 0/9 | 0 | 2026-12-07 |
+| FEAT-04 | Mock exams | in-progress | 7/9 | 3 | 2026-12-07 |
 | FEAT-05 | Dashboard | todo | 0/6 | 0 | 2026-12-07 |
 | FEAT-06 | FA question bank | todo | 0/5 | 0 | 2026-12-07 |
 | FEAT-07 | FR question bank | todo | 0/4 | 0 | 2026-12-07 |
@@ -35,6 +35,9 @@ Statuses: `todo` · `in-progress` · `done` (derived from the capability checkbo
 Append-only, newest first. One dated line per significant event (build, review, solve,
 scope change), with the gates that ran.
 
+- 2026-12-07: build FEAT-04 — all 9 capabilities built and tested; 7/9 ticked ("Start an attempt" and "Results
+  page" wait on design decisions BUG-04-a/b/c). Migration `mock_exams`. Gates: lint ✓ typecheck ✓ build ✓
+  vitest 121/121 ✓ playwright 28/28 ✓ design lint 0 ✓; design check: 3 safe fixes applied, 3 decisions.
 - 2026-12-07: first release `master` → `main` (fdd7ce5); Vercel production Ready at acca-iota.vercel.app,
   3 migrations applied on Neon; Upstash Redis and `BETTER_AUTH_SECRET` set on Vercel.
 - 2026-12-07: Vercel deploy prep — the first production build failed (`main` has no app yet).

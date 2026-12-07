@@ -1,4 +1,3 @@
-
 generator client {
   provider = "prisma-client"
   output   = "../src/generated/prisma"
@@ -9,19 +8,21 @@ datasource db {
 }
 
 model User {
-  id            String    @id
-  name          String
-  email         String
-  emailVerified Boolean   @default(false)
-  image         String?
-  createdAt     DateTime  @default(now())
-  updatedAt     DateTime  @updatedAt
-  sessions      Session[]
-  accounts      Account[]
-  settings      UserSettings?
-  courses       Course[]
-  completions   ModuleCompletion[]
+  id               String             @id
+  name             String
+  email            String
+  emailVerified    Boolean            @default(false)
+  image            String?
+  createdAt        DateTime           @default(now())
+  updatedAt        DateTime           @updatedAt
+  sessions         Session[]
+  accounts         Account[]
+  settings         UserSettings?
+  courses          Course[]
+  completions      ModuleCompletion[]
   practiceAttempts PracticeAttempt[]
+  mockExams        MockExam[]
+  examAttempts     ExamAttempt[]
 
   @@unique([email])
   @@map("user")
@@ -86,14 +87,15 @@ model UserSettings {
 // ---------- 02 courses ----------
 
 model Course {
-  id          String    @id @default(cuid())
-  userId      String    @map("user_id")
-  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  id          String     @id @default(cuid())
+  userId      String     @map("user_id")
+  user        User       @relation(fields: [userId], references: [id], onDelete: Cascade)
   title       String
   description String?
   modules     Module[]
-  createdAt   DateTime  @default(now()) @map("created_at") @db.Timestamptz
-  updatedAt   DateTime  @updatedAt @map("updated_at") @db.Timestamptz
+  mockExams   MockExam[]
+  createdAt   DateTime   @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt   DateTime   @updatedAt @map("updated_at") @db.Timestamptz
 
   @@index([userId])
   @@map("courses")
@@ -156,24 +158,26 @@ model QuestionCase {
 }
 
 model Question {
-  id           String            @id @default(cuid())
-  moduleId     String            @map("module_id")
-  module       Module            @relation(fields: [moduleId], references: [id], onDelete: Cascade)
-  caseId       String?           @map("case_id")
-  case         QuestionCase?     @relation(fields: [caseId], references: [id], onDelete: Cascade)
-  type         QuestionType      @default(SINGLE)
-  prompt       String            @db.Text
-  marks        Int               @default(2)
-  numberAnswer Decimal?          @map("number_answer") @db.Decimal(18, 4)
-  modelAnswer  String?           @map("model_answer") @db.Text
-  markingGuide Json?             @map("marking_guide")
-  explanation  String?           @db.Text
+  id           String             @id @default(cuid())
+  moduleId     String             @map("module_id")
+  module       Module             @relation(fields: [moduleId], references: [id], onDelete: Cascade)
+  caseId       String?            @map("case_id")
+  case         QuestionCase?      @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  type         QuestionType       @default(SINGLE)
+  prompt       String             @db.Text
+  marks        Int                @default(2)
+  numberAnswer Decimal?           @map("number_answer") @db.Decimal(18, 4)
+  modelAnswer  String?            @map("model_answer") @db.Text
+  markingGuide Json?              @map("marking_guide")
+  explanation  String?            @db.Text
   position     Int
-  externalId   String?           @unique @map("external_id")
+  externalId   String?            @unique @map("external_id")
   options      QuestionOption[]
   attempts     PracticeAttempt[]
-  createdAt    DateTime          @default(now()) @map("created_at") @db.Timestamptz
-  updatedAt    DateTime          @updatedAt @map("updated_at") @db.Timestamptz
+  examLinks    MockExamQuestion[]
+  examAnswers  ExamAnswer[]
+  createdAt    DateTime           @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt    DateTime           @updatedAt @map("updated_at") @db.Timestamptz
 
   @@index([moduleId, position])
   @@map("questions")
@@ -207,4 +211,85 @@ model PracticeAttempt {
 
   @@index([userId, questionId])
   @@map("practice_attempts")
+}
+
+// ---------- 04 mock exams ----------
+
+enum ExamSection {
+  A
+  B
+  C
+}
+
+model MockExam {
+  id              String             @id @default(cuid())
+  userId          String             @map("user_id")
+  user            User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  courseId        String             @map("course_id")
+  course          Course             @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  title           String
+  durationMinutes Int                @map("duration_minutes")
+  passPercent     Int                @default(50) @map("pass_percent")
+  externalId      String?            @unique @map("external_id")
+  questions       MockExamQuestion[]
+  attempts        ExamAttempt[]
+  createdAt       DateTime           @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt       DateTime           @updatedAt @map("updated_at") @db.Timestamptz
+
+  @@index([userId])
+  @@map("mock_exams")
+}
+
+model MockExamQuestion {
+  id         String      @id @default(cuid())
+  mockExamId String      @map("mock_exam_id")
+  mockExam   MockExam    @relation(fields: [mockExamId], references: [id], onDelete: Cascade)
+  questionId String      @map("question_id")
+  question   Question    @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  position   Int
+  section    ExamSection @default(A)
+  createdAt  DateTime    @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt  DateTime    @updatedAt @map("updated_at") @db.Timestamptz
+
+  @@unique([mockExamId, questionId])
+  @@index([mockExamId, position])
+  @@map("mock_exam_questions")
+}
+
+model ExamAttempt {
+  id          String       @id @default(cuid())
+  userId      String       @map("user_id")
+  user        User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  mockExamId  String       @map("mock_exam_id")
+  mockExam    MockExam     @relation(fields: [mockExamId], references: [id], onDelete: Cascade)
+  startedAt   DateTime     @map("started_at") @db.Timestamptz
+  endsAt      DateTime     @map("ends_at") @db.Timestamptz
+  submittedAt DateTime?    @map("submitted_at") @db.Timestamptz
+  score       Int?
+  total       Int
+  answers     ExamAnswer[]
+  createdAt   DateTime     @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt   DateTime     @updatedAt @map("updated_at") @db.Timestamptz
+
+  @@index([userId, mockExamId])
+  @@map("exam_attempts")
+}
+
+model ExamAnswer {
+  id                String      @id @default(cuid())
+  examAttemptId     String      @map("exam_attempt_id")
+  examAttempt       ExamAttempt @relation(fields: [examAttemptId], references: [id], onDelete: Cascade)
+  questionId        String      @map("question_id")
+  question          Question    @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  selectedOptionIds String[]    @default([]) @map("selected_option_ids")
+  numberAnswer      Decimal?    @map("number_answer") @db.Decimal(18, 4)
+  textAnswer        String?     @map("text_answer") @db.Text
+  awardedPoints     Int[]       @default([]) @map("awarded_points")
+  marked            Boolean     @default(true)
+  isCorrect         Boolean     @default(false) @map("is_correct")
+  createdAt         DateTime    @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt         DateTime    @updatedAt @map("updated_at") @db.Timestamptz
+
+  @@unique([examAttemptId, questionId])
+  @@map("exam_answers")
 }

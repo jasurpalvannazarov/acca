@@ -193,6 +193,7 @@ Better Auth tables (`user`, `session`, `account`, `verification`) — generated 
 
 Dated, newest first: what changed and which feature asked for it.
 
+- 2026-12-07 `20261207145804_mock_exams` — enum `ExamSection`; `mock_exams`, `mock_exam_questions` (unique exam + question), `exam_attempts`, `exam_answers` (unique attempt + question); cascades from user, course, question — FEAT-04
 - 2026-12-07 `20261207141031_practice` — enum `QuestionType`; `questions` (incl. marks, case, WRITTEN fields, `external_id` unique), `question_options` (unique question + position), `question_cases`, `practice_attempts` — FEAT-03
 - 2026-12-07 `20261207123658_courses` — `courses`, `modules` (unique course_id + position), `module_completions` (unique user_id + module_id); cascades from user and course — FEAT-02
 - 2026-12-07 `20261207113752_auth` — Better Auth tables (`user`, `session`, `account`; generated with the `auth` CLI 1.7.30) + `user_settings` with enum `Locale` — FEAT-01
@@ -224,3 +225,8 @@ one (reuse over duplicate).
 | Server Action | `answerQuestionAction` | owner | FEAT-03 | mark on the server, save PracticeAttempt, return feedback |
 | Server Action | `previewImportAction`, `confirmImportAction` (FormData: moduleId, file ≤ 2 MB) | owner | FEAT-03 | question import preview / all-or-nothing save |
 | Route Handler | `GET /api/questions/import-template` | owner (401 otherwise) | FEAT-03 | .xlsx import template |
+| Server Action | `createMockExamAction`, `updateMockExamAction`, `deleteMockExamAction` (`src/features/mock-exams/actions.ts`) | owner | FEAT-04 | mock exam CRUD (questions only from the exam's course; question set locked once attempts exist) |
+| Server Action | `startAttemptAction` | owner | FEAT-04 | resume the running attempt or start one with a server-side `endsAt` |
+| Server Action | `saveAnswerAction` | owner; rejected after `endsAt` (`attemptClosed`) | FEAT-04 | save one answer during an attempt |
+| Server Action | `submitAttemptAction` | owner | FEAT-04 | score the attempt (all or nothing); idempotent |
+| Server Action | `markWrittenAnswerAction` | owner; submitted attempts only | FEAT-04 | self-mark a written answer against its guide, rescore |

@@ -1,0 +1,282 @@
+import { z } from "zod";
+import type { MarkableType } from "@/lib/marking";
+
+export const SECTIONS = ["A", "B", "C"] as const;
+export type Section = (typeof SECTIONS)[number];
+
+export const idSchema = z.string().min(1).max(64);
+
+const ids = (max: number) => z.array(idSchema).max(max);
+
+/**
+ * The mock exam form. Questions are either drawn at random (N single questions + K whole cases from the course)
+ * or hand-picked. Messages are next-intl keys under "mockExams.validation".
+ */
+export const mockExamInputSchema = z
+  .object({
+    title: z.string().trim().min(1, { message: "titleRequired" }).max(120, { message: "titleTooLong" }),
+    courseId: z.string().min(1, { message: "courseRequired" }).max(64),
+    durationMinutes: z
+      .number({ message: "durationInvalid" })
+      .int({ message: "durationInvalid" })
+      .min(1, { message: "durationInvalid" })
+      .max(300, { message: "durationInvalid" }),
+    passPercent: z
+      .number({ message: "passInvalid" })
+      .int({ message: "passInvalid" })
+      .min(1, { message: "passInvalid" })
+      .max(100, { message: "passInvalid" }),
+    mode: z.enum(["random", "pick"]),
+    randomCount: z
+      .number({ message: "countInvalid" })
+      .int({ message: "countInvalid" })
+      .min(0, { message: "countInvalid" })
+      .max(200, { message: "countInvalid" }),
+    randomCases: z
+      .number({ message: "countInvalid" })
+      .int({ message: "countInvalid" })
+      .min(0, { message: "countInvalid" })
+      .max(20, { message: "countInvalid" }),
+    questionIds: ids(500),
+    caseIds: ids(50),
+  })
+  .superRefine((value, ctx) => {
+    const empty =
+      value.mode === "random"
+        ? value.randomCount + value.randomCases === 0
+        : value.questionIds.length + value.caseIds.length === 0;
+    if (empty)
+      ctx.addIssue({
+        code: "custom",
+        message: "questionsRequired",
+        path: ["questionIds"],
+      });
+  });
+
+export type MockExamInput = z.infer<typeof mockExamInputSchema>;
+
+export const examAnswerSchema = z.object({
+  questionId: idSchema,
+  optionIds: ids(6),
+  number: z.string().max(50).nullable(),
+  text: z.string().max(20_000).nullable(),
+});
+export type ExamAnswerInput = z.infer<typeof examAnswerSchema>;
+
+export const markWrittenSchema = z.object({
+  questionId: idSchema,
+  awarded: z.array(z.number().int().min(0).max(50)).max(50),
+});
+export type MarkWrittenInput = z.infer<typeof markWrittenSchema>;
+
+export type GuidePoint = { point: string; marks: number };
+
+/** Reads the stored marking guide (Json) defensively; anything malformed becomes an empty guide. */
+export function readGuide(raw: unknown): GuidePoint[] {
+  if (!Array.isArray(raw)) return [];
+  return raw.flatMap((item: unknown) => {
+    if (typeof item !== "object" || item === null) return [];
+    const { point, marks } = item as { point?: unknown; marks?: unknown };
+    return typeof point === "string" && typeof marks === "number" ? [{ point, marks }] : [];
+  });
+}
+
+/** Points earned by a self-marked written answer: the sum of the awarded guide points (unknown indexes ignored). */
+export function writtenPoints(guide: GuidePoint[], awarded: number[]): number {
+  return [...new Set(awarded)].reduce((sum, index) => sum + (guide[index]?.marks ?? 0), 0);
+}
+
+export type BankCase = {
+  id: string;
+  parts: { id: string; type: MarkableType }[];
+};
+export type ExamSlot = {
+  questionId: string;
+  section: Section;
+  position: number;
+};
+
+/**
+ * Orders an exam like the real one: single questions in Section A, then whole cases — objective cases in
+ * Section B, cases with a written part in Section C — each case's parts in order.
+ */
+export function orderExamQuestions(singleIds: string[], cases: BankCase[]): ExamSlot[] {
+  const sectionOf = (bankCase: BankCase): Section => (bankCase.parts.some((p) => p.type === "WRITTEN") ? "C" : "B");
+  const ordered: { questionId: string; section: Section }[] = [
+    ...singleIds.map((questionId) => ({ questionId, section: "A" as const })),
+    ...cases
+      .filter((c) => sectionOf(c) === "B")
+      .flatMap((c) => c.parts.map((p) => ({ questionId: p.id, section: "B" as const }))),
+    ...cases
+      .filter((c) => sectionOf(c) === "C")
+      .flatMap((c) => c.parts.map((p) => ({ questionId: p.id, section: "C" as const }))),
+  ];
+  return ordered.map((slot, index) => ({ ...slot, position: index + 1 }));
+}
+
+/** Picks `count` items at random (Fisher–Yates on a copy); `random` is injectable for tests. */
+export function pickRandom<T>(items: readonly T[], count: number, random: () => number = Math.random): T[] {
+  const copy = [...items];
+  for (let i = copy.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j] as T, copy[i] as T];
+  }
+  return copy.slice(0, Math.max(0, count));
+}
+
+export type ScoredRow = { section: Section; marks: number; points: number };
+export type SectionScore = { section: Section; score: number; total: number };
+
+/** Marks per section, only for the sections the exam has. */
+export function sectionScores(rows: ScoredRow[]): SectionScore[] {
+  return SECTIONS.flatMap((section) => {
+    const inSection = rows.filter((row) => row.section === section);
+    if (inSection.length === 0) return [];
+    return [
+      {
+        section,
+        score: inSection.reduce((sum, row) => sum + row.points, 0),
+        total: inSection.reduce((sum, row) => sum + row.marks, 0),
+      },
+    ];
+  });
+}
+
+export function percentOf(score: number, total: number): number {
+  return total === 0 ? 0 : Math.round((score / total) * 100);
+}
+
+// ---------- shapes the UI receives (never raw Prisma records) ----------
+
+export type MockExamSummary = {
+  id: string;
+  title: string;
+  courseTitle: string;
+  questionCount: number;
+  durationMinutes: number;
+  bestPercent: number | null;
+};
+
+export type BankQuestion = {
+  id: string;
+  prompt: string;
+  type: MarkableType;
+  moduleTitle: string;
+};
+export type BankCaseSummary = {
+  id: string;
+  title: string;
+  moduleTitle: string;
+  partCount: number;
+  marks: number;
+  written: boolean;
+};
+export type CourseBank = {
+  id: string;
+  title: string;
+  questions: BankQuestion[];
+  cases: BankCaseSummary[];
+};
+
+export type AttemptRow = {
+  id: string;
+  startedAt: string;
+  inProgress: boolean;
+  score: number | null;
+  total: number;
+  percent: number | null;
+  durationSeconds: number | null;
+  pendingWritten: number;
+};
+
+export type MockExamDetail = {
+  id: string;
+  title: string;
+  courseId: string;
+  courseTitle: string;
+  durationMinutes: number;
+  passPercent: number;
+  questionCount: number;
+  totalMarks: number;
+  sections: { section: Section; count: number }[];
+  attempts: AttemptRow[];
+};
+
+export type SavedAnswer = {
+  optionIds: string[];
+  number: string | null;
+  text: string | null;
+};
+
+export type ExamQuestion = {
+  id: string;
+  number: number;
+  section: Section;
+  type: MarkableType;
+  prompt: string;
+  marks: number;
+  options: { id: string; text: string }[];
+  case: { id: string; title: string; scenario: string } | null;
+  answer: SavedAnswer;
+};
+
+export type AttemptSession = {
+  attemptId: string;
+  examId: string;
+  examTitle: string;
+  endsAt: string;
+  serverNow: string;
+  questions: ExamQuestion[];
+};
+
+export type ResultQuestion = {
+  id: string;
+  number: number;
+  section: Section;
+  type: MarkableType;
+  prompt: string;
+  marks: number;
+  points: number;
+  isCorrect: boolean;
+  options: {
+    id: string;
+    text: string;
+    isCorrect: boolean;
+    selected: boolean;
+  }[];
+  givenNumber: string | null;
+  correctNumber: string | null;
+  text: string | null;
+  explanation: string | null;
+  case: { id: string; title: string; scenario: string } | null;
+  modelAnswer: string | null;
+  guide: GuidePoint[];
+  awarded: number[];
+  marked: boolean;
+};
+
+export type AttemptResult = {
+  attemptId: string;
+  examId: string;
+  examTitle: string;
+  passPercent: number;
+  startedAt: string;
+  durationSeconds: number;
+  score: number;
+  total: number;
+  percent: number;
+  passed: boolean;
+  pendingWritten: number;
+  sections: SectionScore[];
+  questions: ResultQuestion[];
+};
+
+/** "h:mm:ss" (or "m:ss" under an hour) — used for the countdown and time taken. */
+export function formatClock(totalSeconds: number): string {
+  const seconds = Math.max(0, Math.floor(totalSeconds));
+  const h = Math.floor(seconds / 3600);
+  const m = Math.floor((seconds % 3600) / 60);
+  const s = seconds % 60;
+  const pad = (n: number): string => String(n).padStart(2, "0");
+  return h > 0 ? `${h}:${pad(m)}:${pad(s)}` : `${m}:${pad(s)}`;
+}

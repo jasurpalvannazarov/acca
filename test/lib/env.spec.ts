@@ -14,9 +14,9 @@ describe("parseEnv", () => {
   });
 
   it("names every missing or invalid variable", () => {
-    expect(() =>
-      parseEnv({ ...valid, REDIS_URL: undefined, BETTER_AUTH_SECRET: "short" }),
-    ).toThrow(/REDIS_URL, BETTER_AUTH_SECRET/);
+    expect(() => parseEnv({ ...valid, REDIS_URL: undefined, BETTER_AUTH_SECRET: "short" })).toThrow(
+      /REDIS_URL, BETTER_AUTH_SECRET/,
+    );
   });
 
   it("defaults BETTER_AUTH_URL to the production domain on Vercel", () => {
