@@ -20,7 +20,7 @@ app page is private. Includes the project foundation the first build needs.
 - [ ] Sign-out from the app shell ends the session and returns to `/sign-in`
 - [ ] Every app route redirects to `/sign-in` when signed out, and `requireUser()` returns 401 in actions/handlers
 - [ ] Redis-backed auth — Better Auth uses Redis as secondary storage, and repeated sign-in attempts from one IP are rate-limited (429); sign-in still works when Redis is down
-- [ ] App shell (`src/components/layout/`) — dark-green sidebar with Dashboard, Courses, Mock exams and the profile (initials, name, email) at its foot; header with page title, language switch, theme toggle and sign-out; works from 360 px (sidebar becomes a sheet)
+- [ ] App shell (`src/components/layout/`) — dark-navy sidebar with Dashboard, Courses, Mock exams and the profile (initials, name, email) at its foot; header with page title, language switch, theme toggle and sign-out; works from 360 px (sidebar becomes a sheet)
 - [ ] Interface languages — next-intl with `messages/uz.json`, `ru.json`, `en.json` (same keys); Uzbek by default; the UZ / RU / EN switch (header, and on the sign-in/sign-up pages) changes every interface string at once and is saved to `UserSettings.locale` (a cookie before sign-in) — proven by a test that switches to Russian and sees Russian text after reload
 
 ## Contract

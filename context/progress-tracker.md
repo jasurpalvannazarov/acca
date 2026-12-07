@@ -33,6 +33,7 @@ Statuses: `todo` · `in-progress` · `done` (derived from the capability checkbo
 Append-only, newest first. One dated line per significant event (build, review, solve,
 scope change), with the gates that ran.
 
+- 2026-12-07: colour changed from green to navy (sidebar #14213d, accent #2563c9) — ui.md §1, design canvas. kit_check run.
 - 2026-12-07: decisions in chat — interface uz (default) / ru / en with next-intl (FEAT-01 +1
   capability); four question types with all-or-nothing marking; .xlsx/.csv question import with
   exceljs (FEAT-03 +1 capability); look = Quiet study + dark-green sidebar, green accent, Inter,

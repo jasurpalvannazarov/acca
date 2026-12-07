@@ -13,14 +13,15 @@ Agents never invent the look. Every line is a decision; "shadcn default" is allo
 when written here on purpose.
 
 Direction chosen in `/setup` (2026-12-07): **"Quiet study"**, changed the same day to a mix
-with the green portal look (dark-green sidebar, green accent, Inter, profile in the sidebar footer).
+with the student-portal look (dark sidebar, accent, Inter, profile in the sidebar footer).
+Colour changed to navy on 2026-12-07 (was green).
 
 - Product feel: calm, focused, clear — a study space with few distractions
-- References: Notion — reading width and typography for notes; Linear — calm sidebar navigation; the green student portal (design canvas) — dark-green sidebar with the profile at its foot
+- References: Notion — reading width and typography for notes; Linear — calm sidebar navigation; the student portal design canvas — dark navy sidebar with the profile at its foot
 - Fonts: Inter
   - Inter for headings and body (weights 400/500/600/700, Latin + Cyrillic subsets for uz/ru/en), loaded once via `next/font`; chosen on purpose by the developer, so it is not a banned default here
-- Colour: stone neutrals for the content area + deep green; the sidebar is a full-height deep-green panel with light text; the green accent only on the primary action, focus ring, active nav item and progress bars — never other large backgrounds; success/warning/destructive only for states (correct/incorrect answers, timer warning, delete)
-- Theme: light + dark, light default; in dark mode the sidebar stays deep green and the content area goes dark stone
+- Colour: stone neutrals for the content area + navy; the sidebar is a full-height deep-navy panel (`#14213d`, active item `#22335c`) with light text; the blue accent (`#2563c9`, hover `#1d4fa3`) only on the primary action, focus ring, active nav item and progress bars — never other large backgrounds; success/warning/destructive only for states (correct/incorrect answers, timer warning, delete)
+- Theme: light + dark, light default; in dark mode the sidebar stays deep navy and the content area goes dark stone
 - Density: comfortable, on an 8 px rhythm; notes at a readable measure (~70 characters)
 - Radius: 6 px (`--radius: 0.375rem`)
 - Shadow: none — subtle 1 px borders; popovers/dialogs use the shadcn default only
