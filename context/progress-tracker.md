@@ -24,8 +24,8 @@ Statuses: `todo` · `in-progress` · `done` (derived from the capability checkbo
 | FEAT-03 | Practice questions | in-progress | 6/8 | 2 | 2026-12-07 |
 | FEAT-04 | Mock exams | in-progress | 7/9 | 3 | 2026-12-07 |
 | FEAT-05 | Dashboard | todo | 0/6 | 0 | 2026-12-07 |
-| FEAT-06 | FA question bank | todo | 0/5 | 0 | 2026-12-07 |
-| FEAT-07 | FR question bank | todo | 0/4 | 0 | 2026-12-07 |
+| FEAT-06 | FA question bank | done | 5/5 | 0 | 2026-12-07 |
+| FEAT-07 | FR question bank | done | 4/4 | 0 | 2026-12-07 |
 
 
 ---
@@ -35,6 +35,9 @@ Statuses: `todo` · `in-progress` · `done` (derived from the capability checkbo
 Append-only, newest first. One dated line per significant event (build, review, solve,
 scope change), with the gates that ran.
 
+- 2026-12-07: build FEAT-06 + FEAT-07 — question-bank schema, idempotent seed (`npm run seed`, also in `vercel-build`),
+  880 questions / 70 cases / 20 mocks; `tsx` added (approved). Gates: lint ✓ typecheck ✓ build ✓ vitest 134 ✓
+  playwright 31/31 ✓ (FA mock 1 and FR mock 1 answered to 100%). No UI changed — no design check.
 - 2026-12-07: build FEAT-04 — all 9 capabilities built and tested; 7/9 ticked ("Start an attempt" and "Results
   page" wait on design decisions BUG-04-a/b/c). Migration `mock_exams`. Gates: lint ✓ typecheck ✓ build ✓
   vitest 121/121 ✓ playwright 28/28 ✓ design lint 0 ✓; design check: 3 safe fixes applied, 3 decisions.

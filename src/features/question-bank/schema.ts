@@ -1,0 +1,224 @@
+import { z } from "zod";
+
+/** The two papers whose mock exams ship as data files, with the real exam format each file must follow. */
+export const PAPERS = {
+  FA: {
+    folder: "fa",
+    courseTitle: "FA — Financial Accounting",
+    durationMinutes: 120,
+    areas: {
+      A: "A. The context and purpose of financial reporting",
+      B: "B. The qualitative characteristics of financial information",
+      C: "C. The use of double-entry and accounting systems",
+      D: "D. Recording transactions and events",
+      E: "E. Preparing a trial balance",
+      F: "F. Preparing basic financial statements",
+      G: "G. Preparing simple consolidated financial statements",
+      H: "H. Interpretation of financial statements",
+    },
+    sectionA: 35,
+    sectionB: { cases: 2, marks: 15, areas: ["F", "G"], parts: null },
+    sectionC: null,
+  },
+  FR: {
+    folder: "fr",
+    courseTitle: "FR — Financial Reporting",
+    durationMinutes: 180,
+    areas: {
+      A: "A. The conceptual and regulatory framework for financial reporting",
+      B: "B. Accounting for transactions in financial statements",
+      C: "C. Analysing and interpreting the financial statements of single entities and groups",
+      D: "D. Preparation of financial statements",
+    },
+    sectionA: 15,
+    sectionB: { cases: 3, marks: 10, areas: null, parts: { count: 5, marks: 2 } },
+    sectionC: { cases: 2, marks: 20, areas: ["C", "D"], parts: null },
+  },
+} as const;
+
+export type Paper = keyof typeof PAPERS;
+
+const text = z.string().trim().min(1);
+const id = z.string().regex(/^(FA|FR)-M\d{2}(-[ABC]\d{1,2}(-\d{1,2})?)?$/, { message: "id format" });
+
+const objectiveBase = {
+  id,
+  marks: z.number().int().min(1).max(20),
+  prompt: text,
+  explanation: text,
+};
+
+const choice = (type: "single" | "multi" | "truefalse") =>
+  z.object({
+    ...objectiveBase,
+    type: z.literal(type),
+    options: z.array(text).min(2).max(6),
+    correct: z.array(z.number().int().min(0)).min(1),
+  });
+
+export const objectiveQuestionSchema = z
+  .discriminatedUnion("type", [
+    choice("single"),
+    choice("multi"),
+    choice("truefalse"),
+    z.object({ ...objectiveBase, type: z.literal("number"), correct: z.number().finite() }),
+  ])
+  .superRefine((q, ctx) => {
+    const issue = (message: string): void => ctx.addIssue({ code: "custom", message });
+    if (q.type === "number") return;
+    const { options, correct } = q;
+    if (new Set(options).size !== options.length) issue("duplicate options");
+    if (new Set(correct).size !== correct.length || correct.some((i) => i >= options.length))
+      issue("correct out of range");
+    if (q.type === "single" && correct.length !== 1) issue("single needs exactly one correct option");
+    if (q.type === "multi" && (options.length < 3 || correct.length < 2)) issue("multi needs 3–6 options, 2+ correct");
+    if (q.type === "truefalse" && (options.join() !== "True,False" || correct.length !== 1)) {
+      issue("truefalse needs options True, False and one correct");
+    }
+  });
+
+export const writtenPartSchema = z
+  .object({
+    id,
+    type: z.literal("written"),
+    marks: z.number().int().min(1).max(20),
+    prompt: text,
+    modelAnswer: text,
+    markingGuide: z.array(z.object({ point: text, marks: z.number().int().min(1) })).min(1),
+  })
+  .refine((p) => p.markingGuide.reduce((sum, g) => sum + g.marks, 0) === p.marks, {
+    message: "marking guide must add up to the part's marks",
+  });
+
+const sectionAQuestionSchema = objectiveQuestionSchema.and(z.object({ area: z.string() }));
+
+export const caseSchema = z.object({
+  id,
+  area: z.string(),
+  title: text,
+  scenario: text,
+  parts: z.array(z.union([objectiveQuestionSchema, writtenPartSchema])).min(1),
+});
+
+export const mockFileSchema = z.object({
+  id,
+  title: text,
+  durationMinutes: z.number().int(),
+  passPercent: z.number().int().min(1).max(100),
+  sectionA: z.array(sectionAQuestionSchema),
+  sectionB: z.array(caseSchema),
+  sectionC: z.array(caseSchema).optional(),
+});
+
+export type ObjectiveQuestion = z.infer<typeof objectiveQuestionSchema>;
+export type WrittenPart = z.infer<typeof writtenPartSchema>;
+export type BankCase = z.infer<typeof caseSchema>;
+export type MockFile = z.infer<typeof mockFileSchema>;
+export type BankPart = BankCase["parts"][number];
+
+const marksOf = (parts: readonly { marks: number }[]): number => parts.reduce((sum, p) => sum + p.marks, 0);
+
+/** Checks the exam-format rules of one paper on a file that already matches `mockFileSchema`. */
+export function formatErrors(paper: Paper, mock: MockFile): string[] {
+  const rules = PAPERS[paper];
+  const errors: string[] = [];
+  const areas = Object.keys(rules.areas);
+  const where = mock.id;
+  if (!mock.id.startsWith(`${paper}-`)) errors.push(`${where}: id must start with ${paper}-`);
+  if (mock.durationMinutes !== rules.durationMinutes)
+    errors.push(`${where}: duration must be ${rules.durationMinutes}`);
+  if (mock.sectionA.length !== rules.sectionA) errors.push(`${where}: section A needs ${rules.sectionA} questions`);
+  mock.sectionA.forEach((q) => {
+    if (q.marks !== 2) errors.push(`${q.id}: section A questions are worth 2 marks`);
+    if (!areas.includes(q.area)) errors.push(`${q.id}: unknown area ${q.area}`);
+    if (!q.id.startsWith(`${mock.id}-A`)) errors.push(`${q.id}: id must start with ${mock.id}-A`);
+  });
+  const checkSection = (
+    name: "B" | "C",
+    cases: BankCase[] | undefined,
+    rule: {
+      cases: number;
+      marks: number;
+      areas: readonly string[] | null;
+      parts: { count: number; marks: number } | null;
+    } | null,
+  ): void => {
+    if (!rule) {
+      if (cases && cases.length > 0) errors.push(`${where}: ${paper} has no section ${name}`);
+      return;
+    }
+    const list = cases ?? [];
+    if (list.length !== rule.cases) errors.push(`${where}: section ${name} needs ${rule.cases} cases`);
+    if (rule.areas && [...list.map((c) => c.area)].sort().join() !== [...rule.areas].sort().join()) {
+      errors.push(`${where}: section ${name} cases must cover areas ${rule.areas.join(", ")}`);
+    }
+    list.forEach((c) => {
+      if (!areas.includes(c.area)) errors.push(`${c.id}: unknown area ${c.area}`);
+      if (marksOf(c.parts) !== rule.marks) errors.push(`${c.id}: parts must add up to ${rule.marks} marks`);
+      if (rule.parts && (c.parts.length !== rule.parts.count || c.parts.some((p) => p.marks !== rule.parts?.marks))) {
+        errors.push(`${c.id}: needs ${rule.parts.count} parts of ${rule.parts.marks} marks`);
+      }
+      if (!c.id.startsWith(`${mock.id}-${name}`)) errors.push(`${c.id}: id must start with ${mock.id}-${name}`);
+      c.parts.forEach((p) => {
+        if (!p.id.startsWith(`${c.id}-`)) errors.push(`${p.id}: part id must start with ${c.id}-`);
+        if (p.type === "written" && name !== "C") errors.push(`${p.id}: written parts belong in section C`);
+      });
+    });
+  };
+  checkSection("B", mock.sectionB, rules.sectionB);
+  checkSection("C", mock.sectionC, rules.sectionC);
+  const total =
+    marksOf(mock.sectionA) + [...mock.sectionB, ...(mock.sectionC ?? [])].reduce((s, c) => s + marksOf(c.parts), 0);
+  if (total !== 100) errors.push(`${where}: total is ${total} marks, not 100`);
+  return errors;
+}
+
+/**
+ * Validates every file of a paper: shape, exam format and ids unique across all files.
+ * Returns the parsed mocks, or the list of problems (file name first) — never a partial bank.
+ */
+export function validateBank(
+  paper: Paper,
+  files: { name: string; content: unknown }[],
+): { mocks: MockFile[]; errors: string[] } {
+  const errors: string[] = [];
+  const mocks: MockFile[] = [];
+  const seen = new Set<string>();
+  for (const file of files) {
+    const parsed = mockFileSchema.safeParse(file.content);
+    if (!parsed.success) {
+      parsed.error.issues.forEach((i) => errors.push(`${file.name}: ${i.path.join(".")}: ${i.message}`));
+      continue;
+    }
+    const mock = parsed.data;
+    formatErrors(paper, mock).forEach((e) => errors.push(`${file.name}: ${e}`));
+    const ids = [
+      mock.id,
+      ...mock.sectionA.map((q) => q.id),
+      ...[...mock.sectionB, ...(mock.sectionC ?? [])].flatMap((c) => [c.id, ...c.parts.map((p) => p.id)]),
+    ];
+    ids.forEach((value) => {
+      if (seen.has(value)) errors.push(`${file.name}: duplicate id ${value}`);
+      seen.add(value);
+    });
+    mocks.push(mock);
+  }
+  return errors.length > 0 ? { mocks: [], errors } : { mocks, errors };
+}
+
+/** Maps a data-file question to the stored form: Prisma type, options with `isCorrect`, number answer. */
+export function toStoredParts(q: ObjectiveQuestion | WrittenPart): {
+  type: "SINGLE" | "MULTIPLE" | "NUMBER" | "TRUE_FALSE" | "WRITTEN";
+  options: { text: string; isCorrect: boolean; position: number }[];
+  numberAnswer: string | null;
+} {
+  if (q.type === "written") return { type: "WRITTEN", options: [], numberAnswer: null };
+  if (q.type === "number") return { type: "NUMBER", options: [], numberAnswer: String(q.correct) };
+  const type = q.type === "single" ? "SINGLE" : q.type === "multi" ? "MULTIPLE" : "TRUE_FALSE";
+  const options = q.options.map((optionText, index) => ({
+    text: optionText,
+    isCorrect: q.correct.includes(index),
+    position: index + 1,
+  }));
+  return { type, options, numberAnswer: null };
+}

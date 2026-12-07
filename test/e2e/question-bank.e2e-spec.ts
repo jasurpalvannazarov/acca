@@ -1,0 +1,127 @@
+import { execSync } from "node:child_process";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { expect, test, type Page } from "@playwright/test";
+import { Client } from "pg";
+import { E2E_ENV } from "../../playwright.config";
+import { signInOwner } from "./helpers";
+
+test.describe.configure({ mode: "serial" });
+
+type Part = {
+  id: string;
+  type: "single" | "multi" | "truefalse" | "number" | "written";
+  prompt: string;
+  options?: string[];
+  correct?: number[] | number;
+  markingGuide?: { point: string; marks: number }[];
+};
+type MockFile = { title: string; sectionA: Part[]; sectionB: { parts: Part[] }[]; sectionC?: { parts: Part[] }[] };
+
+const readMock = (folder: string): MockFile =>
+  JSON.parse(readFileSync(join(process.cwd(), "prisma", "data", folder, "mock-01.json"), "utf8")) as MockFile;
+const partsOf = (mock: MockFile): Part[] => [
+  ...mock.sectionA,
+  ...mock.sectionB.flatMap((c) => c.parts),
+  ...(mock.sectionC ?? []).flatMap((c) => c.parts),
+];
+
+let page: Page;
+
+test.beforeAll(async ({ browser }) => {
+  page = await browser.newPage({ extraHTTPHeaders: { origin: "http://localhost:3100" } });
+  await page.context().addCookies([{ name: "NEXT_LOCALE", value: "en", url: "http://localhost:3100" }]);
+  await signInOwner(page);
+});
+
+test.afterAll(async () => {
+  await page.close();
+});
+
+async function count(sql: string): Promise<number> {
+  const client = new Client({ connectionString: E2E_ENV.DATABASE_URL });
+  await client.connect();
+  try {
+    const result = await client.query<{ n: string }>(sql);
+    return Number(result.rows[0]?.n ?? 0);
+  } finally {
+    await client.end();
+  }
+}
+
+/** Answers the question on screen correctly from the data file. */
+async function answer(part: Part): Promise<void> {
+  if (part.type === "number") {
+    await page.getByLabel("Your answer").fill(String(part.correct));
+  } else if (part.type === "written") {
+    await page.getByLabel("Your answer").fill("My answer covers every point of the marking guide.");
+  } else {
+    const correct = Array.isArray(part.correct) ? part.correct : [];
+    for (const index of correct) {
+      const text = part.options?.[index] ?? "";
+      const role = part.type === "multi" ? "checkbox" : "radio";
+      await page.getByRole(role, { name: text, exact: true }).click();
+    }
+  }
+}
+
+async function takeMock(mock: MockFile): Promise<void> {
+  await page.goto("/mock-exams");
+  await page.getByRole("link", { name: mock.title, exact: true }).click();
+  await page.getByRole("button", { name: "Start exam" }).click();
+  const parts = partsOf(mock);
+  for (const [index, part] of parts.entries()) {
+    await expect(page.getByText(`Question ${index + 1} of ${parts.length}`)).toBeVisible();
+    await answer(part);
+    if (index < parts.length - 1) await page.getByRole("button", { name: "Next", exact: true }).click();
+  }
+  await page.getByRole("button", { name: "Submit exam" }).click();
+  await expect(page.getByText("All questions are answered.")).toBeVisible();
+  await page.getByRole("button", { name: "Submit", exact: true }).click();
+  await expect(page.getByRole("heading", { level: 1, name: `Results: ${mock.title}` })).toBeVisible();
+}
+
+test("the seed loads both banks for the account and a second run duplicates nothing", async () => {
+  const env = { ...process.env, ...E2E_ENV };
+  execSync("npm run -s seed", { env, stdio: "pipe" });
+  const output = execSync("npm run -s seed", { env, encoding: "utf8" });
+  expect(output).toContain("Seeded FA — Financial Accounting: 450 questions, 20 cases, 10 mock exams");
+  expect(output).toContain("Seeded FR — Financial Reporting: 430 questions, 50 cases, 10 mock exams");
+  expect(await count("SELECT count(*) AS n FROM questions WHERE external_id IS NOT NULL")).toBe(880);
+  expect(await count("SELECT count(*) AS n FROM mock_exams WHERE external_id IS NOT NULL")).toBe(20);
+  expect(
+    await count(
+      "SELECT count(*) AS n FROM courses WHERE title IN ('FA — Financial Accounting', 'FR — Financial Reporting')",
+    ),
+  ).toBe(2);
+  await page.goto("/courses");
+  await expect(page.getByRole("link", { name: "FA — Financial Accounting" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "FR — Financial Reporting" })).toBeVisible();
+});
+
+test("an FA mock answered correctly scores 100%", async () => {
+  test.setTimeout(180_000);
+  await takeMock(readMock("fa"));
+  await expect(page.getByText("100 / 100 marks · 100%")).toBeVisible();
+  await expect(page.getByText("Pass", { exact: true })).toBeVisible();
+});
+
+test("an FR mock scores its objective parts, then the written parts are self-marked to 100%", async () => {
+  test.setTimeout(180_000);
+  const mock = readMock("fr");
+  await takeMock(mock);
+  const written = partsOf(mock).filter((p) => p.type === "written");
+  const writtenMarks = written.reduce((sum, p) => sum + (p.markingGuide ?? []).reduce((s, g) => s + g.marks, 0), 0);
+  await expect(page.getByText(`${100 - writtenMarks} / 100 marks`)).toBeVisible();
+  await expect(page.getByText(/written answers? (is|are) not marked yet/)).toBeVisible();
+  for (const part of written) {
+    const item = page.getByRole("listitem").filter({ hasText: part.prompt.slice(0, 60) });
+    for (const point of part.markingGuide ?? []) {
+      await item.getByRole("checkbox", { name: point.point }).click();
+    }
+    await item.getByRole("button", { name: "Save marks" }).click();
+    await expect(item.getByText(/· Marked$/)).toBeVisible();
+  }
+  await expect(page.getByText("100 / 100 marks · 100%")).toBeVisible();
+  await expect(page.getByText("Pass", { exact: true })).toBeVisible();
+});

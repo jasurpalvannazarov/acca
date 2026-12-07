@@ -42,6 +42,9 @@ entry instead of duplicating it.
   "Saved" while a newer edit still waits (found by the mock-exam e2e test).
 - E2E data the UI cannot create (WRITTEN questions) is inserted with `pg` by `insertWrittenCase` in `test/e2e/helpers.ts`.
 - Prettier has no config file; format with `--print-width 120` (standards.md line width).
+- Scripts outside Next that import `server-only` code run with `tsx --conditions=react-server` (the seed).
+- The seed updates options in place by (question, position) so option ids — referenced by practice and exam answers —
+  survive a re-seed; mocks with attempts keep their question set.
 
 ## Decisions
 

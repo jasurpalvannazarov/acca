@@ -1,0 +1,262 @@
+import "server-only";
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import type { Prisma } from "@/generated/prisma/client";
+import { db } from "@/lib/db";
+import {
+  PAPERS,
+  toStoredParts,
+  validateBank,
+  type BankCase,
+  type BankPart,
+  type MockFile,
+  type Paper,
+} from "@/features/question-bank/schema";
+
+/** The seed attaches the bank to the single account, so one must exist first. */
+export class NoAccountError extends Error {
+  constructor() {
+    super("No account exists yet. Sign up in the app first, then run the seed again.");
+    this.name = "NoAccountError";
+  }
+}
+
+/** A data file breaks the rules; nothing is written. */
+export class BankInvalidError extends Error {
+  constructor(public readonly problems: string[]) {
+    super(`The question bank has ${problems.length} problem(s):\n${problems.join("\n")}`);
+    this.name = "BankInvalidError";
+  }
+}
+
+export type SeedSummary = {
+  paper: Paper;
+  course: string;
+  questions: number;
+  cases: number;
+  mocks: number;
+  lockedMocks: number;
+};
+
+const BATCH = 200;
+
+/** Reads and validates every mock file of a paper (prisma/data/<paper>/mock-NN.json). */
+export function loadPaper(paper: Paper, root: string = process.cwd()): MockFile[] {
+  const dir = join(root, "prisma", "data", PAPERS[paper].folder);
+  const files = readdirSync(dir)
+    .filter((name) => /^mock-\d{2}\.json$/.test(name))
+    .sort()
+    .map((name) => ({
+      name: `${paper.toLowerCase()}/${name}`,
+      content: JSON.parse(readFileSync(join(dir, name), "utf8")) as unknown,
+    }));
+  const { mocks, errors } = validateBank(paper, files);
+  if (errors.length > 0) throw new BankInvalidError(errors);
+  return mocks;
+}
+
+async function runInBatches(operations: Prisma.PrismaPromise<unknown>[]): Promise<void> {
+  for (let i = 0; i < operations.length; i += BATCH) await db.$transaction(operations.slice(i, i + BATCH));
+}
+
+async function ensureCourse(
+  userId: string,
+  paper: Paper,
+): Promise<{ courseId: string; moduleIds: Map<string, string> }> {
+  const { courseTitle, areas } = PAPERS[paper];
+  const course =
+    (await db.course.findFirst({ where: { userId, title: courseTitle }, select: { id: true } })) ??
+    (await db.course.create({ data: { userId, title: courseTitle }, select: { id: true } }));
+  const existing = await db.module.findMany({
+    where: { courseId: course.id },
+    select: { id: true, title: true, position: true },
+  });
+  const moduleIds = new Map<string, string>();
+  let last = existing.reduce((max, m) => Math.max(max, m.position), 0);
+  for (const [area, title] of Object.entries(areas)) {
+    const found = existing.find((m) => m.title === title);
+    if (found) {
+      moduleIds.set(area, found.id);
+      continue;
+    }
+    last += 1;
+    const created = await db.module.create({
+      data: { courseId: course.id, title, position: last },
+      select: { id: true },
+    });
+    moduleIds.set(area, created.id);
+  }
+  return { courseId: course.id, moduleIds };
+}
+
+type PlannedQuestion = { part: BankPart; moduleId: string; caseExternalId: string | null; position: number };
+type PlannedCase = { bankCase: BankCase; moduleId: string; position: number };
+
+/** Lays every question and case of the paper out in its area's module, in file order (stable positions). */
+function plan(
+  mocks: MockFile[],
+  moduleIds: Map<string, string>,
+): { questions: PlannedQuestion[]; cases: PlannedCase[] } {
+  const counters = new Map<string, { questions: number; cases: number }>();
+  const next = (moduleId: string, key: "questions" | "cases"): number => {
+    const counter = counters.get(moduleId) ?? { questions: 0, cases: 0 };
+    counter[key] += 1;
+    counters.set(moduleId, counter);
+    return counter[key];
+  };
+  const moduleOf = (area: string): string => moduleIds.get(area) ?? "";
+  const questions: PlannedQuestion[] = [];
+  const cases: PlannedCase[] = [];
+  for (const mock of mocks) {
+    for (const q of mock.sectionA) {
+      const moduleId = moduleOf(q.area);
+      questions.push({ part: q, moduleId, caseExternalId: null, position: next(moduleId, "questions") });
+    }
+    for (const bankCase of [...mock.sectionB, ...(mock.sectionC ?? [])]) {
+      const moduleId = moduleOf(bankCase.area);
+      cases.push({ bankCase, moduleId, position: next(moduleId, "cases") });
+      for (const part of bankCase.parts) {
+        questions.push({ part, moduleId, caseExternalId: bankCase.id, position: next(moduleId, "questions") });
+      }
+    }
+  }
+  return { questions, cases };
+}
+
+async function upsertCases(cases: PlannedCase[]): Promise<Map<string, string>> {
+  await runInBatches(
+    cases.map(({ bankCase, moduleId, position }) => {
+      const data = { moduleId, title: bankCase.title, scenario: bankCase.scenario, position };
+      return db.questionCase.upsert({
+        where: { externalId: bankCase.id },
+        create: { ...data, externalId: bankCase.id },
+        update: data,
+      });
+    }),
+  );
+  const stored = await db.questionCase.findMany({
+    where: { externalId: { in: cases.map((c) => c.bankCase.id) } },
+    select: { id: true, externalId: true },
+  });
+  return new Map(stored.map((c) => [c.externalId ?? "", c.id]));
+}
+
+/** Creates new questions and updates existing ones in place (options matched by position, so their ids survive). */
+async function upsertQuestions(
+  questions: PlannedQuestion[],
+  caseIds: Map<string, string>,
+): Promise<Map<string, string>> {
+  const externalIds = questions.map((q) => q.part.id);
+  const existing = new Map(
+    (
+      await db.question.findMany({ where: { externalId: { in: externalIds } }, select: { id: true, externalId: true } })
+    ).map((q) => [q.externalId ?? "", q.id]),
+  );
+  const operations = questions.flatMap(({ part, moduleId, caseExternalId, position }) => {
+    const stored = toStoredParts(part);
+    const data = {
+      moduleId,
+      caseId: caseExternalId ? (caseIds.get(caseExternalId) ?? null) : null,
+      type: stored.type,
+      prompt: part.prompt,
+      marks: part.marks,
+      numberAnswer: stored.numberAnswer,
+      explanation: part.type === "written" ? null : part.explanation,
+      modelAnswer: part.type === "written" ? part.modelAnswer : null,
+      ...(part.type === "written" ? { markingGuide: part.markingGuide } : {}),
+      position,
+    };
+    const id = existing.get(part.id);
+    if (!id)
+      return [db.question.create({ data: { ...data, externalId: part.id, options: { create: stored.options } } })];
+    return [
+      db.question.update({ where: { id }, data }),
+      ...stored.options.map((option) =>
+        db.questionOption.upsert({
+          where: { questionId_position: { questionId: id, position: option.position } },
+          create: { ...option, questionId: id },
+          update: { text: option.text, isCorrect: option.isCorrect },
+        }),
+      ),
+      db.questionOption.deleteMany({ where: { questionId: id, position: { gt: stored.options.length } } }),
+    ];
+  });
+  await runInBatches(operations);
+  const stored = await db.question.findMany({
+    where: { externalId: { in: externalIds } },
+    select: { id: true, externalId: true },
+  });
+  return new Map(stored.map((q) => [q.externalId ?? "", q.id]));
+}
+
+/** Upserts the mock exams; an exam that already has attempts keeps its question set (past results stay stable). */
+async function upsertMocks(
+  userId: string,
+  courseId: string,
+  mocks: MockFile[],
+  questionIds: Map<string, string>,
+): Promise<number> {
+  let locked = 0;
+  for (const mock of mocks) {
+    const data = {
+      userId,
+      courseId,
+      title: mock.title,
+      durationMinutes: mock.durationMinutes,
+      passPercent: mock.passPercent,
+    };
+    const exam = await db.mockExam.upsert({
+      where: { externalId: mock.id },
+      create: { ...data, externalId: mock.id },
+      update: data,
+      select: { id: true, _count: { select: { attempts: true } } },
+    });
+    if (exam._count.attempts > 0) {
+      locked += 1;
+      continue;
+    }
+    const slots = [
+      ...mock.sectionA.map((q) => ({ externalId: q.id, section: "A" as const })),
+      ...mock.sectionB.flatMap((c) => c.parts.map((p) => ({ externalId: p.id, section: "B" as const }))),
+      ...(mock.sectionC ?? []).flatMap((c) => c.parts.map((p) => ({ externalId: p.id, section: "C" as const }))),
+    ];
+    await db.$transaction([
+      db.mockExamQuestion.deleteMany({ where: { mockExamId: exam.id } }),
+      db.mockExamQuestion.createMany({
+        data: slots.map((slot, index) => ({
+          mockExamId: exam.id,
+          questionId: questionIds.get(slot.externalId) ?? "",
+          section: slot.section,
+          position: index + 1,
+        })),
+      }),
+    ]);
+  }
+  return locked;
+}
+
+export async function seedPaper(userId: string, paper: Paper, mocks: MockFile[]): Promise<SeedSummary> {
+  const { courseId, moduleIds } = await ensureCourse(userId, paper);
+  const layout = plan(mocks, moduleIds);
+  const caseIds = await upsertCases(layout.cases);
+  const questionIds = await upsertQuestions(layout.questions, caseIds);
+  const lockedMocks = await upsertMocks(userId, courseId, mocks, questionIds);
+  return {
+    paper,
+    course: PAPERS[paper].courseTitle,
+    questions: layout.questions.length,
+    cases: layout.cases.length,
+    mocks: mocks.length,
+    lockedMocks,
+  };
+}
+
+/** Validates both papers first (nothing is written if any file is invalid), then seeds them for the single account. */
+export async function seedQuestionBank(root?: string): Promise<SeedSummary[]> {
+  const banks = (Object.keys(PAPERS) as Paper[]).map((paper) => ({ paper, mocks: loadPaper(paper, root) }));
+  const owner = await db.user.findFirst({ orderBy: { createdAt: "asc" }, select: { id: true } });
+  if (!owner) throw new NoAccountError();
+  const summaries: SeedSummary[] = [];
+  for (const { paper, mocks } of banks) summaries.push(await seedPaper(owner.id, paper, mocks));
+  return summaries;
+}

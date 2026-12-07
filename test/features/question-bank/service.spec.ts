@@ -1,0 +1,106 @@
+import { beforeEach, describe, expect, it, vi } from "vitest";
+
+const db = vi.hoisted(() => {
+  const fn = () => vi.fn();
+  return {
+    user: { findFirst: fn() },
+    course: { findFirst: fn(), create: fn() },
+    module: { findMany: fn(), create: fn() },
+    questionCase: { upsert: fn(), findMany: fn() },
+    question: { findMany: fn(), create: fn(), update: fn() },
+    questionOption: { upsert: fn(), deleteMany: fn() },
+    mockExam: { upsert: fn() },
+    mockExamQuestion: { deleteMany: fn(), createMany: fn() },
+    $transaction: fn(),
+  };
+});
+vi.mock("@/lib/db", () => ({ db }));
+
+import { PAPERS } from "@/features/question-bank/schema";
+import {
+  BankInvalidError,
+  loadPaper,
+  NoAccountError,
+  seedPaper,
+  seedQuestionBank,
+} from "@/features/question-bank/service";
+
+const MOCKS = loadPaper("FA").slice(0, 1);
+const AREAS = "ABCDEFGH".split("");
+const ids = (prefix: string, values: string[]) =>
+  values.map((externalId) => ({ id: `${prefix}${externalId}`, externalId }));
+const allQuestionIds = MOCKS.flatMap((m) => [
+  ...m.sectionA.map((q) => q.id),
+  ...m.sectionB.flatMap((c) => c.parts.map((p) => p.id)),
+]);
+
+beforeEach(() => {
+  vi.resetAllMocks();
+  db.$transaction.mockResolvedValue([]);
+  db.course.findFirst.mockResolvedValue(null);
+  db.course.create.mockResolvedValue({ id: "c1" });
+  db.module.findMany.mockResolvedValue([]);
+  db.module.create.mockImplementation(({ data }: { data: { position: number } }) =>
+    Promise.resolve({ id: `m${data.position}` }),
+  );
+  db.questionCase.findMany.mockResolvedValue(
+    ids(
+      "case-",
+      MOCKS.flatMap((m) => m.sectionB.map((c) => c.id)),
+    ),
+  );
+  db.question.findMany.mockResolvedValue([]);
+  db.mockExam.upsert.mockResolvedValue({ id: "e1", _count: { attempts: 0 } });
+});
+
+describe("question bank seed", () => {
+  it("creates the course, one module per syllabus area, every question and the mock with its sections", async () => {
+    db.question.findMany.mockResolvedValueOnce([]).mockResolvedValueOnce(ids("q-", allQuestionIds));
+    const summary = await seedPaper("u1", "FA", MOCKS);
+    expect(summary).toMatchObject({ course: "FA — Financial Accounting", mocks: 1, cases: 2 });
+    expect(db.module.create).toHaveBeenCalledTimes(AREAS.length);
+    expect(db.question.create).toHaveBeenCalledTimes(allQuestionIds.length);
+    const created = db.question.create.mock.calls[0]?.[0].data;
+    expect(created).toMatchObject({ externalId: "FA-M01-A01", type: "SINGLE", marks: 2, caseId: null });
+    expect(db.questionCase.upsert.mock.calls[0]?.[0].where).toEqual({ externalId: "FA-M01-B1" });
+    const slots = db.mockExamQuestion.createMany.mock.calls[0]?.[0].data as { section: string; position: number }[];
+    expect(slots).toHaveLength(allQuestionIds.length);
+    expect(slots.filter((s) => s.section === "A")).toHaveLength(35);
+    expect(slots.every((s, i) => s.position === i + 1)).toBe(true);
+  });
+
+  it("seeding again updates in place: no new course, modules or questions, option ids kept", async () => {
+    db.course.findFirst.mockResolvedValue({ id: "c1" });
+    db.module.findMany.mockResolvedValue(
+      Object.values(PAPERS.FA.areas).map((title, i) => ({ id: `m${i + 1}`, position: i + 1, title })),
+    );
+    db.question.findMany.mockResolvedValue(ids("q-", allQuestionIds));
+    await seedPaper("u1", "FA", MOCKS);
+    expect(db.course.create).not.toHaveBeenCalled();
+    expect(db.module.create).not.toHaveBeenCalled();
+    expect(db.question.create).not.toHaveBeenCalled();
+    expect(db.question.update).toHaveBeenCalledTimes(allQuestionIds.length);
+    expect(db.questionOption.upsert.mock.calls[0]?.[0].where).toEqual({
+      questionId_position: { questionId: "q-FA-M01-A01", position: 1 },
+    });
+    expect(db.mockExam.upsert.mock.calls[0]?.[0].where).toEqual({ externalId: "FA-M01" });
+  });
+
+  it("keeps the questions of a mock that already has attempts", async () => {
+    db.mockExam.upsert.mockResolvedValue({ id: "e1", _count: { attempts: 2 } });
+    const summary = await seedPaper("u1", "FA", MOCKS);
+    expect(summary.lockedMocks).toBe(1);
+    expect(db.mockExamQuestion.deleteMany).not.toHaveBeenCalled();
+  });
+
+  it("fails clearly when no account exists, before writing anything", async () => {
+    db.user.findFirst.mockResolvedValue(null);
+    await expect(seedQuestionBank()).rejects.toBeInstanceOf(NoAccountError);
+    expect(db.course.create).not.toHaveBeenCalled();
+  });
+
+  it("refuses an invalid data folder", () => {
+    expect(() => loadPaper("FA", "/nonexistent-root")).toThrow();
+    expect(new BankInvalidError(["fa/mock-01.json: x"]).message).toContain("1 problem");
+  });
+});

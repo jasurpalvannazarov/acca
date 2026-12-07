@@ -1,7 +1,7 @@
 # Feature 06 — FA question bank
 
 - Feature ID: FEAT-06
-- Status: todo
+- Status: done
 - Depends on: FEAT-04
 - App: `acca`
 - Out of scope: copying ACCA's own exam questions (copyright) — every question is original; other papers (MA, FR …)
@@ -13,11 +13,11 @@ an original question bank, and 10 full mock exams in the format of the real FA e
 
 ## Capabilities
 
-- [ ] Data files — `prisma/data/fa/mock-01.json` … `mock-10.json`, each Section A 35 × 2 marks + Section B two 15-mark cases (one consolidation, one accounts preparation) = 100 marks, 120 minutes
-- [ ] Zod schema for the data files (`src/features/question-bank/schema.ts`) — a test loads all 10 files and fails on any rule break (counts, marks, option rules per type, valid answers, unique ids)
-- [ ] Seed (`npm run seed`) — attaches the data to the single account; creates the course "FA — Financial Accounting", modules A–H (one per syllabus area), every question and case in its area's module, and the 10 mock exams with sections; fails with a clear message when no account exists
-- [ ] Seeding twice changes nothing (upsert by `externalId`) — proven by a test
-- [ ] After seeding, each mock can be started and fully scored (an e2e test answers one mock correctly and gets 100%)
+- [x] Data files — `prisma/data/fa/mock-01.json` … `mock-10.json`, each Section A 35 × 2 marks + Section B two 15-mark cases (one consolidation, one accounts preparation) = 100 marks, 120 minutes — evidence: 10 files, 450 questions + 20 cases; schema spec "FA data files … real exam format" and "every answer … accepted by the shared marking"
+- [x] Zod schema for the data files (`src/features/question-bank/schema.ts`) — a test loads all 10 files and fails on any rule break (counts, marks, option rules per type, valid answers, unique ids) — evidence: `mockFileSchema`, `formatErrors`, `validateBank`; `test/features/question-bank/schema.spec.ts` (all files + broken count, duplicate id, option rule)
+- [x] Seed (`npm run seed`) — attaches the data to the single account; creates the course "FA — Financial Accounting", modules A–H (one per syllabus area), every question and case in its area's module, and the 10 mock exams with sections; fails with a clear message when no account exists — evidence: `prisma/seed.ts` → `seedQuestionBank`/`seedPaper`; service spec (course, 8 modules, sections, NoAccountError), e2e "the seed loads both banks…"
+- [x] Seeding twice changes nothing (upsert by `externalId`) — proven by a test — evidence: service spec "seeding again updates in place…" (option ids kept), e2e seeds twice and counts 880 questions / 20 mocks / 2 courses
+- [x] After seeding, each mock can be started and fully scored (an e2e test answers one mock correctly and gets 100%) — evidence: e2e "an FA mock answered correctly scores 100%"; unit check that every file answer marks correct
 
 ## Contract
 

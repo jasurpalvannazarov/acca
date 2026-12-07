@@ -32,7 +32,7 @@ Only these. Adding any other dependency needs developer approval (`standards.md`
 - Environments: local development (Docker) and production on **Vercel** (project `acca`,
   production branch `main`). On Vercel, Postgres is **Neon** and Redis is **Upstash**, both
   connected from the Vercel Marketplace, which sets `DATABASE_URL`, `DATABASE_URL_UNPOOLED`
-  and `REDIS_URL`. The `vercel-build` script runs `prisma migrate deploy` before `next build`;
+  and `REDIS_URL`. The `vercel-build` script runs `prisma migrate deploy`, then the seed (`--if-account`), then `next build`;
   `prisma.config.ts` uses `DATABASE_URL_UNPOOLED` when present (migrations need a direct
   connection), the app uses the pooled `DATABASE_URL`. On Vercel `BETTER_AUTH_URL` may be
   left unset: `env.ts` falls back to the production / branch domain.
@@ -52,6 +52,7 @@ Only these. Adding any other dependency needs developer approval (`standards.md`
 | Tests | `npm test` (`vitest run`) |
 | E2E | `npm run test:e2e` (`playwright test`) |
 | New migration | `npx prisma migrate dev --name <change>` |
+| Seed FA + FR banks | `npm run seed` (needs the account; idempotent; `-- --if-account` skips quietly when none) |
 | Design lint (UI gate 8) | `python .claude/skills/design-check/scripts/design_lint.py` (changed files; `--all` for every UI file) |
 | Kit check | `python .claude/skills/build/scripts/kit_check.py` |
 
@@ -143,3 +144,4 @@ Locked decisions agents must not re-litigate. One line each: decision, why.
 - 2026-12-07: FR mocks follow the real FR exam (A 15 × 2, B 3 × 10, C 2 × 20, 180 min); Section C written parts are self-marked against a marking guide (no AI marking).
 - 2026-12-07: look = "Quiet study" content area + dark-navy sidebar, blue accent, Inter, profile in the sidebar footer (navy replaced green the same day).
 - 2026-12-07: hosting on Vercel with Neon (Postgres) and Upstash (Redis) from the Vercel Marketplace — chosen by the developer.
+- 2026-12-07: `tsx` (dev dependency) runs `prisma/seed.ts` with `--conditions=react-server`; the seed runs on every Vercel deploy (idempotent) — chosen by the developer.
