@@ -21,7 +21,7 @@ countdown, get an automatic score, review every answer, and see past attempts.
 - [x] Submit (or time runs out) — the server scores the attempt with the shared all-or-nothing marking (`src/lib/marking.ts`) and stores score/total — evidence: `submitAttempt` (idempotent; expired attempts submitted on open), client auto-submit at 0:00; service spec (every type, already-submitted no-op, expired attempt), e2e "submitting scores the attempt…"
 - [x] Written answers (FR Section C) — a text box during the attempt; after submit the model answer and marking guide are shown, the owner ticks the points earned, and the score updates — evidence: `ExamQuestionView.tsx` (textarea), `WrittenMarking.tsx`, `markWrittenAnswer`; service spec, e2e "self-marking a written answer updates the score and the pass mark"
 - [ ] Results page — marks and % overall and per section (A / B / C), pass or fail against `passPercent`, time taken, and every question with the given and correct answer and the explanation
-- [x] Attempt history per mock exam — date, score, duration — evidence: `AttemptHistory.tsx`, `getMockExam`; e2e "the attempt appears in the history…"
+- [ ] Attempt history per mock exam — date, score, duration — evidence: `AttemptHistory.tsx`, `getMockExam`; e2e "the attempt appears in the history…"
 
 ## Contract
 
@@ -46,3 +46,11 @@ countdown, get an automatic score, review every answer, and see past attempts.
 ## Check log
 
 <!-- Written by /review. Leave empty. -->
+
+### 2026-12-07 — /review: 6/9 available, 6 open (BUG-04-a/b/c needs-decision; BUG-04-d, BUG-04-e important; BUG-04-f minor)
+- [x] List, create, edit/delete, autosave + late answers rejected, submit/time-out, written self-marking — `test/features/mock-exams/*` and e2e `mock-exam.e2e-spec.ts`, `question-bank.e2e-spec.ts` pass
+- [ ] Start an attempt — waits on BUG-04-b; also BUG-04-e (True/False label mapping duplicated in three components, gate 6)
+- [ ] Results page — waits on BUG-04-a/c; also BUG-04-f (service functions over 50 lines)
+- [ ] Attempt history — broken: BUG-04-d (history Pass/Fail uses the rounded %, results the exact ratio — 99/200 shows Pass vs Fail)
+- Gates: lint ✓ typecheck ✓ build ✓ test ✓ (vitest 134/134, playwright 31/31) · design lint 0 errors (9 warnings, generated shadcn files only)
+- Warnings: depends on FEAT-03 (in-progress); Contract lists shadcn `form` (not in the registry — `field` is used) and omits the `/mock-exams/new` and `/edit` routes — spec question for the developer

@@ -14,7 +14,7 @@ every answer is saved.
 
 ## Capabilities
 
-- [x] Questions list on a module (edit mode) — prompt, type, option count, empty state with "Add question" and "Import" — evidence: `questions/page.tsx`, `QuestionList.tsx`, `listQuestions`; e2e "an empty module offers to add or import questions"
+- [ ] Questions list on a module (edit mode) — prompt, type, option count, empty state with "Add question" and "Import" — evidence: `questions/page.tsx`, `QuestionList.tsx`, `listQuestions`; e2e "an empty module offers to add or import questions"
 - [x] Create and edit a question — type (single choice, multiple response, number entry, true/false), prompt, the inputs that type needs (`backend.md` integrity rules), optional explanation; invalid input shows inline errors — evidence: `QuestionForm.tsx`, `questionInputSchema`; `test/features/practice/schema.spec.ts`, e2e "questions of all four types are created, with inline validation", "a question can be edited"
 - [x] Delete a question with confirmation — evidence: `DeleteQuestionButton.tsx` + shared `ConfirmDeleteButton`; e2e "a question is deleted after confirmation"
 - [x] Import questions — download the template (.xlsx), upload a .xlsx or .csv file (max 2 MB, 500 rows) into the module, see a preview with every row's errors, then save all rows in one transaction (nothing saved if any row is invalid) — evidence: `ImportForm.tsx`, `previewImport`/`confirmImport`, `parseImportRows`, `GET /api/questions/import-template`; service spec (real exceljs: template .xlsx, CSV, all-or-nothing), actions spec (type/size), route spec (401), e2e import test
@@ -51,3 +51,11 @@ every answer is saved.
 ## Check log
 
 <!-- Written by /review. Leave empty. -->
+
+### 2026-12-07 — /review: 5/8 available, 3 open (needs-decision)
+- [ ] Questions list — works, but BUG-03-c (minor, needs-decision): no pagination; seeded modules now hold 60–213 questions (ui.md §7 allows a plain list only up to 50)
+- [x] Create/edit, delete, import, feedback, PracticeAttempt marking — `test/features/practice/*`, `test/lib/marking.spec.ts`, e2e `practice.e2e-spec.ts` pass
+- [ ] Practice mode — waits on BUG-03-a (needs-decision)
+- [ ] Practice summary — waits on BUG-03-b (needs-decision)
+- Gates: lint ✓ typecheck ✓ build ✓ test ✓ (vitest 134/134, playwright 31/31) · design lint 0 errors (9 warnings, generated shadcn files only)
+- Warnings: depends on FEAT-02 (in-progress)

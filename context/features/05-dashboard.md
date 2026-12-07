@@ -40,3 +40,8 @@ scores, their weakest modules, and how many days are left until the exam.
 ## Check log
 
 <!-- Written by /review. Leave empty. -->
+
+### 2026-12-07 — /review: 0/6 available, 0 bugs
+- [ ] All six capabilities — not built (`/dashboard` is still a placeholder page)
+- Gates: lint ✓ typecheck ✓ build ✓ test ✓ (vitest 134/134, playwright 31/31) · design lint 0 errors (9 warnings, generated shadcn files only)
+- Warnings: depends on FEAT-02, FEAT-03, FEAT-04 (in-progress)

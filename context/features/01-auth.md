@@ -13,7 +13,7 @@ app page is private. Includes the project foundation the first build needs.
 
 ## Capabilities
 
-- [x] Project foundation — Next.js app, Tailwind v4 + shadcn/ui initialised with the Quiet study tokens and fonts, Prisma connected to Docker Postgres, Redis client, `src/lib/env.ts` validation; `npm run lint`, `typecheck`, `build` and `test` pass — evidence: `src/lib/env.ts`, `src/lib/db.ts`, `src/lib/redis.ts`, `src/app/globals.css`; `npm run lint`, `typecheck`, `build`, `test` pass; `test/lib/env.spec.ts`
+- [ ] Project foundation — Next.js app, Tailwind v4 + shadcn/ui initialised with the Quiet study tokens and fonts, Prisma connected to Docker Postgres, Redis client, `src/lib/env.ts` validation; `npm run lint`, `typecheck`, `build` and `test` pass — evidence: `src/lib/env.ts`, `src/lib/db.ts`, `src/lib/redis.ts`, `src/app/globals.css`; `npm run lint`, `typecheck`, `build`, `test` pass; `test/lib/env.spec.ts`
 - [x] Sign-up (`/sign-up`) creates the first account with email + password — proven by a test that signs up and gets a session — evidence: `src/features/auth/components/SignUpForm.tsx`; e2e "sign-up creates the first account and lands on the dashboard" (`test/e2e/auth.e2e-spec.ts`)
 - [x] Sign-up is closed once an account exists — the page redirects to `/sign-in` and the server rejects the request with 403 — evidence: `src/lib/auth.ts` (user.create.before), `src/app/(auth)/sign-up/page.tsx`; `test/lib/auth.spec.ts`, e2e "sign-up is closed once the account exists"
 - [ ] Sign-in (`/sign-in`) with valid credentials starts a session (httpOnly cookie) and lands on `/dashboard`; wrong credentials show an inline error — evidence: `src/features/auth/components/SignInForm.tsx`; e2e "sign-up creates…" (httpOnly cookie), "wrong credentials show an inline error"
@@ -48,3 +48,10 @@ app page is private. Includes the project foundation the first build needs.
 ## Check log
 
 <!-- Written by /review. Leave empty. -->
+
+### 2026-12-07 — /review: 6/9 available, 4 open (BUG-01-a/b/c needs-decision, BUG-01-d open)
+- [ ] Project foundation — works (gates green), but BUG-01-d (minor): no Prettier config, 120-column width not enforced
+- [x] Sign-up, sign-up closed (403), sign-out, route guards / 401, Redis-backed auth, languages — specs in `test/features/auth`, `test/lib`, `test/proxy.spec.ts` and e2e `auth.e2e-spec.ts` pass
+- [ ] Sign-in — waits on BUG-01-a/b (needs-decision)
+- [ ] App shell — waits on BUG-01-c (needs-decision)
+- Gates: lint ✓ typecheck ✓ build ✓ test ✓ (vitest 134/134, playwright 31/31) · design lint 0 errors (9 warnings, generated shadcn files only)

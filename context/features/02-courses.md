@@ -42,3 +42,10 @@ Markdown notes, read a module comfortably, and mark it complete.
 ## Check log
 
 <!-- Written by /review. Leave empty. -->
+
+### 2026-12-07 — /review: 5/7 available, 2 open (needs-decision)
+- [x] Courses list, course CRUD, module CRUD, reorder, completion — `test/features/courses/*` and e2e `courses.e2e-spec.ts` pass
+- [ ] Course page — waits on BUG-02-a (needs-decision)
+- [ ] Module reading view — waits on BUG-02-b (needs-decision)
+- Gates: lint ✓ typecheck ✓ build ✓ test ✓ (vitest 134/134, playwright 31/31) · design lint 0 errors (9 warnings, generated shadcn files only)
+- Warnings: depends on FEAT-01 (in-progress)

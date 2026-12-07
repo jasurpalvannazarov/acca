@@ -5,6 +5,11 @@ Every bug for this app. `/review` adds bugs, `/solve` fixes them, the developer 
 
 | Bug | Feature | Severity | Status |
 | --- | --- | --- | --- |
+| BUG-04-f | FEAT-04 | minor | open |
+| BUG-04-e | FEAT-04 | important | open |
+| BUG-04-d | FEAT-04 | important | open |
+| BUG-03-c | FEAT-03 | minor | needs-decision |
+| BUG-01-d | FEAT-01 | minor | open |
 | BUG-04-c | FEAT-04 | minor | needs-decision |
 | BUG-04-b | FEAT-04 | minor | needs-decision |
 | BUG-04-a | FEAT-04 | minor | needs-decision |
@@ -17,6 +22,66 @@ Every bug for this app. `/review` adds bugs, `/solve` fixes them, the developer 
 | BUG-01-a | FEAT-01 | minor | needs-decision |
 
 <!-- Bug blocks go below this line, newest first. -->
+
+### BUG-04-f — Mock exam service functions are longer than 50 lines
+
+- Feature: FEAT-04 · Capability: Results page
+- Severity: minor
+- Status: open
+- Found: 2026-12-07 by /review
+- Where: `src/features/mock-exams/service.ts` (`getAttemptResult` ~110 lines, `submitAttempt` ~80, `getAttemptSession` ~70, `getMockExam` ~58)
+- Expected: functions under 50 lines (standards.md → TypeScript)
+- Actual: the attempt functions mix loading, grading and mapping in one body; split the mapping/grading into small helpers.
+- Decision:
+- Fix:
+
+### BUG-04-e — True/False option label translation is duplicated in three components
+
+- Feature: FEAT-04 · Capability: Start an attempt
+- Severity: important
+- Status: open
+- Found: 2026-12-07 by /review
+- Where: `src/features/practice/components/PracticeSession.tsx` (`optionLabel`), `src/features/mock-exams/components/ExamQuestionView.tsx` (`label`), `ResultQuestionItem.tsx` (`label`)
+- Expected: one shared transformation (AGENTS.md §5 gate 6: the same data transformation in two places fails)
+- Actual: the same `text === "True" ? t("true") : …` mapping is written three times; extract one shared helper (e.g. in `src/lib/` or `src/components/`).
+- Decision:
+- Fix:
+
+### BUG-04-d — Attempt history can show Pass where the results page shows Fail
+
+- Feature: FEAT-04 · Capability: Attempt history per mock exam — date, score, duration
+- Severity: important
+- Status: open
+- Found: 2026-12-07 by /review
+- Where: `src/features/mock-exams/components/AttemptHistory.tsx:31`
+- Expected: the history badge uses the same rule as the results page: score ÷ total ≥ passPercent (backend.md integrity rules)
+- Actual: the history compares the rounded percentage (`Math.round`), the results page the exact ratio. Example: 99 / 200 with pass 50% → history "Pass" (rounds to 50), results "Fail" (49.5%).
+- Decision:
+- Fix:
+
+### BUG-03-c — Questions list has no pagination although seeded modules hold 60–213 questions
+
+- Feature: FEAT-03 · Capability: Questions list on a module (edit mode)
+- Severity: minor
+- Status: needs-decision
+- Found: 2026-12-07 by /review
+- Where: `src/features/practice/components/QuestionList.tsx`; e.g. FR module B has 213 questions after the seed
+- Expected: ui.md §7 List page: "No pagination until a list can exceed 50 items" — now it can
+- Actual: all questions render in one list. A) paginate (e.g. 50 per page) · B) filter by type / case with a search box · C) keep one long list. Needs a decision before solving.
+- Decision:
+- Fix:
+
+### BUG-01-d — No Prettier config: the 120-character line width is not enforced
+
+- Feature: FEAT-01 · Capability: Project foundation
+- Severity: minor
+- Status: open
+- Found: 2026-12-07 by /review
+- Where: repository root (no `.prettierrc`; `package.json` has no `prettier` key)
+- Expected: standards.md → "Line width 120 (Prettier)"
+- Actual: Prettier falls back to 80 columns; files are formatted inconsistently (some by hand at 120, some by Prettier at 80). Add a config with `printWidth: 120` (shared config change → full lint/test run).
+- Decision:
+- Fix:
 
 ### BUG-04-c — Results items hold bordered boxes inside the bordered list
 

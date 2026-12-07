@@ -46,3 +46,8 @@ Data file format: as FEAT-06, plus `sectionC` (same shape as `sectionB`) and the
 ## Check log
 
 <!-- Written by /review. Leave empty. -->
+
+### 2026-12-07 — /review: 4/4 available, 0 bugs
+- [x] FR data files (incl. five 2-mark parts per B case), schema for section C and written parts, FR seed, FR mock self-marked to 100% — `test/features/question-bank/*` and e2e `question-bank.e2e-spec.ts` pass
+- Gates: lint ✓ typecheck ✓ build ✓ test ✓ (vitest 134/134, playwright 31/31) · design lint 0 errors (9 warnings, generated shadcn files only)
+- Warnings: depends on FEAT-04 (in-progress)
