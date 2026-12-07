@@ -9,8 +9,7 @@ before finishing. Sessions resume from this file, not from chat history.
 
 > The single next action. Every stage updates this line as its last step.
 
-- Finish the Vercel setup (connect Neon + Upstash, add `BETTER_AUTH_SECRET`), then release `master` → `main`
-  so production builds the app. After that: answer BUG-01…03 decisions, then `/review 01`…`/review 03`.
+- Answer BUG-01-a/b/c, BUG-02-a/b and BUG-03-a/b (needs-decision), then `/review 01`…`/review 03`.
 
 ---
 
@@ -36,6 +35,8 @@ Statuses: `todo` · `in-progress` · `done` (derived from the capability checkbo
 Append-only, newest first. One dated line per significant event (build, review, solve,
 scope change), with the gates that ran.
 
+- 2026-12-07: first release `master` → `main` (fdd7ce5); Vercel production Ready at acca-iota.vercel.app,
+  3 migrations applied on Neon; Upstash Redis and `BETTER_AUTH_SECRET` set on Vercel.
 - 2026-12-07: Vercel deploy prep — the first production build failed (`main` has no app yet).
   Added `vercel-build` (migrate deploy + build), unpooled URL for Prisma CLI, `BETTER_AUTH_URL`
   fallback to the Vercel domain (+3 env tests). Neon/Upstash must be connected in the dashboard.
