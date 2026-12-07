@@ -35,6 +35,10 @@ Statuses: `todo` · `in-progress` · `done` (derived from the capability checkbo
 Append-only, newest first. One dated line per significant event (build, review, solve,
 scope change), with the gates that ran.
 
+- 2026-12-07: FEAT-07 data written — `prisma/data/fr/mock-01.json` … `mock-10.json` (10 original FR mocks:
+  150 Section A questions, 30 Section B cases, 20 Section C cases with 20 self-marked written parts;
+  100 marks each). Checked with an ad-hoc script (counts, marks, guides add up, answers shown in
+  explanations, unique ids): 0 errors. Capabilities stay unticked until the build adds schema, seed and tests.
 - 2026-12-07: scope — FEAT-07 FR (F7) question bank: 10 mocks, A 15 × 2 · B 3 × 10 · C 2 × 20, 180 min;
   new WRITTEN question type (model answer + marking guide, self-marked), section C (FEAT-04 +1 capability).
 - 2026-12-07: build FEAT-01 — all 9 capabilities built and tested; 7/9 ticked (Sign-in and App shell wait on
