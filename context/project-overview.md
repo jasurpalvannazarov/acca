@@ -51,8 +51,12 @@ weak areas and the days left to the exam. The interface is in Uzbek, Russian and
   scores only when it equals the stored answer after removing spaces, commas and `$`.
 - Question import: one .xlsx or .csv file into one module, previewed with per-row errors,
   then saved all at once (nothing is saved if any row is invalid).
-- Mock exams draw from the course's module questions (one question bank); they are timed and
-  auto-scored; the timer is enforced on the server.
+- Every question carries marks (default 2). A case question (ACCA "multi-task question") is a
+  scenario — text and tables — with several parts; each part is a question with its own marks.
+- Mock exams have Section A (single questions) and Section B (case questions). A full FA mock
+  follows the real computer-based exam: Section A 35 questions × 2 marks, Section B two
+  15-mark case questions (one consolidation, one accounts preparation), 120 minutes, 100
+  marks, pass mark 50%. Mock exams are timed and auto-scored; the timer is enforced on the server.
 - Deletes are permanent (after a confirmation dialog) and cascade to child records.
 - Exam date countdown is in days, in the user's local date.
 
@@ -61,8 +65,9 @@ weak areas and the days left to the exam. The interface is in Uzbek, Russian and
 - FEAT-01 Auth — email + password, single account; app shell; uz/ru/en interface
 - FEAT-02 Courses & modules — CRUD, ordering, Markdown notes, completion
 - FEAT-03 Practice questions — four question types, CRUD per module, Excel/CSV import, answering with feedback, attempts saved
-- FEAT-04 Mock exams — build from module questions, timed attempt, auto-score, review, history
+- FEAT-04 Mock exams — Section A/B, build from module questions, timed attempt, auto-score by marks, review, history
 - FEAT-05 Dashboard — course progress, recent scores, weak areas, exam-date countdown
+- FEAT-06 FA question bank — 10 original full FA mocks (Section A + B) in `prisma/data/fa/`, loaded by the seed
 
 ## Out of scope
 

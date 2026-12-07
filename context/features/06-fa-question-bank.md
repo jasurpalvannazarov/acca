@@ -1,0 +1,59 @@
+# Feature 06 — FA question bank
+
+- Feature ID: FEAT-06
+- Status: todo
+- Depends on: FEAT-04
+- App: `acca`
+- Out of scope: copying ACCA's own exam questions (copyright) — every question is original; other papers (MA, FR …)
+
+## Goal
+
+After one seed command the owner has an FA (F3) course with modules for the syllabus areas,
+an original question bank, and 10 full mock exams in the format of the real FA exam.
+
+## Capabilities
+
+- [ ] Data files — `prisma/data/fa/mock-01.json` … `mock-10.json`, each Section A 35 × 2 marks + Section B two 15-mark cases (one consolidation, one accounts preparation) = 100 marks, 120 minutes
+- [ ] Zod schema for the data files (`src/features/question-bank/schema.ts`) — a test loads all 10 files and fails on any rule break (counts, marks, option rules per type, valid answers, unique ids)
+- [ ] Seed (`npm run seed`) — attaches the data to the single account; creates the course "FA — Financial Accounting", modules A–H (one per syllabus area), every question and case in its area's module, and the 10 mock exams with sections; fails with a clear message when no account exists
+- [ ] Seeding twice changes nothing (upsert by `externalId`) — proven by a test
+- [ ] After seeding, each mock can be started and fully scored (an e2e test answers one mock correctly and gets 100%)
+
+## Contract
+
+- Data: `prisma/data/fa/*.json` (format below); seed: `prisma/seed.ts` → `src/features/question-bank/service.ts`
+- Tables: Question, QuestionOption, QuestionCase, MockExam, MockExamQuestion (`backend.md` §6)
+
+## Notes
+
+Data file format (one file per mock):
+
+```json
+{
+  "id": "FA-M01", "title": "FA mock 1", "durationMinutes": 120, "passPercent": 50,
+  "sectionA": [
+    { "id": "FA-M01-A01", "area": "A", "type": "single", "marks": 2,
+      "prompt": "…", "options": ["…", "…", "…", "…"], "correct": [1], "explanation": "…" }
+  ],
+  "sectionB": [
+    { "id": "FA-M01-B1", "area": "G", "title": "…", "scenario": "Markdown with tables",
+      "parts": [ { "id": "FA-M01-B1-1", "type": "number", "marks": 3, "prompt": "…", "correct": 4500, "explanation": "…" } ] }
+  ]
+}
+```
+
+- `type`: `single` · `multi` · `number` · `truefalse`; `correct` = option indexes (0-based) or the number.
+- Syllabus areas (modules): A The context and purpose of financial reporting · B The qualitative
+  characteristics of financial information · C The use of double-entry and accounting systems ·
+  D Recording transactions and events · E Preparing a trial balance · F Preparing basic
+  financial statements · G Preparing simple consolidated financial statements · H
+  Interpretation of financial statements.
+- Questions are written for IFRS as examined in FA; every number answer is worked in its explanation.
+
+## Implementation home
+
+`prisma/data/fa/`, `prisma/seed.ts`, `src/features/question-bank/`; tests in `test/features/question-bank/`, `test/e2e/question-bank.e2e-spec.ts`.
+
+## Check log
+
+<!-- Written by /review. Leave empty. -->

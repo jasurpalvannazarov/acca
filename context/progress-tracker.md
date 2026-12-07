@@ -24,6 +24,7 @@ Statuses: `todo` · `in-progress` · `done` (derived from the capability checkbo
 | FEAT-03 | Practice questions | todo | 0/8 | 0 | 2026-12-07 |
 | FEAT-04 | Mock exams | todo | 0/8 | 0 | 2026-12-07 |
 | FEAT-05 | Dashboard | todo | 0/6 | 0 | 2026-12-07 |
+| FEAT-06 | FA question bank | todo | 0/5 | 0 | 2026-12-07 |
 
 
 ---
@@ -33,6 +34,9 @@ Statuses: `todo` · `in-progress` · `done` (derived from the capability checkbo
 Append-only, newest first. One dated line per significant event (build, review, solve,
 scope change), with the gates that ran.
 
+- 2026-12-07: scope — FA exam format (Section A 35 × 2, Section B 2 × 15 cases, 120 min); marks,
+  case questions and exam sections added to the schema; FEAT-06 FA question bank (10 original mocks
+  as JSON in `prisma/data/fa/`). kit_check run.
 - 2026-12-07: colour changed from green to navy (sidebar #14213d, accent #2563c9) — ui.md §1, design canvas. kit_check run.
 - 2026-12-07: decisions in chat — interface uz (default) / ru / en with next-intl (FEAT-01 +1
   capability); four question types with all-or-nothing marking; .xlsx/.csv question import with

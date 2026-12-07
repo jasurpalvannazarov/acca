@@ -36,6 +36,8 @@ every answer is saved.
 
 - The correct option is never sent to the client before the answer is submitted.
 - Option order is the order the owner set (no shuffling in the MVP).
+- Case questions (FEAT-06 data) are practised as a whole: the scenario stays visible above
+  each part. They are created by the seed only; the form and the import handle single questions.
 - Import columns (one row per question): `type` (single / multiple / number / truefalse),
   `prompt`, `option_a` … `option_f`, `correct` (a letter such as `B`, letters such as `A,C`,
   `true`/`false`, or a number such as `4500`), `explanation`. Column headers are English in

@@ -117,6 +117,9 @@ Better Auth tables (`user`, `session`, `account`, `verification`) — generated 
 | Question | moduleId | String | no | — | FK module, cascade |
 | Question | type | enum QuestionType (`SINGLE`, `MULTIPLE`, `NUMBER`, `TRUE_FALSE`) | no | `SINGLE` | |
 | Question | prompt | Text | no | — | |
+| Question | marks | Int | no | 2 | 1–20; points for a fully correct answer |
+| Question | caseId | String | yes | null | FK QuestionCase, cascade; set = a part of a case question |
+| Question | externalId | String | yes | null | stable id from the data files (e.g. `FA-M01-A07`); unique per user; lets the seed run twice safely |
 | Question | numberAnswer | Decimal(18,4) | yes | null | required for `NUMBER`, null for the others |
 | Question | explanation | Text | yes | null | shown after answering |
 | Question | position | Int | no | — | order within the module |
@@ -124,6 +127,11 @@ Better Auth tables (`user`, `session`, `account`, `verification`) — generated 
 | QuestionOption | text | String | no | — | |
 | QuestionOption | isCorrect | Boolean | no | false | rules per type in Integrity rules |
 | QuestionOption | position | Int | no | — | |
+| QuestionCase | moduleId | String | no | — | FK module, cascade |
+| QuestionCase | title | String | no | — | e.g. "Pine Co group" |
+| QuestionCase | scenario | Text | no | — | Markdown (GFM tables) shown above every part |
+| QuestionCase | position | Int | no | — | order within the module |
+| QuestionCase | externalId | String | yes | null | e.g. `FA-M01-B1`; unique per user |
 | PracticeAttempt | userId, questionId | String | no | — | FK cascade |
 | PracticeAttempt | selectedOptionIds | String[] | no | `{}` | chosen options (one for SINGLE/TRUE_FALSE, several for MULTIPLE, empty for NUMBER); checked against the question's options in the service |
 | PracticeAttempt | numberAnswer | Decimal(18,4) | yes | null | NUMBER questions only |
@@ -136,12 +144,15 @@ Better Auth tables (`user`, `session`, `account`, `verification`) — generated 
 | MockExam | userId, courseId | String | no | — | FK cascade |
 | MockExam | title | String | no | — | |
 | MockExam | durationMinutes | Int | no | — | 1–300 |
+| MockExam | passPercent | Int | no | 50 | |
+| MockExam | externalId | String | yes | null | e.g. `FA-M01`; unique per user |
 | MockExamQuestion | mockExamId, questionId | String | no | — | unique pair; FK cascade |
 | MockExamQuestion | position | Int | no | — | |
+| MockExamQuestion | section | enum ExamSection (`A`, `B`) | no | `A` | case parts are in `B` |
 | ExamAttempt | userId, mockExamId | String | no | — | FK cascade |
 | ExamAttempt | startedAt / endsAt | DateTime | no | — | endsAt = startedAt + duration (server time) |
 | ExamAttempt | submittedAt | DateTime | yes | null | null = in progress |
-| ExamAttempt | score / total | Int | yes / no | — | score set on submit |
+| ExamAttempt | score / total | Int | yes / no | — | in marks (sum of `Question.marks`); score set on submit |
 | ExamAnswer | examAttemptId, questionId | String | no | — | unique pair; FK cascade |
 | ExamAnswer | selectedOptionIds | String[] | no | `{}` | empty and `numberAnswer` null = unanswered |
 | ExamAnswer | numberAnswer | Decimal(18,4) | yes | null | NUMBER questions only |
@@ -157,6 +168,11 @@ Better Auth tables (`user`, `session`, `account`, `verification`) — generated 
   set; NUMBER is correct only when the answer (spaces, commas and `$` removed) equals
   `numberAnswer`. One shared function in `src/lib/` marks both practice and exam answers.
 - Question import saves every row in one transaction or none.
+- A case's parts all live in the case's module; a mock exam that contains one part contains
+  every part of that case, in order, in Section B.
+- Scores are marks: a question scores its `marks` when fully correct, otherwise 0. The
+  attempt's `total` is the sum of the exam's question marks; pass = score ÷ total ≥ `passPercent`.
+- Seeding is idempotent: rows with an `externalId` are updated, never duplicated.
 - Every read/write checks the row belongs to the current user (via `userId` or its course).
 - A mock exam only contains questions from modules of its own course.
 - The exam timer is server-authoritative: answers saved after `endsAt` are rejected; an

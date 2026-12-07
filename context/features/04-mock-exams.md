@@ -16,10 +16,10 @@ countdown, get an automatic score, review every answer, and see past attempts.
 - [ ] Mock exams list (`/mock-exams`) — title, course, question count, duration, best score; empty state
 - [ ] Create a mock exam — title, course, duration (minutes), and questions either drawn at random (N from the course) or hand-picked
 - [ ] Edit and delete a mock exam with confirmation
-- [ ] Start an attempt — server records `startedAt`/`endsAt`; the exam screen shows one question at a time, with the input its type needs, navigation and a countdown
+- [ ] Start an attempt — server records `startedAt`/`endsAt`; the exam screen shows Section A then Section B, one question at a time with its marks and the input its type needs; a case part shows its scenario beside it; navigation and a countdown
 - [ ] Answers save as the owner goes; answers after `endsAt` are rejected by the server
 - [ ] Submit (or time runs out) — the server scores the attempt with the shared all-or-nothing marking (`src/lib/marking.ts`) and stores score/total
-- [ ] Results page — score, %, time taken, and every question with the given and correct answer (options or number) and the explanation
+- [ ] Results page — marks and % overall and per section (A / B), pass or fail against `passPercent`, time taken, and every question with the given and correct answer and the explanation
 - [ ] Attempt history per mock exam — date, score, duration
 
 ## Contract

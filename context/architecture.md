@@ -134,4 +134,5 @@ Locked decisions agents must not re-litigate. One line each: decision, why.
 - 2026-12-07: interface in uz (default), ru and en with `next-intl`; new top-level folder `messages/` and `src/i18n/` approved.
 - 2026-12-07: four question types (single, multiple response, number entry, true/false), marked all or nothing like the ACCA CBE.
 - 2026-12-07: question import from .xlsx and .csv with `exceljs` (approved); typing questions in the app stays.
+- 2026-12-07: FA mocks follow the real exam (A: 35 × 2 marks, B: 2 × 15-mark cases); question data lives as JSON in `prisma/data/fa/` and is loaded by the seed; all questions are original (no ACCA copyright material).
 - 2026-12-07: look = "Quiet study" content area + dark-navy sidebar, blue accent, Inter, profile in the sidebar footer (navy replaced green the same day).
