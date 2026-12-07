@@ -18,6 +18,8 @@ One Next.js app holds the UI and the backend. There is no separate API project.
 | Validation | Zod | every input boundary |
 | Auth | Better Auth — email + password, sessions in Postgres via its Prisma adapter, httpOnly cookie | identity |
 | Markdown | `react-markdown` + `remark-gfm` (no raw HTML) | rendering module notes |
+| i18n | `next-intl` (App Router, no locale in the URL; locale from the user's settings / cookie) | uz (default), ru, en interface |
+| Spreadsheet import | `exceljs` (server only; reads .xlsx and .csv) | question import (FEAT-03) |
 | Testing | Vitest (unit/integration) + Playwright (e2e) | tests |
 | Package manager | npm | — |
 
@@ -72,7 +74,10 @@ src/
 │   ├── auth.ts               ← Better Auth server instance (+ auth-client.ts for the client)
 │   ├── result.ts             ← the response envelope helpers (backend.md)
 │   └── utils.ts              ← cn() and small shared helpers
+├── i18n/
+│   └── request.ts            ← next-intl request config: picks the locale, loads messages
 └── hooks/                    ← shared client hooks (useX.ts)
+messages/                     ← uz.json, ru.json, en.json — every interface string, same keys in all three
 prisma/                       ← schema.prisma, migrations/, seed.ts
 test/                         ← mirrors src/ (see Test structure)
 docker-compose.yml
@@ -111,6 +116,8 @@ test/
 
 - All timestamps stored as `timestamptz` (UTC).
 - Money (if any) as integer minor units + currency code.
+- Every user-facing string comes from `messages/*.json` through next-intl; no hard-coded UI text.
+  Dates and numbers are formatted with the active locale.
 
 ## Decisions log
 
@@ -124,3 +131,7 @@ Locked decisions agents must not re-litigate. One line each: decision, why.
 - 2026-12-07: `react-markdown` + `remark-gfm` for module notes (approved after /setup).
 - 2026-12-07: Redis is used for Better Auth secondary storage and sign-in rate limiting; Postgres stays the source of truth.
 - 2026-12-07: screen recipes (`ui.md` §7) are proposed by FEAT-01/02 for approval as the first screens are built.
+- 2026-12-07: interface in uz (default), ru and en with `next-intl`; new top-level folder `messages/` and `src/i18n/` approved.
+- 2026-12-07: four question types (single, multiple response, number entry, true/false), marked all or nothing like the ACCA CBE.
+- 2026-12-07: question import from .xlsx and .csv with `exceljs` (approved); typing questions in the app stays.
+- 2026-12-07: look = "Quiet study" content area + dark-green sidebar, green accent, Inter, profile in the sidebar footer.

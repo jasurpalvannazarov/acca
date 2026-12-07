@@ -94,6 +94,7 @@ Better Auth tables (`user`, `session`, `account`, `verification`) — generated 
 | --- | --- | --- | --- | --- | --- |
 | UserSettings | userId | String | no | — | unique, FK user, cascade |
 | UserSettings | examDate | Date | yes | null | real ACCA exam date (FEAT-05) |
+| UserSettings | locale | enum Locale (`uz`, `ru`, `en`) | no | `uz` | interface language (FEAT-01) |
 
 ### 02 courses
 
@@ -114,15 +115,18 @@ Better Auth tables (`user`, `session`, `account`, `verification`) — generated 
 | Model | Field | Type | Null | Default | Notes |
 | --- | --- | --- | --- | --- | --- |
 | Question | moduleId | String | no | — | FK module, cascade |
+| Question | type | enum QuestionType (`SINGLE`, `MULTIPLE`, `NUMBER`, `TRUE_FALSE`) | no | `SINGLE` | |
 | Question | prompt | Text | no | — | |
+| Question | numberAnswer | Decimal(18,4) | yes | null | required for `NUMBER`, null for the others |
 | Question | explanation | Text | yes | null | shown after answering |
 | Question | position | Int | no | — | order within the module |
 | QuestionOption | questionId | String | no | — | FK question, cascade |
 | QuestionOption | text | String | no | — | |
-| QuestionOption | isCorrect | Boolean | no | false | exactly one true per question |
+| QuestionOption | isCorrect | Boolean | no | false | rules per type in Integrity rules |
 | QuestionOption | position | Int | no | — | |
 | PracticeAttempt | userId, questionId | String | no | — | FK cascade |
-| PracticeAttempt | selectedOptionId | String | no | — | FK option, cascade |
+| PracticeAttempt | selectedOptionIds | String[] | no | `{}` | chosen options (one for SINGLE/TRUE_FALSE, several for MULTIPLE, empty for NUMBER); checked against the question's options in the service |
+| PracticeAttempt | numberAnswer | Decimal(18,4) | yes | null | NUMBER questions only |
 | PracticeAttempt | isCorrect | Boolean | no | — | stored at answer time |
 
 ### 04 mock-exams
@@ -139,12 +143,20 @@ Better Auth tables (`user`, `session`, `account`, `verification`) — generated 
 | ExamAttempt | submittedAt | DateTime | yes | null | null = in progress |
 | ExamAttempt | score / total | Int | yes / no | — | score set on submit |
 | ExamAnswer | examAttemptId, questionId | String | no | — | unique pair; FK cascade |
-| ExamAnswer | selectedOptionId | String | yes | null | null = unanswered |
+| ExamAnswer | selectedOptionIds | String[] | no | `{}` | empty and `numberAnswer` null = unanswered |
+| ExamAnswer | numberAnswer | Decimal(18,4) | yes | null | NUMBER questions only |
 | ExamAnswer | isCorrect | Boolean | no | false | |
 
 ### Integrity rules (HARD)
 
-- A question has 2–6 options and exactly one `isCorrect = true` (validated in the service, in a transaction).
+- Options per question type (validated in the service, in a transaction):
+  `SINGLE` 2–6 options, exactly one correct · `MULTIPLE` 3–6 options, at least two correct ·
+  `TRUE_FALSE` exactly two options (True, False — labels translated in the UI), one correct ·
+  `NUMBER` no options and a `numberAnswer`.
+- Marking is all or nothing: MULTIPLE is correct only when the chosen set equals the correct
+  set; NUMBER is correct only when the answer (spaces, commas and `$` removed) equals
+  `numberAnswer`. One shared function in `src/lib/` marks both practice and exam answers.
+- Question import saves every row in one transaction or none.
 - Every read/write checks the row belongs to the current user (via `userId` or its course).
 - A mock exam only contains questions from modules of its own course.
 - The exam timer is server-authoritative: answers saved after `endsAt` are rejected; an

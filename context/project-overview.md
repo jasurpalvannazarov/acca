@@ -7,8 +7,9 @@ and free of implementation detail (that belongs in `architecture.md`).
 ## What we are building
 
 acca is a personal ACCA exam-preparation web app. One user signs in, studies courses made of
-modules (Markdown notes + multiple-choice practice questions), and sits timed, auto-scored
-mock exams, with a dashboard showing progress, scores, weak areas and the days left to the exam.
+modules (Markdown notes + practice questions of four types), imports questions in bulk from
+Excel or CSV, and sits timed, auto-scored mock exams, with a dashboard showing progress, scores,
+weak areas and the days left to the exam. The interface is in Uzbek, Russian and English.
 
 ## Goals
 
@@ -19,12 +20,13 @@ mock exams, with a dashboard showing progress, scores, weak areas and the days l
 
 | Surface | Tech | Who uses it |
 | --- | --- | --- |
-| Web app (UI + backend in one), responsive | Next.js — see `architecture.md` | the owner (single user) |
+| Web app (UI + backend in one), responsive; interface in uz (default), ru, en | Next.js — see `architecture.md` | the owner (single user) |
 
 ## Core user flow
 
 1. Create the account (first and only sign-up), then sign in with email + password.
-2. Create a course and its modules; write notes and add practice questions.
+2. Create a course and its modules; write notes; add practice questions one by one or import
+   them from an Excel (.xlsx) or CSV file.
 3. Study a module: read the notes, answer practice questions, mark it complete.
 4. Build a mock exam from the course's questions and take it against the timer.
 5. Review the score and answers; check the dashboard for progress, weak areas and the exam countdown.
@@ -39,7 +41,16 @@ mock exams, with a dashboard showing progress, scores, weak areas and the days l
 
 - Single user: sign-up is open only while no account exists; after that it is closed.
 - Every record belongs to the owner's user ID (ownership checked on every read and write).
-- Questions are single-answer multiple choice with 2–6 options and exactly one correct option.
+- Interface languages: Uzbek (default), Russian, English; switched in the header and saved per
+  user. Course, module and question content is shown exactly as written (not translated).
+- Four question types: single choice (2–6 options, exactly one correct), multiple response
+  (3–6 options, at least two correct), number entry (one numeric answer), true/false (two
+  fixed options, one correct).
+- Marking is all or nothing, as in the ACCA computer-based exam: a multiple-response answer
+  scores only when every selected option is correct and none is missing; a number answer
+  scores only when it equals the stored answer after removing spaces, commas and `$`.
+- Question import: one .xlsx or .csv file into one module, previewed with per-row errors,
+  then saved all at once (nothing is saved if any row is invalid).
 - Mock exams draw from the course's module questions (one question bank); they are timed and
   auto-scored; the timer is enforced on the server.
 - Deletes are permanent (after a confirmation dialog) and cascade to child records.
@@ -47,14 +58,15 @@ mock exams, with a dashboard showing progress, scores, weak areas and the days l
 
 ## In scope (current milestone)
 
-- FEAT-01 Auth — email + password, single account
+- FEAT-01 Auth — email + password, single account; app shell; uz/ru/en interface
 - FEAT-02 Courses & modules — CRUD, ordering, Markdown notes, completion
-- FEAT-03 Practice questions — MCQ CRUD per module, answering with feedback, attempts saved
+- FEAT-03 Practice questions — four question types, CRUD per module, Excel/CSV import, answering with feedback, attempts saved
 - FEAT-04 Mock exams — build from module questions, timed attempt, auto-score, review, history
 - FEAT-05 Dashboard — course progress, recent scores, weak areas, exam-date countdown
 
 ## Out of scope
 
 - Native mobile app (the web app is responsive instead).
-- Not planned for this milestone (not built unless added to scope): payments, file/PDF
-  uploads, video, sharing between users, multiple roles, social sign-in.
+- Not planned for this milestone (not built unless added to scope): payments, PDF/Word
+  uploads (only .xlsx/.csv question import is in scope), video, sharing between users,
+  multiple roles, social sign-in, password reset, translating course content.

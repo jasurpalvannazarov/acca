@@ -20,13 +20,15 @@ app page is private. Includes the project foundation the first build needs.
 - [ ] Sign-out from the app shell ends the session and returns to `/sign-in`
 - [ ] Every app route redirects to `/sign-in` when signed out, and `requireUser()` returns 401 in actions/handlers
 - [ ] Redis-backed auth — Better Auth uses Redis as secondary storage, and repeated sign-in attempts from one IP are rate-limited (429); sign-in still works when Redis is down
-- [ ] App shell (`src/components/layout/`) — sidebar with Dashboard, Courses, Mock exams; header with theme toggle and sign-out
+- [ ] App shell (`src/components/layout/`) — dark-green sidebar with Dashboard, Courses, Mock exams and the profile (initials, name, email) at its foot; header with page title, language switch, theme toggle and sign-out; works from 360 px (sidebar becomes a sheet)
+- [ ] Interface languages — next-intl with `messages/uz.json`, `ru.json`, `en.json` (same keys); Uzbek by default; the UZ / RU / EN switch (header, and on the sign-in/sign-up pages) changes every interface string at once and is saved to `UserSettings.locale` (a cookie before sign-in) — proven by a test that switches to Russian and sees Russian text after reload
 
 ## Contract
 
 - Better Auth handler: `src/app/api/auth/[...all]/route.ts`
 - Routes: `/sign-in`, `/sign-up` (auth shell), `/dashboard` (placeholder until FEAT-05)
-- Tables: Better Auth tables + `UserSettings` (`backend.md` §6 → 01 auth)
+- Tables: Better Auth tables + `UserSettings` incl. `locale` (`backend.md` §6 → 01 auth)
+- i18n: `src/i18n/request.ts`, `messages/{uz,ru,en}.json`
 - Components: shadcn `form`, `input`, `button`, `card`, `sidebar`, `dropdown-menu`, `sonner`
 
 ## Notes
@@ -35,6 +37,7 @@ app page is private. Includes the project foundation the first build needs.
 - The sign-up closure is checked on the server in the same request that creates the user.
 - Signed-in users visiting `/sign-in` or `/sign-up` go to `/dashboard`.
 - Rate-limit window and attempt count: Better Auth defaults unless the developer sets them.
+- Better Auth error messages are mapped to message keys, so they appear in the chosen language.
 - Propose the shell, auth-form and feedback recipes (`ui.md` §7) for approval before building those screens.
 
 ## Implementation home

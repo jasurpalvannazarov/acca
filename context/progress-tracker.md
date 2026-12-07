@@ -19,9 +19,9 @@ Statuses: `todo` · `in-progress` · `done` (derived from the capability checkbo
 
 | Feature | Title | Status | Capabilities ([x]/total) | Open bugs | Updated |
 | ------- | ----- | ------ | ------------------------ | --------- | ------- |
-| FEAT-01 | Auth | todo | 0/8 | 0 | 2026-12-07 |
+| FEAT-01 | Auth | todo | 0/9 | 0 | 2026-12-07 |
 | FEAT-02 | Courses & modules | todo | 0/7 | 0 | 2026-12-07 |
-| FEAT-03 | Practice questions | todo | 0/7 | 0 | 2026-12-07 |
+| FEAT-03 | Practice questions | todo | 0/8 | 0 | 2026-12-07 |
 | FEAT-04 | Mock exams | todo | 0/8 | 0 | 2026-12-07 |
 | FEAT-05 | Dashboard | todo | 0/6 | 0 | 2026-12-07 |
 
@@ -33,6 +33,11 @@ Statuses: `todo` · `in-progress` · `done` (derived from the capability checkbo
 Append-only, newest first. One dated line per significant event (build, review, solve,
 scope change), with the gates that ran.
 
+- 2026-12-07: decisions in chat — interface uz (default) / ru / en with next-intl (FEAT-01 +1
+  capability); four question types with all-or-nothing marking; .xlsx/.csv question import with
+  exceljs (FEAT-03 +1 capability); look = Quiet study + dark-green sidebar, green accent, Inter,
+  profile in the sidebar footer. Updated overview, architecture, ui.md §1, backend.md schema,
+  FEAT-01/03/04. kit_check run.
 - 2026-12-07: open questions answered with the recommendations — react-markdown + remark-gfm;
   Redis for Better Auth secondary storage + sign-in rate limiting (FEAT-01 +1 capability);
   screen recipes proposed during FEAT-01/02; hosting chosen before the first release.

@@ -12,19 +12,23 @@ screen recipes. Agents read this whole file before any UI work; the build, `/rev
 Agents never invent the look. Every line is a decision; "shadcn default" is allowed only
 when written here on purpose.
 
-Direction chosen in `/setup` (2026-12-07): **"Quiet study"**.
+Direction chosen in `/setup` (2026-12-07): **"Quiet study"**, changed the same day to a mix
+with the green portal look (dark-green sidebar, green accent, Inter, profile in the sidebar footer).
 
 - Product feel: calm, focused, clear — a study space with few distractions
-- References: Notion — reading width and typography for notes; Linear — calm sidebar navigation
-- Fonts: Source Serif 4, Geist (Source Serif 4 for headings, Geist for body/UI; via `next/font`)
-- Colour: stone neutrals + one deep teal accent; accent only on the primary action, focus ring and active nav — never large backgrounds; success/warning/destructive only for states (correct/incorrect answers, timer warning, delete)
-- Theme: light + dark, light default
+- References: Notion — reading width and typography for notes; Linear — calm sidebar navigation; the green student portal (design canvas) — dark-green sidebar with the profile at its foot
+- Fonts: Inter
+  - Inter for headings and body (weights 400/500/600/700, Latin + Cyrillic subsets for uz/ru/en), loaded once via `next/font`; chosen on purpose by the developer, so it is not a banned default here
+- Colour: stone neutrals for the content area + deep green; the sidebar is a full-height deep-green panel with light text; the green accent only on the primary action, focus ring, active nav item and progress bars — never other large backgrounds; success/warning/destructive only for states (correct/incorrect answers, timer warning, delete)
+- Theme: light + dark, light default; in dark mode the sidebar stays deep green and the content area goes dark stone
 - Density: comfortable, on an 8 px rhythm; notes at a readable measure (~70 characters)
 - Radius: 6 px (`--radius: 0.375rem`)
 - Shadow: none — subtle 1 px borders; popovers/dialogs use the shadcn default only
 - Motion: 150 ms fade on dialogs and popovers only; nothing else animates; `prefers-reduced-motion` respected
 - Imagery: none
 - Gradients / glass effects: never
+- Shell: sidebar (logo, Dashboard, Courses, Mock exams; profile at the foot — initials avatar, name, email); header (page title, language switch UZ / RU / EN, theme toggle, sign-out)
+- Languages: every screen must fit Russian, the longest of the three — no fixed-width labels, no truncated buttons
 
 ## 2. UI libraries (HARD)
 
@@ -69,6 +73,8 @@ exposed to Tailwind via `@theme inline`. Values come from §1 and are set in `/s
    has default, hover, focus-visible, disabled and loading states.
 6. Forms: shadcn `Form` + `react-hook-form` + the feature's Zod schema from `schema.ts`.
 7. Heavy client components (charts, editors, maps) are dynamically imported.
+8. No hard-coded user-facing text: every string comes from `messages/*.json` via next-intl
+   (`useTranslations` / `getTranslations`), with the same key in uz, ru and en.
 
 ### File naming (HARD)
 
@@ -109,6 +115,7 @@ _(empty — first entry added by the first UI build)_
 Findings for `design-check` and `/review` unless §1 allows them:
 
 - Default fonts nobody chose (Inter, Roboto, Arial, system UI) — `design-lint: default-font`.
+  Inter is allowed in this project because §1 chooses it.
 - Purple/indigo gradients, gradient text, glowing blobs, glassmorphism.
 - Tailwind palette colours, raw hex/rgb, arbitrary sizes — `design-lint: tw-palette, hex-color, tw-arbitrary-size`.
 - Landing-page template on app screens (hero → 3 cards → CTA); everything centred.

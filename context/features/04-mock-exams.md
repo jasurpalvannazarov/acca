@@ -4,7 +4,7 @@
 - Status: todo
 - Depends on: FEAT-03
 - App: `acca`
-- Out of scope: written answers, negative marking, pausing an attempt
+- Out of scope: written answers, negative marking, partial marks, pausing an attempt
 
 ## Goal
 
@@ -16,10 +16,10 @@ countdown, get an automatic score, review every answer, and see past attempts.
 - [ ] Mock exams list (`/mock-exams`) — title, course, question count, duration, best score; empty state
 - [ ] Create a mock exam — title, course, duration (minutes), and questions either drawn at random (N from the course) or hand-picked
 - [ ] Edit and delete a mock exam with confirmation
-- [ ] Start an attempt — server records `startedAt`/`endsAt`; the exam screen shows one question at a time with navigation and a countdown
+- [ ] Start an attempt — server records `startedAt`/`endsAt`; the exam screen shows one question at a time, with the input its type needs, navigation and a countdown
 - [ ] Answers save as the owner goes; answers after `endsAt` are rejected by the server
-- [ ] Submit (or time runs out) — the server scores the attempt and stores score/total
-- [ ] Results page — score, %, time taken, and every question with the chosen and correct option and the explanation
+- [ ] Submit (or time runs out) — the server scores the attempt with the shared all-or-nothing marking (`src/lib/marking.ts`) and stores score/total
+- [ ] Results page — score, %, time taken, and every question with the given and correct answer (options or number) and the explanation
 - [ ] Attempt history per mock exam — date, score, duration
 
 ## Contract
