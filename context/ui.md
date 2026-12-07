@@ -163,6 +163,72 @@ Updated by the build after every new shared or feature component; checked before
 - Purpose: first-account sign-up (name, email, password, repeat)
 - Used by: /sign-up
 
+### CourseList
+- Path: `src/features/courses/components/CourseList.tsx`
+- Built on: shadcn progress
+- Purpose: course rows with module count, completion bar, edit/delete; empty state
+- Used by: /courses
+
+### CourseFormDialog
+- Path: `src/features/courses/components/CourseFormDialog.tsx`
+- Built on: shadcn dialog, field, input, textarea, alert
+- Purpose: create / edit a course in a dialog
+- Used by: /courses, /courses/[courseId]
+
+### DeleteCourseButton
+- Path: `src/features/courses/components/DeleteCourseButton.tsx`
+- Built on: ConfirmDeleteButton
+- Purpose: deletes a course after confirmation
+- Used by: /courses, /courses/[courseId]
+
+### ConfirmDeleteButton
+- Path: `src/features/courses/components/ConfirmDeleteButton.tsx`
+- Built on: shadcn alert-dialog, button
+- Purpose: icon button + AlertDialog that names what is deleted
+- Used by: course and module deletes
+
+### ModuleList
+- Path: `src/features/courses/components/ModuleList.tsx`
+- Built on: —
+- Purpose: ordered module rows with completion icon
+- Used by: /courses/[courseId]
+
+### ModuleRowActions
+- Path: `src/features/courses/components/ModuleRowActions.tsx`
+- Built on: shadcn button
+- Purpose: move up/down, edit, delete one module
+- Used by: ModuleList
+
+### ModuleForm
+- Path: `src/features/courses/components/ModuleForm.tsx`
+- Built on: shadcn field, input, textarea, alert
+- Purpose: create / edit a module with Markdown notes
+- Used by: modules/new, modules/[moduleId]/edit
+
+### ModuleNotes
+- Path: `src/features/courses/components/ModuleNotes.tsx`
+- Built on: react-markdown + remark-gfm
+- Purpose: renders notes as Markdown (no raw HTML)
+- Used by: module reading view
+
+### CompletionToggle
+- Path: `src/features/courses/components/CompletionToggle.tsx`
+- Built on: shadcn button
+- Purpose: mark a module complete / not complete
+- Used by: module reading view
+
+### Breadcrumbs
+- Path: `src/components/layout/Breadcrumbs.tsx`
+- Built on: —
+- Purpose: breadcrumb trail for detail pages
+- Used by: course and module pages
+
+### RouteLoading / RouteError
+- Path: `src/components/layout/RouteLoading.tsx, RouteError.tsx`
+- Built on: shadcn skeleton, button
+- Purpose: shared loading and error states for route segments
+- Used by: every loading.tsx / error.tsx
+
 ## 6. Banned patterns (the generic "AI-made" look)
 
 Findings for `design-check` and `/review` unless §1 allows them:
@@ -184,8 +250,21 @@ Decided 2026-12-07: the build of FEAT-01 (shell, auth forms, feedback) and FEAT-
 detail, forms) proposes each recipe for developer approval before building that kind of
 screen, then writes the approved recipe here. Later features reuse them.
 
-- **Shell:** TBD — which shells exist (public, auth, app) and what each holds; live in `src/components/layout/`.
-- **List page:** TBD — search/filters → table (shadcn/ReUI data table) → pagination; empty state copy; row actions.
-- **Detail page:** TBD — header (title, status badge, primary action) → sections.
-- **Forms:** TBD — columns, label/help placement, validation timing, submit/cancel placement, destructive confirmation.
-- **Feedback:** TBD — toasts (Sonner) vs inline errors, confirmation dialogs, skeletons vs spinners.
+Approved by the developer on 2026-12-07 (proposed by the FEAT-01 and FEAT-02 builds):
+
+- **Shell:** app — navy sidebar (Dashboard, Courses, Mock exams; profile at the foot) and a header
+  (page title, UZ/RU/EN switch, theme toggle, sign-out); content up to 72rem with 32 px padding
+  (16 px on phones); the sidebar becomes a sheet below md. Auth — navy panel beside a form column,
+  stacking below md. Components in `src/components/layout/`.
+- **List page:** page title on the left, the one primary action ("New …") on the right; items as rows
+  in one bordered panel (title + supporting text, counts, progress bar, icon actions edit/delete with
+  aria-labels); empty state = one sentence + the same primary action. No pagination until a list can
+  exceed 50 items.
+- **Detail page:** breadcrumbs → title with its primary action on the right → sections below
+  (e.g. the module list with move up/down, edit and delete per row).
+- **Forms:** one column, label above the field, help text under it, errors inline under the field on
+  submit; server errors in one destructive Alert above the buttons; primary button first, Cancel as
+  outline. Short forms (course) open in a Dialog; long forms (module with Markdown notes) get their
+  own page. Destructive actions always confirm in an AlertDialog that names what will be deleted.
+- **Feedback:** inline errors for forms; Sonner toast for a completed action (created, saved,
+  deleted, moved) and for background failures; skeletons for loading route segments.

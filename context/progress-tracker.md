@@ -9,7 +9,7 @@ before finishing. Sessions resume from this file, not from chat history.
 
 > The single next action. Every stage updates this line as its last step.
 
-- Answer BUG-01-a/b/c (needs-decision) and the §7 recipe proposal below, then `/review 01`.
+- Answer BUG-01-a/b/c and BUG-02-a/b (needs-decision), then `/review 01` and `/review 02`.
 
 ---
 
@@ -20,7 +20,7 @@ Statuses: `todo` · `in-progress` · `done` (derived from the capability checkbo
 | Feature | Title | Status | Capabilities ([x]/total) | Open bugs | Updated |
 | ------- | ----- | ------ | ------------------------ | --------- | ------- |
 | FEAT-01 | Auth | in-progress | 7/9 | 3 | 2026-12-07 |
-| FEAT-02 | Courses & modules | todo | 0/7 | 0 | 2026-12-07 |
+| FEAT-02 | Courses & modules | in-progress | 5/7 | 2 | 2026-12-07 |
 | FEAT-03 | Practice questions | todo | 0/8 | 0 | 2026-12-07 |
 | FEAT-04 | Mock exams | todo | 0/9 | 0 | 2026-12-07 |
 | FEAT-05 | Dashboard | todo | 0/6 | 0 | 2026-12-07 |
@@ -35,6 +35,9 @@ Statuses: `todo` · `in-progress` · `done` (derived from the capability checkbo
 Append-only, newest first. One dated line per significant event (build, review, solve,
 scope change), with the gates that ran.
 
+- 2026-12-07: build FEAT-02 — all 7 capabilities built and tested; 5/7 ticked (Course page and Module reading view
+  wait on BUG-02-a/b). Gates: lint ✓ typecheck ✓ build ✓ vitest 57/57 ✓ playwright 15/15 ✓ design lint 0 errors;
+  design-check once → 5 safe fixes applied, 2 needs-decision. Recipes (ui.md §7) approved. kit_check run.
 - 2026-12-07: FEAT-07 data written — `prisma/data/fr/mock-01.json` … `mock-10.json` (10 original FR mocks:
   150 Section A questions, 30 Section B cases, 20 Section C cases with 20 self-marked written parts;
   100 marks each). Checked with an ad-hoc script (counts, marks, guides add up, answers shown in
@@ -75,11 +78,6 @@ scope change), with the gates that ran.
 
 Questions waiting for the developer, with the options and the recommendation.
 
-- **ui.md §7 recipes (proposed by the FEAT-01 build, as the shell and auth screens now exist):**
-  Shell — app: navy sidebar (Dashboard, Courses, Mock exams; profile at the foot) + header (page title,
-  UZ/RU/EN, theme, sign-out), content max 72rem; auth: navy panel + form column, stacks below md.
-  Forms — one column, label above, help text under the field, errors inline under the field on submit,
-  server errors in one destructive Alert above the primary button; one primary button, full width on auth.
-  Feedback — inline errors for forms, Sonner toast only for background failures (language, sign-out),
-  skeletons for loading segments. Options: A) approve as written · B) change. Recommendation: A.
+- _ui.md §7 recipes: approved 2026-12-07 and written into ui.md._
+- **BUG-01-a/b/c** (FEAT-01 design decisions): the developer will decide later (2026-12-07).
 - _F7 course: answered 2026-12-07 — FEAT-07, 10 full FR mocks in the real exam format (Section C written parts self-marked)._

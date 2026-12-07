@@ -17,6 +17,13 @@ entry instead of duplicating it.
 - E2E: Playwright starts `next dev` on :3100 against the `acca_test` database; global setup runs
   `prisma migrate deploy` and empties only `acca_test` (hard-guarded). `prisma migrate reset` is
   refused for AI agents by Prisma 7 — do not use it.
+- Reordering rows with a unique (parent, position): park the moved row at -1, then swap, inside one
+  transaction (`moveModule` in `src/features/courses/service.ts`).
+- Server Actions return error keys (`validation`, `unauthorized`, `notFound`, `generic`) that the UI translates
+  under `<feature>.errors.*`; services throw `NotFoundError` for missing or other-user rows.
+- `notFound()` on a streamed route (one with loading.tsx) returns status 200 with the not-found screen; e2e tests
+  assert the screen, not the status. `src/app/not-found.tsx` is translated.
+- The variable name `module` is banned by Next's ESLint rule (`no-assign-module-variable`); use `courseModule`.
 - Better Auth rate limit is on in dev too: more than 3 sign-ins per 10 s from one IP → 429; keep e2e
   sign-ins few.
 
@@ -33,4 +40,6 @@ Small implementation decisions — decision, why, date.
   config, because the CLI cannot load files importing `server-only`; 2026-12-07.
 - Language is a cookie (`NEXT_LOCALE`) read by `src/i18n/request.ts`; sign-in copies `UserSettings.locale`
   into it, the switch writes both; 2026-12-07.
+- Generated Dialog and AlertDialog overlays come with a backdrop blur
+  (tracked in BUG-01-c); 2026-12-07.
 - Generated shadcn files are excluded from ESLint (they are never hand-edited); 2026-12-07.

@@ -19,6 +19,8 @@ model User {
   sessions      Session[]
   accounts      Account[]
   settings      UserSettings?
+  courses       Course[]
+  completions   ModuleCompletion[]
 
   @@unique([email])
   @@map("user")
@@ -78,4 +80,49 @@ model UserSettings {
   updatedAt DateTime  @updatedAt @map("updated_at") @db.Timestamptz
 
   @@map("user_settings")
+}
+
+// ---------- 02 courses ----------
+
+model Course {
+  id          String    @id @default(cuid())
+  userId      String    @map("user_id")
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title       String
+  description String?
+  modules     Module[]
+  createdAt   DateTime  @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt   DateTime  @updatedAt @map("updated_at") @db.Timestamptz
+
+  @@index([userId])
+  @@map("courses")
+}
+
+model Module {
+  id          String             @id @default(cuid())
+  courseId    String             @map("course_id")
+  course      Course             @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  title       String
+  notes       String             @default("") @db.Text
+  position    Int
+  completions ModuleCompletion[]
+  createdAt   DateTime           @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt   DateTime           @updatedAt @map("updated_at") @db.Timestamptz
+
+  @@unique([courseId, position])
+  @@map("modules")
+}
+
+model ModuleCompletion {
+  id          String   @id @default(cuid())
+  userId      String   @map("user_id")
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  moduleId    String   @map("module_id")
+  module      Module   @relation(fields: [moduleId], references: [id], onDelete: Cascade)
+  completedAt DateTime @default(now()) @map("completed_at") @db.Timestamptz
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt   DateTime @updatedAt @map("updated_at") @db.Timestamptz
+
+  @@unique([userId, moduleId])
+  @@map("module_completions")
 }

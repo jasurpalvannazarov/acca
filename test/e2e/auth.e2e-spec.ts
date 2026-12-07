@@ -1,6 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-
-const OWNER = { name: "Jasur Palvannazarov", email: "owner@example.com", password: "correct-horse-1" };
+import { OWNER } from "./helpers";
 
 test.describe.configure({ mode: "serial" });
 

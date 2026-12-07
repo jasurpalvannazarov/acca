@@ -30,7 +30,8 @@ export function SignOutButton(): React.JSX.Element {
   return (
     <Button type="button" variant="outline" className="h-11" disabled={pending} onClick={signOut}>
       <LogOutIcon aria-hidden="true" />
-      {pending ? t("signingOut") : t("signOut")}
+      {/* Icon-only on phones so the header stays on one line; the name stays for screen readers. */}
+      <span className="sr-only sm:not-sr-only">{pending ? t("signingOut") : t("signOut")}</span>
     </Button>
   );
 }

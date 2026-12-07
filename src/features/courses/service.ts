@@ -1,0 +1,205 @@
+import "server-only";
+import { db } from "@/lib/db";
+import {
+  completionPercent,
+  type CourseDetail,
+  type CourseSummary,
+  type CourseValues,
+  type ModuleDetail,
+  type ModuleInput,
+  type MoveDirection,
+} from "@/features/courses/schema";
+
+/** Thrown when a course or module does not exist or belongs to someone else (shown as 404). */
+export class NotFoundError extends Error {
+  constructor() {
+    super("Not found");
+    this.name = "NotFoundError";
+  }
+}
+
+type CourseRow = {
+  id: string;
+  title: string;
+  description: string | null;
+  modules: { id: string; title: string; position: number; completions: { id: string }[] }[];
+};
+
+function toDetail(course: CourseRow): CourseDetail {
+  const modules = course.modules.map((courseModule) => ({
+    id: courseModule.id,
+    title: courseModule.title,
+    position: courseModule.position,
+    completed: courseModule.completions.length > 0,
+  }));
+  const completedCount = modules.filter((courseModule) => courseModule.completed).length;
+  return {
+    id: course.id,
+    title: course.title,
+    description: course.description,
+    moduleCount: modules.length,
+    completedCount,
+    completionPercent: completionPercent(completedCount, modules.length),
+    modules,
+  };
+}
+
+function courseSelect(userId: string) {
+  return {
+    id: true,
+    title: true,
+    description: true,
+    modules: {
+      orderBy: { position: "asc" as const },
+      select: { id: true, title: true, position: true, completions: { where: { userId }, select: { id: true } } },
+    },
+  };
+}
+
+export async function listCourses(userId: string): Promise<CourseSummary[]> {
+  const courses = await db.course.findMany({
+    where: { userId },
+    orderBy: { createdAt: "asc" },
+    select: courseSelect(userId),
+  });
+  return courses.map((course) => {
+    const detail = toDetail(course);
+    return {
+      id: detail.id,
+      title: detail.title,
+      description: detail.description,
+      moduleCount: detail.moduleCount,
+      completedCount: detail.completedCount,
+      completionPercent: detail.completionPercent,
+    };
+  });
+}
+
+export async function getCourse(userId: string, courseId: string): Promise<CourseDetail> {
+  const course = await db.course.findFirst({ where: { id: courseId, userId }, select: courseSelect(userId) });
+  if (!course) throw new NotFoundError();
+  return toDetail(course);
+}
+
+async function assertCourseOwner(userId: string, courseId: string): Promise<void> {
+  const owned = await db.course.count({ where: { id: courseId, userId } });
+  if (owned === 0) throw new NotFoundError();
+}
+
+export async function createCourse(userId: string, values: CourseValues): Promise<{ id: string }> {
+  return db.course.create({ data: { ...values, userId }, select: { id: true } });
+}
+
+export async function updateCourse(userId: string, courseId: string, values: CourseValues): Promise<void> {
+  await assertCourseOwner(userId, courseId);
+  await db.course.update({ where: { id: courseId }, data: values });
+}
+
+/** Deletes the course; modules, completions (and later questions and exams) cascade in the database. */
+export async function deleteCourse(userId: string, courseId: string): Promise<void> {
+  await assertCourseOwner(userId, courseId);
+  await db.course.delete({ where: { id: courseId } });
+}
+
+async function ownedModule(userId: string, moduleId: string): Promise<{ id: string; courseId: string; position: number }> {
+  const courseModule = await db.module.findFirst({
+    where: { id: moduleId, course: { userId } },
+    select: { id: true, courseId: true, position: true },
+  });
+  if (!courseModule) throw new NotFoundError();
+  return courseModule;
+}
+
+export async function createModule(userId: string, courseId: string, input: ModuleInput): Promise<{ id: string }> {
+  await assertCourseOwner(userId, courseId);
+  return db.$transaction(async (tx) => {
+    const last = await tx.module.aggregate({ where: { courseId }, _max: { position: true } });
+    const position = (last._max.position ?? 0) + 1;
+    return tx.module.create({ data: { ...input, courseId, position }, select: { id: true } });
+  });
+}
+
+export async function updateModule(userId: string, moduleId: string, input: ModuleInput): Promise<{ courseId: string }> {
+  const courseModule = await ownedModule(userId, moduleId);
+  await db.module.update({ where: { id: moduleId }, data: input });
+  return { courseId: courseModule.courseId };
+}
+
+export async function deleteModule(userId: string, moduleId: string): Promise<{ courseId: string }> {
+  const courseModule = await ownedModule(userId, moduleId);
+  await db.module.delete({ where: { id: moduleId } });
+  return { courseId: courseModule.courseId };
+}
+
+/** Swaps the module with its neighbour. Returns false when it is already first/last. */
+export async function moveModule(userId: string, moduleId: string, direction: MoveDirection): Promise<boolean> {
+  const courseModule = await ownedModule(userId, moduleId);
+  return db.$transaction(async (tx) => {
+    const neighbour = await tx.module.findFirst({
+      where: {
+        courseId: courseModule.courseId,
+        position: direction === "up" ? { lt: courseModule.position } : { gt: courseModule.position },
+      },
+      orderBy: { position: direction === "up" ? "desc" : "asc" },
+      select: { id: true, position: true },
+    });
+    if (!neighbour) return false;
+    // Park the module at -1 first: (courseId, position) is unique, so a direct swap would collide.
+    await tx.module.update({ where: { id: courseModule.id }, data: { position: -1 } });
+    await tx.module.update({ where: { id: neighbour.id }, data: { position: courseModule.position } });
+    await tx.module.update({ where: { id: courseModule.id }, data: { position: neighbour.position } });
+    return true;
+  });
+}
+
+export async function setModuleCompleted(userId: string, moduleId: string, completed: boolean): Promise<{ courseId: string }> {
+  const courseModule = await ownedModule(userId, moduleId);
+  if (completed) {
+    await db.moduleCompletion.upsert({
+      where: { userId_moduleId: { userId, moduleId } },
+      create: { userId, moduleId },
+      update: {},
+    });
+  } else {
+    await db.moduleCompletion.deleteMany({ where: { userId, moduleId } });
+  }
+  return { courseId: courseModule.courseId };
+}
+
+export async function getModule(userId: string, courseId: string, moduleId: string): Promise<ModuleDetail> {
+  const courseModule = await db.module.findFirst({
+    where: { id: moduleId, courseId, course: { userId } },
+    select: {
+      id: true,
+      courseId: true,
+      title: true,
+      notes: true,
+      position: true,
+      course: { select: { title: true } },
+      completions: { where: { userId }, select: { id: true } },
+    },
+  });
+  if (!courseModule) throw new NotFoundError();
+  const [previous, next] = await Promise.all([
+    db.module.findFirst({
+      where: { courseId, position: { lt: courseModule.position } },
+      orderBy: { position: "desc" },
+      select: { id: true, title: true },
+    }),
+    db.module.findFirst({
+      where: { courseId, position: { gt: courseModule.position } },
+      orderBy: { position: "asc" },
+      select: { id: true, title: true },
+    }),
+  ]);
+  return {
+    id: courseModule.id,
+    courseId: courseModule.courseId,
+    courseTitle: courseModule.course.title,
+    title: courseModule.title,
+    notes: courseModule.notes,
+    completed: courseModule.completions.length > 0,
+    previous,
+    next,
+  };
+}
