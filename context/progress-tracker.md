@@ -9,7 +9,8 @@ before finishing. Sessions resume from this file, not from chat history.
 
 > The single next action. Every stage updates this line as its last step.
 
-- Answer BUG-01-a/b/c, BUG-02-a/b and BUG-03-a/b (needs-decision), then `/review 01`…`/review 03`.
+- Finish the Vercel setup (connect Neon + Upstash, add `BETTER_AUTH_SECRET`), then release `master` → `main`
+  so production builds the app. After that: answer BUG-01…03 decisions, then `/review 01`…`/review 03`.
 
 ---
 
@@ -35,6 +36,9 @@ Statuses: `todo` · `in-progress` · `done` (derived from the capability checkbo
 Append-only, newest first. One dated line per significant event (build, review, solve,
 scope change), with the gates that ran.
 
+- 2026-12-07: Vercel deploy prep — the first production build failed (`main` has no app yet).
+  Added `vercel-build` (migrate deploy + build), unpooled URL for Prisma CLI, `BETTER_AUTH_URL`
+  fallback to the Vercel domain (+3 env tests). Neon/Upstash must be connected in the dashboard.
 - 2026-12-07: build FEAT-03 — all 8 capabilities built and tested; 6/8 ticked (Practice mode and Practice summary wait
   on BUG-03-a/b, both recommended keep). Gates: lint ✓ typecheck ✓ build ✓ vitest 86/86 ✓ playwright 21/21 ✓ design lint
   0 errors; design-check once → pass, 2 needs-decision. exceljs added (approved). kit_check run.
@@ -74,6 +78,7 @@ scope change), with the gates that ran.
   UI limited to shadcn/ui, ReUI, Radix; context merged into ui.md, backend.md, standards.md, memory.md.
 - 2026-12-05: kit migrated to the build → /review → /solve workflow (`features/`, `bugs.md`).
   Capability counts are as written in the specs, not yet verified by `/review`.
+
 
 ---
 

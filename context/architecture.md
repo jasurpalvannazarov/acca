@@ -29,8 +29,13 @@ Only these. Adding any other dependency needs developer approval (`standards.md`
 
 - `docker-compose.yml` runs **only** `postgres` and `redis`. The app runs on the host
   with `npm run dev`; it is not containerised.
-- Environments: local development only for now; production hosting is chosen before the
-  first release to `main` (not needed for the MVP build).
+- Environments: local development (Docker) and production on **Vercel** (project `acca`,
+  production branch `main`). On Vercel, Postgres is **Neon** and Redis is **Upstash**, both
+  connected from the Vercel Marketplace, which sets `DATABASE_URL`, `DATABASE_URL_UNPOOLED`
+  and `REDIS_URL`. The `vercel-build` script runs `prisma migrate deploy` before `next build`;
+  `prisma.config.ts` uses `DATABASE_URL_UNPOOLED` when present (migrations need a direct
+  connection), the app uses the pooled `DATABASE_URL`. On Vercel `BETTER_AUTH_URL` may be
+  left unset: `env.ts` falls back to the production / branch domain.
 - `.env` (never committed) holds `DATABASE_URL`, `REDIS_URL`, `BETTER_AUTH_SECRET` and
   `BETTER_AUTH_URL`; `.env.example` lists every
   variable with a local default. `src/lib/env.ts` validates them with Zod at startup.
@@ -137,3 +142,4 @@ Locked decisions agents must not re-litigate. One line each: decision, why.
 - 2026-12-07: FA mocks follow the real exam (A: 35 × 2 marks, B: 2 × 15-mark cases); question data lives as JSON in `prisma/data/fa/` and is loaded by the seed; all questions are original (no ACCA copyright material).
 - 2026-12-07: FR mocks follow the real FR exam (A 15 × 2, B 3 × 10, C 2 × 20, 180 min); Section C written parts are self-marked against a marking guide (no AI marking).
 - 2026-12-07: look = "Quiet study" content area + dark-navy sidebar, blue accent, Inter, profile in the sidebar footer (navy replaced green the same day).
+- 2026-12-07: hosting on Vercel with Neon (Postgres) and Upstash (Redis) from the Vercel Marketplace — chosen by the developer.
