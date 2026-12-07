@@ -9,10 +9,28 @@ Written after a build or solve, new knowledge only. Architectural decisions go t
 Reusable patterns proven in this codebase — name, where it lives, when to use it. Update an
 entry instead of duplicating it.
 
-- _(empty)_
+- Forms: shadcn `Field`/`FieldError` + react-hook-form + the feature's Zod schema; Zod messages are
+  next-intl keys (`validation.*`) translated in the component (`SignInForm.tsx`). The current shadcn
+  registry has no `form` component — `field` replaces it.
+- Server code that touches Redis wraps every call and falls back (`src/lib/auth-storage.ts`); the ioredis
+  client fails fast (`enableOfflineQueue: false`, `maxRetriesPerRequest: 1`).
+- E2E: Playwright starts `next dev` on :3100 against the `acca_test` database; global setup runs
+  `prisma migrate deploy` and empties only `acca_test` (hard-guarded). `prisma migrate reset` is
+  refused for AI agents by Prisma 7 — do not use it.
+- Better Auth rate limit is on in dev too: more than 3 sign-ins per 10 s from one IP → 429; keep e2e
+  sign-ins few.
 
 ## Decisions
 
 Small implementation decisions — decision, why, date.
 
-- _(empty)_
+- `cacheComponents: false` in next.config — every page is per-request (session, locale cookie); 2026-12-07.
+- `agentRules: false` and `experimental.agentUpgrade: false` — Next 16 would otherwise write its own block into
+  AGENTS.md; 2026-12-07.
+- Prisma 7 needs a driver adapter: `@prisma/adapter-pg` + `pg` (Prisma's own packages); client generated to
+  `src/generated/prisma` (git-ignored, `postinstall: prisma generate`); 2026-12-07.
+- Better Auth schema generated with the `auth` CLI (the package formerly `@better-auth/cli`) from a minimal
+  config, because the CLI cannot load files importing `server-only`; 2026-12-07.
+- Language is a cookie (`NEXT_LOCALE`) read by `src/i18n/request.ts`; sign-in copies `UserSettings.locale`
+  into it, the switch writes both; 2026-12-07.
+- Generated shadcn files are excluded from ESLint (they are never hand-edited); 2026-12-07.

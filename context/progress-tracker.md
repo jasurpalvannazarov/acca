@@ -9,7 +9,7 @@ before finishing. Sessions resume from this file, not from chat history.
 
 > The single next action. Every stage updates this line as its last step.
 
-- Start Docker Desktop, then `build FEAT-01`.
+- Answer BUG-01-a/b/c (needs-decision) and the §7 recipe proposal below, then `/review 01`.
 
 ---
 
@@ -19,7 +19,7 @@ Statuses: `todo` · `in-progress` · `done` (derived from the capability checkbo
 
 | Feature | Title | Status | Capabilities ([x]/total) | Open bugs | Updated |
 | ------- | ----- | ------ | ------------------------ | --------- | ------- |
-| FEAT-01 | Auth | todo | 0/9 | 0 | 2026-12-07 |
+| FEAT-01 | Auth | in-progress | 7/9 | 3 | 2026-12-07 |
 | FEAT-02 | Courses & modules | todo | 0/7 | 0 | 2026-12-07 |
 | FEAT-03 | Practice questions | todo | 0/8 | 0 | 2026-12-07 |
 | FEAT-04 | Mock exams | todo | 0/8 | 0 | 2026-12-07 |
@@ -34,6 +34,10 @@ Statuses: `todo` · `in-progress` · `done` (derived from the capability checkbo
 Append-only, newest first. One dated line per significant event (build, review, solve,
 scope change), with the gates that ran.
 
+- 2026-12-07: build FEAT-01 — all 9 capabilities built and tested; 7/9 ticked (Sign-in and App shell wait on
+  BUG-01-a/b/c decisions); gates: lint ✓ typecheck ✓ build ✓ vitest 37/37 ✓ playwright 8/8 ✓
+  design lint 0 errors (5 warnings, all in shadcn-generated files); design-check once → 3 needs-decision
+  (BUG-01-a/b/c). Session moved to the `acca` cloud environment (allows ui.shadcn.com). kit_check run.
 - 2026-12-07: FEAT-06 data written — `prisma/data/fa/mock-01.json` … `mock-10.json` (10 original FA mocks:
   350 Section A questions + 20 Section B cases, 100 marks each). Checked with an ad-hoc script (counts,
   marks, option rules, answer indexes, unique ids and prompts, every number answer shown in its
@@ -64,4 +68,13 @@ scope change), with the gates that ran.
 
 Questions waiting for the developer, with the options and the recommendation.
 
-- _(none — all answered 2026-12-07; see architecture.md → Decisions log)_
+- **ui.md §7 recipes (proposed by the FEAT-01 build, as the shell and auth screens now exist):**
+  Shell — app: navy sidebar (Dashboard, Courses, Mock exams; profile at the foot) + header (page title,
+  UZ/RU/EN, theme, sign-out), content max 72rem; auth: navy panel + form column, stacks below md.
+  Forms — one column, label above, help text under the field, errors inline under the field on submit,
+  server errors in one destructive Alert above the primary button; one primary button, full width on auth.
+  Feedback — inline errors for forms, Sonner toast only for background failures (language, sign-out),
+  skeletons for loading segments. Options: A) approve as written · B) change. Recommendation: A.
+- **Add the F7 (Financial Reporting, FR) course** (asked 2026-12-07): like FEAT-06 for FA — needs a decision
+  on scope: A) FR question bank with N mocks in the real FR format (Section A 15 OTs × 2, Section B
+  3 OT cases × 10, Section C 2 × 20 constructed-response) · B) FR course shell only, questions later.

@@ -109,7 +109,59 @@ Updated by the build after every new shared or feature component; checked before
 - Used by: routes/features
 ```
 
-_(empty — first entry added by the first UI build)_
+### AppSidebar
+- Path: `src/components/layout/AppSidebar.tsx`
+- Built on: shadcn sidebar, avatar
+- Purpose: navy sidebar: Dashboard, Courses, Mock exams; profile (initials, name, email) at its foot
+- Used by: (app) layout
+
+### AppHeader
+- Path: `src/components/layout/AppHeader.tsx`
+- Built on: shadcn sidebar (SidebarTrigger)
+- Purpose: page title, language switch, theme toggle, sign-out; menu button below md
+- Used by: (app) layout
+
+### HeaderTitle
+- Path: `src/components/layout/HeaderTitle.tsx`
+- Built on: —
+- Purpose: names the current page from the route
+- Used by: AppHeader
+
+### LanguageSwitch
+- Path: `src/components/layout/LanguageSwitch.tsx`
+- Built on: shadcn button
+- Purpose: UZ / RU / EN switch; calls setLocaleAction and refreshes
+- Used by: AppHeader, (auth) layout
+
+### ThemeToggle
+- Path: `src/components/layout/ThemeToggle.tsx`
+- Built on: shadcn button + next-themes
+- Purpose: light / dark toggle
+- Used by: AppHeader
+
+### ThemeProvider
+- Path: `src/components/layout/ThemeProvider.tsx`
+- Built on: next-themes
+- Purpose: class-based theme, light default
+- Used by: root layout
+
+### SignOutButton
+- Path: `src/components/layout/SignOutButton.tsx`
+- Built on: shadcn button
+- Purpose: signs out with the Better Auth client, then /sign-in
+- Used by: AppHeader
+
+### SignInForm
+- Path: `src/features/auth/components/SignInForm.tsx`
+- Built on: shadcn field, input, button, alert
+- Purpose: email + password sign-in with inline errors
+- Used by: /sign-in
+
+### SignUpForm
+- Path: `src/features/auth/components/SignUpForm.tsx`
+- Built on: shadcn field, input, button, alert
+- Purpose: first-account sign-up (name, email, password, repeat)
+- Used by: /sign-up
 
 ## 6. Banned patterns (the generic "AI-made" look)
 

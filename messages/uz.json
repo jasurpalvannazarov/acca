@@ -1,0 +1,71 @@
+{
+  "app": {
+    "name": "acca",
+    "tagline": "Shaxsiy ACCA imtihoniga tayyorgarlik"
+  },
+  "language": {
+    "label": "Til",
+    "uz": "Oʻzbekcha",
+    "ru": "Русский",
+    "en": "English"
+  },
+  "theme": {
+    "toggle": "Tungi rejimni almashtirish"
+  },
+  "nav": {
+    "label": "Asosiy menyu",
+    "dashboard": "Bosh sahifa",
+    "courses": "Kurslar",
+    "mockExams": "Mock imtihonlar",
+    "openMenu": "Menyuni ochish"
+  },
+  "header": {
+    "signOut": "Chiqish",
+    "signingOut": "Chiqilmoqda…"
+  },
+  "authShell": {
+    "title": "Konspekt, mashq va mock imtihon — bir joyda",
+    "text": "Modullarni oʻqing, savollarni yeching, vaqtli imtihon topshiring va zaif mavzularingizni koʻring."
+  },
+  "signIn": {
+    "title": "Kirish",
+    "subtitle": "Email va parolingizni kiriting.",
+    "email": "Email",
+    "password": "Parol",
+    "submit": "Kirish",
+    "submitting": "Kirilmoqda…",
+    "noAccount": "Hali hisob yoʻqmi?",
+    "createAccount": "Hisob yaratish"
+  },
+  "signUp": {
+    "title": "Hisob yaratish",
+    "subtitle": "Bu ilovada bitta hisob boʻladi. Uni yaratganingizdan keyin roʻyxatdan oʻtish yopiladi.",
+    "name": "Ism va familiya",
+    "email": "Email",
+    "password": "Parol",
+    "passwordHint": "Kamida 8 ta belgi.",
+    "confirmPassword": "Parolni takrorlang",
+    "submit": "Hisob yaratish",
+    "submitting": "Hisob yaratilmoqda…",
+    "haveAccount": "Hisobingiz bormi?",
+    "signIn": "Kirish"
+  },
+  "validation": {
+    "nameRequired": "Ismingizni kiriting.",
+    "emailInvalid": "Toʻgʻri email kiriting.",
+    "passwordTooShort": "Parol kamida 8 ta belgidan iborat boʻlishi kerak.",
+    "passwordsDontMatch": "Parollar mos kelmadi."
+  },
+  "errors": {
+    "invalidCredentials": "Email yoki parol notoʻgʻri.",
+    "signUpClosed": "Roʻyxatdan oʻtish yopiq: hisob allaqachon yaratilgan.",
+    "tooManyAttempts": "Urinishlar juda koʻp. Bir daqiqa kutib, qayta urinib koʻring.",
+    "emailTaken": "Bu email bilan hisob allaqachon mavjud.",
+    "generic": "Nimadir xato ketdi. Qayta urinib koʻring.",
+    "retry": "Qayta urinish"
+  },
+  "dashboard": {
+    "title": "Bosh sahifa",
+    "placeholder": "Bu yerda kurslar boʻyicha holat, oxirgi natijalar, zaif mavzular va imtihongacha qolgan kunlar chiqadi."
+  }
+}

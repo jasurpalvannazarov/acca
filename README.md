@@ -47,3 +47,17 @@ build FEAT-01          # builds the unticked capabilities
 
 Free checks (Python 3): `python .claude/skills/build/scripts/kit_check.py` and
 `python .claude/skills/design-check/scripts/design_lint.py`.
+
+## Run locally
+
+```bash
+docker compose up -d          # Postgres 17 + Redis 7
+cp .env.example .env          # then set BETTER_AUTH_SECRET to a long random string
+npm install                   # also generates the Prisma client
+npx prisma migrate dev        # creates the tables
+npm run dev                   # http://localhost:3000 — the first visit to /sign-up creates the only account
+```
+
+Checks: `npm run lint`, `npm run typecheck`, `npm run build`, `npm test`. End-to-end tests
+(`npm run test:e2e`) need the Docker services and a database named `acca_test`:
+`docker compose exec postgres createdb -U acca acca_test`.

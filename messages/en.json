@@ -1,0 +1,71 @@
+{
+  "app": {
+    "name": "acca",
+    "tagline": "Personal ACCA exam preparation"
+  },
+  "language": {
+    "label": "Language",
+    "uz": "Oʻzbekcha",
+    "ru": "Русский",
+    "en": "English"
+  },
+  "theme": {
+    "toggle": "Toggle dark mode"
+  },
+  "nav": {
+    "label": "Main menu",
+    "dashboard": "Dashboard",
+    "courses": "Courses",
+    "mockExams": "Mock exams",
+    "openMenu": "Open menu"
+  },
+  "header": {
+    "signOut": "Sign out",
+    "signingOut": "Signing out…"
+  },
+  "authShell": {
+    "title": "Notes, practice and mock exams in one place",
+    "text": "Read your modules, answer questions, sit timed exams and see your weak areas."
+  },
+  "signIn": {
+    "title": "Sign in",
+    "subtitle": "Enter your email and password.",
+    "email": "Email",
+    "password": "Password",
+    "submit": "Sign in",
+    "submitting": "Signing in…",
+    "noAccount": "No account yet?",
+    "createAccount": "Create account"
+  },
+  "signUp": {
+    "title": "Create account",
+    "subtitle": "This app has a single account. Sign-up closes once it is created.",
+    "name": "Full name",
+    "email": "Email",
+    "password": "Password",
+    "passwordHint": "At least 8 characters.",
+    "confirmPassword": "Repeat password",
+    "submit": "Create account",
+    "submitting": "Creating account…",
+    "haveAccount": "Already have an account?",
+    "signIn": "Sign in"
+  },
+  "validation": {
+    "nameRequired": "Enter your name.",
+    "emailInvalid": "Enter a valid email address.",
+    "passwordTooShort": "The password must be at least 8 characters.",
+    "passwordsDontMatch": "The passwords do not match."
+  },
+  "errors": {
+    "invalidCredentials": "Wrong email or password.",
+    "signUpClosed": "Sign-up is closed: the account already exists.",
+    "tooManyAttempts": "Too many attempts. Wait a minute and try again.",
+    "emailTaken": "An account with this email already exists.",
+    "generic": "Something went wrong. Try again.",
+    "retry": "Try again"
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "placeholder": "Your progress, recent scores, weak areas and exam countdown will appear here."
+  }
+}

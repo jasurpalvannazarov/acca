@@ -1,7 +1,7 @@
 # Feature 01 — Auth
 
 - Feature ID: FEAT-01
-- Status: todo
+- Status: in-progress
 - Depends on: none
 - App: `acca`
 - Out of scope: social sign-in, password reset by email, multiple users/roles (single owner only)
@@ -13,15 +13,15 @@ app page is private. Includes the project foundation the first build needs.
 
 ## Capabilities
 
-- [ ] Project foundation — Next.js app, Tailwind v4 + shadcn/ui initialised with the Quiet study tokens and fonts, Prisma connected to Docker Postgres, Redis client, `src/lib/env.ts` validation; `npm run lint`, `typecheck`, `build` and `test` pass
-- [ ] Sign-up (`/sign-up`) creates the first account with email + password — proven by a test that signs up and gets a session
-- [ ] Sign-up is closed once an account exists — the page redirects to `/sign-in` and the server rejects the request with 403
-- [ ] Sign-in (`/sign-in`) with valid credentials starts a session (httpOnly cookie) and lands on `/dashboard`; wrong credentials show an inline error
-- [ ] Sign-out from the app shell ends the session and returns to `/sign-in`
-- [ ] Every app route redirects to `/sign-in` when signed out, and `requireUser()` returns 401 in actions/handlers
-- [ ] Redis-backed auth — Better Auth uses Redis as secondary storage, and repeated sign-in attempts from one IP are rate-limited (429); sign-in still works when Redis is down
-- [ ] App shell (`src/components/layout/`) — dark-navy sidebar with Dashboard, Courses, Mock exams and the profile (initials, name, email) at its foot; header with page title, language switch, theme toggle and sign-out; works from 360 px (sidebar becomes a sheet)
-- [ ] Interface languages — next-intl with `messages/uz.json`, `ru.json`, `en.json` (same keys); Uzbek by default; the UZ / RU / EN switch (header, and on the sign-in/sign-up pages) changes every interface string at once and is saved to `UserSettings.locale` (a cookie before sign-in) — proven by a test that switches to Russian and sees Russian text after reload
+- [x] Project foundation — Next.js app, Tailwind v4 + shadcn/ui initialised with the Quiet study tokens and fonts, Prisma connected to Docker Postgres, Redis client, `src/lib/env.ts` validation; `npm run lint`, `typecheck`, `build` and `test` pass — evidence: `src/lib/env.ts`, `src/lib/db.ts`, `src/lib/redis.ts`, `src/app/globals.css`; `npm run lint`, `typecheck`, `build`, `test` pass; `test/lib/env.spec.ts`
+- [x] Sign-up (`/sign-up`) creates the first account with email + password — proven by a test that signs up and gets a session — evidence: `src/features/auth/components/SignUpForm.tsx`; e2e "sign-up creates the first account and lands on the dashboard" (`test/e2e/auth.e2e-spec.ts`)
+- [x] Sign-up is closed once an account exists — the page redirects to `/sign-in` and the server rejects the request with 403 — evidence: `src/lib/auth.ts` (user.create.before), `src/app/(auth)/sign-up/page.tsx`; `test/lib/auth.spec.ts`, e2e "sign-up is closed once the account exists"
+- [ ] Sign-in (`/sign-in`) with valid credentials starts a session (httpOnly cookie) and lands on `/dashboard`; wrong credentials show an inline error — evidence: `src/features/auth/components/SignInForm.tsx`; e2e "sign-up creates…" (httpOnly cookie), "wrong credentials show an inline error"
+- [x] Sign-out from the app shell ends the session and returns to `/sign-in` — evidence: `src/components/layout/SignOutButton.tsx`; e2e "sign-out ends the session and returns to /sign-in"
+- [x] Every app route redirects to `/sign-in` when signed out, and `requireUser()` returns 401 in actions/handlers — evidence: `src/proxy.ts`, `requirePageUser`/`requireUser` in `src/lib/auth.ts`; `test/proxy.spec.ts`, `test/lib/auth.spec.ts`, e2e "a signed-out visitor is sent to /sign-in"
+- [x] Redis-backed auth — Better Auth uses Redis as secondary storage, and repeated sign-in attempts from one IP are rate-limited (429); sign-in still works when Redis is down — evidence: `src/lib/auth-storage.ts`, `src/lib/auth.ts`; `test/lib/auth-storage.spec.ts`, e2e "repeated sign-in attempts from one IP are rate-limited"; manual 2026-12-07: Redis container stopped → `POST /api/auth/sign-in/email` 200 and `/dashboard` 200
+- [ ] App shell (`src/components/layout/`) — dark-navy sidebar with Dashboard, Courses, Mock exams and the profile (initials, name, email) at its foot; header with page title, language switch, theme toggle and sign-out; works from 360 px (sidebar becomes a sheet) — evidence: `src/components/layout/*`, `src/app/(app)/layout.tsx`; e2e "signing in restores the saved language…" (360 px: no overflow, sheet menu with profile)
+- [x] Interface languages — next-intl with `messages/uz.json`, `ru.json`, `en.json` (same keys); Uzbek by default; the UZ / RU / EN switch (header, and on the sign-in/sign-up pages) changes every interface string at once and is saved to `UserSettings.locale` (a cookie before sign-in) — proven by a test that switches to Russian and sees Russian text after reload — evidence: `src/i18n/request.ts`, `messages/*.json`, `src/features/auth/actions.ts`; `test/i18n/request.spec.ts` (same keys), `test/features/auth/actions.spec.ts`, e2e "the language switch changes every string and survives a reload"
 
 ## Contract
 

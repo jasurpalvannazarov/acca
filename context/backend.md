@@ -185,6 +185,8 @@ Better Auth tables (`user`, `session`, `account`, `verification`) — generated 
 
 Dated, newest first: what changed and which feature asked for it.
 
+- 2026-12-07 `20261207113752_auth` — Better Auth tables (`user`, `session`, `account`; generated with the `auth` CLI 1.7.30) + `user_settings` with enum `Locale` — FEAT-01
+
 ## 7. Redis
 
 - One client in `src/lib/redis.ts`; keys namespaced `acca:<feature>:<entity>:<id>`.
@@ -203,3 +205,5 @@ one (reuse over duplicate).
 
 | Kind | Name / path | Auth | Feature | Purpose |
 | --- | --- | --- | --- | --- |
+| Route Handler | `GET/POST /api/auth/[...all]` (Better Auth) | public (sign-up closed after the first account; sign-in rate-limited) | FEAT-01 | sign-up, sign-in, sign-out, session |
+| Server Action | `setLocaleAction` (`src/features/auth/actions.ts`) | public; saves to UserSettings when signed in | FEAT-01 | switch interface language |
