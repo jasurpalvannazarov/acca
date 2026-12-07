@@ -4,46 +4,57 @@ Developer-owned. A concise, high-level summary of the essential elements of this
 project. Every agent reads this before any feature work — keep it short, current,
 and free of implementation detail (that belongs in `architecture.md`).
 
-Fill every section before the first build. Mark genuinely
-undecided items `TBD` rather than guessing — agents will surface TBDs as open
-questions instead of inventing answers.
-
 ## What we are building
 
-_2–3 sentences: the product, who it is for, and the core problem it solves._
+acca is a personal ACCA exam-preparation web app. One user signs in, studies courses made of
+modules (Markdown notes + multiple-choice practice questions), and sits timed, auto-scored
+mock exams, with a dashboard showing progress, scores, weak areas and the days left to the exam.
 
 ## Goals
 
-1. _Primary strategic objective_
-2. _Secondary objective_
+1. Launch a working MVP quickly — the full study loop (notes → practice → mock exam → dashboard) end to end.
+2. Keep it simple: one app, one user, no extras beyond the scope below.
 
 ## Platforms
 
 | Surface | Tech | Who uses it |
 | --- | --- | --- |
-| Web app (UI + backend in one) | Next.js — see `architecture.md` | TBD |
+| Web app (UI + backend in one), responsive | Next.js — see `architecture.md` | the owner (single user) |
 
 ## Core user flow
 
-1. _Step — e.g. user signs up_
-2. _Step — e.g. user creates first project_
-3. _Step — e.g. user invites a teammate_
+1. Create the account (first and only sign-up), then sign in with email + password.
+2. Create a course and its modules; write notes and add practice questions.
+3. Study a module: read the notes, answer practice questions, mark it complete.
+4. Build a mock exam from the course's questions and take it against the timer.
+5. Review the score and answers; check the dashboard for progress, weak areas and the exam countdown.
 
 ## Roles
 
 | Role | Description |
 | --- | --- |
-| _e.g. USER_ | _what they can do_ |
+| Owner | the single account; can do everything. No other roles. |
 
 ## Key business rules
 
-- _Rules that shape implementation: pricing, limits, currencies, time zones,
-  retention, compliance._
+- Single user: sign-up is open only while no account exists; after that it is closed.
+- Every record belongs to the owner's user ID (ownership checked on every read and write).
+- Questions are single-answer multiple choice with 2–6 options and exactly one correct option.
+- Mock exams draw from the course's module questions (one question bank); they are timed and
+  auto-scored; the timer is enforced on the server.
+- Deletes are permanent (after a confirmation dialog) and cascade to child records.
+- Exam date countdown is in days, in the user's local date.
 
 ## In scope (current milestone)
 
-- _Feature areas planned for this milestone — these become `context/features/` specs._
+- FEAT-01 Auth — email + password, single account
+- FEAT-02 Courses & modules — CRUD, ordering, Markdown notes, completion
+- FEAT-03 Practice questions — MCQ CRUD per module, answering with feedback, attempts saved
+- FEAT-04 Mock exams — build from module questions, timed attempt, auto-score, review, history
+- FEAT-05 Dashboard — course progress, recent scores, weak areas, exam-date countdown
 
 ## Out of scope
 
-- _Explicitly deferred items, so agents never build them "while they're at it"._
+- Native mobile app (the web app is responsive instead).
+- Not planned for this milestone (not built unless added to scope): payments, file/PDF
+  uploads, video, sharing between users, multiple roles, social sign-in.

@@ -16,7 +16,8 @@ One Next.js app holds the UI and the backend. There is no separate API project.
 | ORM | Prisma (`prisma/schema.prisma`, `prisma/migrations/`) | queries + migrations |
 | Cache | Redis 7 (Docker image `redis:7-alpine`) via `ioredis` | cache, rate limits, sessions if needed |
 | Validation | Zod | every input boundary |
-| Auth | TBD — decided in `/setup` | identity |
+| Auth | Better Auth — email + password, sessions in Postgres via its Prisma adapter, httpOnly cookie | identity |
+| Markdown | proposed: `react-markdown` (+ `remark-gfm`) — PENDING developer approval | rendering module notes |
 | Testing | Vitest (unit/integration) + Playwright (e2e) | tests |
 | Package manager | npm | — |
 
@@ -26,7 +27,9 @@ Only these. Adding any other dependency needs developer approval (`standards.md`
 
 - `docker-compose.yml` runs **only** `postgres` and `redis`. The app runs on the host
   with `npm run dev`; it is not containerised.
-- `.env` (never committed) holds `DATABASE_URL` and `REDIS_URL`; `.env.example` lists every
+- Environments: local development only for now; production hosting TBD (decided before release).
+- `.env` (never committed) holds `DATABASE_URL`, `REDIS_URL`, `BETTER_AUTH_SECRET` and
+  `BETTER_AUTH_URL`; `.env.example` lists every
   variable with a local default. `src/lib/env.ts` validates them with Zod at startup.
 
 ## Commands
@@ -65,6 +68,7 @@ src/
 │   ├── db.ts                 ← the single Prisma client
 │   ├── redis.ts              ← the single Redis client
 │   ├── env.ts                ← validated environment variables
+│   ├── auth.ts               ← Better Auth server instance (+ auth-client.ts for the client)
 │   ├── result.ts             ← the response envelope helpers (backend.md)
 │   └── utils.ts              ← cn() and small shared helpers
 └── hooks/                    ← shared client hooks (useX.ts)
@@ -115,3 +119,4 @@ Locked decisions agents must not re-litigate. One line each: decision, why.
 - 2026-12-07: Docker only for Postgres and Redis — the app runs on the host.
 - 2026-12-07: UI limited to shadcn/ui, ReUI and Radix — one consistent component system.
 - 2026-12-07: Prisma as the ORM; npm as the package manager.
+- 2026-12-07: Better Auth with email + password; single user — sign-up closes once an account exists.

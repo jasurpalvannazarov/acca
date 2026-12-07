@@ -12,17 +12,19 @@ screen recipes. Agents read this whole file before any UI work; the build, `/rev
 Agents never invent the look. Every line is a decision; "shadcn default" is allowed only
 when written here on purpose.
 
-- Product feel: TBD (3 adjectives, e.g. calm, precise, editorial)
-- References: TBD (1–3 real products and what to take from each)
-- Fonts: TBD (display, body — e.g. `Geist, Geist`; the design lint reads this line)
-- Colour: TBD (neutral base + one accent; accent only on primary action, focus, active nav)
-- Theme: TBD (light | dark | both — default?)
-- Density: TBD (compact | comfortable), on an 8 px rhythm
-- Radius: TBD (shadcn `--radius` value)
-- Shadow: TBD (none | subtle borders | one elevation level)
-- Motion: TBD (what animates; `prefers-reduced-motion` respected)
-- Imagery: TBD (illustrations, photos, or none)
-- Gradients / glass effects: TBD (allowed where, or never)
+Direction chosen in `/setup` (2026-12-07): **"Quiet study"**.
+
+- Product feel: calm, focused, clear — a study space with few distractions
+- References: Notion — reading width and typography for notes; Linear — calm sidebar navigation
+- Fonts: Source Serif 4, Geist (Source Serif 4 for headings, Geist for body/UI; via `next/font`)
+- Colour: stone neutrals + one deep teal accent; accent only on the primary action, focus ring and active nav — never large backgrounds; success/warning/destructive only for states (correct/incorrect answers, timer warning, delete)
+- Theme: light + dark, light default
+- Density: comfortable, on an 8 px rhythm; notes at a readable measure (~70 characters)
+- Radius: 6 px (`--radius: 0.375rem`)
+- Shadow: none — subtle 1 px borders; popovers/dialogs use the shadcn default only
+- Motion: 150 ms fade on dialogs and popovers only; nothing else animates; `prefers-reduced-motion` respected
+- Imagery: none
+- Gradients / glass effects: never
 
 ## 2. UI libraries (HARD)
 

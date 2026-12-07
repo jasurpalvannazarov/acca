@@ -1,0 +1,42 @@
+# Feature 05 — Dashboard
+
+- Feature ID: FEAT-05
+- Status: todo
+- Depends on: FEAT-02, FEAT-03, FEAT-04
+- App: `acca`
+- Out of scope: charts beyond simple progress bars, notifications, study streaks
+
+## Goal
+
+After signing in, the owner sees where they stand: progress per course, recent mock exam
+scores, their weakest modules, and how many days are left until the exam.
+
+## Capabilities
+
+- [ ] Course progress — each course with completed/total modules and a "Continue" link to the first incomplete module
+- [ ] Recent mock exam scores — the latest 5 submitted attempts with exam title, date and score %
+- [ ] Weak areas — the 3 modules with the lowest practice accuracy (modules with at least one attempt), each linking to practice
+- [ ] Exam date — set or change the ACCA exam date (UserSettings.examDate)
+- [ ] Exam countdown — days left until the exam date; "Set your exam date" prompt when none; "Exam day" / past states
+- [ ] Empty states for a new account — guide to create the first course
+
+## Contract
+
+- Route: `/dashboard`
+- Server Action in `src/features/dashboard/actions.ts`: setExamDate
+- Reads via `src/features/dashboard/service.ts` (aggregates from FEAT-02/03/04 tables through their services)
+- Tables: UserSettings + reads of Course, Module, ModuleCompletion, PracticeAttempt, ExamAttempt
+- Components: shadcn `card`, `progress`, `table`, `calendar` + `popover` (date picker)
+
+## Notes
+
+- Countdown uses the user's local date (days, not hours).
+- Weak-area accuracy = correct ÷ total practice attempts per module.
+
+## Implementation home
+
+`src/features/dashboard/`, `src/app/(app)/dashboard/page.tsx`; tests in `test/features/dashboard/`.
+
+## Check log
+
+<!-- Written by /review. Leave empty. -->
