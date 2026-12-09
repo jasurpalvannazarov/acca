@@ -7,7 +7,13 @@ import { toast } from "sonner";
 import { deleteCourseAction } from "@/features/courses/actions";
 import { ConfirmDeleteButton } from "@/components/ConfirmDeleteButton";
 
-export function DeleteCourseButton({ course, redirectTo }: { course: { id: string; title: string }; redirectTo?: string }): React.JSX.Element {
+export function DeleteCourseButton({
+  course,
+  redirectTo,
+}: {
+  course: { id: string; title: string };
+  redirectTo?: string;
+}): React.JSX.Element {
   const t = useTranslations("courses");
   const router = useRouter();
 

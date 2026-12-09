@@ -5,11 +5,11 @@ Every bug for this app. `/review` adds bugs, `/solve` fixes them, the developer 
 
 | Bug | Feature | Severity | Status |
 | --- | --- | --- | --- |
-| BUG-04-f | FEAT-04 | minor | open |
-| BUG-04-e | FEAT-04 | important | open |
-| BUG-04-d | FEAT-04 | important | open |
+| BUG-04-f | FEAT-04 | minor | solved |
+| BUG-04-e | FEAT-04 | important | solved |
+| BUG-04-d | FEAT-04 | important | solved |
 | BUG-03-c | FEAT-03 | minor | needs-decision |
-| BUG-01-d | FEAT-01 | minor | open |
+| BUG-01-d | FEAT-01 | minor | solved |
 | BUG-04-c | FEAT-04 | minor | needs-decision |
 | BUG-04-b | FEAT-04 | minor | needs-decision |
 | BUG-04-a | FEAT-04 | minor | needs-decision |
@@ -27,37 +27,37 @@ Every bug for this app. `/review` adds bugs, `/solve` fixes them, the developer 
 
 - Feature: FEAT-04 · Capability: Results page
 - Severity: minor
-- Status: open
+- Status: solved
 - Found: 2026-12-07 by /review
 - Where: `src/features/mock-exams/service.ts` (`getAttemptResult` ~110 lines, `submitAttempt` ~80, `getAttemptSession` ~70, `getMockExam` ~58)
 - Expected: functions under 50 lines (standards.md → TypeScript)
 - Actual: the attempt functions mix loading, grading and mapping in one body; split the mapping/grading into small helpers.
 - Decision:
-- Fix:
+- Fix: `service.ts` split into `select` constants and pure mappers (`toAttemptRow`, `sectionCounts`, `toExamQuestion`, `gradeAnswer`, `toResultQuestion`); every function now under 50 lines; behaviour proven by the unchanged service spec and e2e suites (2026-12-09)
 
 ### BUG-04-e — True/False option label translation is duplicated in three components
 
 - Feature: FEAT-04 · Capability: Start an attempt
 - Severity: important
-- Status: open
+- Status: solved
 - Found: 2026-12-07 by /review
 - Where: `src/features/practice/components/PracticeSession.tsx` (`optionLabel`), `src/features/mock-exams/components/ExamQuestionView.tsx` (`label`), `ResultQuestionItem.tsx` (`label`)
 - Expected: one shared transformation (AGENTS.md §5 gate 6: the same data transformation in two places fails)
 - Actual: the same `text === "True" ? t("true") : …` mapping is written three times; extract one shared helper (e.g. in `src/lib/` or `src/components/`).
 - Decision:
-- Fix:
+- Fix: one shared `optionLabel` in `src/lib/option-label.ts`, used by `PracticeSession`, `ExamQuestionView` and `ResultQuestionItem`; regression: `test/lib/option-label.spec.ts` (2026-12-09)
 
 ### BUG-04-d — Attempt history can show Pass where the results page shows Fail
 
 - Feature: FEAT-04 · Capability: Attempt history per mock exam — date, score, duration
 - Severity: important
-- Status: open
+- Status: solved
 - Found: 2026-12-07 by /review
 - Where: `src/features/mock-exams/components/AttemptHistory.tsx:31`
 - Expected: the history badge uses the same rule as the results page: score ÷ total ≥ passPercent (backend.md integrity rules)
 - Actual: the history compares the rounded percentage (`Math.round`), the results page the exact ratio. Example: 99 / 200 with pass 50% → history "Pass" (rounds to 50), results "Fail" (49.5%).
 - Decision:
-- Fix:
+- Fix: `isPassed` (exact ratio) in `src/features/mock-exams/schema.ts` is the one rule; `getMockExam` returns `passed` per attempt and `AttemptHistory` shows it; the results page uses the same function. Regression: service spec "99 / 200 at 50% is a fail", schema spec `isPassed` (2026-12-09)
 
 ### BUG-03-c — Questions list has no pagination although seeded modules hold 60–213 questions
 
@@ -75,13 +75,13 @@ Every bug for this app. `/review` adds bugs, `/solve` fixes them, the developer 
 
 - Feature: FEAT-01 · Capability: Project foundation
 - Severity: minor
-- Status: open
+- Status: solved
 - Found: 2026-12-07 by /review
 - Where: repository root (no `.prettierrc`; `package.json` has no `prettier` key)
 - Expected: standards.md → "Line width 120 (Prettier)"
 - Actual: Prettier falls back to 80 columns; files are formatted inconsistently (some by hand at 120, some by Prettier at 80). Add a config with `printWidth: 120` (shared config change → full lint/test run).
 - Decision:
-- Fix:
+- Fix: `.prettierrc.json` (`printWidth: 120`) and `.prettierignore` (generated shadcn/Prisma files); all hand-written source and tests formatted (`npx prettier --check` passes); full gates green (2026-12-09)
 
 ### BUG-04-c — Results items hold bordered boxes inside the bordered list
 

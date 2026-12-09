@@ -2,12 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
-import {
-  courseInputSchema,
-  idSchema,
-  moduleInputSchema,
-  moveDirectionSchema,
-} from "@/features/courses/schema";
+import { courseInputSchema, idSchema, moduleInputSchema, moveDirectionSchema } from "@/features/courses/schema";
 import * as service from "@/features/courses/service";
 import { requireUser, UnauthorizedError } from "@/lib/auth";
 import { fail, ok, type Result } from "@/lib/result";

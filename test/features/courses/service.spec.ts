@@ -2,7 +2,14 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const db = vi.hoisted(() => {
   const mock = {
-    course: { findMany: vi.fn(), findFirst: vi.fn(), count: vi.fn(), create: vi.fn(), update: vi.fn(), delete: vi.fn() },
+    course: {
+      findMany: vi.fn(),
+      findFirst: vi.fn(),
+      count: vi.fn(),
+      create: vi.fn(),
+      update: vi.fn(),
+      delete: vi.fn(),
+    },
     module: { findFirst: vi.fn(), aggregate: vi.fn(), create: vi.fn(), update: vi.fn(), delete: vi.fn() },
     moduleCompletion: { upsert: vi.fn(), deleteMany: vi.fn() },
     $transaction: vi.fn(),
@@ -42,7 +49,11 @@ describe("courses service", () => {
   it("returns a course with its modules in order", async () => {
     db.course.findFirst.mockResolvedValue(courseRow);
     const course = await service.getCourse("u1", "c1");
-    expect(course.modules.map((m) => [m.id, m.completed])).toEqual([["m1", true], ["m2", false], ["m3", false]]);
+    expect(course.modules.map((m) => [m.id, m.completed])).toEqual([
+      ["m1", true],
+      ["m2", false],
+      ["m3", false],
+    ]);
     expect(db.course.findFirst.mock.calls[0]?.[0].where).toEqual({ id: "c1", userId: "u1" });
   });
 

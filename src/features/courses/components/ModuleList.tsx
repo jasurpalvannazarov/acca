@@ -4,7 +4,13 @@ import { getTranslations } from "next-intl/server";
 import { ModuleRowActions } from "@/features/courses/components/ModuleRowActions";
 import type { ModuleSummary } from "@/features/courses/schema";
 
-export async function ModuleList({ courseId, modules }: { courseId: string; modules: ModuleSummary[] }): Promise<React.JSX.Element> {
+export async function ModuleList({
+  courseId,
+  modules,
+}: {
+  courseId: string;
+  modules: ModuleSummary[];
+}): Promise<React.JSX.Element> {
   const t = await getTranslations("courses");
 
   if (modules.length === 0) {

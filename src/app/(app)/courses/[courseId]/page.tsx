@@ -21,7 +21,11 @@ async function loadCourse(userId: string, courseId: string): Promise<CourseDetai
   }
 }
 
-export default async function CoursePage({ params }: { params: Promise<{ courseId: string }> }): Promise<React.JSX.Element> {
+export default async function CoursePage({
+  params,
+}: {
+  params: Promise<{ courseId: string }>;
+}): Promise<React.JSX.Element> {
   const { courseId } = await params;
   const user = await requirePageUser();
   const [t, course] = await Promise.all([getTranslations("courses"), loadCourse(user.id, courseId)]);
@@ -47,7 +51,11 @@ export default async function CoursePage({ params }: { params: Promise<{ courseI
       {course.moduleCount > 0 ? (
         <div className="flex max-w-md flex-col gap-1.5">
           <span className="text-sm text-muted-foreground">
-            {t("completion", { completed: course.completedCount, total: course.moduleCount, percent: course.completionPercent })}
+            {t("completion", {
+              completed: course.completedCount,
+              total: course.moduleCount,
+              percent: course.completionPercent,
+            })}
           </span>
           <Progress value={course.completionPercent} aria-label={`${course.completionPercent}%`} />
         </div>

@@ -21,7 +21,7 @@ countdown, get an automatic score, review every answer, and see past attempts.
 - [x] Submit (or time runs out) — the server scores the attempt with the shared all-or-nothing marking (`src/lib/marking.ts`) and stores score/total — evidence: `submitAttempt` (idempotent; expired attempts submitted on open), client auto-submit at 0:00; service spec (every type, already-submitted no-op, expired attempt), e2e "submitting scores the attempt…"
 - [x] Written answers (FR Section C) — a text box during the attempt; after submit the model answer and marking guide are shown, the owner ticks the points earned, and the score updates — evidence: `ExamQuestionView.tsx` (textarea), `WrittenMarking.tsx`, `markWrittenAnswer`; service spec, e2e "self-marking a written answer updates the score and the pass mark"
 - [ ] Results page — marks and % overall and per section (A / B / C), pass or fail against `passPercent`, time taken, and every question with the given and correct answer and the explanation
-- [ ] Attempt history per mock exam — date, score, duration — evidence: `AttemptHistory.tsx`, `getMockExam`; e2e "the attempt appears in the history…"
+- [x] Attempt history per mock exam — date, score, duration — evidence: `AttemptHistory.tsx`, `getMockExam`; e2e "the attempt appears in the history…"
 
 ## Contract
 
@@ -46,6 +46,13 @@ countdown, get an automatic score, review every answer, and see past attempts.
 ## Check log
 
 <!-- Written by /review. Leave empty. -->
+
+### 2026-12-09 — /solve: BUG-04-d, BUG-04-e, BUG-04-f solved
+- BUG-04-d: history Pass/Fail uses the exact-ratio `isPassed` shared with results — Attempt history re-ticked
+- BUG-04-e: True/False labels from one `optionLabel` helper (`src/lib/option-label.ts`)
+- BUG-04-f: service functions split, all under 50 lines
+- Start an attempt and Results page still wait on BUG-04-a/b/c (needs-decision)
+- Gates: lint ✓ typecheck ✓ build ✓ vitest 138/138 ✓ playwright 31/31 ✓ design lint 0
 
 ### 2026-12-07 — /review: 6/9 available, 6 open (BUG-04-a/b/c needs-decision; BUG-04-d, BUG-04-e important; BUG-04-f minor)
 - [x] List, create, edit/delete, autosave + late answers rejected, submit/time-out, written self-marking — `test/features/mock-exams/*` and e2e `mock-exam.e2e-spec.ts`, `question-bank.e2e-spec.ts` pass

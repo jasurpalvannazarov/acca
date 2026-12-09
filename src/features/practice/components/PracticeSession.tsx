@@ -15,6 +15,7 @@ import { Progress } from "@/components/ui/progress";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { answerQuestionAction } from "@/features/practice/actions";
 import type { AnswerFeedback, PracticeQuestion } from "@/features/practice/schema";
+import { optionLabel } from "@/lib/option-label";
 import { cn } from "@/lib/utils";
 
 type Props = { questions: PracticeQuestion[]; backHref: string };
@@ -34,8 +35,7 @@ export function PracticeSession({ questions, backHref }: Props): React.JSX.Eleme
     return <p className="text-muted-foreground">{t("noQuestions")}</p>;
   }
 
-  const optionLabel = (text: string): string =>
-    question.type === "TRUE_FALSE" ? (text === "True" ? t("true") : text === "False" ? t("false") : text) : text;
+  const label = (text: string): string => optionLabel(question.type, text, { true: t("true"), false: t("false") });
   const answered = question.type === "NUMBER" ? number.trim() !== "" : selected.length > 0;
   const last = index === questions.length - 1;
 
@@ -76,9 +76,14 @@ export function PracticeSession({ questions, backHref }: Props): React.JSX.Eleme
 
   if (done) {
     return (
-      <section className="flex flex-col items-start gap-4 rounded-lg border border-border bg-card p-6 md:p-8" aria-live="polite">
+      <section
+        className="flex flex-col items-start gap-4 rounded-lg border border-border bg-card p-6 md:p-8"
+        aria-live="polite"
+      >
         <h2 className="font-heading text-2xl font-semibold">{t("summaryTitle")}</h2>
-        <p className="text-4xl font-semibold tabular-nums">{t("summary", { correct: score, total: questions.length })}</p>
+        <p className="text-4xl font-semibold tabular-nums">
+          {t("summary", { correct: score, total: questions.length })}
+        </p>
         <div className="flex flex-wrap gap-3">
           <Button type="button" className="h-11 px-5" onClick={restart}>
             {t("again")}
@@ -96,18 +101,22 @@ export function PracticeSession({ questions, backHref }: Props): React.JSX.Eleme
       ? (feedback.numberAnswer ?? "")
       : question.options
           .filter((option) => feedback?.correctOptionIds.includes(option.id))
-          .map((option) => optionLabel(option.text))
+          .map((option) => label(option.text))
           .join(", ");
 
   return (
     <section className="flex max-w-3xl flex-col gap-5">
       <div className="flex flex-col gap-2">
-        <span className="text-sm text-muted-foreground">{t("progress", { number: index + 1, total: questions.length })}</span>
+        <span className="text-sm text-muted-foreground">
+          {t("progress", { number: index + 1, total: questions.length })}
+        </span>
         <Progress value={(index / questions.length) * 100} aria-hidden="true" />
       </div>
       {question.case ? (
         <details open className="rounded-lg border border-border bg-muted/40 p-4">
-          <summary className="min-h-11 cursor-pointer font-semibold">{t("caseLabel", { title: question.case.title })}</summary>
+          <summary className="min-h-11 cursor-pointer font-semibold">
+            {t("caseLabel", { title: question.case.title })}
+          </summary>
           <div className="mt-3">
             <Markdown source={question.case.scenario} />
           </div>
@@ -156,7 +165,7 @@ export function PracticeSession({ questions, backHref }: Props): React.JSX.Eleme
             {question.options.map((option) => (
               <label key={option.id} className={optionClass(option.id, selected, feedback)}>
                 <RadioGroupItem value={option.id} />
-                <span>{optionLabel(option.text)}</span>
+                <span>{label(option.text)}</span>
               </label>
             ))}
           </RadioGroup>
@@ -209,7 +218,11 @@ function optionClass(id: string, selected: string[], feedback: AnswerFeedback | 
   const isWrongPick = feedback !== null && selected.includes(id) && !isCorrect;
   return cn(
     "flex min-h-11 cursor-pointer items-center gap-3 rounded-md border px-3 py-2",
-    feedback && isCorrect ? "border-success bg-success/10" : isWrongPick ? "border-destructive bg-destructive/10" : "border-border",
+    feedback && isCorrect
+      ? "border-success bg-success/10"
+      : isWrongPick
+        ? "border-destructive bg-destructive/10"
+        : "border-border",
     !feedback && selected.includes(id) ? "border-primary" : null,
   );
 }

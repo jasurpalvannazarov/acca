@@ -101,7 +101,10 @@ export async function deleteCourse(userId: string, courseId: string): Promise<vo
   await db.course.delete({ where: { id: courseId } });
 }
 
-async function ownedModule(userId: string, moduleId: string): Promise<{ id: string; courseId: string; position: number }> {
+async function ownedModule(
+  userId: string,
+  moduleId: string,
+): Promise<{ id: string; courseId: string; position: number }> {
   const courseModule = await db.module.findFirst({
     where: { id: moduleId, course: { userId } },
     select: { id: true, courseId: true, position: true },
@@ -119,7 +122,11 @@ export async function createModule(userId: string, courseId: string, input: Modu
   });
 }
 
-export async function updateModule(userId: string, moduleId: string, input: ModuleInput): Promise<{ courseId: string }> {
+export async function updateModule(
+  userId: string,
+  moduleId: string,
+  input: ModuleInput,
+): Promise<{ courseId: string }> {
   const courseModule = await ownedModule(userId, moduleId);
   await db.module.update({ where: { id: moduleId }, data: input });
   return { courseId: courseModule.courseId };
@@ -152,7 +159,11 @@ export async function moveModule(userId: string, moduleId: string, direction: Mo
   });
 }
 
-export async function setModuleCompleted(userId: string, moduleId: string, completed: boolean): Promise<{ courseId: string }> {
+export async function setModuleCompleted(
+  userId: string,
+  moduleId: string,
+  completed: boolean,
+): Promise<{ courseId: string }> {
   const courseModule = await ownedModule(userId, moduleId);
   if (completed) {
     await db.moduleCompletion.upsert({

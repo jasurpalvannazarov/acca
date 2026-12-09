@@ -24,7 +24,10 @@ export default async function EditQuestionPage({ params }: { params: Params }): 
   });
   return (
     <div className="flex flex-col gap-6">
-      <ModuleCrumbs {...crumbs} extra={[{ label: t("questions"), href: questionsHref }, { label: t("editQuestion") }]} />
+      <ModuleCrumbs
+        {...crumbs}
+        extra={[{ label: t("questions"), href: questionsHref }, { label: t("editQuestion") }]}
+      />
       <h1 className="font-heading text-3xl font-semibold tracking-tight">{t("editQuestion")}</h1>
       {values ? (
         <QuestionForm moduleId={moduleId} backHref={questionsHref} question={{ id: questionId, values }} />

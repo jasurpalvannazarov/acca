@@ -57,7 +57,13 @@ export function CourseFormDialog({ course }: Props): React.JSX.Element {
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
         {course ? (
-          <Button type="button" variant="outline" size="icon" className="size-11" aria-label={t("editItem", { title: course.title })}>
+          <Button
+            type="button"
+            variant="outline"
+            size="icon"
+            className="size-11"
+            aria-label={t("editItem", { title: course.title })}
+          >
             <PencilIcon aria-hidden="true" />
           </Button>
         ) : (
@@ -75,7 +81,12 @@ export function CourseFormDialog({ course }: Props): React.JSX.Element {
           <FieldGroup>
             <Field data-invalid={Boolean(errors.title)}>
               <FieldLabel htmlFor="course-title">{t("titleLabel")}</FieldLabel>
-              <Input id="course-title" className="h-11 text-base" aria-invalid={Boolean(errors.title)} {...form.register("title")} />
+              <Input
+                id="course-title"
+                className="h-11 text-base"
+                aria-invalid={Boolean(errors.title)}
+                {...form.register("title")}
+              />
               <FieldError>{errors.title?.message ? t(`validation.${errors.title.message}`) : null}</FieldError>
             </Field>
             <Field data-invalid={Boolean(errors.description)}>

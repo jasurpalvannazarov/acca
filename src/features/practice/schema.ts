@@ -105,7 +105,13 @@ export const answerSchema = z.object({
 export type AnswerInput = z.infer<typeof answerSchema>;
 
 /** A question as the questions list shows it. */
-export type QuestionRow = { id: string; type: MarkableType; prompt: string; optionCount: number; caseTitle: string | null };
+export type QuestionRow = {
+  id: string;
+  type: MarkableType;
+  prompt: string;
+  optionCount: number;
+  caseTitle: string | null;
+};
 
 /** A question for practice: never contains the correct answer. */
 export type PracticeQuestion = {
@@ -157,7 +163,13 @@ function parseCorrect(type: EditableType, raw: string): number[] | null {
   return parts.length > 0 && indexes.every((i) => i >= 0) ? indexes : null;
 }
 
-export type ParsedImportRow = { row: number; input: QuestionInput | null; prompt: string; type: string; errors: string[] };
+export type ParsedImportRow = {
+  row: number;
+  input: QuestionInput | null;
+  prompt: string;
+  type: string;
+  errors: string[];
+};
 
 /**
  * Validates spreadsheet rows (cells as text, first row = headers) against the question rules.
@@ -167,7 +179,8 @@ export function parseImportRows(table: string[][]): { rows: ParsedImportRow[]; f
   const [header, ...body] = table;
   const columns = (header ?? []).map((cell) => cell.trim().toLowerCase());
   const index = (name: string): number => columns.indexOf(name);
-  if (["type", "prompt", "correct"].some((name) => index(name) === -1)) return { rows: [], fileError: "headersMissing" };
+  if (["type", "prompt", "correct"].some((name) => index(name) === -1))
+    return { rows: [], fileError: "headersMissing" };
   const dataRows = body.filter((cells) => cells.some((cell) => cell.trim() !== ""));
   if (dataRows.length === 0) return { rows: [], fileError: "noRows" };
   if (dataRows.length > IMPORT_MAX_ROWS) return { rows: [], fileError: "tooManyRows" };
@@ -177,7 +190,8 @@ export function parseImportRows(table: string[][]): { rows: ParsedImportRow[]; f
     const type = cell("type").toLowerCase();
     const prompt = cell("prompt");
     const row = body.indexOf(cells) + 2;
-    if (!(editableTypes as readonly string[]).includes(type)) return { row, input: null, prompt, type, errors: ["typeInvalid"] };
+    if (!(editableTypes as readonly string[]).includes(type))
+      return { row, input: null, prompt, type, errors: ["typeInvalid"] };
     const editable = type as EditableType;
     const options = LETTERS.map((letter) => cell(`option_${letter}`));
     const lastFilled = options.reduce((last, text, k) => (text !== "" ? k : last), -1);

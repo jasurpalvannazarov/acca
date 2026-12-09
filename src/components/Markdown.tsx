@@ -14,7 +14,9 @@ const components: Components = {
       {children}
     </a>
   ),
-  blockquote: ({ children }) => <blockquote className="mb-4 border-l-2 border-border pl-4 text-muted-foreground">{children}</blockquote>,
+  blockquote: ({ children }) => (
+    <blockquote className="mb-4 border-l-2 border-border pl-4 text-muted-foreground">{children}</blockquote>
+  ),
   code: ({ children }) => <code className="rounded bg-muted px-1 py-0.5 font-mono text-sm">{children}</code>,
   pre: ({ children }) => <pre className="mb-4 overflow-x-auto rounded-md bg-muted p-4">{children}</pre>,
   table: ({ children }) => (

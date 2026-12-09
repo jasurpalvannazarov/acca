@@ -28,7 +28,10 @@ export default async function EditModulePage({ params }: { params: Params }): Pr
         ]}
       />
       <h1 className="font-heading text-3xl font-semibold tracking-tight">{t("editModule")}</h1>
-      <ModuleForm courseId={courseModule.courseId} courseModule={{ id: courseModule.id, title: courseModule.title, notes: courseModule.notes }} />
+      <ModuleForm
+        courseId={courseModule.courseId}
+        courseModule={{ id: courseModule.id, title: courseModule.title, notes: courseModule.notes }}
+      />
     </div>
   );
 }

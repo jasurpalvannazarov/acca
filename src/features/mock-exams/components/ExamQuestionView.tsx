@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Textarea } from "@/components/ui/textarea";
 import type { ExamQuestion, SavedAnswer } from "@/features/mock-exams/schema";
+import { optionLabel } from "@/lib/option-label";
 import { cn } from "@/lib/utils";
 
 type Props = {
@@ -26,8 +27,7 @@ const optionClass = (selected: boolean): string =>
 
 export function ExamQuestionView({ question, answer, total, onChange }: Props): React.JSX.Element {
   const t = useTranslations("mockExams.exam");
-  const label = (text: string): string =>
-    question.type === "TRUE_FALSE" ? (text === "True" ? t("true") : text === "False" ? t("false") : text) : text;
+  const label = (text: string): string => optionLabel(question.type, text, { true: t("true"), false: t("false") });
   const inputId = `answer-${question.id}`;
 
   const input =

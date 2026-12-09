@@ -35,7 +35,11 @@ describe("course actions", () => {
 
   it("creates a course for the signed-in user and revalidates the list", async () => {
     mocks.service.createCourse.mockResolvedValue({ id: "c1" });
-    expect(await createCourseAction({ title: "FA", description: "" })).toEqual({ success: true, data: { id: "c1" }, error: null });
+    expect(await createCourseAction({ title: "FA", description: "" })).toEqual({
+      success: true,
+      data: { id: "c1" },
+      error: null,
+    });
     expect(mocks.service.createCourse).toHaveBeenCalledWith("u1", { title: "FA", description: null });
     expect(mocks.revalidatePath).toHaveBeenCalledWith("/courses");
   });

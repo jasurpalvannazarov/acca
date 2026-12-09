@@ -87,7 +87,13 @@ export function ImportForm({ moduleId, backHref }: { moduleId: string; backHref:
             }}
           />
         </Field>
-        <Button type="button" variant={preview ? "outline" : "default"} className="h-11 px-5" disabled={!file || pending} onClick={check}>
+        <Button
+          type="button"
+          variant={preview ? "outline" : "default"}
+          className="h-11 px-5"
+          disabled={!file || pending}
+          onClick={check}
+        >
           {t("preview")}
         </Button>
       </div>
@@ -136,7 +142,12 @@ export function ImportForm({ moduleId, backHref }: { moduleId: string; backHref:
               </TableBody>
             </Table>
           </div>
-          <Button type="button" className="h-11 self-start px-5" disabled={preview.errorCount > 0 || pending} onClick={save}>
+          <Button
+            type="button"
+            className="h-11 self-start px-5"
+            disabled={preview.errorCount > 0 || pending}
+            onClick={save}
+          >
             {pending ? t("importing") : t("confirm", { count: preview.validCount })}
           </Button>
         </section>

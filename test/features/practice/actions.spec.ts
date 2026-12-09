@@ -39,14 +39,28 @@ describe("practice actions", () => {
   });
 
   it("rejects an invalid question before touching the service", async () => {
-    expect(await createQuestionAction("m1", { type: "single", prompt: "Q", options: ["A"], correct: [0], numberAnswer: "", explanation: "" })).toMatchObject({
+    expect(
+      await createQuestionAction("m1", {
+        type: "single",
+        prompt: "Q",
+        options: ["A"],
+        correct: [0],
+        numberAnswer: "",
+        explanation: "",
+      }),
+    ).toMatchObject({
       error: "validation",
     });
     expect(mocks.service.createQuestion).not.toHaveBeenCalled();
   });
 
   it("returns the server's feedback for an answer", async () => {
-    mocks.service.answerQuestion.mockResolvedValue({ isCorrect: true, correctOptionIds: ["a"], numberAnswer: null, explanation: null });
+    mocks.service.answerQuestion.mockResolvedValue({
+      isCorrect: true,
+      correctOptionIds: ["a"],
+      numberAnswer: null,
+      explanation: null,
+    });
     expect((await answerQuestionAction("q1", { optionIds: ["a"], number: null })).data?.isCorrect).toBe(true);
     expect(await answerQuestionAction("q1", { optionIds: "a" })).toMatchObject({ error: "validation" });
   });

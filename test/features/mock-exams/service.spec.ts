@@ -281,3 +281,25 @@ describe("attempts", () => {
     expect(result?.questions[0]?.options[0]).toEqual({ id: "o1", text: "A", isCorrect: true, selected: true });
   });
 });
+
+describe("pass or fail in the attempt history (BUG-04-d)", () => {
+  it("uses the exact ratio like the results page: 99 / 200 at 50% is a fail", async () => {
+    db.mockExam.findUniqueOrThrow.mockResolvedValue({
+      id: "e1",
+      title: "Big mock",
+      durationMinutes: 120,
+      passPercent: 50,
+      course: { id: "c1", title: "FA" },
+      questions: [],
+      attempts: [
+        { id: "a1", startedAt: NOW, endsAt: NOW, submittedAt: NOW, score: 99, total: 200, answers: [] },
+        { id: "a2", startedAt: NOW, endsAt: NOW, submittedAt: NOW, score: 100, total: 200, answers: [] },
+      ],
+    });
+    const exam = await service.getMockExam("u1", "e1");
+    expect(exam.attempts.map((a) => [a.percent, a.passed])).toEqual([
+      [50, false],
+      [50, true],
+    ]);
+  });
+});

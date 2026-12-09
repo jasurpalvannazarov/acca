@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   formatClock,
+  isPassed,
   mockExamInputSchema,
   orderExamQuestions,
   percentOf,
@@ -126,5 +127,13 @@ describe("scoring helpers", () => {
     expect(formatClock(7265)).toBe("2:01:05");
     expect(formatClock(59.9)).toBe("0:59");
     expect(formatClock(-3)).toBe("0:00");
+  });
+});
+
+describe("isPassed", () => {
+  it("compares the exact ratio with the pass mark", () => {
+    expect(isPassed(99, 200, 50)).toBe(false);
+    expect(isPassed(100, 200, 50)).toBe(true);
+    expect(isPassed(0, 0, 50)).toBe(false);
   });
 });

@@ -32,7 +32,9 @@ export function ModuleForm({ courseId, courseModule }: Props): React.JSX.Element
 
   async function onSubmit(values: ModuleInput): Promise<void> {
     setServerError(null);
-    const result = courseModule ? await updateModuleAction(courseModule.id, values) : await createModuleAction(courseId, values);
+    const result = courseModule
+      ? await updateModuleAction(courseModule.id, values)
+      : await createModuleAction(courseId, values);
     if (!result.success) {
       setServerError(t(`errors.${result.error ?? "generic"}`));
       return;

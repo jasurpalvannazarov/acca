@@ -57,7 +57,7 @@ export default async function MockExamPage({ params }: { params: Params }): Prom
       </div>
       <section className="flex flex-col gap-3">
         <h2 className="font-heading text-xl font-semibold">{t("detail.history")}</h2>
-        <AttemptHistory examId={exam.id} passPercent={exam.passPercent} attempts={exam.attempts} />
+        <AttemptHistory examId={exam.id} attempts={exam.attempts} />
       </section>
     </div>
   );

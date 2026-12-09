@@ -5,7 +5,11 @@ import { ModuleForm } from "@/features/courses/components/ModuleForm";
 import { getCourse, NotFoundError } from "@/features/courses/service";
 import { requirePageUser } from "@/lib/auth";
 
-export default async function NewModulePage({ params }: { params: Promise<{ courseId: string }> }): Promise<React.JSX.Element> {
+export default async function NewModulePage({
+  params,
+}: {
+  params: Promise<{ courseId: string }>;
+}): Promise<React.JSX.Element> {
   const { courseId } = await params;
   const user = await requirePageUser();
   const t = await getTranslations("courses");
@@ -17,7 +21,11 @@ export default async function NewModulePage({ params }: { params: Promise<{ cour
     <div className="flex flex-col gap-6">
       <Breadcrumbs
         label={t("breadcrumb")}
-        items={[{ label: t("title"), href: "/courses" }, { label: course.title, href: `/courses/${course.id}` }, { label: t("newModule") }]}
+        items={[
+          { label: t("title"), href: "/courses" },
+          { label: course.title, href: `/courses/${course.id}` },
+          { label: t("newModule") },
+        ]}
       />
       <h1 className="font-heading text-3xl font-semibold tracking-tight">{t("newModule")}</h1>
       <ModuleForm courseId={course.id} />

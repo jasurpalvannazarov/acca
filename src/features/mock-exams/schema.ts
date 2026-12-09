@@ -142,6 +142,11 @@ export function sectionScores(rows: ScoredRow[]): SectionScore[] {
   });
 }
 
+/** Pass = score ÷ total ≥ passPercent, on the exact ratio (never the rounded percentage). */
+export function isPassed(score: number, total: number, passPercent: number): boolean {
+  return total > 0 && score * 100 >= passPercent * total;
+}
+
 export function percentOf(score: number, total: number): number {
   return total === 0 ? 0 : Math.round((score / total) * 100);
 }
@@ -185,6 +190,8 @@ export type AttemptRow = {
   score: number | null;
   total: number;
   percent: number | null;
+  /** Null while the attempt runs; same rule as the results page. */
+  passed: boolean | null;
   durationSeconds: number | null;
   pendingWritten: number;
 };

@@ -66,7 +66,10 @@ export function ModuleRowActions({ courseId, courseModule, isFirst, isLast }: Pr
         <ArrowDownIcon aria-hidden="true" />
       </Button>
       <Button asChild variant="outline" size="icon" className="size-11">
-        <Link href={`/courses/${courseId}/modules/${courseModule.id}/edit`} aria-label={t("editItem", { title: courseModule.title })}>
+        <Link
+          href={`/courses/${courseId}/modules/${courseModule.id}/edit`}
+          aria-label={t("editItem", { title: courseModule.title })}
+        >
           <PencilIcon aria-hidden="true" />
         </Link>
       </Button>

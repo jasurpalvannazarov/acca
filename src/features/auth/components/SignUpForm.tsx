@@ -38,7 +38,11 @@ export function SignUpForm(): React.JSX.Element {
 
   async function onSubmit(values: SignUpValues): Promise<void> {
     setServerError(null);
-    const { error } = await authClient.signUp.email({ name: values.name, email: values.email, password: values.password });
+    const { error } = await authClient.signUp.email({
+      name: values.name,
+      email: values.email,
+      password: values.password,
+    });
     if (error) {
       setServerError(authErrorKey(error));
       return;
@@ -59,7 +63,14 @@ export function SignUpForm(): React.JSX.Element {
           return (
             <Field key={name} data-invalid={Boolean(message)}>
               <FieldLabel htmlFor={name}>{t(name)}</FieldLabel>
-              <Input className="h-11 text-base" id={name} type={type} autoComplete={autoComplete} aria-invalid={Boolean(message)} {...form.register(name)} />
+              <Input
+                className="h-11 text-base"
+                id={name}
+                type={type}
+                autoComplete={autoComplete}
+                aria-invalid={Boolean(message)}
+                {...form.register(name)}
+              />
               {name === "password" && !message ? <FieldDescription>{t("passwordHint")}</FieldDescription> : null}
               <FieldError>{message ? tv(message) : null}</FieldError>
             </Field>

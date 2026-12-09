@@ -7,7 +7,9 @@ describe("courseInputSchema", () => {
   });
 
   it("rejects an empty or too long title and a long description", () => {
-    expect(courseInputSchema.safeParse({ title: " ", description: null }).error?.issues[0]?.message).toBe("titleRequired");
+    expect(courseInputSchema.safeParse({ title: " ", description: null }).error?.issues[0]?.message).toBe(
+      "titleRequired",
+    );
     expect(courseInputSchema.safeParse({ title: "x".repeat(121), description: null }).error?.issues[0]?.message).toBe(
       "titleTooLong",
     );

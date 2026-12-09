@@ -3,7 +3,14 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 const db = vi.hoisted(() => {
   const mock = {
     module: { count: vi.fn() },
-    question: { findFirst: vi.fn(), findMany: vi.fn(), findUniqueOrThrow: vi.fn(), aggregate: vi.fn(), create: vi.fn(), count: vi.fn() },
+    question: {
+      findFirst: vi.fn(),
+      findMany: vi.fn(),
+      findUniqueOrThrow: vi.fn(),
+      aggregate: vi.fn(),
+      create: vi.fn(),
+      count: vi.fn(),
+    },
     practiceAttempt: { create: vi.fn() },
     $transaction: vi.fn(),
   };
@@ -49,7 +56,12 @@ describe("practice service", () => {
       ],
     });
     const feedback = await service.answerQuestion("u1", "q1", { optionIds: ["a", "c", "zz"], number: null });
-    expect(feedback).toEqual({ isCorrect: true, correctOptionIds: ["a", "c"], numberAnswer: null, explanation: "Because" });
+    expect(feedback).toEqual({
+      isCorrect: true,
+      correctOptionIds: ["a", "c"],
+      numberAnswer: null,
+      explanation: "Because",
+    });
     expect(db.practiceAttempt.create).toHaveBeenCalledWith({
       data: { userId: "u1", questionId: "q1", selectedOptionIds: ["a", "c"], numberAnswer: null, isCorrect: true },
     });
@@ -57,7 +69,12 @@ describe("practice service", () => {
 
   it("stores a typed number without formatting and marks it", async () => {
     db.question.findFirst.mockResolvedValue({ id: "q2", moduleId: "m1" });
-    db.question.findUniqueOrThrow.mockResolvedValue({ type: "NUMBER", numberAnswer: { toString: () => "4500" }, explanation: null, options: [] });
+    db.question.findUniqueOrThrow.mockResolvedValue({
+      type: "NUMBER",
+      numberAnswer: { toString: () => "4500" },
+      explanation: null,
+      options: [],
+    });
     const feedback = await service.answerQuestion("u1", "q2", { optionIds: [], number: "$4,600" });
     expect(feedback.isCorrect).toBe(false);
     expect(db.practiceAttempt.create.mock.calls[0]?.[0].data.numberAnswer).toBe("4600");
@@ -80,7 +97,7 @@ describe("practice service", () => {
 
   it("saves all valid rows in one transaction after the existing questions", async () => {
     db.question.aggregate.mockResolvedValue({ _max: { position: 7 } });
-    const csv = Buffer.from("type,prompt,correct\ntruefalse,Q1,true\nnumber,Q2,\"1,000\"\n");
+    const csv = Buffer.from('type,prompt,correct\ntruefalse,Q1,true\nnumber,Q2,"1,000"\n');
     expect(await service.confirmImport("u1", "m1", "q.csv", csv)).toEqual({ count: 2 });
     expect(db.$transaction).toHaveBeenCalledTimes(1);
     expect(db.question.create.mock.calls.map((c) => c[0].data.position)).toEqual([8, 9]);

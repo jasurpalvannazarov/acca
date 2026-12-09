@@ -20,7 +20,10 @@ export function SignInForm(): React.JSX.Element {
   const te = useTranslations("errors");
   const router = useRouter();
   const [serverError, setServerError] = useState<AuthErrorKey | null>(null);
-  const form = useForm<SignInValues>({ resolver: zodResolver(signInSchema), defaultValues: { email: "", password: "" } });
+  const form = useForm<SignInValues>({
+    resolver: zodResolver(signInSchema),
+    defaultValues: { email: "", password: "" },
+  });
   const { errors, isSubmitting } = form.formState;
 
   async function onSubmit(values: SignInValues): Promise<void> {
@@ -43,7 +46,14 @@ export function SignInForm(): React.JSX.Element {
       <FieldGroup>
         <Field data-invalid={Boolean(errors.email)}>
           <FieldLabel htmlFor="email">{t("email")}</FieldLabel>
-          <Input className="h-11 text-base" id="email" type="email" autoComplete="email" aria-invalid={Boolean(errors.email)} {...form.register("email")} />
+          <Input
+            className="h-11 text-base"
+            id="email"
+            type="email"
+            autoComplete="email"
+            aria-invalid={Boolean(errors.email)}
+            {...form.register("email")}
+          />
           <FieldError>{errors.email?.message ? tv(errors.email.message) : null}</FieldError>
         </Field>
         <Field data-invalid={Boolean(errors.password)}>

@@ -4,9 +4,9 @@ import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { formatClock, type AttemptRow } from "@/features/mock-exams/schema";
 
-type Props = { examId: string; passPercent: number; attempts: AttemptRow[] };
+type Props = { examId: string; attempts: AttemptRow[] };
 
-export async function AttemptHistory({ examId, passPercent, attempts }: Props): Promise<React.JSX.Element> {
+export async function AttemptHistory({ examId, attempts }: Props): Promise<React.JSX.Element> {
   const [t, format] = await Promise.all([getTranslations("mockExams"), getFormatter()]);
 
   if (attempts.length === 0) return <p className="text-muted-foreground">{t("detail.noAttempts")}</p>;
@@ -28,7 +28,6 @@ export async function AttemptHistory({ examId, passPercent, attempts }: Props): 
         <TableBody>
           {attempts.map((attempt) => {
             const href = `/mock-exams/${examId}/attempts/${attempt.id}`;
-            const passed = attempt.percent !== null && attempt.percent >= passPercent;
             return (
               <TableRow key={attempt.id}>
                 <TableCell>
@@ -46,8 +45,8 @@ export async function AttemptHistory({ examId, passPercent, attempts }: Props): 
                   ) : attempt.pendingWritten > 0 ? (
                     <Badge variant="outline">{t("detail.pending", { count: attempt.pendingWritten })}</Badge>
                   ) : attempt.score !== null ? (
-                    <Badge variant={passed ? "default" : "destructive"}>
-                      {passed ? t("results.passed") : t("results.failed")}
+                    <Badge variant={attempt.passed ? "default" : "destructive"}>
+                      {attempt.passed ? t("results.passed") : t("results.failed")}
                     </Badge>
                   ) : null}
                 </TableCell>

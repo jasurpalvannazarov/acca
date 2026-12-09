@@ -51,7 +51,13 @@ export async function listQuestions(userId: string, moduleId: string): Promise<Q
   const questions = await db.question.findMany({
     where: { moduleId },
     orderBy: { position: "asc" },
-    select: { id: true, type: true, prompt: true, _count: { select: { options: true } }, case: { select: { title: true } } },
+    select: {
+      id: true,
+      type: true,
+      prompt: true,
+      _count: { select: { options: true } },
+      case: { select: { title: true } },
+    },
   });
   return questions.map((q) => ({
     id: q.id,
@@ -112,7 +118,11 @@ export async function createQuestion(userId: string, moduleId: string, input: Qu
 }
 
 /** Replaces the question's content and options in one transaction. */
-export async function updateQuestion(userId: string, questionId: string, input: QuestionInput): Promise<{ moduleId: string }> {
+export async function updateQuestion(
+  userId: string,
+  questionId: string,
+  input: QuestionInput,
+): Promise<{ moduleId: string }> {
   const question = await ownedQuestion(userId, questionId);
   await db.$transaction([
     db.questionOption.deleteMany({ where: { questionId } }),
@@ -161,7 +171,7 @@ export async function answerQuestion(userId: string, questionId: string, answer:
   const correctOptionIds = q.options.filter((o) => o.isCorrect).map((o) => o.id);
   const numberAnswer = q.numberAnswer?.toString() ?? null;
   const isCorrect = markAnswer({ type: q.type, correctOptionIds, numberAnswer }, { optionIds, number: answer.number });
-  const typed = q.type === "NUMBER" ? answer.number?.replace(/[\s,$]/g, "") ?? null : null;
+  const typed = q.type === "NUMBER" ? (answer.number?.replace(/[\s,$]/g, "") ?? null) : null;
   await db.practiceAttempt.create({
     data: {
       userId,
@@ -211,7 +221,12 @@ async function parseFile(fileName: string, bytes: Buffer) {
   return rows;
 }
 
-export async function previewImport(userId: string, moduleId: string, fileName: string, bytes: Buffer): Promise<ImportPreview> {
+export async function previewImport(
+  userId: string,
+  moduleId: string,
+  fileName: string,
+  bytes: Buffer,
+): Promise<ImportPreview> {
   await assertModuleOwner(userId, moduleId);
   const rows = await parseFile(fileName, bytes);
   const errorCount = rows.filter((r) => r.errors.length > 0).length;
@@ -223,7 +238,12 @@ export async function previewImport(userId: string, moduleId: string, fileName: 
 }
 
 /** Saves every row in one transaction, or nothing if any row is invalid. */
-export async function confirmImport(userId: string, moduleId: string, fileName: string, bytes: Buffer): Promise<{ count: number }> {
+export async function confirmImport(
+  userId: string,
+  moduleId: string,
+  fileName: string,
+  bytes: Buffer,
+): Promise<{ count: number }> {
   await assertModuleOwner(userId, moduleId);
   const rows = await parseFile(fileName, bytes);
   const inputs = rows.map((r) => r.input);
@@ -244,10 +264,54 @@ export async function buildImportTemplate(): Promise<Buffer> {
   const workbook = new ExcelJS.Workbook();
   const sheet = workbook.addWorksheet("questions");
   sheet.addRow([...IMPORT_COLUMNS]);
-  sheet.addRow(["single", "Under IAS 2, inventory is measured at:", "Cost", "NRV", "The lower of cost and NRV", "", "", "", "C", "IAS 2: lower of cost and NRV."]);
-  sheet.addRow(["multiple", "Which TWO are current liabilities?", "Trade payables", "10-year loan", "Accrued expenses", "Inventory", "", "", "A,C", "Due within 12 months."]);
-  sheet.addRow(["number", "Cost $20,000, residual $2,000, life 4 years. Annual straight-line charge in $?", "", "", "", "", "", "", "4500", "(20,000 - 2,000) / 4 = 4,500"]);
-  sheet.addRow(["truefalse", "Depreciation sets aside cash to replace the asset.", "", "", "", "", "", "", "false", "No cash moves."]);
+  sheet.addRow([
+    "single",
+    "Under IAS 2, inventory is measured at:",
+    "Cost",
+    "NRV",
+    "The lower of cost and NRV",
+    "",
+    "",
+    "",
+    "C",
+    "IAS 2: lower of cost and NRV.",
+  ]);
+  sheet.addRow([
+    "multiple",
+    "Which TWO are current liabilities?",
+    "Trade payables",
+    "10-year loan",
+    "Accrued expenses",
+    "Inventory",
+    "",
+    "",
+    "A,C",
+    "Due within 12 months.",
+  ]);
+  sheet.addRow([
+    "number",
+    "Cost $20,000, residual $2,000, life 4 years. Annual straight-line charge in $?",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "4500",
+    "(20,000 - 2,000) / 4 = 4,500",
+  ]);
+  sheet.addRow([
+    "truefalse",
+    "Depreciation sets aside cash to replace the asset.",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "false",
+    "No cash moves.",
+  ]);
   sheet.getRow(1).font = { bold: true };
   sheet.columns.forEach((column) => {
     column.width = 22;

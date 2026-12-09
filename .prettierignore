@@ -1,0 +1,4 @@
+# CLI-generated files are never hand-edited (standards.md)
+src/components/ui/
+src/hooks/use-mobile.ts
+src/generated/

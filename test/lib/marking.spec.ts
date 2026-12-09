@@ -47,6 +47,8 @@ describe("markAnswer (all or nothing)", () => {
   });
 
   it("never auto-marks written answers", () => {
-    expect(markAnswer({ type: "WRITTEN", correctOptionIds: [], numberAnswer: null }, { optionIds: [], number: null })).toBe(false);
+    expect(
+      markAnswer({ type: "WRITTEN", correctOptionIds: [], numberAnswer: null }, { optionIds: [], number: null }),
+    ).toBe(false);
   });
 });

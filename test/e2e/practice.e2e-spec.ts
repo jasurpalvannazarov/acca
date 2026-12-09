@@ -42,7 +42,9 @@ test("questions of all four types are created, with inline validation", async ()
   await page.getByRole("link", { name: "Add question" }).click();
   await page.getByRole("button", { name: "Create question" }).click();
   await expect(page.getByText("Enter the question.")).toBeVisible();
-  await page.getByLabel("Question", { exact: true }).fill("Annual straight-line charge: cost 20,000, residual 2,000, 4 years?");
+  await page
+    .getByLabel("Question", { exact: true })
+    .fill("Annual straight-line charge: cost 20,000, residual 2,000, 4 years?");
   await page.getByLabel("Option A", { exact: true }).fill("5,000");
   await page.getByLabel("Option B", { exact: true }).fill("4,500");
   await page.getByRole("button", { name: "Create question" }).click();
@@ -98,7 +100,8 @@ test("the import shows row errors and saves nothing until the file is valid", as
   await expect(page.getByRole("cell", { name: "Mark the correct answer." })).toBeVisible();
   await expect(page.getByRole("button", { name: /Save 1 questions/ })).toBeDisabled();
 
-  const good = "type,prompt,option_a,option_b,correct,explanation\nsingle,Imported one,X,Y,A,Because\ntruefalse,Imported two,,,true,\n";
+  const good =
+    "type,prompt,option_a,option_b,correct,explanation\nsingle,Imported one,X,Y,A,Because\ntruefalse,Imported two,,,true,\n";
   await page.getByLabel("File").setInputFiles({ name: "good.csv", mimeType: "text/csv", buffer: Buffer.from(good) });
   await page.getByRole("button", { name: "Check file" }).click();
   await expect(page.getByText("2 valid, 0 with errors")).toBeVisible();
@@ -125,7 +128,9 @@ test("practice never sends the answers before submitting, then gives feedback an
   await page.getByLabel("Land", { exact: true }).check();
   await page.getByLabel("Buildings", { exact: true }).check();
   await page.getByRole("button", { name: "Check answer" }).click();
-  await expect(page.getByRole("status").filter({ hasText: "Not quite" })).toContainText("Correct answer: Buildings, Vehicles");
+  await expect(page.getByRole("status").filter({ hasText: "Not quite" })).toContainText(
+    "Correct answer: Buildings, Vehicles",
+  );
   await page.getByRole("button", { name: "Next question" }).click();
 
   await page.getByLabel("False").check();

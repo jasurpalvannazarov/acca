@@ -30,7 +30,11 @@ export function LanguageSwitch({ className }: { className?: string }): React.JSX
   }
 
   return (
-    <div role="group" aria-label={t("label")} className={cn("inline-flex gap-0.5 rounded-md bg-muted p-0.5", className)}>
+    <div
+      role="group"
+      aria-label={t("label")}
+      className={cn("inline-flex gap-0.5 rounded-md bg-muted p-0.5", className)}
+    >
       {locales.map((locale) => (
         <Button
           key={locale}

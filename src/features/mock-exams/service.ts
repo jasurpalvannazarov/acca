@@ -1,8 +1,10 @@
 import "server-only";
+import type { Prisma } from "@/generated/prisma/client";
 import { db } from "@/lib/db";
-import { markAnswer, parseNumberAnswer } from "@/lib/marking";
+import { markAnswer, parseNumberAnswer, type MarkableType } from "@/lib/marking";
 import {
   orderExamQuestions,
+  isPassed,
   percentOf,
   pickRandom,
   readGuide,
@@ -79,34 +81,36 @@ export async function listMockExams(userId: string): Promise<MockExamSummary[]> 
   }));
 }
 
+const BANK_SELECT = {
+  id: true,
+  title: true,
+  modules: {
+    orderBy: { position: "asc" },
+    select: {
+      title: true,
+      questions: {
+        where: { caseId: null },
+        orderBy: { position: "asc" },
+        select: { id: true, prompt: true, type: true },
+      },
+      cases: {
+        orderBy: { position: "asc" },
+        select: {
+          id: true,
+          title: true,
+          questions: { select: { type: true, marks: true } },
+        },
+      },
+    },
+  },
+} as const satisfies Prisma.CourseSelect;
+
 /** Every course of the owner with its question bank: single questions and whole cases. */
 export async function getCourseBanks(userId: string): Promise<CourseBank[]> {
   const courses = await db.course.findMany({
     where: { userId },
     orderBy: { createdAt: "asc" },
-    select: {
-      id: true,
-      title: true,
-      modules: {
-        orderBy: { position: "asc" },
-        select: {
-          title: true,
-          questions: {
-            where: { caseId: null },
-            orderBy: { position: "asc" },
-            select: { id: true, prompt: true, type: true },
-          },
-          cases: {
-            orderBy: { position: "asc" },
-            select: {
-              id: true,
-              title: true,
-              questions: { select: { type: true, marks: true } },
-            },
-          },
-        },
-      },
-    },
+    select: BANK_SELECT,
   });
   return courses.map((course) => ({
     id: course.id,
@@ -289,6 +293,37 @@ export async function deleteMockExam(userId: string, examId: string): Promise<vo
   await db.mockExam.delete({ where: { id: examId } });
 }
 
+type AttemptRecord = {
+  id: string;
+  startedAt: Date;
+  endsAt: Date;
+  submittedAt: Date | null;
+  score: number | null;
+  total: number;
+  answers: { id: string }[];
+};
+
+function toAttemptRow(a: AttemptRecord, passPercent: number, now: number): AttemptRow {
+  return {
+    id: a.id,
+    startedAt: a.startedAt.toISOString(),
+    // An unsubmitted attempt past its end is submitted the next time it is opened.
+    inProgress: a.submittedAt === null && a.endsAt.getTime() > now,
+    score: a.score,
+    total: a.total,
+    percent: a.score === null ? null : percentOf(a.score, a.total),
+    passed: a.score === null ? null : isPassed(a.score, a.total, passPercent),
+    durationSeconds: a.submittedAt ? Math.round((a.submittedAt.getTime() - a.startedAt.getTime()) / 1000) : null,
+    pendingWritten: a.answers.length,
+  };
+}
+
+function sectionCounts(questions: { section: Section }[]): { section: Section; count: number }[] {
+  return (["A", "B", "C"] as Section[])
+    .map((section) => ({ section, count: questions.filter((q) => q.section === section).length }))
+    .filter((s) => s.count > 0);
+}
+
 export async function getMockExam(userId: string, examId: string): Promise<MockExamDetail> {
   await ownedExam(userId, examId);
   const exam = await db.mockExam.findUniqueOrThrow({
@@ -317,23 +352,7 @@ export async function getMockExam(userId: string, examId: string): Promise<MockE
     },
   });
   const now = Date.now();
-  const sections = (["A", "B", "C"] as Section[])
-    .map((section) => ({
-      section,
-      count: exam.questions.filter((q) => q.section === section).length,
-    }))
-    .filter((s) => s.count > 0);
-  const attempts: AttemptRow[] = exam.attempts.map((a) => ({
-    id: a.id,
-    startedAt: a.startedAt.toISOString(),
-    // An unsubmitted attempt past its end is submitted the next time it is opened.
-    inProgress: a.submittedAt === null && a.endsAt.getTime() > now,
-    score: a.score,
-    total: a.total,
-    percent: a.score === null ? null : percentOf(a.score, a.total),
-    durationSeconds: a.submittedAt ? Math.round((a.submittedAt.getTime() - a.startedAt.getTime()) / 1000) : null,
-    pendingWritten: a.answers.length,
-  }));
+  const attempts = exam.attempts.map((a) => toAttemptRow(a, exam.passPercent, now));
   return {
     id: exam.id,
     title: exam.title,
@@ -343,7 +362,7 @@ export async function getMockExam(userId: string, examId: string): Promise<MockE
     passPercent: exam.passPercent,
     questionCount: exam.questions.length,
     totalMarks: exam.questions.reduce((sum, q) => sum + q.question.marks, 0),
-    sections,
+    sections: sectionCounts(exam.questions),
     attempts,
   };
 }
@@ -403,6 +422,43 @@ export async function startAttempt(userId: string, examId: string, now: Date = n
   });
 }
 
+const ANSWER_SELECT = { questionId: true, selectedOptionIds: true, numberAnswer: true, textAnswer: true } as const;
+
+const SESSION_SLOT_SELECT = {
+  section: true,
+  question: {
+    select: {
+      id: true,
+      type: true,
+      prompt: true,
+      marks: true,
+      options: { orderBy: { position: "asc" }, select: { id: true, text: true } },
+      case: { select: { id: true, title: true, scenario: true } },
+    },
+  },
+} as const satisfies Prisma.MockExamQuestionSelect;
+
+type SessionSlot = Prisma.MockExamQuestionGetPayload<{ select: typeof SESSION_SLOT_SELECT }>;
+type SavedRecord = Prisma.ExamAnswerGetPayload<{ select: typeof ANSWER_SELECT }>;
+
+function toExamQuestion({ section, question: q }: SessionSlot, index: number, saved?: SavedRecord): ExamQuestion {
+  return {
+    id: q.id,
+    number: index + 1,
+    section,
+    type: q.type,
+    prompt: q.prompt,
+    marks: q.marks,
+    options: q.options,
+    case: q.case,
+    answer: {
+      optionIds: saved?.selectedOptionIds ?? [],
+      number: saved?.numberAnswer?.toString() ?? null,
+      text: saved?.textAnswer ?? null,
+    },
+  };
+}
+
 /** The exam screen's data, without correct answers; null when the attempt is (or has just been) submitted. */
 export async function getAttemptSession(
   userId: string,
@@ -416,39 +472,13 @@ export async function getAttemptSession(
     return null;
   }
   const [exam, slots, answers] = await Promise.all([
-    db.mockExam.findUniqueOrThrow({
-      where: { id: attempt.mockExamId },
-      select: { id: true, title: true },
-    }),
+    db.mockExam.findUniqueOrThrow({ where: { id: attempt.mockExamId }, select: { id: true, title: true } }),
     db.mockExamQuestion.findMany({
       where: { mockExamId: attempt.mockExamId },
       orderBy: { position: "asc" },
-      select: {
-        section: true,
-        question: {
-          select: {
-            id: true,
-            type: true,
-            prompt: true,
-            marks: true,
-            options: {
-              orderBy: { position: "asc" },
-              select: { id: true, text: true },
-            },
-            case: { select: { id: true, title: true, scenario: true } },
-          },
-        },
-      },
+      select: SESSION_SLOT_SELECT,
     }),
-    db.examAnswer.findMany({
-      where: { examAttemptId: attemptId },
-      select: {
-        questionId: true,
-        selectedOptionIds: true,
-        numberAnswer: true,
-        textAnswer: true,
-      },
-    }),
+    db.examAnswer.findMany({ where: { examAttemptId: attemptId }, select: ANSWER_SELECT }),
   ]);
   const byQuestion = new Map(answers.map((a) => [a.questionId, a]));
   return {
@@ -457,24 +487,7 @@ export async function getAttemptSession(
     examTitle: exam.title,
     endsAt: attempt.endsAt.toISOString(),
     serverNow: now.toISOString(),
-    questions: slots.map(({ section, question: q }, index): ExamQuestion => {
-      const saved = byQuestion.get(q.id);
-      return {
-        id: q.id,
-        number: index + 1,
-        section,
-        type: q.type,
-        prompt: q.prompt,
-        marks: q.marks,
-        options: q.options,
-        case: q.case,
-        answer: {
-          optionIds: saved?.selectedOptionIds ?? [],
-          number: saved?.numberAnswer?.toString() ?? null,
-          text: saved?.textAnswer ?? null,
-        },
-      };
-    }),
+    questions: slots.map((slot, index) => toExamQuestion(slot, index, byQuestion.get(slot.question.id))),
   };
 }
 
@@ -517,6 +530,32 @@ export async function saveAnswer(
   });
 }
 
+type GradableQuestion = {
+  id: string;
+  type: MarkableType;
+  marks: number;
+  numberAnswer: { toString(): string } | null;
+  options: { id: string; isCorrect: boolean }[];
+};
+type Graded = { questionId: string; isCorrect: boolean; marked: boolean; points: number };
+
+/** All-or-nothing grade of one answer; a written answer waits for self-marking unless it is empty. */
+function gradeAnswer(q: GradableQuestion, answer?: SavedRecord): Graded {
+  if (q.type === "WRITTEN")
+    return { questionId: q.id, isCorrect: false, marked: !answer?.textAnswer?.trim(), points: 0 };
+  const isCorrect = answer
+    ? markAnswer(
+        {
+          type: q.type,
+          correctOptionIds: q.options.filter((o) => o.isCorrect).map((o) => o.id),
+          numberAnswer: q.numberAnswer?.toString() ?? null,
+        },
+        { optionIds: answer.selectedOptionIds, number: answer.numberAnswer?.toString() ?? null },
+      )
+    : false;
+  return { questionId: q.id, isCorrect, marked: true, points: isCorrect ? q.marks : 0 };
+}
+
 /**
  * Scores the attempt with the shared all-or-nothing marking. Written answers wait for self-marking
  * (an empty written answer scores 0 and needs no marking). Submitting twice changes nothing.
@@ -543,53 +582,14 @@ export async function submitAttempt(
         },
       },
     }),
-    db.examAnswer.findMany({
-      where: { examAttemptId: attemptId },
-      select: {
-        questionId: true,
-        selectedOptionIds: true,
-        numberAnswer: true,
-        textAnswer: true,
-      },
-    }),
+    db.examAnswer.findMany({ where: { examAttemptId: attemptId }, select: ANSWER_SELECT }),
   ]);
   const byQuestion = new Map(answers.map((a) => [a.questionId, a]));
-  const graded = slots.map(({ question: q }) => {
-    const answer = byQuestion.get(q.id);
-    if (q.type === "WRITTEN")
-      return {
-        questionId: q.id,
-        isCorrect: false,
-        marked: !answer?.textAnswer?.trim(),
-        points: 0,
-      };
-    const isCorrect = answer
-      ? markAnswer(
-          {
-            type: q.type,
-            correctOptionIds: q.options.filter((o) => o.isCorrect).map((o) => o.id),
-            numberAnswer: q.numberAnswer?.toString() ?? null,
-          },
-          {
-            optionIds: answer.selectedOptionIds,
-            number: answer.numberAnswer?.toString() ?? null,
-          },
-        )
-      : false;
-    return {
-      questionId: q.id,
-      isCorrect,
-      marked: true,
-      points: isCorrect ? q.marks : 0,
-    };
-  });
-  const submittedAt = now < attempt.endsAt ? now : attempt.endsAt;
+  const graded = slots.map(({ question }) => gradeAnswer(question, byQuestion.get(question.id)));
   await db.$transaction([
     ...graded.map(({ questionId, isCorrect, marked }) =>
       db.examAnswer.upsert({
-        where: {
-          examAttemptId_questionId: { examAttemptId: attemptId, questionId },
-        },
+        where: { examAttemptId_questionId: { examAttemptId: attemptId, questionId } },
         create: { examAttemptId: attemptId, questionId, isCorrect, marked },
         update: { isCorrect, marked },
       }),
@@ -597,7 +597,7 @@ export async function submitAttempt(
     db.examAttempt.update({
       where: { id: attemptId },
       data: {
-        submittedAt,
+        submittedAt: now < attempt.endsAt ? now : attempt.endsAt,
         score: graded.reduce((sum, g) => sum + g.points, 0),
       },
     }),
@@ -656,6 +656,57 @@ export async function markWrittenAnswer(
   return { score };
 }
 
+const RESULT_SLOT_SELECT = {
+  section: true,
+  question: {
+    select: {
+      id: true,
+      type: true,
+      prompt: true,
+      marks: true,
+      numberAnswer: true,
+      modelAnswer: true,
+      markingGuide: true,
+      explanation: true,
+      options: { orderBy: { position: "asc" }, select: { id: true, text: true, isCorrect: true } },
+      case: { select: { id: true, title: true, scenario: true } },
+    },
+  },
+} as const satisfies Prisma.MockExamQuestionSelect;
+
+const RESULT_ANSWER_SELECT = { ...ANSWER_SELECT, awardedPoints: true, marked: true, isCorrect: true } as const;
+
+type ResultSlot = Prisma.MockExamQuestionGetPayload<{ select: typeof RESULT_SLOT_SELECT }>;
+type ResultAnswer = Prisma.ExamAnswerGetPayload<{ select: typeof RESULT_ANSWER_SELECT }>;
+
+function toResultQuestion({ section, question: q }: ResultSlot, index: number, answer?: ResultAnswer): ResultQuestion {
+  const guide = readGuide(q.markingGuide);
+  const awarded = answer?.awardedPoints ?? [];
+  const isCorrect = answer?.isCorrect ?? false;
+  const marked = answer?.marked ?? true;
+  const points = q.type === "WRITTEN" ? (marked ? writtenPoints(guide, awarded) : 0) : isCorrect ? q.marks : 0;
+  return {
+    id: q.id,
+    number: index + 1,
+    section,
+    type: q.type,
+    prompt: q.prompt,
+    marks: q.marks,
+    points,
+    isCorrect,
+    options: q.options.map((o) => ({ ...o, selected: answer?.selectedOptionIds.includes(o.id) ?? false })),
+    givenNumber: answer?.numberAnswer?.toString() ?? null,
+    correctNumber: q.numberAnswer?.toString() ?? null,
+    text: answer?.textAnswer ?? null,
+    explanation: q.explanation,
+    case: q.case,
+    modelAnswer: q.modelAnswer,
+    guide,
+    awarded,
+    marked,
+  };
+}
+
 /** The results of a submitted attempt (an expired one is submitted first); null while it still runs. */
 export async function getAttemptResult(
   userId: string,
@@ -675,75 +726,16 @@ export async function getAttemptResult(
       score: true,
       total: true,
       mockExam: { select: { id: true, title: true, passPercent: true } },
-      answers: {
-        select: {
-          questionId: true,
-          selectedOptionIds: true,
-          numberAnswer: true,
-          textAnswer: true,
-          awardedPoints: true,
-          marked: true,
-          isCorrect: true,
-        },
-      },
+      answers: { select: RESULT_ANSWER_SELECT },
     },
   });
   const slots = await db.mockExamQuestion.findMany({
     where: { mockExamId: attempt.mockExam.id },
     orderBy: { position: "asc" },
-    select: {
-      section: true,
-      question: {
-        select: {
-          id: true,
-          type: true,
-          prompt: true,
-          marks: true,
-          numberAnswer: true,
-          modelAnswer: true,
-          markingGuide: true,
-          explanation: true,
-          options: {
-            orderBy: { position: "asc" },
-            select: { id: true, text: true, isCorrect: true },
-          },
-          case: { select: { id: true, title: true, scenario: true } },
-        },
-      },
-    },
+    select: RESULT_SLOT_SELECT,
   });
   const byQuestion = new Map(attempt.answers.map((a) => [a.questionId, a]));
-  const questions = slots.map(({ section, question: q }, index): ResultQuestion => {
-    const answer = byQuestion.get(q.id);
-    const guide = readGuide(q.markingGuide);
-    const awarded = answer?.awardedPoints ?? [];
-    const isCorrect = answer?.isCorrect ?? false;
-    const marked = answer?.marked ?? true;
-    const points = q.type === "WRITTEN" ? (marked ? writtenPoints(guide, awarded) : 0) : isCorrect ? q.marks : 0;
-    return {
-      id: q.id,
-      number: index + 1,
-      section,
-      type: q.type,
-      prompt: q.prompt,
-      marks: q.marks,
-      points,
-      isCorrect,
-      options: q.options.map((o) => ({
-        ...o,
-        selected: answer?.selectedOptionIds.includes(o.id) ?? false,
-      })),
-      givenNumber: answer?.numberAnswer?.toString() ?? null,
-      correctNumber: q.numberAnswer?.toString() ?? null,
-      text: answer?.textAnswer ?? null,
-      explanation: q.explanation,
-      case: q.case,
-      modelAnswer: q.modelAnswer,
-      guide,
-      awarded,
-      marked,
-    };
-  });
+  const questions = slots.map((slot, index) => toResultQuestion(slot, index, byQuestion.get(slot.question.id)));
   const score = attempt.score ?? 0;
   const submittedAt = attempt.submittedAt ?? now;
   return {
@@ -756,15 +748,9 @@ export async function getAttemptResult(
     score,
     total: attempt.total,
     percent: percentOf(score, attempt.total),
-    passed: score * 100 >= attempt.mockExam.passPercent * attempt.total,
+    passed: isPassed(score, attempt.total, attempt.mockExam.passPercent),
     pendingWritten: questions.filter((q) => q.type === "WRITTEN" && !q.marked).length,
-    sections: sectionScores(
-      questions.map((q) => ({
-        section: q.section,
-        marks: q.marks,
-        points: q.points,
-      })),
-    ),
+    sections: sectionScores(questions.map((q) => ({ section: q.section, marks: q.marks, points: q.points }))),
     questions,
   };
 }

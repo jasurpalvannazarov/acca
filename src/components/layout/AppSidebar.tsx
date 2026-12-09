@@ -26,7 +26,12 @@ const NAV = [
 
 function initials(name: string): string {
   const parts = name.trim().split(/\s+/).filter(Boolean);
-  return parts.slice(0, 2).map((part) => part[0]?.toUpperCase() ?? "").join("") || "?";
+  return (
+    parts
+      .slice(0, 2)
+      .map((part) => part[0]?.toUpperCase() ?? "")
+      .join("") || "?"
+  );
 }
 
 export function AppSidebar({ user }: { user: { name: string; email: string } }): React.JSX.Element {
@@ -68,7 +73,9 @@ export function AppSidebar({ user }: { user: { name: string; email: string } }):
       <SidebarFooter className="border-t border-sidebar-border p-3">
         <div className="flex items-center gap-3 px-1 py-1">
           <Avatar className="size-10">
-            <AvatarFallback className="bg-sidebar-foreground font-semibold text-sidebar">{initials(user.name)}</AvatarFallback>
+            <AvatarFallback className="bg-sidebar-foreground font-semibold text-sidebar">
+              {initials(user.name)}
+            </AvatarFallback>
           </Avatar>
           <div className="flex min-w-0 flex-col">
             <span className="truncate text-sm font-semibold text-sidebar-accent-foreground">{user.name}</span>

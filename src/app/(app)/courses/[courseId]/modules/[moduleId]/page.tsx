@@ -28,10 +28,16 @@ export default async function ModulePage({ params }: { params: Params }): Promis
     <article className="flex flex-col gap-6">
       <Breadcrumbs
         label={t("breadcrumb")}
-        items={[{ label: t("title"), href: "/courses" }, { label: courseModule.courseTitle, href: base }, { label: courseModule.title }]}
+        items={[
+          { label: t("title"), href: "/courses" },
+          { label: courseModule.courseTitle, href: base },
+          { label: courseModule.title },
+        ]}
       />
       <div className="flex flex-wrap items-start justify-between gap-4">
-        <h1 className="min-w-0 flex-1 basis-80 font-heading text-3xl font-semibold tracking-tight">{courseModule.title}</h1>
+        <h1 className="min-w-0 flex-1 basis-80 font-heading text-3xl font-semibold tracking-tight">
+          {courseModule.title}
+        </h1>
         <div className="flex flex-wrap gap-2">
           {questionCount > 0 ? (
             <Button asChild className="h-11 px-4">
@@ -49,18 +55,28 @@ export default async function ModulePage({ params }: { params: Params }): Promis
           </Button>
           <CompletionToggle moduleId={courseModule.id} completed={courseModule.completed} />
           <Button asChild variant="outline" size="icon" className="size-11">
-            <Link href={`${base}/modules/${courseModule.id}/edit`} aria-label={t("editItem", { title: courseModule.title })}>
+            <Link
+              href={`${base}/modules/${courseModule.id}/edit`}
+              aria-label={t("editItem", { title: courseModule.title })}
+            >
               <PencilIcon aria-hidden="true" />
             </Link>
           </Button>
         </div>
       </div>
       <div className="rounded-lg border border-border bg-card p-6 md:p-8">
-        {courseModule.notes.trim() ? <Markdown source={courseModule.notes} /> : <p className="text-muted-foreground">{t("noNotes")}</p>}
+        {courseModule.notes.trim() ? (
+          <Markdown source={courseModule.notes} />
+        ) : (
+          <p className="text-muted-foreground">{t("noNotes")}</p>
+        )}
       </div>
       <nav className="flex flex-wrap justify-between gap-3" aria-label={t("modules")}>
         {courseModule.previous ? (
-          <Link href={`${base}/modules/${courseModule.previous.id}`} className="flex min-h-11 items-center gap-2 font-medium text-primary hover:underline">
+          <Link
+            href={`${base}/modules/${courseModule.previous.id}`}
+            className="flex min-h-11 items-center gap-2 font-medium text-primary hover:underline"
+          >
             <ArrowLeftIcon className="size-4" aria-hidden="true" />
             <span>
               <span className="sr-only">{t("previous")}: </span>
@@ -71,7 +87,10 @@ export default async function ModulePage({ params }: { params: Params }): Promis
           <span />
         )}
         {courseModule.next ? (
-          <Link href={`${base}/modules/${courseModule.next.id}`} className="flex min-h-11 items-center gap-2 font-medium text-primary hover:underline">
+          <Link
+            href={`${base}/modules/${courseModule.next.id}`}
+            className="flex min-h-11 items-center gap-2 font-medium text-primary hover:underline"
+          >
             <span>
               <span className="sr-only">{t("next")}: </span>
               {courseModule.next.title}

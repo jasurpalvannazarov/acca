@@ -41,10 +41,12 @@ entry instead of duplicating it.
 - Autosave indicator: only show "Saved" when the pending queue is empty — a slower earlier save can otherwise report
   "Saved" while a newer edit still waits (found by the mock-exam e2e test).
 - E2E data the UI cannot create (WRITTEN questions) is inserted with `pg` by `insertWrittenCase` in `test/e2e/helpers.ts`.
-- Prettier has no config file; format with `--print-width 120` (standards.md line width).
+- Prettier: `.prettierrc.json` sets `printWidth: 120`; `.prettierignore` skips generated shadcn/Prisma files.
 - Scripts outside Next that import `server-only` code run with `tsx --conditions=react-server` (the seed).
 - The seed updates options in place by (question, position) so option ids — referenced by practice and exam answers —
   survive a re-seed; mocks with attempts keep their question set.
+- Pass/fail is always `isPassed` (exact score ÷ total vs passPercent) — never compare the rounded percentage.
+- Shared UI text helpers that both practice and mock exams need live in `src/lib/` (e.g. `optionLabel`).
 
 ## Decisions
 

@@ -3,14 +3,14 @@ import { getTranslations } from "next-intl/server";
 import { Markdown } from "@/components/Markdown";
 import { WrittenMarking } from "@/features/mock-exams/components/WrittenMarking";
 import type { ResultQuestion } from "@/features/mock-exams/schema";
+import { optionLabel } from "@/lib/option-label";
 import { cn } from "@/lib/utils";
 
 type Props = { attemptId: string; question: ResultQuestion; showCase: boolean };
 
 export async function ResultQuestionItem({ attemptId, question: q, showCase }: Props): Promise<React.JSX.Element> {
   const t = await getTranslations("mockExams");
-  const label = (text: string): string =>
-    q.type === "TRUE_FALSE" ? (text === "True" ? t("exam.true") : text === "False" ? t("exam.false") : text) : text;
+  const label = (text: string): string => optionLabel(q.type, text, { true: t("exam.true"), false: t("exam.false") });
   const written = q.type === "WRITTEN";
   const given =
     q.type === "NUMBER"

@@ -7,7 +7,13 @@ import { toast } from "sonner";
 import { ConfirmDeleteButton } from "@/components/ConfirmDeleteButton";
 import { deleteQuestionAction } from "@/features/practice/actions";
 
-export function DeleteQuestionButton({ questionId, number }: { questionId: string; number: number }): React.JSX.Element {
+export function DeleteQuestionButton({
+  questionId,
+  number,
+}: {
+  questionId: string;
+  number: number;
+}): React.JSX.Element {
   const t = useTranslations("practice");
   const router = useRouter();
 

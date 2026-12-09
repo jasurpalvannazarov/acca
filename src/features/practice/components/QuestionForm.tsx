@@ -12,7 +12,15 @@ import { toast } from "sonner";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel, FieldLegend, FieldSet } from "@/components/ui/field";
+import {
+  Field,
+  FieldDescription,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+  FieldLegend,
+  FieldSet,
+} from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -21,7 +29,14 @@ import { createQuestionAction, updateQuestionAction } from "@/features/practice/
 import { editableTypes, questionInputSchema, type EditableType, type QuestionInput } from "@/features/practice/schema";
 
 const LETTERS = ["A", "B", "C", "D", "E", "F"];
-const EMPTY: QuestionInput = { type: "single", prompt: "", options: ["", ""], correct: [], numberAnswer: "", explanation: "" };
+const EMPTY: QuestionInput = {
+  type: "single",
+  prompt: "",
+  options: ["", ""],
+  correct: [],
+  numberAnswer: "",
+  explanation: "",
+};
 
 type Props = { moduleId: string; backHref: string; question?: { id: string; values: QuestionInput } };
 
@@ -30,7 +45,10 @@ export function QuestionForm({ moduleId, backHref, question }: Props): React.JSX
   const tc = useTranslations("common");
   const router = useRouter();
   const [serverError, setServerError] = useState<string | null>(null);
-  const form = useForm<QuestionInput>({ resolver: zodResolver(questionInputSchema), defaultValues: question?.values ?? EMPTY });
+  const form = useForm<QuestionInput>({
+    resolver: zodResolver(questionInputSchema),
+    defaultValues: question?.values ?? EMPTY,
+  });
   const { errors, isSubmitting } = form.formState;
   const type = useWatch({ control: form.control, name: "type" });
   const options = useWatch({ control: form.control, name: "options" });
@@ -40,7 +58,8 @@ export function QuestionForm({ moduleId, backHref, question }: Props): React.JSX
   function setType(next: EditableType): void {
     form.setValue("type", next);
     form.setValue("correct", []);
-    if (next === "multiple" && options.length < 3) form.setValue("options", [...options, ...Array(3 - options.length).fill("")]);
+    if (next === "multiple" && options.length < 3)
+      form.setValue("options", [...options, ...Array(3 - options.length).fill("")]);
   }
 
   function toggleCorrect(index: number, checked: boolean): void {
@@ -49,13 +68,21 @@ export function QuestionForm({ moduleId, backHref, question }: Props): React.JSX
   }
 
   function removeOption(index: number): void {
-    form.setValue("options", options.filter((_, i) => i !== index));
-    form.setValue("correct", correct.filter((i) => i !== index).map((i) => (i > index ? i - 1 : i)));
+    form.setValue(
+      "options",
+      options.filter((_, i) => i !== index),
+    );
+    form.setValue(
+      "correct",
+      correct.filter((i) => i !== index).map((i) => (i > index ? i - 1 : i)),
+    );
   }
 
   async function onSubmit(values: QuestionInput): Promise<void> {
     setServerError(null);
-    const result = question ? await updateQuestionAction(question.id, values) : await createQuestionAction(moduleId, values);
+    const result = question
+      ? await updateQuestionAction(question.id, values)
+      : await createQuestionAction(moduleId, values);
     if (!result.success) {
       setServerError(t(`errors.${result.error ?? "generic"}`));
       return;
@@ -93,7 +120,13 @@ export function QuestionForm({ moduleId, backHref, question }: Props): React.JSX
         </Field>
         <Field data-invalid={Boolean(errors.prompt)}>
           <FieldLabel htmlFor="question-prompt">{t("promptLabel")}</FieldLabel>
-          <Textarea id="question-prompt" rows={4} className="text-base" aria-invalid={Boolean(errors.prompt)} {...form.register("prompt")} />
+          <Textarea
+            id="question-prompt"
+            rows={4}
+            className="text-base"
+            aria-invalid={Boolean(errors.prompt)}
+            {...form.register("prompt")}
+          />
           <FieldError>{message(errors.prompt?.message)}</FieldError>
         </Field>
 
@@ -140,13 +173,23 @@ export function QuestionForm({ moduleId, backHref, question }: Props): React.JSX
               ))}
             </RadioGroup>
             {options.length < 6 ? (
-              <Button type="button" variant="outline" className="h-11 self-start" onClick={() => form.setValue("options", [...options, ""])}>
+              <Button
+                type="button"
+                variant="outline"
+                className="h-11 self-start"
+                onClick={() => form.setValue("options", [...options, ""])}
+              >
                 <PlusIcon aria-hidden="true" />
                 {t("addOption")}
               </Button>
             ) : null}
             <FieldError>
-              {message(errors.options?.root?.message ?? errors.options?.message ?? optionErrors.find(Boolean)?.message ?? errors.correct?.message)}
+              {message(
+                errors.options?.root?.message ??
+                  errors.options?.message ??
+                  optionErrors.find(Boolean)?.message ??
+                  errors.correct?.message,
+              )}
             </FieldError>
           </FieldSet>
         ) : null}
@@ -156,7 +199,9 @@ export function QuestionForm({ moduleId, backHref, question }: Props): React.JSX
             <FieldLegend>{t("trueFalseLabel")}</FieldLegend>
             <RadioGroup
               value={correct[0] !== undefined ? String(correct[0]) : ""}
-              onValueChange={(value) => form.setValue("correct", [Number(value)], { shouldValidate: form.formState.isSubmitted })}
+              onValueChange={(value) =>
+                form.setValue("correct", [Number(value)], { shouldValidate: form.formState.isSubmitted })
+              }
               className="flex flex-wrap gap-6"
             >
               {[t("true"), t("false")].map((label, index) => (
