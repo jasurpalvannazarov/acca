@@ -2,6 +2,7 @@ import "server-only";
 import type { Prisma } from "@/generated/prisma/client";
 import { db } from "@/lib/db";
 import { markAnswer, parseNumberAnswer, type MarkableType } from "@/lib/marking";
+import { inLocale, localizeQuestion, localTitle } from "@/lib/content-locale";
 import { mistakeNotes, readCommonMistakes } from "@/lib/mistakes";
 import {
   orderExamQuestions,
@@ -59,7 +60,7 @@ function bestPercent(attempts: { score: number | null; total: number; submittedA
   return done.length === 0 ? null : Math.max(...done.map((a) => percentOf(a.score ?? 0, a.total)));
 }
 
-export async function listMockExams(userId: string): Promise<MockExamSummary[]> {
+export async function listMockExams(userId: string, locale: string = "en"): Promise<MockExamSummary[]> {
   const exams = await db.mockExam.findMany({
     where: { userId },
     orderBy: [{ createdAt: "asc" }, { title: "asc" }],
@@ -67,8 +68,9 @@ export async function listMockExams(userId: string): Promise<MockExamSummary[]> 
       id: true,
       kind: true,
       title: true,
+      titleI18n: true,
       durationMinutes: true,
-      course: { select: { title: true } },
+      course: { select: { title: true, titleI18n: true } },
       _count: { select: { questions: true } },
       attempts: { select: { score: true, total: true, submittedAt: true } },
     },
@@ -76,8 +78,8 @@ export async function listMockExams(userId: string): Promise<MockExamSummary[]> 
   return exams.map((exam) => ({
     id: exam.id,
     kind: exam.kind,
-    title: exam.title,
-    courseTitle: exam.course.title,
+    title: localTitle(exam.title, exam.titleI18n, locale),
+    courseTitle: localTitle(exam.course.title, exam.course.titleI18n, locale),
     questionCount: exam._count.questions,
     durationMinutes: exam.durationMinutes,
     bestPercent: bestPercent(exam.attempts),
@@ -327,16 +329,17 @@ function sectionCounts(questions: { section: Section }[]): { section: Section; c
     .filter((s) => s.count > 0);
 }
 
-export async function getMockExam(userId: string, examId: string): Promise<MockExamDetail> {
+export async function getMockExam(userId: string, examId: string, locale: string = "en"): Promise<MockExamDetail> {
   await ownedExam(userId, examId);
   const exam = await db.mockExam.findUniqueOrThrow({
     where: { id: examId },
     select: {
       id: true,
       title: true,
+      titleI18n: true,
       durationMinutes: true,
       passPercent: true,
-      course: { select: { id: true, title: true } },
+      course: { select: { id: true, title: true, titleI18n: true } },
       questions: {
         select: { section: true, question: { select: { marks: true } } },
       },
@@ -358,9 +361,9 @@ export async function getMockExam(userId: string, examId: string): Promise<MockE
   const attempts = exam.attempts.map((a) => toAttemptRow(a, exam.passPercent, now));
   return {
     id: exam.id,
-    title: exam.title,
+    title: localTitle(exam.title, exam.titleI18n, locale),
     courseId: exam.course.id,
-    courseTitle: exam.course.title,
+    courseTitle: localTitle(exam.course.title, exam.course.titleI18n, locale),
     durationMinutes: exam.durationMinutes,
     passPercent: exam.passPercent,
     questionCount: exam.questions.length,
@@ -427,33 +430,48 @@ export async function startAttempt(userId: string, examId: string, now: Date = n
 
 const ANSWER_SELECT = { questionId: true, selectedOptionIds: true, numberAnswer: true, textAnswer: true } as const;
 
-const SESSION_SLOT_SELECT = {
-  section: true,
-  question: {
-    select: {
-      id: true,
-      type: true,
-      prompt: true,
-      marks: true,
-      options: { orderBy: { position: "asc" }, select: { id: true, text: true } },
-      case: { select: { id: true, title: true, scenario: true } },
+/** FEAT-11: translations of the current locale ride along with every text field. */
+const sessionSlotSelect = (locale: string) =>
+  ({
+    section: true,
+    question: {
+      select: {
+        id: true,
+        type: true,
+        prompt: true,
+        marks: true,
+        translations: { ...inLocale(locale), select: { prompt: true } },
+        options: {
+          orderBy: { position: "asc" },
+          select: { id: true, text: true, translations: { ...inLocale(locale), select: { text: true } } },
+        },
+        case: {
+          select: {
+            id: true,
+            title: true,
+            scenario: true,
+            translations: { ...inLocale(locale), select: { title: true, scenario: true } },
+          },
+        },
+      },
     },
-  },
-} as const satisfies Prisma.MockExamQuestionSelect;
+  }) as const satisfies Prisma.MockExamQuestionSelect;
 
-type SessionSlot = Prisma.MockExamQuestionGetPayload<{ select: typeof SESSION_SLOT_SELECT }>;
+type SessionSlot = Prisma.MockExamQuestionGetPayload<{ select: ReturnType<typeof sessionSlotSelect> }>;
 type SavedRecord = Prisma.ExamAnswerGetPayload<{ select: typeof ANSWER_SELECT }>;
 
 function toExamQuestion({ section, question: q }: SessionSlot, index: number, saved?: SavedRecord): ExamQuestion {
+  const text = localizeQuestion(q);
   return {
     id: q.id,
     number: index + 1,
     section,
     type: q.type,
-    prompt: q.prompt,
+    prompt: text.prompt,
     marks: q.marks,
-    options: q.options,
-    case: q.case,
+    options: text.options,
+    case: q.case && text.case ? { id: q.case.id, ...text.case } : null,
+    original: text.original,
     answer: {
       optionIds: saved?.selectedOptionIds ?? [],
       number: saved?.numberAnswer?.toString() ?? null,
@@ -467,6 +485,7 @@ export async function getAttemptSession(
   userId: string,
   attemptId: string,
   now: Date = new Date(),
+  locale: string = "en",
 ): Promise<AttemptSession | null> {
   const attempt = await ownedAttempt(userId, attemptId);
   if (attempt.submittedAt) return null;
@@ -475,11 +494,14 @@ export async function getAttemptSession(
     return null;
   }
   const [exam, slots, answers] = await Promise.all([
-    db.mockExam.findUniqueOrThrow({ where: { id: attempt.mockExamId }, select: { id: true, title: true } }),
+    db.mockExam.findUniqueOrThrow({
+      where: { id: attempt.mockExamId },
+      select: { id: true, title: true, titleI18n: true },
+    }),
     db.mockExamQuestion.findMany({
       where: { mockExamId: attempt.mockExamId },
       orderBy: { position: "asc" },
-      select: SESSION_SLOT_SELECT,
+      select: sessionSlotSelect(locale),
     }),
     db.examAnswer.findMany({ where: { examAttemptId: attemptId }, select: ANSWER_SELECT }),
   ]);
@@ -487,7 +509,7 @@ export async function getAttemptSession(
   return {
     attemptId,
     examId: exam.id,
-    examTitle: exam.title,
+    examTitle: localTitle(exam.title, exam.titleI18n, locale),
     endsAt: attempt.endsAt.toISOString(),
     serverNow: now.toISOString(),
     questions: slots.map((slot, index) => toExamQuestion(slot, index, byQuestion.get(slot.question.id))),
@@ -659,32 +681,56 @@ export async function markWrittenAnswer(
   return { score };
 }
 
-const RESULT_SLOT_SELECT = {
-  section: true,
-  question: {
-    select: {
-      id: true,
-      type: true,
-      prompt: true,
-      marks: true,
-      numberAnswer: true,
-      modelAnswer: true,
-      markingGuide: true,
-      explanation: true,
-      commonMistakes: true,
-      options: { orderBy: { position: "asc" }, select: { id: true, text: true, isCorrect: true, note: true } },
-      case: { select: { id: true, title: true, scenario: true } },
+const resultSlotSelect = (locale: string) =>
+  ({
+    section: true,
+    question: {
+      select: {
+        id: true,
+        type: true,
+        prompt: true,
+        marks: true,
+        numberAnswer: true,
+        modelAnswer: true,
+        markingGuide: true,
+        explanation: true,
+        commonMistakes: true,
+        translations: {
+          ...inLocale(locale),
+          select: { prompt: true, explanation: true, modelAnswer: true, markingGuide: true, commonMistakes: true },
+        },
+        options: {
+          orderBy: { position: "asc" },
+          select: {
+            id: true,
+            text: true,
+            isCorrect: true,
+            note: true,
+            translations: { ...inLocale(locale), select: { text: true, note: true } },
+          },
+        },
+        case: {
+          select: {
+            id: true,
+            title: true,
+            scenario: true,
+            translations: { ...inLocale(locale), select: { title: true, scenario: true } },
+          },
+        },
+      },
     },
-  },
-} as const satisfies Prisma.MockExamQuestionSelect;
+  }) as const satisfies Prisma.MockExamQuestionSelect;
 
 const RESULT_ANSWER_SELECT = { ...ANSWER_SELECT, awardedPoints: true, marked: true, isCorrect: true } as const;
 
-type ResultSlot = Prisma.MockExamQuestionGetPayload<{ select: typeof RESULT_SLOT_SELECT }>;
+type ResultSlot = Prisma.MockExamQuestionGetPayload<{ select: ReturnType<typeof resultSlotSelect> }>;
 type ResultAnswer = Prisma.ExamAnswerGetPayload<{ select: typeof RESULT_ANSWER_SELECT }>;
 
 function toResultQuestion({ section, question: q }: ResultSlot, index: number, answer?: ResultAnswer): ResultQuestion {
-  const guide = readGuide(q.markingGuide);
+  const t = q.translations[0];
+  const text = localizeQuestion(q);
+  const notes = q.options.map((o) => ({ ...o, note: o.translations[0]?.note ?? o.note }));
+  const guide = readGuide(t?.markingGuide ?? q.markingGuide);
   const awarded = answer?.awardedPoints ?? [];
   const isCorrect = answer?.isCorrect ?? false;
   const marked = answer?.marked ?? true;
@@ -694,29 +740,30 @@ function toResultQuestion({ section, question: q }: ResultSlot, index: number, a
     number: index + 1,
     section,
     type: q.type,
-    prompt: q.prompt,
+    prompt: text.prompt,
     marks: q.marks,
     points,
     isCorrect,
     options: q.options.map((o) => ({
       id: o.id,
-      text: o.text,
+      text: o.translations[0]?.text ?? o.text,
       isCorrect: o.isCorrect,
       selected: answer?.selectedOptionIds.includes(o.id) ?? false,
     })),
     mistakes:
       answer && !isCorrect && q.type !== "WRITTEN"
         ? mistakeNotes(
-            { type: q.type, options: q.options, commonMistakes: readCommonMistakes(q.commonMistakes) },
+            { type: q.type, options: notes, commonMistakes: readCommonMistakes(t?.commonMistakes ?? q.commonMistakes) },
             { optionIds: answer.selectedOptionIds, number: answer.numberAnswer?.toString() ?? null },
           )
         : [],
     givenNumber: answer?.numberAnswer?.toString() ?? null,
     correctNumber: q.numberAnswer?.toString() ?? null,
     text: answer?.textAnswer ?? null,
-    explanation: q.explanation,
-    case: q.case,
-    modelAnswer: q.modelAnswer,
+    explanation: t?.explanation ?? q.explanation,
+    case: q.case && text.case ? { id: q.case.id, ...text.case } : null,
+    modelAnswer: t?.modelAnswer ?? q.modelAnswer,
+    original: text.original,
     guide,
     awarded,
     marked,
@@ -728,6 +775,7 @@ export async function getAttemptResult(
   userId: string,
   attemptId: string,
   now: Date = new Date(),
+  locale: string = "en",
 ): Promise<AttemptResult | null> {
   const owned = await ownedAttempt(userId, attemptId);
   if (!owned.submittedAt) {
@@ -741,14 +789,14 @@ export async function getAttemptResult(
       submittedAt: true,
       score: true,
       total: true,
-      mockExam: { select: { id: true, title: true, passPercent: true } },
+      mockExam: { select: { id: true, title: true, titleI18n: true, passPercent: true } },
       answers: { select: RESULT_ANSWER_SELECT },
     },
   });
   const slots = await db.mockExamQuestion.findMany({
     where: { mockExamId: attempt.mockExam.id },
     orderBy: { position: "asc" },
-    select: RESULT_SLOT_SELECT,
+    select: resultSlotSelect(locale),
   });
   const byQuestion = new Map(attempt.answers.map((a) => [a.questionId, a]));
   const questions = slots.map((slot, index) => toResultQuestion(slot, index, byQuestion.get(slot.question.id)));
@@ -757,7 +805,7 @@ export async function getAttemptResult(
   return {
     attemptId,
     examId: attempt.mockExam.id,
-    examTitle: attempt.mockExam.title,
+    examTitle: localTitle(attempt.mockExam.title, attempt.mockExam.titleI18n, locale),
     passPercent: attempt.mockExam.passPercent,
     startedAt: attempt.startedAt.toISOString(),
     durationSeconds: Math.round((submittedAt.getTime() - attempt.startedAt.getTime()) / 1000),

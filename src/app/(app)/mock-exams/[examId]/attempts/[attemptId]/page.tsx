@@ -1,4 +1,5 @@
 import { notFound, redirect } from "next/navigation";
+import { getLocale } from "next-intl/server";
 import { ExamSession } from "@/features/mock-exams/components/ExamSession";
 import { getAttemptSession, NotFoundError } from "@/features/mock-exams/service";
 import { requirePageUser } from "@/lib/auth";
@@ -8,7 +9,7 @@ type Params = Promise<{ examId: string; attemptId: string }>;
 export default async function AttemptPage({ params }: { params: Params }): Promise<React.JSX.Element> {
   const { examId, attemptId } = await params;
   const user = await requirePageUser();
-  const session = await getAttemptSession(user.id, attemptId).catch((error: unknown) => {
+  const session = await getAttemptSession(user.id, attemptId, new Date(), await getLocale()).catch((error: unknown) => {
     if (error instanceof NotFoundError) notFound();
     throw error;
   });

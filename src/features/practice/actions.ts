@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { getLocale } from "next-intl/server";
 import {
   answerSchema,
   IMPORT_MAX_BYTES,
@@ -75,7 +76,7 @@ export async function answerQuestionAction(questionId: unknown, answer: unknown)
   if (!id.success || !parsed.success) return fail("validation");
   try {
     const user = await requireUser();
-    return ok(await service.answerQuestion(user.id, id.data, parsed.data));
+    return ok(await service.answerQuestion(user.id, id.data, parsed.data, await getLocale()));
   } catch (error) {
     return handleError("answerQuestion", error);
   }

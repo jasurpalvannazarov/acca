@@ -1,5 +1,6 @@
 import "server-only";
 import { db } from "@/lib/db";
+import { localTitle } from "@/lib/content-locale";
 import { isPassed, percentOf } from "@/lib/percent";
 import type { Locale } from "@/i18n/locales";
 import {
@@ -25,14 +26,16 @@ export class NotFoundError extends Error {
 type CourseRow = {
   id: string;
   title: string;
+  titleI18n: unknown;
   description: string | null;
-  modules: { id: string; title: string; position: number; completions: { id: string }[] }[];
+  modules: { id: string; title: string; titleI18n: unknown; position: number; completions: { id: string }[] }[];
 };
 
-function toDetail(course: CourseRow): CourseDetail {
+function toDetail(course: CourseRow, locale: string): CourseDetail {
   const modules = course.modules.map((courseModule) => ({
     id: courseModule.id,
     title: courseModule.title,
+    displayTitle: localTitle(courseModule.title, courseModule.titleI18n, locale),
     position: courseModule.position,
     completed: courseModule.completions.length > 0,
   }));
@@ -40,6 +43,7 @@ function toDetail(course: CourseRow): CourseDetail {
   return {
     id: course.id,
     title: course.title,
+    displayTitle: localTitle(course.title, course.titleI18n, locale),
     description: course.description,
     moduleCount: modules.length,
     completedCount,
@@ -52,25 +56,33 @@ function courseSelect(userId: string) {
   return {
     id: true,
     title: true,
+    titleI18n: true,
     description: true,
     modules: {
       orderBy: { position: "asc" as const },
-      select: { id: true, title: true, position: true, completions: { where: { userId }, select: { id: true } } },
+      select: {
+        id: true,
+        title: true,
+        titleI18n: true,
+        position: true,
+        completions: { where: { userId }, select: { id: true } },
+      },
     },
   };
 }
 
-export async function listCourses(userId: string): Promise<CourseSummary[]> {
+export async function listCourses(userId: string, locale: string = "en"): Promise<CourseSummary[]> {
   const courses = await db.course.findMany({
     where: { userId },
     orderBy: { createdAt: "asc" },
     select: courseSelect(userId),
   });
   return courses.map((course) => {
-    const detail = toDetail(course);
+    const detail = toDetail(course, locale);
     return {
       id: detail.id,
       title: detail.title,
+      displayTitle: detail.displayTitle,
       description: detail.description,
       moduleCount: detail.moduleCount,
       completedCount: detail.completedCount,
@@ -79,10 +91,10 @@ export async function listCourses(userId: string): Promise<CourseSummary[]> {
   });
 }
 
-export async function getCourse(userId: string, courseId: string): Promise<CourseDetail> {
+export async function getCourse(userId: string, courseId: string, locale: string = "en"): Promise<CourseDetail> {
   const course = await db.course.findFirst({ where: { id: courseId, userId }, select: courseSelect(userId) });
   if (!course) throw new NotFoundError();
-  return toDetail(course);
+  return toDetail(course, locale);
 }
 
 async function assertCourseOwner(userId: string, courseId: string): Promise<void> {
@@ -197,9 +209,10 @@ export async function getModule(
       id: true,
       courseId: true,
       title: true,
+      titleI18n: true,
       notes: true,
       position: true,
-      course: { select: { title: true } },
+      course: { select: { title: true, titleI18n: true } },
       completions: { where: { userId }, select: { id: true } },
       lessons: locale ? { where: { locale: { in: [locale, "en"] } }, select: { locale: true, body: true } } : false,
     },
@@ -211,35 +224,39 @@ export async function getModule(
     db.module.findFirst({
       where: { courseId, position: { lt: courseModule.position } },
       orderBy: { position: "desc" },
-      select: { id: true, title: true },
+      select: { id: true, title: true, titleI18n: true },
     }),
     db.module.findFirst({
       where: { courseId, position: { gt: courseModule.position } },
       orderBy: { position: "asc" },
-      select: { id: true, title: true },
+      select: { id: true, title: true, titleI18n: true },
     }),
   ]);
+  const shown = locale ?? "en";
+  const link = (m: { id: string; title: string; titleI18n: unknown } | null) =>
+    m ? { id: m.id, title: localTitle(m.title, m.titleI18n, shown) } : null;
   return {
     id: courseModule.id,
     courseId: courseModule.courseId,
-    courseTitle: courseModule.course.title,
+    courseTitle: localTitle(courseModule.course.title, courseModule.course.titleI18n, shown),
     title: courseModule.title,
+    displayTitle: localTitle(courseModule.title, courseModule.titleI18n, shown),
     notes: courseModule.notes,
     lesson,
     completed: courseModule.completions.length > 0,
-    previous,
-    next,
+    previous: link(previous),
+    next: link(next),
   };
 }
 
 /** The course as a learning path: modules with lesson tick and practice accuracy, section tests, then mocks. */
-export async function getLearningPath(userId: string, courseId: string): Promise<LearningPath> {
+export async function getLearningPath(userId: string, courseId: string, locale: string = "en"): Promise<LearningPath> {
   await assertCourseOwner(userId, courseId);
   const [modules, practice, exams] = await Promise.all([
     db.module.findMany({
       where: { courseId },
       orderBy: { position: "asc" },
-      select: { id: true, title: true, completions: { where: { userId }, select: { id: true } } },
+      select: { id: true, title: true, titleI18n: true, completions: { where: { userId }, select: { id: true } } },
     }),
     db.practiceAttempt.findMany({
       where: { userId, question: { module: { courseId } } },
@@ -251,6 +268,7 @@ export async function getLearningPath(userId: string, courseId: string): Promise
       select: {
         id: true,
         title: true,
+        titleI18n: true,
         kind: true,
         passPercent: true,
         attempts: { where: { submittedAt: { not: null } }, select: { score: true, total: true } },
@@ -268,7 +286,7 @@ export async function getLearningPath(userId: string, courseId: string): Promise
       const t = tally.get(m.id);
       return {
         id: m.id,
-        title: m.title,
+        title: localTitle(m.title, m.titleI18n, locale),
         completed: m.completions.length > 0,
         accuracy: t ? percentOf(t.correct, t.total) : null,
       };
@@ -277,7 +295,7 @@ export async function getLearningPath(userId: string, courseId: string): Promise
       const scored = e.attempts.filter((a) => a.score !== null);
       return {
         id: e.id,
-        title: e.title,
+        title: localTitle(e.title, e.titleI18n, locale),
         kind: e.kind,
         bestPercent: scored.length > 0 ? Math.max(...scored.map((a) => percentOf(a.score ?? 0, a.total))) : null,
         passed: scored.some((a) => isPassed(a.score ?? 0, a.total, e.passPercent)),

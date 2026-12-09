@@ -1,4 +1,4 @@
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { EmptyDashboard } from "@/features/dashboard/components/EmptyDashboard";
 import { CourseProgressList } from "@/features/dashboard/components/CourseProgressList";
 import { ExamCountdown } from "@/features/dashboard/components/ExamCountdown";
@@ -9,7 +9,7 @@ import { requirePageUser } from "@/lib/auth";
 
 export default async function DashboardPage(): Promise<React.JSX.Element> {
   const user = await requirePageUser();
-  const [t, data] = await Promise.all([getTranslations("dashboard"), getDashboard(user.id)]);
+  const [t, data] = await Promise.all([getTranslations("dashboard"), getDashboard(user.id, await getLocale())]);
   return (
     <div className="flex flex-col gap-8">
       <div>

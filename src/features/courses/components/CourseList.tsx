@@ -23,7 +23,7 @@ export async function CourseList({ courses }: { courses: CourseSummary[] }): Pro
         <li key={course.id} className="flex flex-wrap items-center gap-x-6 gap-y-3 px-4 py-4 md:px-6">
           <div className="min-w-0 flex-1 basis-64">
             <Link href={`/courses/${course.id}`} className="font-semibold hover:underline">
-              {course.title}
+              {course.displayTitle}
             </Link>
             {course.description ? <p className="text-sm text-muted-foreground">{course.description}</p> : null}
           </div>

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { Button } from "@/components/ui/button";
 import { ResultQuestionItem } from "@/features/mock-exams/components/ResultQuestionItem";
@@ -16,7 +16,7 @@ export default async function ResultsPage({ params }: { params: Params }): Promi
   const user = await requirePageUser();
   const [t, result] = await Promise.all([
     getTranslations("mockExams"),
-    getAttemptResult(user.id, attemptId).catch((error: unknown) => {
+    getAttemptResult(user.id, attemptId, new Date(), await getLocale()).catch((error: unknown) => {
       if (error instanceof NotFoundError) notFound();
       throw error;
     }),

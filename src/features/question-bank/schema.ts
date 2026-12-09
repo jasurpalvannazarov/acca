@@ -338,3 +338,139 @@ export function missingOptionNotes(mocks: MockFile[]): string[] {
     ),
   );
 }
+
+// ---------- content translations (FEAT-11) ----------
+
+export const CONTENT_LOCALES = ["ru", "uz"] as const;
+export type ContentLocale = (typeof CONTENT_LOCALES)[number];
+
+const translatedText = z.string().trim().min(1);
+
+export const questionTranslationSchema = z.object({
+  prompt: translatedText,
+  options: z.array(translatedText).optional(),
+  explanation: translatedText.optional(),
+  optionNotes: z.array(translatedText.nullable()).optional(),
+  commonMistakes: z.array(translatedText).optional(),
+  modelAnswer: translatedText.optional(),
+  markingGuide: z.array(translatedText).optional(),
+});
+
+export const mockTranslationSchema = z.object({
+  questions: z.record(z.string(), questionTranslationSchema),
+  cases: z.record(z.string(), z.object({ title: translatedText, scenario: translatedText })).default({}),
+});
+
+export type QuestionTranslationData = z.infer<typeof questionTranslationSchema>;
+export type MockTranslation = z.infer<typeof mockTranslationSchema>;
+
+/** The numbers in a text, normalised ("$36,000" → "36000"), sorted — a translation must keep the same numbers. */
+export function numbersIn(text: string | null | undefined): string[] {
+  const matches = (text ?? "").match(/\d[\d,]*(?:\.\d+)?/g) ?? [];
+  return matches.map((n) => n.replace(/,(?=\d{3}\b)/g, "").replace(/,$/, "")).sort();
+}
+
+const sameNumbers = (a: string | null | undefined, b: string | null | undefined): boolean =>
+  numbersIn(a).join(" ") === numbersIn(b).join(" ");
+
+/** Checks one locale's translation of a mock against the English file: every item present, same shape, same numbers. */
+export function translationErrors(mock: MockFile, raw: unknown, locale: ContentLocale): string[] {
+  const parsed = mockTranslationSchema.safeParse(raw);
+  if (!parsed.success) return parsed.error.issues.map((i) => `${mock.id}.${locale}: ${i.path.join(".")}: ${i.message}`);
+  const t = parsed.data;
+  const errors: string[] = [];
+  const where = (id: string, field: string): string => `${id}.${locale}.${field}`;
+  const parts = [...mock.sectionA, ...[...mock.sectionB, ...(mock.sectionC ?? [])].flatMap((c) => c.parts)];
+  for (const q of parts) {
+    const tq = t.questions[q.id];
+    if (!tq) {
+      errors.push(`${q.id}.${locale}: missing`);
+      continue;
+    }
+    if (!sameNumbers(q.prompt, tq.prompt)) errors.push(`${where(q.id, "prompt")}: numbers differ`);
+    if (q.type === "written") {
+      if (!tq.modelAnswer || !sameNumbers(q.modelAnswer, tq.modelAnswer))
+        errors.push(`${where(q.id, "modelAnswer")}: missing or numbers differ`);
+      if (tq.markingGuide?.length !== q.markingGuide.length)
+        errors.push(`${where(q.id, "markingGuide")}: needs ${q.markingGuide.length} points`);
+      continue;
+    }
+    if (!tq.explanation || !sameNumbers(q.explanation, tq.explanation))
+      errors.push(`${where(q.id, "explanation")}: missing or numbers differ`);
+    if (q.type === "number") {
+      if ((q.commonMistakes?.length ?? 0) !== (tq.commonMistakes?.length ?? 0))
+        errors.push(`${where(q.id, "commonMistakes")}: count differs`);
+      continue;
+    }
+    // True/False options stay "True" / "False" (translated by the interface); other options need a translation.
+    if (q.type !== "truefalse") {
+      if (tq.options?.length !== q.options.length) errors.push(`${where(q.id, "options")}: needs ${q.options.length}`);
+      else
+        q.options.forEach((o, i) => {
+          if (!sameNumbers(o, tq.options?.[i])) errors.push(`${where(q.id, `options.${i}`)}: numbers differ`);
+        });
+    }
+    if (
+      q.optionNotes &&
+      tq.optionNotes?.map((n) => n === null).join() !== q.optionNotes.map((n) => n === null).join()
+    ) {
+      errors.push(`${where(q.id, "optionNotes")}: must match the English notes (null for correct options)`);
+    }
+  }
+  for (const c of [...mock.sectionB, ...(mock.sectionC ?? [])]) {
+    const tc = t.cases[c.id];
+    if (!tc) errors.push(`${c.id}.${locale}: case missing`);
+    else if (!sameNumbers(c.scenario, tc.scenario)) errors.push(`${c.id}.${locale}.scenario: numbers differ`);
+  }
+  return errors;
+}
+
+/** Seeded titles in the interface languages: course and module titles come from `PAPERS`, exam titles from patterns. */
+export const TITLE_I18N = {
+  course: {
+    FA: { ru: "FA — Финансовый учёт", uz: "FA — Moliyaviy buxgalteriya" },
+    FR: { ru: "FR — Финансовая отчётность", uz: "FR — Moliyaviy hisobot" },
+  },
+  areas: {
+    FA: {
+      A: { ru: "A. Контекст и цель финансовой отчётности", uz: "A. Moliyaviy hisobotning mazmuni va maqsadi" },
+      B: {
+        ru: "B. Качественные характеристики финансовой информации",
+        uz: "B. Moliyaviy ma’lumotning sifat xususiyatlari",
+      },
+      C: { ru: "C. Двойная запись и учётные системы", uz: "C. Ikki yoqlama yozuv va buxgalteriya tizimlari" },
+      D: { ru: "D. Учёт операций и событий", uz: "D. Operatsiya va voqealarni hisobga olish" },
+      E: { ru: "E. Подготовка пробного баланса", uz: "E. Sinov balansini tayyorlash" },
+      F: { ru: "F. Подготовка основных форм отчётности", uz: "F. Asosiy moliyaviy hisobotlarni tayyorlash" },
+      G: {
+        ru: "G. Подготовка простой консолидированной отчётности",
+        uz: "G. Oddiy konsolidatsiyalangan hisobotni tayyorlash",
+      },
+      H: { ru: "H. Анализ финансовой отчётности", uz: "H. Moliyaviy hisobotni tahlil qilish" },
+    },
+    FR: {
+      A: {
+        ru: "A. Концептуальная и регулятивная основа финансовой отчётности",
+        uz: "A. Moliyaviy hisobotning konseptual va me’yoriy asoslari",
+      },
+      B: { ru: "B. Учёт операций в финансовой отчётности", uz: "B. Moliyaviy hisobotda operatsiyalarni hisobga olish" },
+      C: {
+        ru: "C. Анализ и интерпретация отчётности организаций и групп",
+        uz: "C. Korxonalar va guruhlar hisobotini tahlil qilish",
+      },
+      D: { ru: "D. Подготовка финансовой отчётности", uz: "D. Moliyaviy hisobotni tayyorlash" },
+    },
+  },
+} as const;
+
+/** "FA mock 3" → { ru: "FA пробный экзамен 3", uz: "FA sinov imtihoni 3" }; section tests likewise. */
+export function examTitleI18n(
+  paper: Paper,
+  kind: "MOCK" | "SECTION_TEST",
+  number: number,
+  range = "",
+): Record<ContentLocale, string> {
+  return kind === "MOCK"
+    ? { ru: `${paper} пробный экзамен ${number}`, uz: `${paper} sinov imtihoni ${number}` }
+    : { ru: `${paper} промежуточный экзамен ${number}: ${range}`, uz: `${paper} oraliq imtihoni ${number}: ${range}` };
+}

@@ -15,6 +15,7 @@ const mocks = vi.hoisted(() => ({
 }));
 
 vi.mock("next/cache", () => ({ revalidatePath: vi.fn() }));
+vi.mock("next-intl/server", () => ({ getLocale: vi.fn().mockResolvedValue("en") }));
 vi.mock("@/lib/auth", () => ({ requireUser: mocks.requireUser, UnauthorizedError }));
 vi.mock("@/features/practice/service", () => ({ ...mocks.service, NotFoundError, ImportFileError }));
 

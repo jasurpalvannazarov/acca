@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
@@ -8,6 +8,9 @@ import {
   lessonErrors,
   missingOptionNotes,
   mockFileSchema,
+  numbersIn,
+  translationErrors,
+  type MockFile,
   objectiveQuestionSchema,
   PAPERS,
   pickSectionTestQuestions,
@@ -245,4 +248,50 @@ describe("mistake notes in the data files (FEAT-10)", () => {
   it.each(["FA", "FR"] as const)("%s: every choice question has its option notes", (paper) => {
     expect(missingOptionNotes(validateBank(paper, loadFiles(paper)).mocks)).toEqual([]);
   });
+});
+
+describe("content translations (FEAT-11)", () => {
+  const mock = (): MockFile => mockFileSchema.parse(loadFiles("FA")[0]?.content);
+
+  it("reads the numbers of a text the same way in every language", () => {
+    expect(numbersIn("Sales of $36,000 at 20% in 20X5")).toEqual(numbersIn("Продажи на $36,000 по 20% в 20X5"));
+    expect(numbersIn("$1,200")).not.toEqual(numbersIn("$1,300"));
+  });
+
+  it("reports missing items and changed numbers", () => {
+    const m = mock();
+    const [first] = m.sectionA;
+    const raw = {
+      questions: {
+        [first?.id ?? ""]: {
+          prompt: "Какой орган разрабатывает стандарты IFRS? 1999",
+          options: ["a", "b", "c", "d"],
+          explanation: "x",
+          optionNotes: first?.type === "single" ? (first.optionNotes ?? null) : null,
+        },
+      },
+      cases: {},
+    };
+    const errors = translationErrors(m, raw, "ru");
+    expect(errors).toEqual(
+      expect.arrayContaining([`${first?.id}.ru.prompt: numbers differ`, `${m.sectionA[1]?.id}.ru: missing`]),
+    );
+  });
+
+  it.each(["FA", "FR"] as const)(
+    "%s: every translation file that exists is complete and keeps the numbers",
+    (paper) => {
+      const dir = join(process.cwd(), "prisma", "data", paper.toLowerCase(), "i18n");
+      const mocks = validateBank(paper, loadFiles(paper)).mocks;
+      const errors = (["ru", "uz"] as const).flatMap((locale) =>
+        mocks.flatMap((m) => {
+          const path = join(dir, locale, `mock-${m.id.slice(-2)}.json`);
+          return existsSync(path)
+            ? translationErrors(m, JSON.parse(readFileSync(path, "utf8")) as unknown, locale)
+            : [];
+        }),
+      );
+      expect(errors).toEqual([]);
+    },
+  );
 });

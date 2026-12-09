@@ -30,7 +30,10 @@ export function PracticeSession({ questions, backHref }: Props): React.JSX.Eleme
   const [score, setScore] = useState(0);
   const [done, setDone] = useState(false);
   const [pending, startTransition] = useTransition();
-  const question = questions[index];
+  const [showOriginal, setShowOriginal] = useState(false);
+  const current = questions[index];
+  // FEAT-11: the EN toggle swaps the shown text for the English original; ids (and so answers) stay the same.
+  const question = current && showOriginal && current.original ? { ...current, ...current.original } : current;
 
   if (questions.length === 0 || !question) {
     return <p className="text-muted-foreground">{t("noQuestions")}</p>;
@@ -64,6 +67,7 @@ export function PracticeSession({ questions, backHref }: Props): React.JSX.Eleme
     setSelected([]);
     setNumber("");
     setFeedback(null);
+    setShowOriginal(false);
   }
 
   function restart(): void {
@@ -71,6 +75,7 @@ export function PracticeSession({ questions, backHref }: Props): React.JSX.Eleme
     setSelected([]);
     setNumber("");
     setFeedback(null);
+    setShowOriginal(false);
     setScore(0);
     setDone(false);
   }
@@ -124,6 +129,20 @@ export function PracticeSession({ questions, backHref }: Props): React.JSX.Eleme
         </details>
       ) : null}
       <div className="flex flex-col gap-4 rounded-lg border border-border bg-card p-5 md:p-6">
+        {current?.original ? (
+          <div className="flex justify-end">
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              className="h-11 min-w-11"
+              aria-pressed={showOriginal}
+              onClick={() => setShowOriginal(!showOriginal)}
+            >
+              {showOriginal ? t("showTranslation") : t("showOriginal")}
+            </Button>
+          </div>
+        ) : null}
         <p className="whitespace-pre-line text-lg leading-relaxed">{question.prompt}</p>
 
         {question.type === "NUMBER" ? (

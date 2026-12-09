@@ -2,7 +2,9 @@
 
 // Client component: one exam question with the input its type needs (no marking here — the server marks on submit).
 import { useTranslations } from "next-intl";
+import { useState } from "react";
 import { Markdown } from "@/components/Markdown";
+import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Field, FieldDescription, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
@@ -25,8 +27,18 @@ const optionClass = (selected: boolean): string =>
     selected ? "border-foreground/40 bg-muted" : "border-border",
   );
 
-export function ExamQuestionView({ question, answer, total, onChange }: Props): React.JSX.Element {
+export function ExamQuestionView({ question: shown, answer, total, onChange }: Props): React.JSX.Element {
   const t = useTranslations("mockExams.exam");
+  // FEAT-11: the EN toggle shows the English original; option ids (and so the answer) are the same.
+  const [showOriginal, setShowOriginal] = useState(false);
+  const question =
+    showOriginal && shown.original
+      ? {
+          ...shown,
+          ...shown.original,
+          case: shown.case && shown.original.case ? { ...shown.case, ...shown.original.case } : shown.case,
+        }
+      : shown;
   const label = (text: string): string => optionLabel(question.type, text, { true: t("true"), false: t("false") });
   const inputId = `answer-${question.id}`;
 
@@ -113,6 +125,20 @@ export function ExamQuestionView({ question, answer, total, onChange }: Props): 
           </span>
           <span className="font-medium text-foreground">{t("marks", { count: question.marks })}</span>
         </div>
+        {shown.original ? (
+          <div className="flex justify-end">
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              className="h-11 min-w-11"
+              aria-pressed={showOriginal}
+              onClick={() => setShowOriginal(!showOriginal)}
+            >
+              {showOriginal ? t("showTranslation") : t("showOriginal")}
+            </Button>
+          </div>
+        ) : null}
         <p className="whitespace-pre-line text-lg leading-relaxed">{question.prompt}</p>
         {input}
       </section>

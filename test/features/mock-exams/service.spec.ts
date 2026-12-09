@@ -130,7 +130,15 @@ describe("attempts", () => {
     db.mockExamQuestion.findMany.mockResolvedValue([
       {
         section: "A",
-        question: { id: "q1", type: "SINGLE", prompt: "P", marks: 2, options: [{ id: "o1", text: "A" }], case: null },
+        question: {
+          id: "q1",
+          type: "SINGLE",
+          prompt: "P",
+          marks: 2,
+          translations: [],
+          options: [{ id: "o1", text: "A", translations: [] }],
+          case: null,
+        },
       },
     ]);
     db.examAnswer.findMany.mockResolvedValue([
@@ -267,7 +275,8 @@ describe("attempts", () => {
         modelAnswer: null,
         markingGuide: null,
         explanation: null,
-        options: [{ id: "o1", text: "A", isCorrect: true }],
+        translations: [],
+        options: [{ id: "o1", text: "A", isCorrect: true, translations: [] }],
         case: null,
       },
     });

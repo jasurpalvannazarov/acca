@@ -28,7 +28,10 @@ export type MoveDirection = z.infer<typeof moveDirectionSchema>;
 /** A course as the UI sees it (never a raw Prisma record). */
 export type CourseSummary = {
   id: string;
+  /** Stored title (used by the edit form and the seed). */
   title: string;
+  /** FEAT-11: the title shown in the interface language (seeded courses), else `title`. */
+  displayTitle: string;
   description: string | null;
   moduleCount: number;
   completedCount: number;
@@ -38,6 +41,7 @@ export type CourseSummary = {
 export type ModuleSummary = {
   id: string;
   title: string;
+  displayTitle: string;
   position: number;
   completed: boolean;
 };
@@ -49,6 +53,8 @@ export type ModuleDetail = {
   courseId: string;
   courseTitle: string;
   title: string;
+  /** FEAT-11: shown in the interface language; `title` stays the stored one for the edit form. */
+  displayTitle: string;
   notes: string;
   /** The seeded lesson in the interface language (FEAT-08); null for the owner's own modules. */
   lesson: string | null;

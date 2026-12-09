@@ -41,7 +41,7 @@ export async function ModuleList({
               <CircleIcon className="size-5 shrink-0 text-muted-foreground" aria-hidden="true" />
             )}
             <Link href={`/courses/${courseId}/modules/${courseModule.id}`} className="font-medium hover:underline">
-              {courseModule.title}
+              {courseModule.displayTitle}
             </Link>
           </div>
           <ModuleRowActions

@@ -60,6 +60,21 @@ export async function ResultQuestionItem({ attemptId, question: q, showCase }: P
         </span>
       </div>
       <p className="whitespace-pre-line leading-relaxed">{q.prompt}</p>
+      {q.original ? (
+        <details className="text-sm text-muted-foreground">
+          <summary className="min-h-11 cursor-pointer py-2">{t("results.englishOriginal")}</summary>
+          <p className="whitespace-pre-line" lang="en">
+            {q.original.prompt}
+          </p>
+          {q.original.options.length > 0 ? (
+            <ul className="mt-2 list-disc pl-5" lang="en">
+              {q.original.options.map((o) => (
+                <li key={o.id}>{o.text}</li>
+              ))}
+            </ul>
+          ) : null}
+        </details>
+      ) : null}
 
       {written ? (
         <>

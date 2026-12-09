@@ -300,7 +300,9 @@
     "nextPage": "Вперёд",
     "previousPageLabel": "Предыдущая страница",
     "nextPageLabel": "Следующая страница",
-    "whyWrong": "Почему ваш ответ неверен"
+    "whyWrong": "Почему ваш ответ неверен",
+    "showOriginal": "Оригинал (EN)",
+    "showTranslation": "Перевод"
   },
   "common": {
     "cancel": "Отмена",
@@ -397,7 +399,9 @@
       "timeUp": "Время вышло. Ответы отправляются.",
       "true": "Верно",
       "false": "Неверно",
-      "timeLow": "Осталось пять минут."
+      "timeLow": "Осталось пять минут.",
+      "showOriginal": "Оригинал (EN)",
+      "showTranslation": "Перевод"
     },
     "results": {
       "title": "Результаты: {title}",
@@ -426,7 +430,8 @@
       "notMarked": "Не оценено",
       "backToExam": "К пробному экзамену",
       "again": "Пройти ещё раз",
-      "whyWrong": "Почему ваш ответ неверен"
+      "whyWrong": "Почему ваш ответ неверен",
+      "englishOriginal": "Английский оригинал"
     },
     "errors": {
       "validation": "Проверьте выделенные поля.",

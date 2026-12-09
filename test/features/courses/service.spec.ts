@@ -50,7 +50,15 @@ describe("courses service", () => {
   it("lists courses with module counts and completion %, filtered by owner", async () => {
     db.course.findMany.mockResolvedValue([courseRow]);
     expect(await service.listCourses("u1")).toEqual([
-      { id: "c1", title: "FA", description: null, moduleCount: 3, completedCount: 1, completionPercent: 33 },
+      {
+        id: "c1",
+        title: "FA",
+        displayTitle: "FA",
+        description: null,
+        moduleCount: 3,
+        completedCount: 1,
+        completionPercent: 33,
+      },
     ]);
     expect(db.course.findMany.mock.calls[0]?.[0].where).toEqual({ userId: "u1" });
   });
@@ -142,6 +150,7 @@ describe("courses service", () => {
       courseId: "c1",
       courseTitle: "FA",
       title: "Two",
+      displayTitle: "Two",
       notes: "# Hi",
       lesson: null,
       completed: false,
@@ -221,5 +230,18 @@ describe("courses service", () => {
   it("refuses another user's course for the learning path", async () => {
     db.course.count.mockResolvedValue(0);
     await expect(service.getLearningPath("u2", "c1")).rejects.toBeInstanceOf(service.NotFoundError);
+  });
+
+  it("shows seeded course titles in the interface language but keeps the stored title (FEAT-11)", async () => {
+    db.course.findMany.mockResolvedValue([
+      {
+        ...courseRow,
+        title: "FA — Financial Accounting",
+        titleI18n: { ru: "FA — Финансовый учёт", uz: "FA — Moliyaviy buxgalteriya" },
+      },
+    ]);
+    const [course] = await service.listCourses("u1", "ru");
+    expect(course?.title).toBe("FA — Financial Accounting");
+    expect(course?.displayTitle).toBe("FA — Финансовый учёт");
   });
 });

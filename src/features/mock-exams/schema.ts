@@ -1,4 +1,5 @@
 import { z } from "zod";
+import type { ContentText } from "@/lib/content-locale";
 import type { MarkableType } from "@/lib/marking";
 
 export const SECTIONS = ["A", "B", "C"] as const;
@@ -220,6 +221,8 @@ export type ExamQuestion = {
   marks: number;
   options: { id: string; text: string }[];
   case: { id: string; title: string; scenario: string } | null;
+  /** FEAT-11: the English original when shown translated (EN toggle). */
+  original: ContentText | null;
   answer: SavedAnswer;
 };
 
@@ -255,6 +258,8 @@ export type ResultQuestion = {
   mistakes: string[];
   case: { id: string; title: string; scenario: string } | null;
   modelAnswer: string | null;
+  /** FEAT-11: the English original of the question when shown translated. */
+  original: ContentText | null;
   guide: GuidePoint[];
   awarded: number[];
   marked: boolean;

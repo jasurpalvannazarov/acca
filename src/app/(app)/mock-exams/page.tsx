@@ -1,6 +1,6 @@
 import { PlusIcon } from "lucide-react";
 import Link from "next/link";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { Button } from "@/components/ui/button";
 import { MockExamList } from "@/features/mock-exams/components/MockExamList";
 import { listMockExams } from "@/features/mock-exams/service";
@@ -8,7 +8,7 @@ import { requirePageUser } from "@/lib/auth";
 
 export default async function MockExamsPage(): Promise<React.JSX.Element> {
   const user = await requirePageUser();
-  const [t, exams] = await Promise.all([getTranslations("mockExams"), listMockExams(user.id)]);
+  const [t, exams] = await Promise.all([getTranslations("mockExams"), listMockExams(user.id, await getLocale())]);
   return (
     <div className="flex flex-col gap-6">
       <div className="flex flex-wrap items-end justify-between gap-4">

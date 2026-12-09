@@ -4,12 +4,15 @@ const db = vi.hoisted(() => {
   const fn = () => vi.fn();
   return {
     user: { findFirst: fn() },
-    course: { findFirst: fn(), create: fn() },
-    module: { findMany: fn(), create: fn() },
+    course: { findFirst: fn(), create: fn(), update: fn() },
+    module: { findMany: fn(), create: fn(), update: fn() },
     moduleLesson: { upsert: fn() },
     questionCase: { upsert: fn(), findMany: fn() },
     question: { findMany: fn(), create: fn(), update: fn() },
-    questionOption: { upsert: fn(), deleteMany: fn() },
+    questionOption: { upsert: fn(), deleteMany: fn(), findMany: fn() },
+    questionTranslation: { upsert: fn() },
+    optionTranslation: { upsert: fn() },
+    caseTranslation: { upsert: fn() },
     mockExam: { upsert: fn() },
     mockExamQuestion: { deleteMany: fn(), createMany: fn() },
     $transaction: fn(),
@@ -53,6 +56,7 @@ beforeEach(() => {
   );
   db.question.findMany.mockResolvedValue([]);
   db.mockExam.upsert.mockResolvedValue({ id: "e1", _count: { attempts: 0 } });
+  db.questionOption.findMany.mockResolvedValue([]);
 });
 
 describe("question bank seed", () => {

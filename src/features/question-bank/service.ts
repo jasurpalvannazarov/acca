@@ -1,10 +1,17 @@
 import "server-only";
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Prisma } from "@/generated/prisma/client";
 import { db } from "@/lib/db";
 import {
+  CONTENT_LOCALES,
+  examTitleI18n,
   LESSON_LOCALES,
+  mockTranslationSchema,
+  TITLE_I18N,
+  translationErrors,
+  type ContentLocale,
+  type MockTranslation,
   lessonErrors,
   PAPERS,
   pickSectionTestQuestions,
@@ -43,6 +50,8 @@ export type SeedSummary = {
   mocks: number;
   lockedMocks: number;
   sectionTests: number;
+  /** FEAT-11: mock × language translations loaded. */
+  translatedMocks: number;
 };
 
 const BATCH = 100;
@@ -77,6 +86,7 @@ async function ensureCourse(
   const course =
     (await db.course.findFirst({ where: { userId, title: courseTitle }, select: { id: true } })) ??
     (await db.course.create({ data: { userId, title: courseTitle }, select: { id: true } }));
+  await db.course.update({ where: { id: course.id }, data: { titleI18n: TITLE_I18N.course[paper] } });
   const existing = await db.module.findMany({
     where: { courseId: course.id },
     select: { id: true, title: true, position: true },
@@ -85,13 +95,15 @@ async function ensureCourse(
   let last = existing.reduce((max, m) => Math.max(max, m.position), 0);
   for (const [area, title] of Object.entries(areas)) {
     const found = existing.find((m) => m.title === title);
+    const titleI18n = TITLE_I18N.areas[paper][area as keyof (typeof TITLE_I18N.areas)[typeof paper]];
     if (found) {
       moduleIds.set(area, found.id);
+      await db.module.update({ where: { id: found.id }, data: { titleI18n } });
       continue;
     }
     last += 1;
     const created = await db.module.create({
-      data: { courseId: course.id, title, position: last },
+      data: { courseId: course.id, title, position: last, titleI18n },
       select: { id: true },
     });
     moduleIds.set(area, created.id);
@@ -204,6 +216,7 @@ async function upsertQuestions(
 async function upsertMocks(
   userId: string,
   courseId: string,
+  paper: Paper,
   mocks: MockFile[],
   questionIds: Map<string, string>,
 ): Promise<number> {
@@ -297,6 +310,12 @@ async function upsertSectionTests(
       userId,
       courseId,
       title: sectionTestTitle(paper, index, test.areas),
+      titleI18n: examTitleI18n(
+        paper,
+        "SECTION_TEST",
+        index + 1,
+        `${test.areas[0]}–${test.areas[test.areas.length - 1]}`,
+      ),
       durationMinutes: SECTION_TEST.durationMinutes,
       passPercent: SECTION_TEST.passPercent,
       kind: "SECTION_TEST" as const,
@@ -327,19 +346,131 @@ async function upsertSectionTests(
   return count;
 }
 
+export type PaperTranslations = Map<string, Partial<Record<ContentLocale, MockTranslation>>>;
+
+/** Reads and validates prisma/data/<paper>/i18n/<ru|uz>/mock-NN.json; a missing file means "not translated yet". */
+export function loadTranslations(paper: Paper, mocks: MockFile[], root: string = process.cwd()): PaperTranslations {
+  const result: PaperTranslations = new Map();
+  const errors: string[] = [];
+  for (const mock of mocks) {
+    const file = `mock-${mock.id.slice(-2)}.json`;
+    const entry: Partial<Record<ContentLocale, MockTranslation>> = {};
+    for (const locale of CONTENT_LOCALES) {
+      const path = join(root, "prisma", "data", PAPERS[paper].folder, "i18n", locale, file);
+      if (!existsSync(path)) continue;
+      const raw: unknown = JSON.parse(readFileSync(path, "utf8"));
+      const problems = translationErrors(mock, raw, locale);
+      if (problems.length > 0) errors.push(...problems);
+      else entry[locale] = mockTranslationSchema.parse(raw);
+    }
+    result.set(mock.id, entry);
+  }
+  if (errors.length > 0) throw new BankInvalidError(errors);
+  return result;
+}
+
+/** Upserts question, option and case translations for the mocks that have them (FEAT-11). */
+async function upsertTranslations(
+  mocks: MockFile[],
+  translations: PaperTranslations,
+  questionIds: Map<string, string>,
+  caseIds: Map<string, string>,
+): Promise<number> {
+  const options = await db.questionOption.findMany({
+    where: { questionId: { in: [...questionIds.values()] } },
+    select: { id: true, questionId: true, position: true },
+  });
+  const optionId = new Map(options.map((o) => [`${o.questionId}:${o.position}`, o.id]));
+  const operations: Prisma.PrismaPromise<unknown>[] = [];
+  let count = 0;
+  for (const mock of mocks) {
+    const byLocale = translations.get(mock.id) ?? {};
+    for (const locale of CONTENT_LOCALES) {
+      const t = byLocale[locale];
+      if (!t) continue;
+      count += 1;
+      const parts = [...mock.sectionA, ...[...mock.sectionB, ...(mock.sectionC ?? [])].flatMap((c) => c.parts)];
+      for (const q of parts) {
+        const tq = t.questions[q.id];
+        const questionId = questionIds.get(q.id);
+        if (!tq || !questionId) continue;
+        const data = {
+          prompt: tq.prompt,
+          explanation: tq.explanation ?? null,
+          modelAnswer: tq.modelAnswer ?? null,
+          ...(q.type === "written" && tq.markingGuide
+            ? {
+                markingGuide: q.markingGuide.map((g, i) => ({
+                  point: tq.markingGuide?.[i] ?? g.point,
+                  marks: g.marks,
+                })),
+              }
+            : {}),
+          ...(q.type === "number" && q.commonMistakes && tq.commonMistakes
+            ? {
+                commonMistakes: q.commonMistakes.map((m, i) => ({
+                  answer: m.answer,
+                  note: tq.commonMistakes?.[i] ?? m.note,
+                })),
+              }
+            : {}),
+        };
+        operations.push(
+          db.questionTranslation.upsert({
+            where: { questionId_locale: { questionId, locale } },
+            create: { questionId, locale, ...data },
+            update: data,
+          }),
+        );
+        // True/False keeps the English option text (the interface translates the labels); only the note is translated.
+        const choices = q.type === "single" || q.type === "multi" || q.type === "truefalse" ? q.options : [];
+        choices.forEach((english, i) => {
+          const id = optionId.get(`${questionId}:${i + 1}`);
+          const text = q.type === "truefalse" ? english : tq.options?.[i];
+          if (!id || !text) return;
+          const optionData = { text, note: tq.optionNotes?.[i] ?? null };
+          operations.push(
+            db.optionTranslation.upsert({
+              where: { optionId_locale: { optionId: id, locale } },
+              create: { optionId: id, locale, ...optionData },
+              update: optionData,
+            }),
+          );
+        });
+      }
+      for (const c of [...mock.sectionB, ...(mock.sectionC ?? [])]) {
+        const tc = t.cases[c.id];
+        const caseId = caseIds.get(c.id);
+        if (!tc || !caseId) continue;
+        operations.push(
+          db.caseTranslation.upsert({
+            where: { caseId_locale: { caseId, locale } },
+            create: { caseId, locale, title: tc.title, scenario: tc.scenario },
+            update: { title: tc.title, scenario: tc.scenario },
+          }),
+        );
+      }
+    }
+  }
+  await runInBatches(operations);
+  return count;
+}
+
 export async function seedPaper(
   userId: string,
   paper: Paper,
   mocks: MockFile[],
   lessons: LessonFile[] = [],
+  translations: PaperTranslations = new Map(),
 ): Promise<SeedSummary> {
   const { courseId, moduleIds } = await ensureCourse(userId, paper);
   await upsertLessons(lessons, moduleIds);
   const layout = plan(mocks, moduleIds);
   const caseIds = await upsertCases(layout.cases);
   const questionIds = await upsertQuestions(layout.questions, caseIds);
-  const lockedMocks = await upsertMocks(userId, courseId, mocks, questionIds);
+  const lockedMocks = await upsertMocks(userId, courseId, paper, mocks, questionIds);
   const sectionTests = await upsertSectionTests(userId, courseId, paper, mocks, questionIds);
+  const translatedMocks = await upsertTranslations(mocks, translations, questionIds, caseIds);
   return {
     paper,
     course: PAPERS[paper].courseTitle,
@@ -348,19 +479,24 @@ export async function seedPaper(
     mocks: mocks.length,
     lockedMocks,
     sectionTests,
+    translatedMocks,
   };
 }
 
 /** Validates both papers first (nothing is written if any file is invalid), then seeds them for the single account. */
 export async function seedQuestionBank(root?: string): Promise<SeedSummary[]> {
-  const banks = (Object.keys(PAPERS) as Paper[]).map((paper) => ({
-    paper,
-    mocks: loadPaper(paper, root),
-    lessons: loadLessons(paper, root),
-  }));
+  const banks = (Object.keys(PAPERS) as Paper[])
+    .map((paper) => ({
+      paper,
+      mocks: loadPaper(paper, root),
+      lessons: loadLessons(paper, root),
+    }))
+    .map((bank) => ({ ...bank, translations: loadTranslations(bank.paper, bank.mocks, root) }));
   const owner = await db.user.findFirst({ orderBy: { createdAt: "asc" }, select: { id: true } });
   if (!owner) throw new NoAccountError();
   const summaries: SeedSummary[] = [];
-  for (const { paper, mocks, lessons } of banks) summaries.push(await seedPaper(owner.id, paper, mocks, lessons));
+  for (const { paper, mocks, lessons, translations } of banks) {
+    summaries.push(await seedPaper(owner.id, paper, mocks, lessons, translations));
+  }
   return summaries;
 }

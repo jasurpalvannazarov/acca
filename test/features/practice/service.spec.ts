@@ -30,10 +30,18 @@ describe("practice service", () => {
 
   it("serves practice questions without correct answers and skips written parts", async () => {
     db.question.findMany.mockResolvedValue([
-      { id: "q1", type: "SINGLE", prompt: "P", options: [{ id: "o1", text: "A" }], case: null },
+      {
+        id: "q1",
+        type: "SINGLE",
+        prompt: "P",
+        translations: [],
+        options: [{ id: "o1", text: "A", translations: [] }],
+        case: null,
+      },
     ]);
     const questions = await service.getPracticeQuestions("u1", "m1");
     expect(questions[0]?.options[0]).toEqual({ id: "o1", text: "A" });
+    expect(questions[0]?.original).toBeNull();
     expect(db.question.findMany.mock.calls[0]?.[0].where).toEqual({ moduleId: "m1", type: { not: "WRITTEN" } });
     expect(JSON.stringify(db.question.findMany.mock.calls[0]?.[0].select)).not.toContain("isCorrect");
   });
@@ -136,5 +144,47 @@ describe("practice service", () => {
     expect(page).toMatchObject({ total: 213, page: 2, pageCount: 5, offset: 50 });
     expect(page.rows[0]).toEqual({ id: "q51", type: "SINGLE", prompt: "P", optionCount: 4, caseTitle: "Case" });
     expect(db.question.findMany.mock.calls[0]?.[0]).toMatchObject({ where: { moduleId: "m1" }, skip: 50, take: 50 });
+  });
+
+  it("serves a translated question with its English original and localised feedback (FEAT-11)", async () => {
+    db.question.findMany.mockResolvedValue([
+      {
+        id: "q1",
+        type: "SINGLE",
+        prompt: "Which is an asset?",
+        translations: [{ prompt: "Что из этого актив?" }],
+        options: [{ id: "o1", text: "Inventory", translations: [{ text: "Запасы" }] }],
+        case: null,
+      },
+    ]);
+    const [q] = await service.getPracticeQuestions("u1", "m1", "ru");
+    expect(q?.prompt).toBe("Что из этого актив?");
+    expect(q?.options[0]?.text).toBe("Запасы");
+    expect(q?.original?.prompt).toBe("Which is an asset?");
+    expect(db.question.findMany.mock.calls[0]?.[0].select.translations).toEqual({
+      where: { locale: "ru" },
+      select: { prompt: true },
+    });
+
+    db.question.findFirst.mockResolvedValue({ id: "q1", moduleId: "m1" });
+    db.question.findUniqueOrThrow.mockResolvedValue({
+      type: "SINGLE",
+      numberAnswer: null,
+      explanation: "Inventory is an asset.",
+      commonMistakes: null,
+      translations: [{ explanation: "Запасы — актив.", commonMistakes: null }],
+      options: [
+        { id: "a", isCorrect: true, note: null, translations: [] },
+        {
+          id: "b",
+          isCorrect: false,
+          note: "Payables are a liability.",
+          translations: [{ note: "Кредиторы — обязательство." }],
+        },
+      ],
+    });
+    const feedback = await service.answerQuestion("u1", "q1", { optionIds: ["b"], number: null }, "ru");
+    expect(feedback.explanation).toBe("Запасы — актив.");
+    expect(feedback.mistakes).toEqual(["Кредиторы — обязательство."]);
   });
 });

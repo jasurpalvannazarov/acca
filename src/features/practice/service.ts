@@ -2,6 +2,7 @@ import "server-only";
 import ExcelJS from "exceljs";
 import { Readable } from "node:stream";
 import { db } from "@/lib/db";
+import { inLocale, localizeQuestion } from "@/lib/content-locale";
 import { markAnswer } from "@/lib/marking";
 import { mistakeNotes, readCommonMistakes } from "@/lib/mistakes";
 import {
@@ -151,7 +152,11 @@ export async function deleteQuestion(userId: string, questionId: string): Promis
 }
 
 /** The module's practice set without answers. WRITTEN parts are self-marked in mock exams only. */
-export async function getPracticeQuestions(userId: string, moduleId: string): Promise<PracticeQuestion[]> {
+export async function getPracticeQuestions(
+  userId: string,
+  moduleId: string,
+  locale: string = "en",
+): Promise<PracticeQuestion[]> {
   await assertModuleOwner(userId, moduleId);
   const questions = await db.question.findMany({
     where: { moduleId, type: { not: "WRITTEN" } },
@@ -160,11 +165,21 @@ export async function getPracticeQuestions(userId: string, moduleId: string): Pr
       id: true,
       type: true,
       prompt: true,
-      options: { orderBy: { position: "asc" }, select: { id: true, text: true } },
-      case: { select: { title: true, scenario: true } },
+      translations: { ...inLocale(locale), select: { prompt: true } },
+      options: {
+        orderBy: { position: "asc" },
+        select: { id: true, text: true, translations: { ...inLocale(locale), select: { text: true } } },
+      },
+      case: {
+        select: {
+          title: true,
+          scenario: true,
+          translations: { ...inLocale(locale), select: { title: true, scenario: true } },
+        },
+      },
     },
   });
-  return questions.map((q) => ({ id: q.id, type: q.type, prompt: q.prompt, options: q.options, case: q.case }));
+  return questions.map((q) => ({ id: q.id, type: q.type, ...localizeQuestion(q) }));
 }
 
 export async function countPracticeQuestions(userId: string, moduleId: string): Promise<number> {
@@ -172,7 +187,12 @@ export async function countPracticeQuestions(userId: string, moduleId: string): 
 }
 
 /** Marks the answer on the server, saves the attempt and returns the feedback (answers revealed only now). */
-export async function answerQuestion(userId: string, questionId: string, answer: AnswerInput): Promise<AnswerFeedback> {
+export async function answerQuestion(
+  userId: string,
+  questionId: string,
+  answer: AnswerInput,
+  locale: string = "en",
+): Promise<AnswerFeedback> {
   await ownedQuestion(userId, questionId);
   const q = await db.question.findUniqueOrThrow({
     where: { id: questionId },
@@ -181,7 +201,15 @@ export async function answerQuestion(userId: string, questionId: string, answer:
       numberAnswer: true,
       explanation: true,
       commonMistakes: true,
-      options: { select: { id: true, isCorrect: true, note: true } },
+      translations: { ...inLocale(locale), select: { explanation: true, commonMistakes: true } },
+      options: {
+        select: {
+          id: true,
+          isCorrect: true,
+          note: true,
+          translations: { ...inLocale(locale), select: { note: true } },
+        },
+      },
     },
   });
   if (q.type === "WRITTEN") throw new NotFoundError();
@@ -200,13 +228,16 @@ export async function answerQuestion(userId: string, questionId: string, answer:
       isCorrect,
     },
   });
+  // FEAT-11: the explanation and mistake notes in the interface language, English when not translated.
+  const t = q.translations?.[0];
+  const options = q.options.map((o) => ({ ...o, note: o.translations?.[0]?.note ?? o.note }));
   const mistakes = isCorrect
     ? []
     : mistakeNotes(
-        { type: q.type, options: q.options, commonMistakes: readCommonMistakes(q.commonMistakes) },
+        { type: q.type, options, commonMistakes: readCommonMistakes(t?.commonMistakes ?? q.commonMistakes) },
         { optionIds, number: answer.number },
       );
-  return { isCorrect, correctOptionIds, numberAnswer, explanation: q.explanation, mistakes };
+  return { isCorrect, correctOptionIds, numberAnswer, explanation: t?.explanation ?? q.explanation, mistakes };
 }
 
 function cellText(value: ExcelJS.CellValue): string {

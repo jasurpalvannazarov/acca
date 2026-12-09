@@ -1,4 +1,5 @@
 import { z } from "zod";
+import type { ContentText } from "@/lib/content-locale";
 import { parseNumberAnswer, type MarkableType } from "@/lib/marking";
 
 /** Question types the owner can create (WRITTEN parts only come from the FR data files). */
@@ -137,6 +138,8 @@ export type PracticeQuestion = {
   prompt: string;
   options: { id: string; text: string }[];
   case: { title: string; scenario: string } | null;
+  /** FEAT-11: the English original when the question is shown translated (for the EN toggle). */
+  original: ContentText | null;
 };
 
 export type AnswerFeedback = {

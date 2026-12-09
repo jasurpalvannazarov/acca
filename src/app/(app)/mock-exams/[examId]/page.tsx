@@ -1,7 +1,7 @@
 import { PencilIcon } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { Button } from "@/components/ui/button";
 import { AttemptHistory } from "@/features/mock-exams/components/AttemptHistory";
@@ -17,7 +17,7 @@ export default async function MockExamPage({ params }: { params: Params }): Prom
   const user = await requirePageUser();
   const [t, exam] = await Promise.all([
     getTranslations("mockExams"),
-    getMockExam(user.id, examId).catch((error: unknown) => {
+    getMockExam(user.id, examId, await getLocale()).catch((error: unknown) => {
       if (error instanceof NotFoundError) notFound();
       throw error;
     }),
