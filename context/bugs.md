@@ -5,8 +5,8 @@ Every bug for this app. `/review` adds bugs, `/solve` fixes them, the developer 
 
 | Bug | Feature | Severity | Status |
 | --- | --- | --- | --- |
-| BUG-05-b | FEAT-05 | minor | needs-decision |
-| BUG-05-a | FEAT-05 | minor | needs-decision |
+| BUG-05-b | FEAT-05 | minor | solved |
+| BUG-05-a | FEAT-05 | minor | solved |
 | BUG-06-a | FEAT-06 | critical | solved |
 | BUG-04-f | FEAT-04 | minor | solved |
 | BUG-04-e | FEAT-04 | important | solved |
@@ -30,25 +30,25 @@ Every bug for this app. `/review` adds bugs, `/solve` fixes them, the developer 
 
 - Feature: FEAT-05 · Capability: Empty states for a new account
 - Severity: minor
-- Status: needs-decision
+- Status: solved
 - Found: 2026-12-09 by design-check
 - Where: `src/features/dashboard/components/EmptyDashboard.tsx` (`p-8`)
 - Expected: one consistent panel rhythm on the page (ui.md §1 calm density)
 - Actual: the empty state uses `p-8`, the countdown and lists `p-5 md:p-6`. A) standardise the empty state to `p-6` · B) leave as is. Recommendation: A.
-- Decision:
-- Fix:
+- Decision: A / B? → the developer named the bug without choosing; recommended A applied (2026-12-09)
+- Fix: empty-state panel uses `p-5 md:p-6` like the countdown and lists; design lint 0, dashboard unit + e2e pass (2026-12-09)
 
 ### BUG-05-a — Countdown number is as large as the page title
 
 - Feature: FEAT-05 · Capability: Exam countdown
 - Severity: minor
-- Status: needs-decision
+- Status: solved
 - Found: 2026-12-09 by design-check
 - Where: `src/features/dashboard/components/ExamCountdown.tsx` (days-left `text-3xl`)
 - Expected: a clear title hierarchy (ui.md §1)
 - Actual: the days-left number is `text-3xl`, the same size as the page `h1`. A) `text-2xl` semibold, keep the muted label · B) keep, the countdown is the focal point. Recommendation: A.
-- Decision:
-- Fix:
+- Decision: A / B? → the developer named the bug without choosing; recommended A applied (2026-12-09)
+- Fix: days-left number and "Exam day" use `text-2xl` (page h1 stays `text-3xl`); design lint 0, dashboard unit + e2e pass (2026-12-09)
 
 ### BUG-06-a — Production seed fails: batch transaction exceeds Prisma's 5 s timeout on Neon
 

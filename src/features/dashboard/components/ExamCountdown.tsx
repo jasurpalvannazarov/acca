@@ -36,13 +36,13 @@ export function ExamCountdown({ examDate }: { examDate: string | null }): React.
           <Skeleton className="h-8 w-48" />
         ) : state.kind === "future" ? (
           <p>
-            <span className="font-heading text-3xl font-semibold tabular-nums">
+            <span className="font-heading text-2xl font-semibold tabular-nums">
               {t("daysLeft", { days: state.days })}
             </span>{" "}
             <span className="text-muted-foreground">{t("until", { date })}</span>
           </p>
         ) : state.kind === "today" ? (
-          <p className="font-heading text-3xl font-semibold">{t("today")}</p>
+          <p className="font-heading text-2xl font-semibold">{t("today")}</p>
         ) : state.kind === "past" ? (
           <p className="text-muted-foreground">{t("past", { date, days: state.days })}</p>
         ) : (
