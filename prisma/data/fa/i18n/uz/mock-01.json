@@ -18,7 +18,13 @@
     },
     "FA-M01-A02": {
       "prompt": "IASB Konseptual asoslariga ko‘ra, quyidagilardan qaysi IKKITASI foydali moliyaviy ma’lumotning asosiy sifat xususiyatlari hisoblanadi?",
-      "options": ["Muvofiqlik (relevance)", "Taqqoslanuvchanlik", "Haqqoniy aks ettirish", "O‘z vaqtidalik", "Tushunarlilik"],
+      "options": [
+        "Muvofiqlik (relevance)",
+        "Taqqoslanuvchanlik",
+        "Haqqoniy aks ettirish",
+        "O‘z vaqtidalik",
+        "Tushunarlilik"
+      ],
       "explanation": "Asosiy xususiyatlar — muvofiqlik va haqqoniy aks ettirish. Taqqoslanuvchanlik, tekshiriluvchanlik, o‘z vaqtidalik va tushunarlilik — kuchaytiruvchi xususiyatlar.",
       "optionNotes": [
         null,
@@ -292,7 +298,9 @@
     "FA-M01-A27": {
       "prompt": "Wren Co ning yil boshidagi taqsimlanmagan foydasi $310,000. Yillik foyda $86,000, $25,000 dividend to‘langan. Yil oxiridan keyin yana $10,000 dividend e’lon qilingan. Yil oxiridagi taqsimlanmagan foyda, $ da, qancha?",
       "explanation": "$310,000 + $86,000 - $25,000 = $371,000. Yil oxiridan keyin e’lon qilingan dividend yil oxirida majburiyat emas (IAS 10), shuning uchun ayirilmaydi.",
-      "commonMistakes": ["$10,000 lik dividend yil oxiridan keyin e’lon qilingan, shuning uchun u ayirilmaydi (IAS 10)."]
+      "commonMistakes": [
+        "$10,000 lik dividend yil oxiridan keyin e’lon qilingan, shuning uchun u ayirilmaydi (IAS 10)."
+      ]
     },
     "FA-M01-A28": {
       "prompt": "Xeno Co ning soliqqa tortishgacha foydasi $25,000 amortizatsiya va $4,000 chiqib ketishdan foydadan keyin $120,000. Zaxiralar $6,000 ga oshdi, debitorlik qarzlari $3,000 ga kamaydi, kreditorlik qarzlari $5,000 ga oshdi. Bilvosita usulda operatsiyalardan olingan pul mablag‘lari qancha?",
