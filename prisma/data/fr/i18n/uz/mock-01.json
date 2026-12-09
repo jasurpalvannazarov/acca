@@ -1,0 +1,295 @@
+{
+  "questions": {
+    "FR-M01-A01": {
+      "prompt": "20X4 yil 1 yanvarda Arden Co haqqoniy qiymati $8 mln bo‘lgan ko‘chmas mulkni bankka $5 mln ga sotdi va uni 20X6 yil 31 dekabrda $6.3 mln ga qayta sotib olishga kelishdi. Arden Co ko‘chmas mulkdan foydalanishda davom etmoqda. Arden Co bu operatsiyani qanday hisobga olishi kerak?",
+      "options": [
+        "Sotuv sifatida, $3 mln zarar tan olib",
+        "Ko‘chmas mulkni moliyaviy holat hisobotida qoldirib, $5 mln lik ta’minlangan qarz sifatida",
+        "Ko‘chmas mulkni sotish va ijaraga olish sifatida",
+        "Sotuv sifatida, $5 mln tushum tan olib"
+      ],
+      "explanation": "Arden Co ko‘chmas mulk ustidan nazoratni saqlaydi va uni qayta sotib olishi shart, shuning uchun mohiyatan bu mulk garovidagi qarz. $1.3 mln farq uch yilga taqsimlanadigan moliyaviy xarajat.",
+      "optionNotes": [
+        "Arden Co nazoratni saqlaydi va mulkni qayta sotib olishi shart, shuning uchun bu sotuv emas — zarar tan olinmaydi.",
+        null,
+        "Ijara yo‘q: Arden Co nazoratni yo‘qotmaydi, qayta sotib olish esa bitimni moliyalashtirishga aylantiradi.",
+        "Nazorat o‘tmasa, sotuv ham, tushum ham yo‘q."
+      ]
+    },
+    "FR-M01-A02": {
+      "prompt": "Bexley Co 20X1 yil 1 yanvarda foydali xizmat muddati 40 yil bo‘lgan binoni $800,000 ga sotib oldi. 20X5 yil 1 yanvarda u $900,000 ga qayta baholandi va qolgan muddati 36 yil deb tasdiqlandi. 20X5 yil 31 dekabrda tugagan yil uchun amortizatsiya, $ da, qancha?",
+      "explanation": "Qayta baholashdan keyin amortizatsiya qayta baholangan summadan qolgan muddatga hisoblanadi: $900,000 / 36 = $25,000."
+    },
+    "FR-M01-A03": {
+      "prompt": "20X5 yil 1 yanvarda Corin Co zavod qurilishini moliyalash uchun yillik 6% foiz bilan $10 mln qarz oldi. Qurilish 20X5 yil 1 aprelda boshlandi va 20X5 yil 31 dekabrda hali davom etayotgan edi. Qurilish davomida Corin Co hali sarflanmagan qarz mablag‘laridan $50,000 investitsiya daromadi oldi. 20X5 yil 31 dekabrda tugagan yil uchun qarz xarajatlaridan qanchasi, $ da, kapitallashtirilishi kerak?",
+      "explanation": "Kapitallashtirish qurilish boshlanganda (1 aprel) boshlanadi: $10,000,000 x 6% x 9/12 = $450,000, minus o‘sha davrda qarz mablag‘laridan olingan $50,000 investitsiya daromadi = $400,000."
+    },
+    "FR-M01-A04": {
+      "prompt": "20X4 yil 1 yanvarda Dane Co foydali xizmat muddati besh yil bo‘lgan $1,200,000 lik dastgoh qiymati uchun $300,000 davlat grantini oldi. Dane Co kelgusi davr daromadlari usulidan foydalanadi. 20X4 yil 31 dekabr holatiga kelgusi davr daromadlari bo‘yicha uzoq muddatli majburiyat sifatida qancha summa, $ da, ko‘rsatiladi?",
+      "explanation": "Har yili tan olinadi: $300,000 / 5 = $60,000. 20X4 yil 31 dekabrda qolgan kelgusi davr daromadlari = $240,000, shundan $60,000 keyingi yili tan olinadi (qisqa muddatli), $180,000 esa uzoq muddatli."
+    },
+    "FR-M01-A05": {
+      "prompt": "Ebro Co 20X6 yil 1 yanvarda investitsion ko‘chmas mulkni $2 mln ga sotib oldi va haqqoniy qiymat modelidan foydalanadi. 20X6 yil 31 dekabrdagi haqqoniy qiymati $2.3 mln. 20X6 uchun foyda yoki zararda bu mulk bo‘yicha nima tan olinadi?",
+      "options": [
+        "$300,000 foyda",
+        "Amortizatsiya va boshqa umumlashgan daromadda $300,000 qayta baholash foydasi",
+        "Faqat boshqa umumlashgan daromadda $300,000 foyda",
+        "Mulk sotilmaguncha hech narsa"
+      ],
+      "explanation": "IAS 40 haqqoniy qiymat modelida mulk amortizatsiya qilinmaydi, haqqoniy qiymat o‘zgarishlari esa foyda yoki zararga olinadi.",
+      "optionNotes": [
+        null,
+        "Haqqoniy qiymatdagi investitsion mulk amortizatsiya qilinmaydi, foyda esa boshqa umumlashgan daromadga emas, foyda yoki zararga o‘tadi.",
+        "IAS 40 haqqoniy qiymat modelida foyda boshqa umumlashgan daromadga emas, foyda yoki zararga o‘tadi.",
+        "Haqqoniy qiymat o‘zgarishlari faqat sotishda emas, har yili tan olinadi."
+      ]
+    },
+    "FR-M01-A06": {
+      "prompt": "20X5 yil 1 yanvarda Ferro Co dastgohni besh yilga ijaraga oldi va yil oxirida har yili $100,000 to‘laydi. Ijara shartnomasidagi 10% foiz stavkasida diskontlangan ijara to‘lovlarining joriy qiymati $379,100 edi. 20X5 yil 31 dekabr holatiga ijara majburiyati, $ da, qancha?",
+      "explanation": "20X5 uchun foiz = $379,100 x 10% = $37,910. Majburiyat = $379,100 + $37,910 - $100,000 = $317,010."
+    },
+    "FR-M01-A07": {
+      "prompt": "20X5 yil 1 oktyabrda Gala Co dastgohni ikki yillik xizmat ko‘rsatish bilan jami $96,000 ga sotdi. Dastgohning alohida sotish narxi $90,000, ikki yillik xizmat alohida $30,000 ga sotilardi. Xizmat 20X5 yil 1 oktyabrda boshlanadi. 20X5 yil 31 dekabrda tugagan yil uchun Gala Co qancha tushum, $ da, tan olishi kerak?",
+      "explanation": "Narx alohida sotish narxlari bo‘yicha taqsimlanadi: dastgoh $96,000 x 90/120 = $72,000; xizmat $24,000. Tushum = $72,000 (yetkazilgan) + $24,000 x 3/24 = $3,000, ya’ni $75,000."
+    },
+    "FR-M01-A08": {
+      "prompt": "20X5 yil 1 yanvarda Hollis Co konni qurib bitirdi va qonunan 10 yildan keyin taxminan $5 mln xarajat bilan hududni tiklashi shart. Diskont stavkasi 8%, 10 yil uchun 8% dagi diskont koeffitsiyenti 0.463. 20X5 yil 31 dekabrda tugagan yil uchun rezerv bo‘yicha qancha moliyaviy xarajat, $ da, yuzaga keladi?",
+      "explanation": "Boshlang‘ich rezerv = $5,000,000 x 0.463 = $2,315,000. 20X5 uchun diskontning ochilishi = $2,315,000 x 8% = $185,200."
+    },
+    "FR-M01-A09": {
+      "prompt": "20X5 yil 31 dekabrda Ilsa Co uskunasining balans qiymati $500,000, soliq bazasi $350,000. Foyda solig‘i stavkasi 25%. 20X5 yil 31 dekabr holatiga qancha kechiktirilgan soliq majburiyati, $ da, tan olinishi kerak?",
+      "explanation": "Soliqqa tortiladigan vaqtinchalik farq = $500,000 - $350,000 = $150,000. Kechiktirilgan soliq majburiyati = $150,000 x 25% = $37,500."
+    },
+    "FR-M01-A10": {
+      "prompt": "20X5 yil 1 yanvarda Juno Co nominali $1,000,000 bo‘lgan obligatsiyalarni $950,000 ga chiqardi va $10,000 emissiya xarajati qildi. Nominalning 5% i miqdorida foiz har yili yil oxirida to‘lanadi. Samarali foiz stavkasi 7.2%. 20X5 yil 31 dekabrda tugagan yil uchun moliyaviy xarajat, $ da, qancha?",
+      "explanation": "Boshlang‘ich balans qiymati = $950,000 - $10,000 = $940,000. Moliyaviy xarajat = $940,000 x 7.2% = $67,680 (shundan $50,000 naqd to‘langan)."
+    },
+    "FR-M01-A11": {
+      "prompt": "Kenzo Co ning 20X5 yil uchun oddiy aksiyadorlarga tegishli foydasi $2,750,000. 20X5 yil 1 yanvarda muomalada 5 mln oddiy aksiya bor edi va 20X5 yil 1 iyulda to‘liq bozor narxida yana 1 mln aksiya chiqarildi. 20X5 uchun aksiyaga asosiy foyda, sentda, qancha?",
+      "explanation": "O‘rtacha tortilgan aksiyalar = 5,000,000 + 1,000,000 x 6/12 = 5,500,000. EPS = $2,750,000 / 5,500,000 = $0.50, ya’ni 50 sent."
+    },
+    "FR-M01-A12": {
+      "prompt": "IFRS 5 bo‘yicha uzoq muddatli aktiv sotish uchun saqlanadigan deb tasniflanishi uchun quyidagilardan qaysi IKKITASI bajarilishi kerak?",
+      "options": [
+        "Aktiv hozirgi holatida darhol sotishga tayyor",
+        "Sotuv ehtimoli juda yuqori va 12 oy ichida kutilmoqda",
+        "Rahbariyat aktivni uch yil ichida sotish niyatida",
+        "Aktiv to‘liq amortizatsiya qilingan",
+        "Xaridor allaqachon zaklad to‘lagan"
+      ],
+      "explanation": "IFRS 5 aktiv hozirgi holatida darhol sotishga tayyor bo‘lishini va sotuv ehtimoli juda yuqori, odatda 12 oy ichida yakunlanishini talab qiladi.",
+      "optionNotes": [
+        null,
+        null,
+        "Sotuv uch yil emas, 12 oy ichida kutilishi kerak.",
+        "Amortizatsiya holati sotish uchun saqlanadigan deb tasniflashga ahamiyatsiz.",
+        "Zaklad talab qilinmaydi; sotuv ehtimoli juda yuqori bo‘lishi kerak."
+      ]
+    },
+    "FR-M01-A13": {
+      "prompt": "20X4 yil 1 yanvarda Lomo Co Mira Co oddiy aksiyalarining 30% i uchun $2 mln to‘lab, sezilarli ta’sirga ega bo‘ldi. O‘shandan beri Mira Co $1 mln taqsimlanmagan foyda oldi, investitsiya esa $50,000 ga qadrsizlandi. Lomo Co ning konsolidatsiyalangan moliyaviy holat hisobotida Mira Co ga investitsiya qancha summada, $ da, ko‘rsatiladi?",
+      "explanation": "Ulushli qatnashish usuli: tannarx $2,000,000 + 30% x $1,000,000 = $300,000 - qadrsizlanish $50,000 = $2,250,000."
+    },
+    "FR-M01-A14": {
+      "prompt": "Nara Co Ozzy Co ning 80% ini sotib oldi. U sotib olish sanasida $3 mln naqd to‘ladi va ikki yildan keyin yana $1.21 mln to‘laydi. Kechiktirilgan to‘lov Nara Co ning yiliga 10% kapital qiymati bo‘yicha diskontlanadi. Nazorat qilmaydigan ulush $900,000 haqqoniy qiymatda o‘lchangan, Ozzy Co sof aktivlarining haqqoniy qiymati $4 mln. Sotib olishda qancha gudvill, $ da, yuzaga keladi?",
+      "explanation": "Kechiktirilgan to‘lovning joriy qiymati = $1,210,000 / 1.10^2 = $1,000,000. Gudvill = $3,000,000 + $1,000,000 + $900,000 - $4,000,000 = $900,000."
+    },
+    "FR-M01-A15": {
+      "prompt": "Pella Co ning operatsion foyda marjasi 10%, aktivlar aylanmasi 1.5 marta. Uning jalb qilingan kapital rentabelligi, foizda, qancha?",
+      "explanation": "ROCE = operatsion foyda marjasi x aktivlar aylanmasi = 10% x 1.5 = 15%."
+    },
+    "FR-M01-B1-1": {
+      "prompt": "Qadrsizlanishni tekshirishdan oldin 20X4 yil 31 dekabr holatiga dastgohning balans qiymati, $ da, qancha?",
+      "explanation": "Amortizatsiya = $600,000 / 10 = yiliga $60,000. Uch yildan keyin: $600,000 - $180,000 = $420,000."
+    },
+    "FR-M01-B1-2": {
+      "prompt": "Dastgohning qoplanadigan qiymati, $ da, qancha?",
+      "explanation": "Qoplanadigan qiymat — chiqib ketish xarajatlari ayirilgan haqqoniy qiymat ($350,000) va foydalanish qiymatidan ($385,000) kattasi: $385,000."
+    },
+    "FR-M01-B1-3": {
+      "prompt": "20X4 yil 31 dekabr holatiga qancha qadrsizlanish zarari, $ da, tan olinishi kerak?",
+      "explanation": "$420,000 - $385,000 = $35,000, foyda yoki zararga olinadi (dastgoh tannarxda yuritiladi)."
+    },
+    "FR-M01-B1-4": {
+      "prompt": "20X5 yil 31 dekabrda tugagan yil uchun amortizatsiya, $ da, qancha?",
+      "explanation": "Qadrsizlangan $385,000 balans qiymati qolgan yetti yilga taqsimlanadi: $385,000 / 7 = $55,000."
+    },
+    "FR-M01-B1-5": {
+      "prompt": "Agar dastgoh gudvillni ham o‘z ichiga olgan pul oqimlarini yaratuvchi birlik tarkibida bo‘lsa, birlik bo‘yicha qadrsizlanish zarari qanday taqsimlanardi?",
+      "options": [
+        "Avval gudvillga, keyin boshqa aktivlarga balans qiymatiga mutanosib",
+        "Gudvill bilan birga barcha aktivlarga mutanosib",
+        "Avval zaxira kabi joriy aktivlarga",
+        "Faqat eng katta balans qiymatiga ega aktivga"
+      ],
+      "explanation": "IAS 36 pul oqimlarini yaratuvchi birlik bo‘yicha qadrsizlanish zararini avval gudvillga, keyin boshqa aktivlarga mutanosib taqsimlaydi va hech bir aktivni o‘z qoplanadigan qiymatidan pastga tushirmaydi.",
+      "optionNotes": [
+        null,
+        "Gudvill zararni birinchi bo‘lib o‘ziga oladi; u boshqa aktivlar bilan mutanosib bo‘linmaydi.",
+        "Avval joriy aktivlarni kamaytirish qoidasi yo‘q.",
+        "Zarar birlik aktivlariga taqsimlanadi, bitta aktivga olinmaydi."
+      ]
+    },
+    "FR-M01-B2-1": {
+      "prompt": "20X6 yil 31 mart holatiga shartnomaning bajarilish darajasi, foizda, qancha?",
+      "explanation": "Jami kutilgan xarajatlar = 4,200 + 3,800 = 8,000. Bajarilish darajasi = 4,200 / 8,000 = 52.5%."
+    },
+    "FR-M01-B2-2": {
+      "prompt": "20X6 yil 31 martda tugagan yil uchun qancha tushum, $000 da, tan olinishi kerak?",
+      "explanation": "Tushum = 52.5% x 10,000 = 5,250."
+    },
+    "FR-M01-B2-3": {
+      "prompt": "Yil uchun shartnoma bo‘yicha qancha foyda, $000 da, tan olinishi kerak?",
+      "explanation": "Tushum 5,250 - sotuv tannarxi (qilingan xarajatlar) 4,200 = 1,050. Tekshiruv: jami foyda 2,000 x 52.5% = 1,050."
+    },
+    "FR-M01-B2-4": {
+      "prompt": "20X6 yil 31 mart holatiga moliyaviy holat hisobotida qanday shartnoma aktivi, $000 da, ko‘rsatiladi?",
+      "explanation": "Tan olingan tushum 5,250 - berilgan hisob-fakturalar 4,500 = 750. To‘lanmagan 500 lik hisob-faktura savdo debitorlik qarzi."
+    },
+    "FR-M01-B2-5": {
+      "prompt": "Agar shartnomaning jami kutilgan xarajatlari uning narxidan oshsa, kutilgan zarar qanday hisobga olinishi kerak?",
+      "options": [
+        "Darhol to‘liq tan olinadi",
+        "Bajarilish darajasiga mutanosib tan olinadi",
+        "Shartnoma tugaguncha e’tiborsiz qoldiriladi",
+        "Faqat shartli majburiyat sifatida oshkor qilinadi"
+      ],
+      "explanation": "Og‘ir shartnoma bo‘yicha zarar kutilishi bilanoq to‘liq rezerv yaratiladi (IAS 37 / IFRS 15).",
+      "optionNotes": [
+        null,
+        "Og‘ir shartnoma bo‘yicha kutilgan zarar bajarilish darajasiga ko‘ra emas, darhol to‘liq tan olinadi.",
+        "Tugashini kutish foydani oshirib ko‘rsatadi; zarar hozir tan olinadi.",
+        "Zarar ehtimoli yuqori va o‘lchanadigan, shuning uchun faqat oshkor qilinmaydi, tan olinadi."
+      ]
+    },
+    "FR-M01-B3-1": {
+      "prompt": "Saturn Co ni sotib olishda qancha gudvill, $ da, yuzaga kelgan?",
+      "explanation": "To‘lov = $2,000,000 + 500,000 x $3.00 = $3,500,000. Sof aktivlar = $1,000,000 + $1,800,000 + $200,000 = $3,000,000. Gudvill = $3,500,000 + $1,000,000 - $3,000,000 = $1,500,000."
+    },
+    "FR-M01-B3-2": {
+      "prompt": "20X4 yil 31 dekabr holatiga amalga oshmagan foyda bo‘yicha rezerv, $ da, qancha?",
+      "explanation": "Sotuvdan foyda = $400,000 x 25% = $100,000. Choragi hali sotilmagan: $25,000."
+    },
+    "FR-M01-B3-3": {
+      "prompt": "20X4 yil 31 dekabr holatiga nazorat qilmaydigan ulush, $ da, qancha?",
+      "explanation": "Saturn Co ning tuzatilgan sotib olishdan keyingi foydasi = $2,400,000 - $1,800,000 - $25,000 (sotuvchi Saturn Co edi) = $575,000. Nazorat qilmaydigan ulush = $1,000,000 + 25% x $575,000 ($143,750) - 25% x qadrsizlanish $100,000 ($25,000) = $1,118,750."
+    },
+    "FR-M01-B3-4": {
+      "prompt": "20X4 yil 31 dekabr holatiga konsolidatsiyalangan taqsimlanmagan foyda, $ da, qancha?",
+      "explanation": "$5,000,000 + 75% x $575,000 ($431,250) - 75% x $100,000 ($75,000) = $5,356,250."
+    },
+    "FR-M01-B3-5": {
+      "prompt": "Pluto Co to‘lovning bir qismi sifatida o‘z aksiyalarini chiqarishni qanday qayd etadi?",
+      "options": [
+        "Dt Investitsiya $1,500,000; Kt Ustav kapitali $500,000; Kt Emissiya daromadi $1,000,000",
+        "Dt Investitsiya $500,000; Kt Ustav kapitali $500,000",
+        "Dt Investitsiya $1,500,000; Kt Ustav kapitali $1,500,000",
+        "Dt Emissiya daromadi $1,000,000; Kt Investitsiya $1,000,000"
+      ],
+      "explanation": "Aksiyalar $1,500,000 lik haqqoniy qiymatda chiqariladi: $500,000 nominal ustav kapitaliga, $1,000,000 ortig‘i emissiya daromadiga.",
+      "optionNotes": [
+        null,
+        "Aksiyalar nominalda emas, haqqoniy qiymatda ($1.5m) chiqariladi.",
+        "Ustav kapitaliga faqat nominal o‘tadi; ortig‘i emissiya daromadiga.",
+        "Bu teskari yozuv: investitsiya debetlanadi, emissiya daromadi kreditlanadi."
+      ]
+    },
+    "FR-M01-C1-1": {
+      "prompt": "20X6 yil 31 martda tugagan yil uchun Orion Co ning tushumi, $000 da, qancha?",
+      "explanation": "Tovarlar yetkazilmagan, shuning uchun $600,000 shartnoma majburiyati: 48,000 - 600 = 47,400."
+    },
+    "FR-M01-C1-2": {
+      "prompt": "Sotuv tannarxi, $000 da, qancha?",
+      "explanation": "29,500 + binolar amortizatsiyasi (20,000 x 2%) 400 + uskunalar amortizatsiyasi ((12,000 - 4,800) x 25%) 1,800 + foydalanish huquqi aktivi amortizatsiyasi (2,000 / 5) 400 = 32,100."
+    },
+    "FR-M01-C1-3": {
+      "prompt": "Moliyaviy xarajatlar, $000 da, qancha?",
+      "explanation": "Obligatsiyalar foizi 10,000 x 8% = 800 (400 to‘langan, 400 hisoblangan) + ijara foizi 2,000 x 8% = 160. Jami 960."
+    },
+    "FR-M01-C1-4": {
+      "prompt": "Foyda solig‘i xarajati, $000 da, qancha?",
+      "explanation": "Joriy soliq 3,100 - o‘tgan yilning ortiqcha hisoblangani 150 + kechiktirilgan soliq oshishi 250 = 3,200."
+    },
+    "FR-M01-C1-5": {
+      "prompt": "Orion Co ning yillik foydasi, $000 da, qancha?",
+      "explanation": "Yalpi foyda 47,400 - 32,100 = 15,300. Ma’muriy xarajatlar 4,100 - 500 (ijara to‘lovi chiqarilgan) = 3,600. Soliqqa tortishgacha foyda = 15,300 - 3,200 - 3,600 - 960 = 7,540. Yillik foyda = 7,540 - 3,200 = 4,340."
+    },
+    "FR-M01-C1-6": {
+      "prompt": "20X6 yil 31 mart holatiga asosiy vositalarning (foydalanish huquqi aktivi bilan birga) jami balans qiymati, $000 da, qancha?",
+      "explanation": "Yer va binolar 30,000 - 4,000 - 400 = 25,600; uskunalar 7,200 - 1,800 = 5,400; foydalanish huquqi aktivi 2,000 - 400 = 1,600. Jami 32,600."
+    },
+    "FR-M01-C1-7": {
+      "prompt": "20X6 yil 31 mart holatiga jami ijara majburiyati, $000 da, qancha?",
+      "explanation": "2,000 + foiz 160 - to‘lov 500 = 1,660."
+    },
+    "FR-M01-C1-8": {
+      "prompt": "20X6 yil 28 martda olingan $600,000 nima uchun 20X6 yil 31 martda tugagan yil tushumi emasligini va u moliyaviy holat hisobotida qanday ko‘rsatilishini tushuntiring.",
+      "modelAnswer": "IFRS 15 bo‘yicha tushum bajarish majburiyati bajarilganda (yoki bajarilishiga qarab), ya’ni tovarlar ustidan nazorat xaridorga o‘tganda tan olinadi. Tovarlar faqat 20X6 yil aprelda yetkaziladi, shuning uchun 20X6 yil 31 martda nazorat o‘tmagan va pul olingan bo‘lsa ham tushum tan olinmaydi. $600,000 — tovarlarni yetkazish majburiyati: u qisqa muddatli majburiyatlar tarkibida shartnoma majburiyati (kelgusi davr daromadi) sifatida ko‘rsatiladi va tovarlar yetkazilganda tushumga aylanadi.",
+      "markingGuide": [
+        "Tushum bajarish majburiyati bajarilganda / tovarlar ustidan nazorat xaridorga o‘tganda tan olinadi (IFRS 15)",
+        "20X6 yil 31 martda nazorat o‘tmagan, chunki tovarlar aprelda yetkaziladi; pul olish yetarli emas",
+        "Yetkazilguncha qisqa muddatli majburiyatlarda shartnoma majburiyati (kelgusi davr daromadi) sifatida ko‘rsatiladi"
+      ]
+    },
+    "FR-M01-C2-1": {
+      "prompt": "20X7 uchun Vega Co ning yalpi foyda marjasi, foizda, qancha?",
+      "explanation": "6,000 / 24,000 x 100 = 25% (20X6: 30%)."
+    },
+    "FR-M01-C2-2": {
+      "prompt": "20X7 uchun operatsion foyda marjasi, foizda, qancha?",
+      "explanation": "2,400 / 24,000 x 100 = 10% (20X6: 15%)."
+    },
+    "FR-M01-C2-3": {
+      "prompt": "20X7 uchun jalb qilingan kapital rentabelligi, foizda, qancha?",
+      "explanation": "2,400 / (12,000 + 8,000) x 100 = 12% (20X6: 3,000 / 13,000 = 23.1%)."
+    },
+    "FR-M01-C2-4": {
+      "prompt": "Obligatsiyalar / (obligatsiyalar + kapital) formulasi bo‘yicha 20X7 uchun moliyaviy dastak, foizda, qancha?",
+      "explanation": "8,000 / (8,000 + 12,000) x 100 = 40% (20X6: 2,000 / 13,000 = 15.4%)."
+    },
+    "FR-M01-C2-5": {
+      "prompt": "20X7 uchun foizlarni qoplash koeffitsiyenti (marta) qancha?",
+      "explanation": "2,400 / 600 = 4 marta (20X6: 15 marta)."
+    },
+    "FR-M01-C2-6": {
+      "prompt": "20X7 yil 31 dekabr holatiga joriy likvidlik koeffitsiyenti (verguldan keyin bir xona aniqlikda) qancha?",
+      "explanation": "Joriy aktivlar 4,400 + 3,800 = 8,200; qisqa muddatli majburiyatlar 2,700 + 1,400 = 4,100. 8,200 / 4,100 = 2.0 (20X6: 6,500 / 2,100 = 3.1)."
+    },
+    "FR-M01-C2-7": {
+      "prompt": "Berilgan raqamlar va yuqoridagi koeffitsiyentlardan foydalanib, Vega Co ning 20X7 yildagi natijalari va moliyaviy holatini 20X6 bilan taqqoslab izohlang.",
+      "modelAnswer": "**Natijalar.** Tushum 20% ga oshdi, lekin yalpi foyda marjasi 30% dan 25% ga tushdi, shuning uchun yalpi foyda umuman oshmadi. Bu Vega Co qo‘shimcha sotuvlar uchun narxlarni pasaytirganini yoki xarajatlar oshishini narxga o‘tkaza olmaganini ko‘rsatadi. Operatsion xarajatlar tushum bilan teng — 20% ga oshdi, shuning uchun operatsion marjaning 15% dan 10% ga tushishi yalpi marjadan kelib chiqqan. ROCE deyarli ikki barobar — 23.1% dan 12% ga tushdi: marjalar past, $6 mln yangi obligatsiyalar esa kengayish qo‘shimcha foyda keltirmasdan oldin jalb qilingan kapitalni oshirdi.\n\n**Moliyaviy holat.** Moliyaviy dastak 15.4% dan 40% ga oshdi, foizlarni qoplash esa 15 martadan 4 martaga tushdi. Foizlar hali qoplanadi, lekin moliyaviy xavf ancha yuqori. Likvidlik zaiflashdi: joriy likvidlik koeffitsiyenti 3.1 dan 2.0 ga tushdi, $1.2 mln ijobiy pul qoldig‘i esa $1.4 mln overdraftga aylandi. Zaxiralar (57% ga oshgan) va debitorlik qarzlari (52% ga oshgan) tushumdan ancha tez o‘sdi, shuning uchun pul aylanma kapitalda band bo‘lgan.\n\n**Xulosa.** Qarz hisobidan moliyalangan kengayish hali rentabellikni yaxshilamadi. Qo‘shimcha ma’lumot kerak, masalan obligatsiyalar nimani moliyalagani va yangi quvvatlar qachon foyda keltirishi; aylanma kapital nazoratini ham qayta ko‘rib chiqish kerak.",
+      "markingGuide": [
+        "Tushum 20% ga oshdi, lekin yalpi marja 30% dan 25% ga tushdi (narx pasaytirish yoki xarajatlar oshishi)",
+        "Operatsion marja 15% dan 10% ga tushdi; operatsion xarajatlar tushum bilan teng o‘sdi, demak pasayish yalpi marjadan",
+        "ROCE 23.1% dan 12% ga tushdi: past marja va yangi kapital hali daromad keltirmayapti",
+        "$6m yangi obligatsiyalardan keyin moliyaviy dastak 15.4% dan 40% ga oshdi: moliyaviy xavf yuqoriroq",
+        "Foizlarni qoplash 15 dan 4 martaga tushdi: hali qoplanadi, lekin zaxira kamroq",
+        "Joriy likvidlik 3.1 dan 2.0 ga tushdi; $1.2m pul $1.4m overdraftga aylandi",
+        "Zaxiralar (+57%) va debitorlik (+52%) tushumdan tezroq o‘sdi: pul aylanma kapitalda band",
+        "Xulosa yoki kerakli qo‘shimcha ma’lumot (nima moliyalangani, kengayish qachon o‘zini oqlashi)"
+      ]
+    }
+  },
+  "cases": {
+    "FR-M01-B1": {
+      "title": "Tamar Co",
+      "scenario": "Tamar Co ning hisobot yili 31 dekabrda tugaydi. 20X2 yil 1 yanvarda u $600,000 ga dastgoh sotib oldi. Dastgohning foydali xizmat muddati 10 yil, qoldiq qiymati yo‘q, to‘g‘ri chiziqli usulda amortizatsiya qilinadi.\n\n20X4 yil 31 dekabrda, ishlab chiqaradigan mahsulotiga talab pasaygandan keyin, Tamar Co dastgohni qadrsizlanishga tekshirdi:\n\n| | $ |\n| --- | ---: |\n| Chiqib ketish xarajatlari ayirilgan haqqoniy qiymat | 350,000 |\n| Foydalanish qiymati | 385,000 |\n\nDastgohning qolgan foydali xizmat muddati o‘zgarmagan."
+    },
+    "FR-M01-B2": {
+      "title": "Lenka Co",
+      "scenario": "Lenka Co ofislar quradi. Qurilish shartnomalari bo‘yicha tushum vaqt davomida tan olinadi, bajarilish darajasi esa qilingan xarajatlarning jami kutilgan xarajatlardagi ulushi sifatida o‘lchanadi.\n\n20X6 yil 31 mart holatiga bitta shartnoma bo‘yicha ma’lumotlar:\n\n| | $000 |\n| --- | ---: |\n| Shartnoma narxi | 10,000 |\n| Shu sanagacha qilingan xarajatlar | 4,200 |\n| Tugatish uchun taxminiy xarajatlar | 3,800 |\n| Shu sanagacha xaridorga berilgan hisob-fakturalar | 4,500 |\n| Shu sanagacha xaridordan olingan pul | 4,000 |\n\nShartnoma joriy yilda boshlangan."
+    },
+    "FR-M01-B3": {
+      "title": "Pluto Co guruhi",
+      "scenario": "20X3 yil 1 yanvarda Pluto Co Saturn Co oddiy aksiyalarining 75% ini sotib oldi. Pluto Co $2,000,000 naqd to‘ladi va har biri $3.00 bozor qiymatiga ega bo‘lgan o‘zining $1 lik 500,000 oddiy aksiyasini chiqardi.\n\nSotib olishda Saturn Co ning ustav kapitali $1,000,000, taqsimlanmagan foydasi $1,800,000 edi. Saturn Co yerining haqqoniy qiymati balans qiymatidan $200,000 yuqori edi. Nazorat qilmaydigan ulush $1,000,000 haqqoniy qiymatda o‘lchangan.\n\n20X4 yil 31 dekabrda taqsimlanmagan foyda: Pluto Co $5,000,000; Saturn Co $2,400,000.\n\n20X4 yilda Saturn Co Pluto Co ga 25% yalpi marja bilan $400,000 lik tovar sotdi. 20X4 yil 31 dekabrda Pluto Co da bu tovarlarning choragi qolgan edi. Gudvill $100,000 ga qadrsizlangan."
+    },
+    "FR-M01-C1": {
+      "title": "Orion Co",
+      "scenario": "Orion Co ning 20X6 yil 31 mart holatidagi sinov balansidan ko‘chirma:\n\n| | $000 |\n| --- | ---: |\n| Tushum | 48,000 |\n| Sotuv tannarxi (quyidagi izohlardan oldin) | 29,500 |\n| Tarqatish xarajatlari | 3,200 |\n| Ma’muriy xarajatlar | 4,100 |\n| Obligatsiyalar bo‘yicha to‘langan foiz | 400 |\n| Yer va binolar boshlang‘ich qiymatda (yer $10,000) | 30,000 |\n| Binolar: 20X5 yil 1 aprel holatiga to‘plangan amortizatsiya | 4,000 |\n| Uskunalar boshlang‘ich qiymatda | 12,000 |\n| Uskunalar: 20X5 yil 1 aprel holatiga to‘plangan amortizatsiya | 4,800 |\n| 8% obligatsiyalar, 20X5 yil 1 aprelda nominalda chiqarilgan | 10,000 |\n| Foyda solig‘i: o‘tgan yilning ortiqcha hisoblangani (kredit) | 150 |\n\nIzohlar:\n\n1. Tushum 20X6 yil 28 martda xaridorga 20X6 yil aprelda yetkaziladigan tovarlar uchun olingan $600,000 ni o‘z ichiga oladi.\n2. Binolar qiymatdan yiliga 2% amortizatsiya qilinadi. Uskunalar kamayuvchi qoldiq usulida yiliga 25% amortizatsiya qilinadi. Barcha amortizatsiya sotuv tannarxiga olinadi.\n3. 20X5 yil 1 aprelda Orion Co dastgohni besh yilga ijaraga oldi va har yili 31 martda yil oxirida $500,000 to‘laydi. Shartnomadagi 8% stavkada ijara to‘lovlarining joriy qiymati $2,000,000 edi. Yagona yozuv — 20X6 yil 31 martda to‘langan $500,000 ma’muriy xarajatlarga olingan. Foydalanish huquqi aktivlari ijara muddati davomida amortizatsiya qilinadi va sotuv tannarxiga olinadi.\n4. Yillik foydadan foyda solig‘i $3,100,000 deb baholanadi. Kechiktirilgan soliq majburiyati foyda yoki zararga olib $250,000 ga oshirilishi kerak."
+    },
+    "FR-M01-C2": {
+      "title": "Vega Co",
+      "scenario": "Vega Co 20X7 yilda kengayishni moliyalash uchun yangi uzoq muddatli obligatsiyalar chiqardi. 31 dekabrda tugagan yillar uchun moliyaviy hisobotidan ko‘chirmalar:\n\n| | 20X7 $000 | 20X6 $000 |\n| --- | ---: | ---: |\n| Tushum | 24,000 | 20,000 |\n| Sotuv tannarxi | (18,000) | (14,000) |\n| Yalpi foyda | 6,000 | 6,000 |\n| Operatsion xarajatlar | (3,600) | (3,000) |\n| Operatsion faoliyatdan foyda | 2,400 | 3,000 |\n| Moliyaviy xarajatlar | (600) | (200) |\n| Soliqqa tortishgacha foyda | 1,800 | 2,800 |\n\n| | 20X7 $000 | 20X6 $000 |\n| --- | ---: | ---: |\n| Kapital | 12,000 | 11,000 |\n| Obligatsiyalar | 8,000 | 2,000 |\n| Zaxiralar | 4,400 | 2,800 |\n| Savdo debitorlik qarzlari | 3,800 | 2,500 |\n| Bankdagi pul | - | 1,200 |\n| Savdo kreditorlik qarzlari | 2,700 | 2,100 |\n| Bank overdrafti | 1,400 | - |\n\nJalb qilingan kapital — kapital plyus obligatsiyalar."
+    }
+  }
+}
