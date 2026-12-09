@@ -181,3 +181,22 @@ test("the course page shows the learning path with section tests, and they are s
   await page.getByRole("button", { name: "Submit", exact: true }).click();
   await expect(page.getByText("0 / 50 marks · 0%")).toBeVisible();
 });
+
+test("a wrong practice answer explains why it is wrong (FEAT-10)", async () => {
+  await page.goto("/courses");
+  await page.getByRole("link", { name: "FA — Financial Accounting" }).click();
+  await page.getByRole("link", { name: "A. The context and purpose of financial reporting", exact: true }).click();
+  await page.getByRole("link", { name: /^Practise/ }).click();
+  await page.getByRole("radio", { name: "The IFRS Foundation", exact: true }).click();
+  await page.getByRole("button", { name: "Check answer" }).click();
+  await expect(page.getByText("Why your answer is wrong")).toBeVisible();
+  await expect(page.getByText("does not write the standards itself", { exact: false })).toBeVisible();
+
+  await page.goto("/courses");
+  await page.getByRole("link", { name: "FA — Financial Accounting" }).click();
+  await page.getByRole("link", { name: "D. Recording transactions and events", exact: true }).click();
+  await page.getByRole("link", { name: /^Practise/ }).click();
+  await page.getByLabel("Your answer").fill("2,400");
+  await page.getByRole("button", { name: "Check answer" }).click();
+  await expect(page.getByText("use 20/120", { exact: false })).toBeVisible();
+});

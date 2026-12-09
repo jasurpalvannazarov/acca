@@ -8,6 +8,7 @@
       "prompt": "On 1 January 20X4 Arden Co sold a property with a fair value of $8 million to a bank for $5 million and agreed to repurchase it on 31 December 20X6 for $6.3 million. Arden Co continues to use the property. How should Arden Co account for this transaction?",
       "options": ["As a sale, recognising a loss of $3 million", "As a secured loan of $5 million, keeping the property in its statement of financial position", "As a sale and a lease of the property", "As a sale, recognising revenue of $5 million"],
       "correct": [1],
+      "optionNotes": ["Arden Co keeps control and must buy the property back, so it is not a sale — no loss is recognised.", null, "There is no lease: Arden Co never loses control and the repurchase makes it a financing deal.", "Without a transfer of control there is no sale and no revenue."],
       "explanation": "Arden Co keeps control of the property and must buy it back, so in substance this is a loan secured on the property. The $1.3 million difference is a finance cost spread over three years." },
     { "id": "FR-M01-A02", "area": "B", "type": "number", "marks": 2,
       "prompt": "Bexley Co bought a building on 1 January 20X1 for $800,000 with a useful life of 40 years. On 1 January 20X5 it was revalued to $900,000 and its remaining useful life was confirmed as 36 years. What is the depreciation charge, in $, for the year ended 31 December 20X5?",
@@ -25,6 +26,7 @@
       "prompt": "Ebro Co bought an investment property on 1 January 20X6 for $2 million and uses the fair value model. Its fair value at 31 December 20X6 was $2.3 million. What is recognised in profit or loss for 20X6 in respect of the property?",
       "options": ["A gain of $300,000", "Depreciation, and a revaluation gain of $300,000 in other comprehensive income", "A gain of $300,000 in other comprehensive income only", "Nothing until the property is sold"],
       "correct": [0],
+      "optionNotes": [null, "Investment property at fair value is not depreciated, and gains go to profit or loss, not OCI.", "Under IAS 40's fair value model gains go to profit or loss, not OCI.", "Fair value changes are recognised every year, not only on sale."],
       "explanation": "Under IAS 40's fair value model, the property is not depreciated and changes in fair value go to profit or loss." },
     { "id": "FR-M01-A06", "area": "B", "type": "number", "marks": 2,
       "prompt": "On 1 January 20X5 Ferro Co leased a machine for five years, paying $100,000 annually in arrears. The present value of the lease payments, discounted at the interest rate implicit in the lease of 10%, was $379,100. What is the lease liability, in $, at 31 December 20X5?",
@@ -54,6 +56,7 @@
       "prompt": "Under IFRS 5, which TWO of the following must be met for a non-current asset to be classified as held for sale?",
       "options": ["The asset is available for immediate sale in its present condition", "The sale is highly probable and expected within 12 months", "Management intends to sell the asset within three years", "The asset has been fully depreciated", "A buyer has already paid a deposit"],
       "correct": [0, 1],
+      "optionNotes": [null, null, "The sale must be expected within 12 months, not three years.", "Depreciation status is irrelevant to held-for-sale classification.", "A deposit is not required; the sale must be highly probable."],
       "explanation": "IFRS 5 requires the asset to be available for immediate sale in its present condition and the sale to be highly probable, normally completed within 12 months." },
     { "id": "FR-M01-A13", "area": "D", "type": "number", "marks": 2,
       "prompt": "On 1 January 20X4 Lomo Co paid $2 million for 30% of the equity shares of Mira Co, giving it significant influence. Since then Mira Co has made retained profits of $1 million, and the investment has been impaired by $50,000. At what amount, in $, is the investment in Mira Co shown in Lomo Co's consolidated statement of financial position?",
@@ -92,6 +95,7 @@
           "prompt": "If the machine were part of a cash-generating unit that also contained goodwill, how would an impairment loss on the unit be allocated?",
           "options": ["First to goodwill, then to the other assets pro rata to their carrying amounts", "Pro rata to all assets, including goodwill", "First to current assets such as inventory", "Only to the asset with the largest carrying amount"],
           "correct": [0],
+          "optionNotes": [null, "Goodwill absorbs the loss first; it is not shared pro rata with the other assets.", "There is no rule to write down current assets first.", "The loss is spread over the unit's assets, not charged to one asset."],
           "explanation": "IAS 36 allocates an impairment loss on a cash-generating unit first to goodwill, then to the other assets pro rata, without reducing any asset below its own recoverable amount." }
       ] },
     { "id": "FR-M01-B2", "area": "B", "title": "Lenka Co",
@@ -117,6 +121,7 @@
           "prompt": "If the total expected costs of a contract exceed its price, how should the expected loss be treated?",
           "options": ["Recognised immediately in full", "Recognised in proportion to progress", "Ignored until the contract is complete", "Disclosed only, as a contingent liability"],
           "correct": [0],
+          "optionNotes": [null, "An expected loss on an onerous contract is recognised in full at once, not by progress.", "Waiting until completion would overstate profit; the loss is recognised now.", "The loss is probable and measurable, so it is recognised, not just disclosed."],
           "explanation": "An onerous contract is provided for in full as soon as the loss is expected (IAS 37 / IFRS 15)." }
       ] },
     { "id": "FR-M01-B3", "area": "D", "title": "Pluto Co group",
@@ -142,6 +147,7 @@
           "prompt": "How does Pluto Co record the issue of its shares as part of the consideration?",
           "options": ["Dr Investment $1,500,000; Cr Share capital $500,000; Cr Share premium $1,000,000", "Dr Investment $500,000; Cr Share capital $500,000", "Dr Investment $1,500,000; Cr Share capital $1,500,000", "Dr Share premium $1,000,000; Cr Investment $1,000,000"],
           "correct": [0],
+          "optionNotes": [null, "Shares are issued at fair value ($1.5m), not at nominal value.", "Share capital takes only the nominal value; the excess goes to share premium.", "This reverses the entry: the investment is debited and share premium credited."],
           "explanation": "The shares are issued at their fair value of $1,500,000: nominal value $500,000 to share capital and the excess $1,000,000 to share premium." }
       ] }
   ],

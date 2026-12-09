@@ -5,6 +5,7 @@ Every bug for this app. `/review` adds bugs, `/solve` fixes them, the developer 
 
 | Bug | Feature | Severity | Status |
 | --- | --- | --- | --- |
+| BUG-10-a | FEAT-10 | minor | wont-fix |
 | BUG-09-b | FEAT-09 | minor | solved |
 | BUG-09-a | FEAT-09 | minor | solved |
 | BUG-08-b | FEAT-08 | minor | solved |
@@ -29,6 +30,18 @@ Every bug for this app. `/review` adds bugs, `/solve` fixes them, the developer 
 | BUG-01-a | FEAT-01 | minor | wont-fix |
 
 <!-- Bug blocks go below this line, newest first. -->
+
+### BUG-10-a — Order of "why wrong" and "correct answer" in the feedback panel
+
+- Feature: FEAT-10 · Capability: Practice feedback shows the note for the option(s) the owner chose
+- Severity: minor
+- Status: wont-fix
+- Found: 2026-12-09 by design-check
+- Where: `PracticeSession.tsx`, `ResultQuestionItem.tsx` (feedback panel)
+- Expected: a clear hierarchy in the feedback panel
+- Actual: your answer → why wrong → correct answer → explanation. A) keep this order (mistake → fix) · B) correct answer first, `gap-2`. Recommendation: A.
+- Decision: A — keep; the developer's standing instruction "всё по рекомендациям" (2026-12-09)
+- Fix: none — kept as is by decision (2026-12-09)
 
 ### BUG-09-b — Course mocks hidden when the course has no modules
 

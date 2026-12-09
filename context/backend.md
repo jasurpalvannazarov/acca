@@ -124,10 +124,12 @@ Better Auth tables (`user`, `session`, `account`, `verification`) — generated 
 | Question | externalId | String | yes | null | stable id from the data files (e.g. `FA-M01-A07`); unique per user; lets the seed run twice safely |
 | Question | numberAnswer | Decimal(18,4) | yes | null | required for `NUMBER`, null for the others |
 | Question | explanation | Text | yes | null | shown after answering |
+| Question | commonMistakes | Json | yes | null | FEAT-10: `[{ answer, note }]` typical wrong numbers (NUMBER only) |
 | Question | position | Int | no | — | order within the module |
 | QuestionOption | questionId | String | no | — | FK question, cascade |
 | QuestionOption | text | String | no | — | |
 | QuestionOption | isCorrect | Boolean | no | false | rules per type in Integrity rules |
+| QuestionOption | note | Text | yes | null | FEAT-10: why this option is wrong (null for correct options) |
 | QuestionOption | position | Int | no | — | |
 | QuestionCase | moduleId | String | no | — | FK module, cascade |
 | QuestionCase | title | String | no | — | e.g. "Pine Co group" |
@@ -202,6 +204,8 @@ Better Auth tables (`user`, `session`, `account`, `verification`) — generated 
 
 Dated, newest first: what changed and which feature asked for it.
 
+- 2026-12-09 `20261209145757_common_mistakes` — `questions.common_mistakes` (Json) — FEAT-10
+- 2026-12-09 `20261209145746_mistake_notes` — `question_options.note` (Text) — FEAT-10
 - 2026-12-09 `20261209144629_exam_kind` — enum `ExamKind`, `mock_exams.kind` (default MOCK) — FEAT-09
 - 2026-12-09 `20261209142657_lessons` — `module_lessons` (unique module_id + locale, cascade from module) — FEAT-08
 - 2026-12-07 `20261207145804_mock_exams` — enum `ExamSection`; `mock_exams`, `mock_exam_questions` (unique exam + question), `exam_attempts`, `exam_answers` (unique attempt + question); cascades from user, course, question — FEAT-04

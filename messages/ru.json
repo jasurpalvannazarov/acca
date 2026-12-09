@@ -299,7 +299,8 @@
     "previousPage": "Назад",
     "nextPage": "Вперёд",
     "previousPageLabel": "Предыдущая страница",
-    "nextPageLabel": "Следующая страница"
+    "nextPageLabel": "Следующая страница",
+    "whyWrong": "Почему ваш ответ неверен"
   },
   "common": {
     "cancel": "Отмена",
@@ -424,7 +425,8 @@
       "marked": "Оценено",
       "notMarked": "Не оценено",
       "backToExam": "К пробному экзамену",
-      "again": "Пройти ещё раз"
+      "again": "Пройти ещё раз",
+      "whyWrong": "Почему ваш ответ неверен"
     },
     "errors": {
       "validation": "Проверьте выделенные поля.",

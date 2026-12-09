@@ -3,6 +3,7 @@ import ExcelJS from "exceljs";
 import { Readable } from "node:stream";
 import { db } from "@/lib/db";
 import { markAnswer } from "@/lib/marking";
+import { mistakeNotes, readCommonMistakes } from "@/lib/mistakes";
 import {
   DB_TO_TYPE,
   IMPORT_COLUMNS,
@@ -175,7 +176,13 @@ export async function answerQuestion(userId: string, questionId: string, answer:
   await ownedQuestion(userId, questionId);
   const q = await db.question.findUniqueOrThrow({
     where: { id: questionId },
-    select: { type: true, numberAnswer: true, explanation: true, options: { select: { id: true, isCorrect: true } } },
+    select: {
+      type: true,
+      numberAnswer: true,
+      explanation: true,
+      commonMistakes: true,
+      options: { select: { id: true, isCorrect: true, note: true } },
+    },
   });
   if (q.type === "WRITTEN") throw new NotFoundError();
   const known = new Set(q.options.map((o) => o.id));
@@ -193,7 +200,13 @@ export async function answerQuestion(userId: string, questionId: string, answer:
       isCorrect,
     },
   });
-  return { isCorrect, correctOptionIds, numberAnswer, explanation: q.explanation };
+  const mistakes = isCorrect
+    ? []
+    : mistakeNotes(
+        { type: q.type, options: q.options, commonMistakes: readCommonMistakes(q.commonMistakes) },
+        { optionIds, number: answer.number },
+      );
+  return { isCorrect, correctOptionIds, numberAnswer, explanation: q.explanation, mistakes };
 }
 
 function cellText(value: ExcelJS.CellValue): string {

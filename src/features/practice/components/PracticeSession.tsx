@@ -7,6 +7,7 @@ import { useTranslations } from "next-intl";
 import { useState, useTransition } from "react";
 import { toast } from "sonner";
 import { Markdown } from "@/components/Markdown";
+import { MistakeNotes } from "@/components/MistakeNotes";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Field, FieldLabel } from "@/components/ui/field";
@@ -187,6 +188,7 @@ export function PracticeSession({ questions, backHref }: Props): React.JSX.Eleme
               )}
               {feedback.isCorrect ? t("correct") : t("incorrect")}
             </p>
+            {!feedback.isCorrect ? <MistakeNotes title={t("whyWrong")} notes={feedback.mistakes} /> : null}
             {!feedback.isCorrect ? <p>{t("correctAnswer", { answer: correctText })}</p> : null}
             {feedback.explanation ? (
               <p className="text-muted-foreground">

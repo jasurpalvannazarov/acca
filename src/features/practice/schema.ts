@@ -144,6 +144,8 @@ export type AnswerFeedback = {
   correctOptionIds: string[];
   numberAnswer: string | null;
   explanation: string | null;
+  /** FEAT-10: why the chosen answer is wrong (empty when right or when no note exists). */
+  mistakes: string[];
 };
 
 export const IMPORT_MAX_BYTES = 2 * 1024 * 1024;

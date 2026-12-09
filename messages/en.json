@@ -299,7 +299,8 @@
     "previousPage": "Previous",
     "nextPage": "Next",
     "previousPageLabel": "Previous page",
-    "nextPageLabel": "Next page"
+    "nextPageLabel": "Next page",
+    "whyWrong": "Why your answer is wrong"
   },
   "common": {
     "cancel": "Cancel",
@@ -424,7 +425,8 @@
       "marked": "Marked",
       "notMarked": "Not marked",
       "backToExam": "Back to the mock exam",
-      "again": "Take it again"
+      "again": "Take it again",
+      "whyWrong": "Why your answer is wrong"
     },
     "errors": {
       "validation": "Check the highlighted fields.",

@@ -8,6 +8,7 @@
       "prompt": "Delta Co, a car maker, sends cars to a dealer on consignment. The dealer can return unsold cars at any time without penalty, Delta Co sets the selling price, and the dealer pays Delta Co only when a car is sold. Applying substance over form, whose inventory are the unsold cars?",
       "options": ["Delta Co's, because it keeps the risks and rewards and control", "The dealer's, because it holds the cars", "Shared equally between the two companies", "Neither's, until the cars are sold"],
       "correct": [0],
+      "optionNotes": [null, "Holding the cars is not enough — the dealer can return them and Delta Co keeps control.", "Control is not shared; Delta Co sets the price and bears the risk of unsold cars.", "The cars exist and are controlled by Delta Co, so they are its inventory now."],
       "explanation": "Delta Co keeps control: it sets the price, bears the risk of unsold cars and is paid only on sale. The cars stay in Delta Co's inventory, and no sale is recognised on delivery to the dealer." },
     { "id": "FR-M04-A02", "area": "B", "type": "number", "marks": 2,
       "prompt": "Ebb Co's ship must be dry-docked for a major inspection every three years, at a cost of $600,000. The inspection cost is recognised as a separate component of the ship. What annual depreciation, in $, is charged on this component?",
@@ -25,6 +26,7 @@
       "prompt": "Gaia Co uses the cost model for its investment properties. How are they measured after initial recognition?",
       "options": ["At cost less accumulated depreciation and impairment, with fair value disclosed", "At fair value, with changes in profit or loss", "At fair value, with changes in other comprehensive income", "At cost, never depreciated"],
       "correct": [0],
+      "optionNotes": [null, "Fair value through profit or loss is the fair value model, not the cost model.", "Investment property never takes fair value changes to OCI.", "Under the cost model buildings are depreciated like IAS 16 assets."],
       "explanation": "Under the IAS 40 cost model, investment property is measured as under IAS 16's cost model, and its fair value must be disclosed." },
     { "id": "FR-M04-A06", "area": "B", "type": "number", "marks": 2,
       "prompt": "Hale Co sold a building with a carrying amount of $1,000,000 to a bank for its fair value of $1,500,000 and immediately leased it back. The transfer is a sale under IFRS 15. The present value of the lease payments is $600,000. What gain, in $, does Hale Co recognise on the sale?",
@@ -38,11 +40,13 @@
       "prompt": "Jade Co has guaranteed a bank loan of another company. At the year end, default by that company is possible but not probable. How should Jade Co treat the guarantee?",
       "options": ["Disclose a contingent liability", "Recognise a provision", "Recognise a contingent asset", "Ignore it"],
       "correct": [0],
+      "optionNotes": [null, "A provision needs a probable outflow; default here is only possible.", "The guarantee is a possible outflow, not an inflow.", "A possible outflow must be disclosed unless it is remote."],
       "explanation": "There is a possible outflow that is not probable, so the guarantee is disclosed as a contingent liability (unless the outflow is remote)." },
     { "id": "FR-M04-A09", "area": "B", "type": "single", "marks": 2,
       "prompt": "Kana Co has unused tax losses. When can it recognise a deferred tax asset for them?",
       "options": ["To the extent that future taxable profits against which they can be used are probable", "Only when the losses have been used", "Always, in full", "Never, because losses do not create temporary differences"],
       "correct": [0],
+      "optionNotes": [null, "The asset is recognised before the losses are used, if future profits are probable.", "Recognition is limited to the extent future taxable profits are probable.", "Unused tax losses do give rise to deferred tax assets under IAS 12."],
       "explanation": "IAS 12 allows a deferred tax asset for unused losses only to the extent that future taxable profit is probable." },
     { "id": "FR-M04-A10", "area": "B", "type": "number", "marks": 2,
       "prompt": "Lark Co bought shares for $200,000 plus transaction costs of $4,000 and classified them at fair value through profit or loss. Their fair value at the year end was $230,000. What is the total effect, in $, on Lark Co's profit for the year?",
@@ -68,6 +72,7 @@
       "prompt": "Which measure is usually the most relevant when assessing the performance of a not-for-profit charity?",
       "options": ["How efficiently and effectively it uses its funds to achieve its aims", "Earnings per share", "Return on shareholders' equity", "Dividend cover"],
       "correct": [0],
+      "optionNotes": [null, "A charity has no shareholders, so EPS is meaningless.", "There is no shareholders' equity to earn a return on.", "Charities do not pay dividends."],
       "explanation": "A charity does not aim to make profit for owners; users assess value for money, such as the share of funds spent on charitable activities and the results achieved." }
   ],
   "sectionB": [
@@ -78,6 +83,7 @@
           "prompt": "How should the goods held for the customer (note 1) be treated at 31 December 20X5?",
           "options": ["Recognise revenue of $50,000: control has passed under a bill-and-hold arrangement", "Recognise no revenue until the goods are collected", "Recognise revenue only when cash is received", "Treat the $50,000 as a deposit received"],
           "correct": [0],
+          "optionNotes": [null, "Under bill-and-hold, control can pass before collection when all the criteria are met.", "Revenue follows the transfer of control, not the cash receipt.", "The customer has been invoiced for goods it controls; this is revenue, not a deposit."],
           "explanation": "The bill-and-hold criteria are met: the customer requested it, the goods are identified as theirs and ready, and Osprey Co cannot use them. Control has passed." },
         { "id": "FR-M04-B1-2", "type": "number", "marks": 2,
           "prompt": "What revenue, in $, is recognised on the equipment sale (note 2) on 1 January 20X5?",
@@ -95,6 +101,7 @@
           "prompt": "How should the goods sent on consignment (note 4) be treated at 31 December 20X5?",
           "options": ["Keep them in Osprey Co's inventory at cost; recognise no revenue", "Recognise revenue when the goods were sent", "Remove them from inventory and record a receivable", "Recognise revenue for the dealer's expected sales"],
           "correct": [0],
+          "optionNotes": [null, "Sending goods on consignment does not transfer control — no revenue yet.", "The dealer owes nothing until it sells, so there is no receivable.", "Revenue is recognised when the dealer sells to a customer, not on expected sales."],
           "explanation": "Control has not passed to the dealer, which can return the goods, so no revenue is recognised and the goods stay in Osprey Co's inventory." }
       ] },
     { "id": "FR-M04-B2", "area": "B", "title": "Plover Co",
@@ -120,6 +127,7 @@
           "prompt": "How is the equity component treated after initial recognition?",
           "options": ["It stays in equity and is not remeasured", "It is remeasured to fair value each year through profit or loss", "It is amortised to profit or loss over three years", "It is transferred to the liability each year"],
           "correct": [0],
+          "optionNotes": [null, "The equity component is not remeasured.", "Only the liability component unwinds through finance costs; the equity part is not amortised.", "The equity component stays in equity; it is not moved to the liability."],
           "explanation": "The equity component is not remeasured; on conversion it may be transferred within equity." }
       ] },
     { "id": "FR-M04-B3", "area": "D", "title": "Rook Co",
@@ -145,6 +153,7 @@
           "prompt": "How is the sale of the plant shown in the statement of cash flows?",
           "options": ["An investing inflow of $300,000, with the $50,000 gain deducted in operating activities", "An operating inflow of $50,000", "An investing inflow of $250,000", "A financing inflow of $300,000"],
           "correct": [0],
+          "optionNotes": [null, "The $50,000 gain is not a cash flow — the full proceeds are investing.", "$250,000 is the carrying amount; the cash received is $300,000.", "Selling plant is an investing activity, not financing."],
           "explanation": "The full proceeds are an investing inflow; the gain is non-cash income removed from profit in the operating section." }
       ] }
   ],

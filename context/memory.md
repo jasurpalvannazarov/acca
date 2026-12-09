@@ -60,6 +60,9 @@ entry instead of duplicating it.
   localised title under the module title.
 - The learning path is derived, not stored: a section test's modules are the modules of its questions; it is placed
   after the last of them (`buildLearningPath`). Dashboard "Continue" reuses it through the courses service.
+- Data-file edits are inserted textually after the `"correct"` line (the JSON files are hand-formatted; a full
+  re-serialise would rewrite every line). Mistake text is checked by the data-file tests, never trusted blindly.
+- "Why wrong" logic lives once in `src/lib/mistakes.ts` and is used by practice and exam results.
 
 ## Decisions
 

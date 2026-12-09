@@ -63,6 +63,8 @@ const choice = (type: "single" | "multi" | "truefalse") =>
     type: z.literal(type),
     options: z.array(text).min(2).max(6),
     correct: z.array(z.number().int().min(0)).min(1),
+    /** FEAT-10: one entry per option — why it is wrong; null for correct options. */
+    optionNotes: z.array(text.nullable()).optional(),
   });
 
 export const objectiveQuestionSchema = z
@@ -70,12 +72,29 @@ export const objectiveQuestionSchema = z
     choice("single"),
     choice("multi"),
     choice("truefalse"),
-    z.object({ ...objectiveBase, type: z.literal("number"), correct: z.number().finite() }),
+    z.object({
+      ...objectiveBase,
+      type: z.literal("number"),
+      correct: z.number().finite(),
+      /** FEAT-10: typical wrong results and what each one means. */
+      commonMistakes: z.array(z.object({ answer: z.number().finite(), note: text })).optional(),
+    }),
   ])
   .superRefine((q, ctx) => {
     const issue = (message: string): void => ctx.addIssue({ code: "custom", message });
-    if (q.type === "number") return;
+    if (q.type === "number") {
+      if (q.commonMistakes?.some((m) => Math.abs(m.answer - q.correct) < 1e-9))
+        issue("a common mistake equals the answer");
+      return;
+    }
     const { options, correct } = q;
+    if (
+      q.optionNotes &&
+      (q.optionNotes.length !== options.length ||
+        q.optionNotes.some((note, i) => (correct.includes(i) ? note !== null : note === null)))
+    ) {
+      issue("optionNotes needs one note per wrong option and null for each correct one");
+    }
     if (new Set(options).size !== options.length) issue("duplicate options");
     if (new Set(correct).size !== correct.length || correct.some((i) => i >= options.length))
       issue("correct out of range");
@@ -218,18 +237,22 @@ export function validateBank(
 /** Maps a data-file question to the stored form: Prisma type, options with `isCorrect`, number answer. */
 export function toStoredParts(q: ObjectiveQuestion | WrittenPart): {
   type: "SINGLE" | "MULTIPLE" | "NUMBER" | "TRUE_FALSE" | "WRITTEN";
-  options: { text: string; isCorrect: boolean; position: number }[];
+  options: { text: string; isCorrect: boolean; position: number; note: string | null }[];
   numberAnswer: string | null;
+  commonMistakes: { answer: number; note: string }[] | null;
 } {
-  if (q.type === "written") return { type: "WRITTEN", options: [], numberAnswer: null };
-  if (q.type === "number") return { type: "NUMBER", options: [], numberAnswer: String(q.correct) };
+  if (q.type === "written") return { type: "WRITTEN", options: [], numberAnswer: null, commonMistakes: null };
+  if (q.type === "number") {
+    return { type: "NUMBER", options: [], numberAnswer: String(q.correct), commonMistakes: q.commonMistakes ?? null };
+  }
   const type = q.type === "single" ? "SINGLE" : q.type === "multi" ? "MULTIPLE" : "TRUE_FALSE";
   const options = q.options.map((optionText, index) => ({
     text: optionText,
     isCorrect: q.correct.includes(index),
     position: index + 1,
+    note: q.optionNotes?.[index] ?? null,
   }));
-  return { type, options, numberAnswer: null };
+  return { type, options, numberAnswer: null, commonMistakes: null };
 }
 
 // ---------- lessons (FEAT-08) ----------
@@ -305,4 +328,13 @@ export function pickSectionTestQuestions(
 export function sectionTestTitle(paper: Paper, index: number, areas: readonly string[]): string {
   const range = areas.length > 1 ? `${areas[0]}–${areas[areas.length - 1]}` : (areas[0] ?? "");
   return `${paper} section test ${index + 1}: ${range}`;
+}
+
+/** FEAT-10 completeness: every choice question of the bank carries its option notes. */
+export function missingOptionNotes(mocks: MockFile[]): string[] {
+  return mocks.flatMap((m) =>
+    [...m.sectionA, ...[...m.sectionB, ...(m.sectionC ?? [])].flatMap((c) => c.parts)].flatMap((q) =>
+      q.type !== "number" && q.type !== "written" && !q.optionNotes ? [q.id] : [],
+    ),
+  );
 }

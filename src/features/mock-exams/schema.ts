@@ -251,6 +251,8 @@ export type ResultQuestion = {
   correctNumber: string | null;
   text: string | null;
   explanation: string | null;
+  /** FEAT-10: why the given answer is wrong. */
+  mistakes: string[];
   case: { id: string; title: string; scenario: string } | null;
   modelAnswer: string | null;
   guide: GuidePoint[];

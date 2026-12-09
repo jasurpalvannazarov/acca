@@ -171,6 +171,7 @@ async function upsertQuestions(
       prompt: part.prompt,
       marks: part.marks,
       numberAnswer: stored.numberAnswer,
+      ...(stored.commonMistakes ? { commonMistakes: stored.commonMistakes } : {}),
       explanation: part.type === "written" ? null : part.explanation,
       modelAnswer: part.type === "written" ? part.modelAnswer : null,
       ...(part.type === "written" ? { markingGuide: part.markingGuide } : {}),
@@ -185,7 +186,7 @@ async function upsertQuestions(
         db.questionOption.upsert({
           where: { questionId_position: { questionId: id, position: option.position } },
           create: { ...option, questionId: id },
-          update: { text: option.text, isCorrect: option.isCorrect },
+          update: { text: option.text, isCorrect: option.isCorrect, note: option.note },
         }),
       ),
       db.questionOption.deleteMany({ where: { questionId: id, position: { gt: stored.options.length } } }),

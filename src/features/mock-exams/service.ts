@@ -2,6 +2,7 @@ import "server-only";
 import type { Prisma } from "@/generated/prisma/client";
 import { db } from "@/lib/db";
 import { markAnswer, parseNumberAnswer, type MarkableType } from "@/lib/marking";
+import { mistakeNotes, readCommonMistakes } from "@/lib/mistakes";
 import {
   orderExamQuestions,
   isPassed,
@@ -670,7 +671,8 @@ const RESULT_SLOT_SELECT = {
       modelAnswer: true,
       markingGuide: true,
       explanation: true,
-      options: { orderBy: { position: "asc" }, select: { id: true, text: true, isCorrect: true } },
+      commonMistakes: true,
+      options: { orderBy: { position: "asc" }, select: { id: true, text: true, isCorrect: true, note: true } },
       case: { select: { id: true, title: true, scenario: true } },
     },
   },
@@ -696,7 +698,19 @@ function toResultQuestion({ section, question: q }: ResultSlot, index: number, a
     marks: q.marks,
     points,
     isCorrect,
-    options: q.options.map((o) => ({ ...o, selected: answer?.selectedOptionIds.includes(o.id) ?? false })),
+    options: q.options.map((o) => ({
+      id: o.id,
+      text: o.text,
+      isCorrect: o.isCorrect,
+      selected: answer?.selectedOptionIds.includes(o.id) ?? false,
+    })),
+    mistakes:
+      answer && !isCorrect && q.type !== "WRITTEN"
+        ? mistakeNotes(
+            { type: q.type, options: q.options, commonMistakes: readCommonMistakes(q.commonMistakes) },
+            { optionIds: answer.selectedOptionIds, number: answer.numberAnswer?.toString() ?? null },
+          )
+        : [],
     givenNumber: answer?.numberAnswer?.toString() ?? null,
     correctNumber: q.numberAnswer?.toString() ?? null,
     text: answer?.textAnswer ?? null,

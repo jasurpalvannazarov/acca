@@ -1,0 +1,36 @@
+import { parseNumberAnswer, type MarkableType } from "@/lib/marking";
+
+/** A typical wrong number answer and what it means (FEAT-10). */
+export type CommonMistake = { answer: number; note: string };
+
+/** Reads the stored `commonMistakes` Json defensively; anything malformed is skipped. */
+export function readCommonMistakes(raw: unknown): CommonMistake[] {
+  if (!Array.isArray(raw)) return [];
+  return raw.flatMap((item: unknown) => {
+    if (typeof item !== "object" || item === null) return [];
+    const { answer, note } = item as { answer?: unknown; note?: unknown };
+    return typeof answer === "number" && typeof note === "string" && note.trim() ? [{ answer, note }] : [];
+  });
+}
+
+type ExplainableQuestion = {
+  type: MarkableType;
+  options: { id: string; isCorrect: boolean; note: string | null }[];
+  commonMistakes: CommonMistake[];
+};
+
+/**
+ * Why a wrong answer is wrong: the notes of the wrong options the owner chose, or the note of a known typical wrong
+ * number. Shared by practice feedback and exam results; empty when the answer is right or no note exists.
+ */
+export function mistakeNotes(
+  question: ExplainableQuestion,
+  given: { optionIds: string[]; number: string | null },
+): string[] {
+  if (question.type === "NUMBER") {
+    const value = parseNumberAnswer(given.number);
+    if (value === null) return [];
+    return question.commonMistakes.filter((m) => Math.abs(m.answer - value) < 1e-9).map((m) => m.note);
+  }
+  return question.options.flatMap((o) => (given.optionIds.includes(o.id) && !o.isCorrect && o.note ? [o.note] : []));
+}

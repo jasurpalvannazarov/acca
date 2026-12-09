@@ -61,10 +61,28 @@ describe("practice service", () => {
       correctOptionIds: ["a", "c"],
       numberAnswer: null,
       explanation: "Because",
+      mistakes: [],
     });
     expect(db.practiceAttempt.create).toHaveBeenCalledWith({
       data: { userId: "u1", questionId: "q1", selectedOptionIds: ["a", "c"], numberAnswer: null, isCorrect: true },
     });
+  });
+
+  it("explains a wrong choice with the note of the chosen option (FEAT-10)", async () => {
+    db.question.findFirst.mockResolvedValue({ id: "q1", moduleId: "m1" });
+    db.question.findUniqueOrThrow.mockResolvedValue({
+      type: "SINGLE",
+      numberAnswer: null,
+      explanation: "Inventory is an asset.",
+      commonMistakes: null,
+      options: [
+        { id: "a", isCorrect: true, note: null },
+        { id: "b", isCorrect: false, note: "Trade payables are amounts owed — a liability." },
+      ],
+    });
+    const feedback = await service.answerQuestion("u1", "q1", { optionIds: ["b"], number: null });
+    expect(feedback.isCorrect).toBe(false);
+    expect(feedback.mistakes).toEqual(["Trade payables are amounts owed — a liability."]);
   });
 
   it("stores a typed number without formatting and marks it", async () => {

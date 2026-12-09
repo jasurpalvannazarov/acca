@@ -6,7 +6,9 @@ import {
   headingOutline,
   LESSON_LOCALES,
   lessonErrors,
+  missingOptionNotes,
   mockFileSchema,
+  objectiveQuestionSchema,
   PAPERS,
   pickSectionTestQuestions,
   sectionTestTitle,
@@ -76,10 +78,11 @@ describe("question bank rules", () => {
     ).toEqual({
       type: "MULTIPLE",
       numberAnswer: null,
+      commonMistakes: null,
       options: [
-        { text: "a", isCorrect: true, position: 1 },
-        { text: "b", isCorrect: false, position: 2 },
-        { text: "c", isCorrect: true, position: 3 },
+        { text: "a", isCorrect: true, position: 1, note: null },
+        { text: "b", isCorrect: false, position: 2, note: null },
+        { text: "c", isCorrect: true, position: 3, note: null },
       ],
     });
     expect(
@@ -201,5 +204,45 @@ describe("section tests (FEAT-09)", () => {
         expect(pickSectionTestQuestions(mocks, test.areas)).toHaveLength(25);
       }
     }
+  });
+});
+
+describe("mistake notes in the data files (FEAT-10)", () => {
+  const single = {
+    id: "FA-M01-A01",
+    type: "single" as const,
+    marks: 2,
+    prompt: "P",
+    explanation: "E",
+    options: ["Right", "Wrong"],
+    correct: [0],
+  };
+
+  it("needs a note for every wrong option and none for the correct one", () => {
+    expect(objectiveQuestionSchema.safeParse({ ...single, optionNotes: [null, "Why wrong"] }).success).toBe(true);
+    expect(objectiveQuestionSchema.safeParse({ ...single, optionNotes: ["x", "Why wrong"] }).success).toBe(false);
+    expect(objectiveQuestionSchema.safeParse({ ...single, optionNotes: [null, null] }).success).toBe(false);
+    expect(objectiveQuestionSchema.safeParse({ ...single, optionNotes: [null] }).success).toBe(false);
+  });
+
+  it("stores the notes with the options and the typical wrong numbers with the question", () => {
+    expect(toStoredParts({ ...single, optionNotes: [null, "Why wrong"] }).options[1]?.note).toBe("Why wrong");
+    const number = {
+      id: "FA-M01-A02",
+      type: "number" as const,
+      marks: 2,
+      prompt: "P",
+      explanation: "E",
+      correct: 4500,
+    };
+    const mistakes = [{ answer: 5000, note: "Residual value ignored" }];
+    expect(toStoredParts({ ...number, commonMistakes: mistakes }).commonMistakes).toEqual(mistakes);
+    expect(
+      objectiveQuestionSchema.safeParse({ ...number, commonMistakes: [{ answer: 4500, note: "x" }] }).success,
+    ).toBe(false);
+  });
+
+  it.each(["FA", "FR"] as const)("%s: every choice question has its option notes", (paper) => {
+    expect(missingOptionNotes(validateBank(paper, loadFiles(paper)).mocks)).toEqual([]);
   });
 });

@@ -9,7 +9,7 @@ before finishing. Sessions resume from this file, not from chat history.
 
 > The single next action. Every stage updates this line as its last step.
 
-- `build FEAT-10` (mistake explanations), then FEAT-11 — the developer asked to go in order.
+- `build FEAT-11` (uz/ru question bank and titles) — the developer asked to go in order; then release with "push to main".
 
 ---
 
@@ -28,7 +28,7 @@ Statuses: `todo` · `in-progress` · `done` (derived from the capability checkbo
 | FEAT-07 | FR question bank | done | 4/4 | 0 | 2026-12-07 |
 | FEAT-08 | Lessons | done | 5/5 | 0 | 2026-12-09 |
 | FEAT-09 | Learning path and section tests | done | 5/5 | 0 | 2026-12-09 |
-| FEAT-10 | Mistake explanations | todo | 0/4 | 0 | 2026-12-09 |
+| FEAT-10 | Mistake explanations | done | 4/4 | 0 | 2026-12-09 |
 | FEAT-11 | Question bank in Uzbek and Russian | todo | 0/6 | 0 | 2026-12-09 |
 
 
@@ -39,6 +39,8 @@ Statuses: `todo` · `in-progress` · `done` (derived from the capability checkbo
 Append-only, newest first. One dated line per significant event (build, review, solve,
 scope change), with the gates that ran.
 
+- 2026-12-09: build FEAT-10 — option notes for 312 choice questions, typical wrong numbers for 25, shown in practice and results;
+  4/4. Gates: lint ✓ typecheck ✓ build ✓ vitest 185 ✓ playwright 38 ✓; design check: 1 fix, 1 decision kept (BUG-10-a).
 - 2026-12-09: build FEAT-09 — `ExamKind`, 5 seeded section tests, course learning path, mocks grouped by kind, dashboard next
   step; 5/5. Gates: lint ✓ typecheck ✓ build ✓ vitest 177 ✓ playwright 37 ✓; design check 2 decisions applied (BUG-09-a/b).
 - 2026-12-09: build FEAT-08 — 36 lessons (FA A–H, FR A–D × uz/ru/en), `module_lessons`, seed, reading view by locale; 5/5.

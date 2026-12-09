@@ -405,6 +405,12 @@ Updated by the build after every new shared or feature component; checked before
 - Purpose: rows of exams (title, course, size, best score, edit/delete)
 - Used by: MockExamList (grouped: section tests / full mocks)
 
+### MistakeNotes
+- Path: `src/components/MistakeNotes.tsx`
+- Built on: lucide-react (LightbulbIcon)
+- Purpose: "Why your answer is wrong" — notes for the chosen wrong options or a typical wrong number (FEAT-10)
+- Used by: PracticeSession, ResultQuestionItem
+
 ## 6. Banned patterns (the generic "AI-made" look)
 
 Findings for `design-check` and `/review` unless §1 allows them:

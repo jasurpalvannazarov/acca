@@ -1,6 +1,7 @@
 import { CheckCircle2Icon, CircleDashedIcon, XCircleIcon } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { Markdown } from "@/components/Markdown";
+import { MistakeNotes } from "@/components/MistakeNotes";
 import { WrittenMarking } from "@/features/mock-exams/components/WrittenMarking";
 import type { ResultQuestion } from "@/features/mock-exams/schema";
 import { optionLabel } from "@/lib/option-label";
@@ -91,6 +92,7 @@ export async function ResultQuestionItem({ attemptId, question: q, showCase }: P
           )}
         >
           <p>{t("results.yourAnswer", { answer: given ?? t("results.noAnswer") })}</p>
+          {!q.isCorrect ? <MistakeNotes title={t("results.whyWrong")} notes={q.mistakes} /> : null}
           {!q.isCorrect ? <p>{t("results.correctAnswer", { answer: correct ?? "" })}</p> : null}
           {q.explanation ? (
             <p className="text-muted-foreground">

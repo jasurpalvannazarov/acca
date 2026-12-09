@@ -177,26 +177,28 @@ model QuestionCase {
 }
 
 model Question {
-  id           String             @id @default(cuid())
-  moduleId     String             @map("module_id")
-  module       Module             @relation(fields: [moduleId], references: [id], onDelete: Cascade)
-  caseId       String?            @map("case_id")
-  case         QuestionCase?      @relation(fields: [caseId], references: [id], onDelete: Cascade)
-  type         QuestionType       @default(SINGLE)
-  prompt       String             @db.Text
-  marks        Int                @default(2)
-  numberAnswer Decimal?           @map("number_answer") @db.Decimal(18, 4)
-  modelAnswer  String?            @map("model_answer") @db.Text
-  markingGuide Json?              @map("marking_guide")
-  explanation  String?            @db.Text
-  position     Int
-  externalId   String?            @unique @map("external_id")
-  options      QuestionOption[]
-  attempts     PracticeAttempt[]
-  examLinks    MockExamQuestion[]
-  examAnswers  ExamAnswer[]
-  createdAt    DateTime           @default(now()) @map("created_at") @db.Timestamptz
-  updatedAt    DateTime           @updatedAt @map("updated_at") @db.Timestamptz
+  id             String             @id @default(cuid())
+  moduleId       String             @map("module_id")
+  module         Module             @relation(fields: [moduleId], references: [id], onDelete: Cascade)
+  caseId         String?            @map("case_id")
+  case           QuestionCase?      @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  type           QuestionType       @default(SINGLE)
+  prompt         String             @db.Text
+  marks          Int                @default(2)
+  numberAnswer   Decimal?           @map("number_answer") @db.Decimal(18, 4)
+  modelAnswer    String?            @map("model_answer") @db.Text
+  markingGuide   Json?              @map("marking_guide")
+  /// FEAT-10: typical wrong number answers [{ answer, note }] (NUMBER only)
+  commonMistakes Json?              @map("common_mistakes")
+  explanation    String?            @db.Text
+  position       Int
+  externalId     String?            @unique @map("external_id")
+  options        QuestionOption[]
+  attempts       PracticeAttempt[]
+  examLinks      MockExamQuestion[]
+  examAnswers    ExamAnswer[]
+  createdAt      DateTime           @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt      DateTime           @updatedAt @map("updated_at") @db.Timestamptz
 
   @@index([moduleId, position])
   @@map("questions")
@@ -208,6 +210,10 @@ model QuestionOption {
   question   Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
   text       String
   isCorrect  Boolean  @default(false) @map("is_correct")
+  /**
+   * FEAT-10: why this option is wrong (the typical mistake it stands for); null for correct options.
+   */
+  note       String?  @db.Text
   position   Int
   createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz
   updatedAt  DateTime @updatedAt @map("updated_at") @db.Timestamptz
