@@ -1,0 +1,311 @@
+{
+  "questions": {
+    "FR-M09-A01": {
+      "prompt": "IASB ning yangi MHXS standartini ishlab chiqish tartibida muhokama loyihasi (exposure draft) nima?",
+      "options": [
+        "Yakuniy standart chiqarilishidan oldin jamoatchilik muhokamasi uchun e’lon qilingan standart loyihasi",
+        "Chiqarilgan yakuniy standart",
+        "Hech qachon e’lon qilinmaydigan ichki hujjat",
+        "Milliy regulyatorning standartni o‘zgartirish so‘rovi"
+      ],
+      "explanation": "Muhokama loyihasi taklif etilayotgan standartni bayon qiladi va ommaviy izohlarga taklif qiladi, IASB ularni yakuniy standartni chiqarishdan oldin ko‘rib chiqadi.",
+      "optionNotes": [
+        null,
+        "Yakuniy standart loyiha va izohlar davridan keyin chiqadi.",
+        "Muhokama loyihasi ochiq — uning maqsadi shu.",
+        "Regulyatorlar masala ko‘tarishi mumkin, lekin loyiha IASB ning o‘z taklifi."
+      ]
+    },
+    "FR-M09-A02": {
+      "prompt": "Ada Co binosining qiymati $500,000, to‘plangan amortizatsiyasi $100,000. U $600,000 ga qayta baholandi. Qancha qayta baholash zaxirasi, $ da, yuzaga keladi?",
+      "explanation": "Balans qiymati = $400,000. Zaxira = $600,000 - $400,000 = $200,000; to‘plangan amortizatsiya chiqariladi."
+    },
+    "FR-M09-A03": {
+      "prompt": "Aktivning balans qiymati $900,000, chiqib ketish xarajatlari ayirilgan haqqoniy qiymati $820,000, foydalanish qiymati $850,000. Qancha qadrsizlanish zarari, $ da, tan olinadi?",
+      "explanation": "Qoplanadigan qiymat = $820,000 va $850,000 dan kattasi = $850,000. Qadrsizlanish = $900,000 - $850,000 = $50,000."
+    },
+    "FR-M09-A04": {
+      "prompt": "20X6 yil 1 aprelda Bea Co besh yillik faoliyat litsenziyasini $250,000 ga sotib oldi. 20X6 yil 31 dekabrda tugagan yil uchun qancha amortizatsiya, $ da, hisoblanadi?",
+      "explanation": "$250,000 / 5 = yiliga $50,000 x 9/12 = $37,500."
+    },
+    "FR-M09-A05": {
+      "prompt": "IFRS 16 bo‘yicha qaysi ijara to‘lovlari ijara majburiyatini o‘lchashdan chiqariladi?",
+      "options": [
+        "Ijarachining aktivdan foydalanishiga bog‘liq o‘zgaruvchan to‘lovlar",
+        "Belgilangan to‘lovlar",
+        "Inflyatsiya kabi indeksga bog‘liq to‘lovlar",
+        "Qoldiq qiymat kafolati bo‘yicha to‘lanishi kutilgan summalar"
+      ],
+      "explanation": "Foydalanish yoki sotuvga bog‘liq o‘zgaruvchan to‘lovlar yuzaga kelganda xarajatga olinadi. Indeks yoki stavkaga bog‘liq to‘lovlar, belgilangan to‘lovlar va qoldiq qiymat kafolati bo‘yicha kutilgan to‘lovlar kiritiladi.",
+      "optionNotes": [
+        null,
+        "Belgilangan to‘lovlar majburiyatga kiritiladi.",
+        "Indeksga bog‘liq to‘lovlar joriy indeks bo‘yicha kiritiladi.",
+        "Qoldiq qiymat kafolati bo‘yicha kutilgan summalar kiritiladi."
+      ]
+    },
+    "FR-M09-A06": {
+      "prompt": "Ceda Co faqat mahsulotlar tavsiflangandek ishlashini tasdiqlaydigan standart bir yillik kafolat beradi. Kafolat qanday hisobga olinadi?",
+      "options": [
+        "Alohida bajarish majburiyati emas, IAS 37 bo‘yicha rezerv sifatida",
+        "Tushumi kechiktirilgan alohida bajarish majburiyati sifatida",
+        "E’tiborsiz qoldiriladi",
+        "Shartli majburiyat sifatida"
+      ],
+      "explanation": "Tasdiqlovchi kafolat alohida xizmat emas; kutilgan xarajat IAS 37 bo‘yicha rezervlanadi. Qo‘shimcha xizmat beruvchi kafolat alohida bajarish majburiyati bo‘lardi.",
+      "optionNotes": [
+        null,
+        "Faqat tasdiqlovchi kafolat alohida xizmat emas, shuning uchun tushum kechiktirilmaydi.",
+        "Kutilgan kafolat xarajati ehtimoli yuqori va baholanadi, shuning uchun rezervlanadi.",
+        "Chiqim ehtimoli yuqori, shuning uchun faqat oshkor qilinmaydi, rezerv tan olinadi."
+      ]
+    },
+    "FR-M09-A07": {
+      "prompt": "Dina Co do‘konlarining norozi xaridorlarga pulni qaytarish bo‘yicha mashhur siyosati bor. Yilning oxirgi oyidagi sotuvlar $2,000,000, tajribaga ko‘ra 2% i qaytariladi. Yil oxirida qancha qaytarish majburiyati, $ da, tan olinadi?",
+      "explanation": "$2,000,000 x 2% = $40,000. Tushum xuddi shu summaga kamaytiriladi."
+    },
+    "FR-M09-A08": {
+      "prompt": "Eva Co ikki yil oldin $1,000,000 ga uskuna sotib oldi. U uskunani to‘g‘ri chiziqli usulda yiliga 10% amortizatsiya qiladi, soliq organi esa kamayuvchi qoldiq usulida yiliga 25% imtiyoz beradi. Soliq stavkasi 20%. 2-yil oxirida qancha kechiktirilgan soliq majburiyati, $ da, talab qilinadi?",
+      "explanation": "Balans qiymati = $1,000,000 - 2 x $100,000 = $800,000. Soliq bazasi = $1,000,000 x 0.75 x 0.75 = $562,500. Farq $237,500 x 20% = $47,500."
+    },
+    "FR-M09-A09": {
+      "prompt": "IFRS 9 bo‘yicha, tanlov qilinmasa, aksiyalarga investitsiyalar qanday o‘lchanadi?",
+      "options": [
+        "Foyda yoki zarar orqali haqqoniy qiymatda",
+        "Amortizatsiyalangan qiymatda",
+        "Boshqa umumlashgan daromad orqali haqqoniy qiymatda",
+        "Qadrsizlanish ayirilgan tannarxda"
+      ],
+      "explanation": "Kapital investitsiyalari sukut bo‘yicha FVTPL da o‘lchanadi; FVOCI faqat savdo uchun ushlab turilmaydigan investitsiya uchun qaytarib bo‘lmaydigan tanlov qilinganda qo‘llaniladi.",
+      "optionNotes": [
+        null,
+        "Aksiyalarda asosiy summa va foiz yo‘q, shuning uchun amortizatsiyalangan qiymat mumkin emas.",
+        "FVOCI qaytarib bo‘lmaydigan tanlovni talab qiladi; sukut bo‘yicha FVTPL.",
+        "IFRS 9 da kapital investitsiyalari uchun «tannarx minus qadrsizlanish» modeli yo‘q."
+      ]
+    },
+    "FR-M09-A10": {
+      "prompt": "Fia Co da 20X6 yil 1 yanvarda 10 mln aksiya bor edi va 20X6 yil 1 oktyabrda 1 mln aksiyani qayta sotib oldi. 20X6 uchun foydasi $3,900,000. Aksiyaga asosiy foyda, sentda, qancha?",
+      "explanation": "O‘rtacha tortilgan aksiyalar = 10,000,000 - 1,000,000 x 3/12 = 9,750,000. EPS = $3,900,000 / 9,750,000 = 40 sent."
+    },
+    "FR-M09-A11": {
+      "prompt": "Mevali daraxtlar kabi hosil beruvchi o‘simliklar qanday hisobga olinadi?",
+      "options": [
+        "IAS 16 bo‘yicha asosiy vositalar sifatida",
+        "IAS 41 bo‘yicha sotish xarajatlari ayirilgan haqqoniy qiymatdagi biologik aktivlar sifatida",
+        "IAS 2 bo‘yicha zaxira sifatida",
+        "Nomoddiy aktivlar sifatida"
+      ],
+      "explanation": "Hosil beruvchi o‘simliklar IAS 16 bo‘yicha hisobga olinadi; ularda o‘sayotgan mahsulot IAS 41 da qoladi.",
+      "optionNotes": [
+        null,
+        "Hosil beruvchi o‘simliklar IAS 41 dan IAS 16 ga o‘tkazilgan; IAS 41 da faqat ularning mahsuloti qolgan.",
+        "Yillar davomida hosil beradigan daraxtlar zaxira emas.",
+        "Hosil beruvchi o‘simliklar moddiy, shuning uchun nomoddiy emas."
+      ]
+    },
+    "FR-M09-A12": {
+      "prompt": "IFRS 13 bo‘yicha nomoliyaviy aktivning haqqoniy qiymati nimaga asoslanadi?",
+      "options": [
+        "Bozor ishtirokchilari tomonidan undan eng yaxshi va eng samarali foydalanishga",
+        "Bozor ishtirokchilari nima qilishidan qat’i nazar, korxona tomonidan joriy foydalanishga",
+        "Korxonaning dastlabki xarid narxiga",
+        "Har qanday xaridor to‘laydigan eng past narxga"
+      ],
+      "explanation": "Nomoliyaviy aktivlarning haqqoniy qiymati bozor ishtirokchilari tomonidan jismonan mumkin, qonuniy ruxsat etilgan va moliyaviy jihatdan maqsadga muvofiq eng yaxshi va eng samarali foydalanishni nazarda tutadi.",
+      "optionNotes": [
+        null,
+        "Haqqoniy qiymat korxona joriy foydalanishini emas, bozor ishtirokchilarining eng yaxshi foydalanishini ishlatadi.",
+        "Xarid narxi — haqqoniy qiymat emas, tarixiy tannarx.",
+        "Haqqoniy qiymat eng past mumkin bo‘lgan narx emas."
+      ]
+    },
+    "FR-M09-A13": {
+      "prompt": "Gia Co sho‘ba korxonaning 80% ini $5,000,000 naqd pul plyus sotib olish sanasida haqqoniy qiymati $500,000 bo‘lgan shartli to‘lovga sotib oldi. Sho‘ba korxona sof aktivlarining haqqoniy qiymati $6,000,000, nazorat qilmaydigan ulush sof aktivlardagi mutanosib ulushi bo‘yicha o‘lchanadi. Qancha gudvill, $ da, yuzaga keladi?",
+      "explanation": "Shartli to‘lov haqqoniy qiymatda kiritiladi. Nazorat qilmaydigan ulush = 20% x $6,000,000 = $1,200,000. Gudvill = $5,000,000 + $500,000 + $1,200,000 - $6,000,000 = $700,000."
+    },
+    "FR-M09-A14": {
+      "prompt": "Bosh kompaniyaning sotuv tannarxi $3,000,000, sho‘ba korxonaniki $2,000,000. Yil davomida guruh ichidagi sotuvlar $400,000, yakuniy zaxiradagi amalga oshmagan foyda $50,000. Konsolidatsiyalangan sotuv tannarxi, $ da, qancha?",
+      "explanation": "$3,000,000 + $2,000,000 - $400,000 + $50,000 = $4,650,000."
+    },
+    "FR-M09-A15": {
+      "prompt": "Hina Co ning savdo kreditorlik qarzlari $50,000, yillik nasiya xaridlari $365,000. Uning kreditorlik qarzlarini to‘lash muddati, kunlarda, qancha?",
+      "explanation": "$50,000 / $365,000 x 365 = 50 kun."
+    },
+    "FR-M09-B1-1": {
+      "prompt": "20X6 yil 1 yanvar holatiga ijara majburiyati, $ da, qancha?",
+      "explanation": "$80,000 x 2.723 = $217,840."
+    },
+    "FR-M09-B1-2": {
+      "prompt": "Foydalanish huquqi aktivi dastlab qancha summada, $ da, tan olinadi?",
+      "explanation": "$217,840 + boshlang‘ich to‘g‘ridan-to‘g‘ri xarajatlar $2,160 = $220,000."
+    },
+    "FR-M09-B1-3": {
+      "prompt": "20X6 uchun amortizatsiya, $ da, qancha?",
+      "explanation": "Egalik huquqi o‘tadi, shuning uchun aktiv foydali xizmat muddati davomida amortizatsiya qilinadi: $220,000 / 4 = $55,000."
+    },
+    "FR-M09-B1-4": {
+      "prompt": "20X6 uchun moliyaviy xarajat, $ da, qancha?",
+      "explanation": "$217,840 x 5% = $10,892."
+    },
+    "FR-M09-B1-5": {
+      "prompt": "20X6 yil 31 dekabr holatiga ijara majburiyati, $ da, qancha?",
+      "explanation": "$217,840 + $10,892 - $80,000 = $148,732."
+    },
+    "FR-M09-B2-1": {
+      "prompt": "20X6 uchun shartnoma bo‘yicha qancha tushum, $ da, tan olinadi?",
+      "explanation": "Tushum = 40% x $6,000,000 = $2,400,000, tasdiqlangan ishlar."
+    },
+    "FR-M09-B2-2": {
+      "prompt": "Shartnoma bo‘yicha jami kutilgan zarar, $ da, qancha?",
+      "explanation": "Jami xarajatlar = $3,000,000 + $4,000,000 = $7,000,000, narx esa $6,000,000: $1,000,000 zarar."
+    },
+    "FR-M09-B2-3": {
+      "prompt": "Butun kutilgan zarar olinishi uchun 20X6 uchun qancha sotuv tannarxi, $ da, tan olinadi?",
+      "explanation": "Tushum $2,400,000 minus to‘liq zarar $1,000,000 = $3,400,000 sotuv tannarxi."
+    },
+    "FR-M09-B2-4": {
+      "prompt": "20X6 yil 31 dekabr holatiga shartnoma bo‘yicha qancha savdo debitorlik qarzi, $ da, ko‘rsatiladi?",
+      "explanation": "Hisob-faktura $2,600,000 - olingan pul $2,000,000 = $600,000."
+    },
+    "FR-M09-B2-5": {
+      "prompt": "Shartnoma atigi 40% bajarilgan bo‘lsa ham, nima uchun butun $1,000,000 zarar 20X6 da tan olinadi?",
+      "options": [
+        "Og‘ir shartnoma bo‘yicha kutilgan zarar darhol to‘liq tan olinadi",
+        "Zararlar doim bajarilish darajasiga mutanosib tan olinadi",
+        "Chunki xaridor to‘liq to‘lamagan",
+        "Chunki qilingan xarajatlar tasdiqlangan ishlardan oshadi"
+      ],
+      "explanation": "Shartnoma zarar keltirishi kutilishi bilanoq, butun zarar darhol tan olinadi va joriy majburiyatni aks ettiradi (IAS 37 og‘ir shartnomalar).",
+      "optionNotes": [
+        null,
+        "Foyda bajarilish darajasiga ergashadi, lekin kutilgan zararlar darhol to‘liq tan olinadi.",
+        "To‘lov holati zarar qachon tan olinishini belgilamaydi.",
+        "Xarajatlarning tasdiqlangan ishlardan oshishi o‘z-o‘zidan butun zararni tan oldirmaydi; buni shartnomaning og‘irligi qiladi."
+      ]
+    },
+    "FR-M09-B3-1": {
+      "prompt": "Haqqoniy qiymat tuzatishidan keyin Sloth Co ning sotib olishdan keyingi foydasi, $000 da, qancha?",
+      "explanation": "6,400 - 4,000 - qo‘shimcha amortizatsiya (1,600 / 40 x 3 yil = 120) = 2,280."
+    },
+    "FR-M09-B3-2": {
+      "prompt": "20X6 yil 31 dekabr holatiga uskuna bo‘yicha qancha amalga oshmagan foyda, $000 da, qoladi?",
+      "explanation": "O‘tkazishdan foyda 900 - 600 = 300, minus bir yillik ortiqcha amortizatsiya (300 / 3 = 100) = 200."
+    },
+    "FR-M09-B3-3": {
+      "prompt": "20X6 yil 31 dekabr holatiga nazorat qilmaydigan ulush, $000 da, qancha?",
+      "explanation": "2,500 + 25% x 2,280 (570) - 25% x qadrsizlanish 160 (40) = 3,030. Uskuna foydasi Lemur Co niki, shuning uchun nazorat qilmaydigan ulushga ta’sir qilmaydi."
+    },
+    "FR-M09-B3-4": {
+      "prompt": "20X6 yil 31 dekabr holatiga konsolidatsiyalangan taqsimlanmagan foyda, $000 da, qancha?",
+      "explanation": "12,000 - amalga oshmagan foyda 200 + 75% x 2,280 (1,710) - 75% x 160 (120) = 13,390."
+    },
+    "FR-M09-B3-5": {
+      "prompt": "Uskuna bo‘yicha amalga oshmagan foyda konsolidatsiyalangan moliyaviy holat hisobotida qanday tuzatiladi?",
+      "options": [
+        "Asosiy vositalar $200,000 ga kamaytiriladi, u bilan birga guruh taqsimlanmagan foydasi ham",
+        "Zaxiralar $200,000 ga kamaytiriladi",
+        "Nazorat qilmaydigan ulush $200,000 ning 25% iga kamaytiriladi",
+        "Aktiv amortizatsiya qilinayotgani uchun tuzatish kerak emas"
+      ],
+      "explanation": "Uskuna guruh uchun tannarxdan amortizatsiya ayirilgan holda yuritiladi, shuning uchun asosiy vositalar $200,000 amalga oshmagan foydaga kamaytiriladi. Sotuvchi bosh kompaniya edi, shuning uchun butun tuzatish guruh taqsimlanmagan foydasiga qarshi.",
+      "optionNotes": [
+        null,
+        "Xaridor hisobida aktiv zaxira emas, uskuna (asosiy vosita).",
+        "Uskunani bosh kompaniya sotgan, shuning uchun nazorat qilmaydigan ulushga ta’sir yo‘q.",
+        "Amortizatsiya amalga oshmagan foydani faqat asta-sekin kamaytiradi; qolgan foyda baribir chiqarilishi kerak."
+      ]
+    },
+    "FR-M09-C1-1": {
+      "prompt": "Cirrus Co ni sotib olishda qancha gudvill, $000 da, yuzaga kelgan?",
+      "explanation": "Kechiktirilgan to‘lovning joriy qiymati = 2,420 / 1.10^2 = 2,000. Sof aktivlar = 5,000 + 4,000 + 200 = 9,200. Nazorat qilmaydigan ulush = 30% x 9,200 = 2,760. Gudvill = 7,000 + 2,000 + 2,760 - 9,200 = 2,560."
+    },
+    "FR-M09-C1-2": {
+      "prompt": "20X8 yil 31 mart holatiga kechiktirilgan to‘lov bo‘yicha qancha majburiyat, $000 da, ko‘rsatiladi?",
+      "explanation": "2,000 ikki yil 10% da ochiladi: 2,000 x 1.1 x 1.1 = 2,420 (20X8 yil 1 aprelda to‘lanadi, shuning uchun qisqa muddatli). 420 diskont ochilishi guruh taqsimlanmagan foydasiga olinadigan moliyaviy xarajat."
+    },
+    "FR-M09-C1-3": {
+      "prompt": "Stratus Co ga investitsiya qancha summada, $000 da, ko‘rsatiladi?",
+      "explanation": "1,500 + 30% x 600 = 1,680."
+    },
+    "FR-M09-C1-4": {
+      "prompt": "20X8 yil 31 mart holatiga nazorat qilmaydigan ulush, $000 da, qancha?",
+      "explanation": "Zaxiraning oshirilgan qismi amalga oshgan, shuning uchun nazorat qilmaydigan ulush = 30% x (5,000 + 6,500) = 3,450 (tekshiruv: 2,760 + 30% x sotib olishdan keyingi foyda 2,300 = 3,450)."
+    },
+    "FR-M09-C1-5": {
+      "prompt": "20X8 yil 31 mart holatiga konsolidatsiyalangan taqsimlanmagan foyda, $000 da, qancha?",
+      "explanation": "Cirrus Co ning sotib olishdan keyingi foydasi = 6,500 - 4,000 - 200 (sotilganda olingan zaxira oshirilishi) = 2,300. Taqsimlanmagan foyda = 16,000 + 70% x 2,300 (1,610) + Stratus Co dagi ulush 180 - diskont ochilishi 420 = 17,370."
+    },
+    "FR-M09-C1-6": {
+      "prompt": "20X8 yil 31 mart holatiga konsolidatsiyalangan jami aktivlar, $000 da, qancha?",
+      "explanation": "Gudvill 2,560 + asosiy vositalar 29,000 + assotsiatsiyalangan korxonaga investitsiya 1,680 + joriy aktivlar 13,000 = 46,240 (aksiyalar 15,000 + taqsimlanmagan foyda 17,370 + nazorat qilmaydigan ulush 3,450 + majburiyatlar 8,000 + kechiktirilgan to‘lov 2,420 ga teng)."
+    },
+    "FR-M09-C1-7": {
+      "prompt": "Kechiktirilgan to‘lov va Cirrus Co zaxirasining haqqoniy qiymat tuzatishi konsolidatsiyalangan hisobotga qanday ta’sir qilishini tushuntiring.",
+      "modelAnswer": "IFRS 3 to‘lovni sotib olish sanasidagi haqqoniy qiymatda o‘lchaydi. Ikki yildan keyin to‘lanadigan summa joriy qiymatga diskontlanadi (10% da $2 mln), bu summa gudvill hisobiga kiritiladi va majburiyat sifatida tan olinadi. Har yili diskont ochiladi: majburiyat 10% ga oshadi, oshish esa (birinchi yili $200,000, ikkinchi yili $220,000) guruh foydasiga olinadigan moliyaviy xarajat. 20X8 yil 31 martgacha majburiyat to‘lanadigan $2.42 mln ga tenglashadi. Zaxira sotib olish sanasidagi sof aktivlarga haqqoniy qiymatda, balans qiymatidan $200,000 yuqori kiritiladi, bu gudvillni kamaytiradi. Zaxira sotilganda guruh sotuv tannarxi Cirrus Co ning o‘z hisobidagidan $200,000 yuqori bo‘ladi. Shuning uchun sotib olishdan keyingi foyda $200,000 ga kamayadi, nazorat qilmaydigan ulush bilan 70:30 bo‘linadi va yil oxirida tuzatish qolmaydi.",
+      "markingGuide": [
+        "Kechiktirilgan to‘lov sotib olishda joriy qiymatda ($2m) o‘lchanadi va gudvillga kiritiladi",
+        "Diskont ochilishi har yili moliyaviy xarajat ($200k, $220k), majburiyat $2.42m gacha oshadi",
+        "Zaxira sotib olish sanasidagi sof aktivlarga haqqoniy qiymatda kiritiladi, gudvillni kamaytiradi",
+        "Sotilganda guruh sotuv tannarxi $200k yuqori, sotib olishdan keyingi foyda kamayadi",
+        "Nazorat qilmaydigan ulush bilan 70:30 bo‘linadi; yil oxirida tuzatish qolmaydi"
+      ]
+    },
+    "FR-M09-C2-1": {
+      "prompt": "20X9 uchun aksiyaga asosiy foyda, sentda, qancha?",
+      "explanation": "6,000,000 / 30,000,000 = $0.20, ya’ni 20 sent (20X8: 25 sent)."
+    },
+    "FR-M09-C2-2": {
+      "prompt": "20X9 uchun dividendlarni qoplash koeffitsiyenti (marta) qancha?",
+      "explanation": "EPS 20 / DPS 10 = 2.0 marta (20X8: 2.5 marta)."
+    },
+    "FR-M09-C2-3": {
+      "prompt": "20X9 yil 31 dekabr holatiga narx/foyda koeffitsiyenti qancha?",
+      "explanation": "$3.00 / $0.20 = 15 (20X8: $3.50 / $0.25 = 14)."
+    },
+    "FR-M09-C2-4": {
+      "prompt": "20X9 uchun jalb qilingan kapital rentabelligi, foizda, qancha?",
+      "explanation": "8,400 / 60,000 x 100 = 14% (20X8: 7,200 / 40,000 = 18%)."
+    },
+    "FR-M09-C2-5": {
+      "prompt": "Aksiyador nuqtai nazaridan Tapir Co ning 20X9 yildagi natijalari va bozorning kompaniyaga qarashini izohlang.",
+      "modelAnswer": "**Foyda.** Soliqdan keyingi foyda 20% ga oshdi, lekin EPS 25 dan 20 sentga tushdi, chunki huquqlar emissiyasidan keyin aksiyalar soni 50% ga oshdi. Foyda hali yangi kapitalga yetib olmagan. ROCE 18% dan 14% ga tushdi: jalb qilingan kapital 50% ga oshdi, operatsion foyda esa atigi taxminan 17% ga. Kengayish hali to‘liq yillik daromad bermagan bo‘lishi (emissiya vaqti) yoki mavjud biznesdan pastroq daromad keltirishi mumkin.\n\n**Dividendlar.** Aksiyaga dividend 50% ko‘p aksiyalarga 10 sentda saqlandi, shuning uchun jami dividend $2 mln dan $3 mln ga oshdi. Dividendlarni qoplash 2.5 dan 2.0 martaga tushdi. Dividend hali qoplanadi, lekin zaxira kamroq. Aksiya narxi tushgani uchun dividend daromadliligi taxminan 2.9% dan 3.3% ga oshdi.\n\n**Bozor qarashi.** Aksiya narxi $3.50 dan $3.00 ga tushdi, qisman huquqlar emissiyasi bozor narxidan past narxlangani (bonus elementi) uchun, shuning uchun pasayish faqat salbiy yangilik emas. P/E koeffitsiyenti 14 dan 15 ga oshdi: bozor joriy foydaning har bir dollari uchun ko‘proq to‘lamoqda, ya’ni kengayish kelajakdagi foydani oshirishini kutmoqda.\n\n**Xulosa.** Huquqlardan foydalangan aksiyador uchun aksiyaga joriy daromad pasaydi, lekin bozor o‘sishga ishonayotganga o‘xshaydi. Kengayishning kutilgan daromadi va muddatlari, mablag‘lardan foydalanish haqida ma’lumot va raqobatchilar bilan taqqoslash emissiya qiymat yaratishini baholashga yordam beradi.",
+      "markingGuide": [
+        "Soliqdan keyingi foyda +20%, lekin EPS 25c dan 20c ga tushdi: aksiyalar +50%",
+        "ROCE 18% dan 14% ga tushdi: kapital +50%, operatsion foyda +17%",
+        "Kengayish hali to‘liq yillik daromad bermagan (vaqt) yoki pastroq daromad keltiradi",
+        "DPS 10c da saqlandi: jami dividend $2m dan $3m ga oshdi",
+        "Dividendlarni qoplash 2.5 dan 2.0 ga tushdi: hali qoplanadi, zaxira kamroq",
+        "Narx tushgani uchun dividend daromadliligi taxminan 2.9% dan 3.3% ga oshdi",
+        "Aksiya narxining tushishi qisman huquqlar emissiyasining bonus elementini aks ettiradi",
+        "P/E 14 dan 15 ga oshdi: bozor kelajakdagi o‘sishni kutmoqda",
+        "Huquqlardan foydalangan aksiyadorlar aksiyaga past joriy daromadga duch keladi",
+        "Bozor ishonchi kengayish qiymat qo‘shishi kutilayotganini ko‘rsatadi",
+        "Qo‘shimcha ma’lumot: kengayishning kutilgan daromadi va muddati, mablag‘lardan foydalanish",
+        "Raqobatchilar / soha P/E i bilan taqqoslash kerak"
+      ]
+    }
+  },
+  "cases": {
+    "FR-M09-B1": {
+      "title": "Jackal Co",
+      "scenario": "20X6 yil 1 yanvarda Jackal Co dastgohni uch yilga ijaraga oldi, har yili yil oxirida $80,000 to‘laydi. Ijara oxirida dastgohga egalik huquqi avtomatik ravishda Jackal Co ga o‘tadi. Dastgohning foydali xizmat muddati to‘rt yil.\n\nIjara shartnomasidagi foiz stavkasi 5%, 5% da uch yillik annuitet koeffitsiyenti 2.723. Jackal Co $2,160 boshlang‘ich to‘g‘ridan-to‘g‘ri xarajatlarni to‘ladi. Hisobot yili 31 dekabrda tugaydi."
+    },
+    "FR-M09-B2": {
+      "title": "Koala Co",
+      "scenario": "Koala Co qurilish shartnomalari bo‘yicha tushumni vaqt davomida tan oladi, bajarilish darajasini tasdiqlangan ishlar qiymati bilan o‘lchaydi. 20X6 yil 31 dekabrda bu yil boshlangan bitta shartnoma bo‘yicha:\n\n| | $000 |\n| --- | ---: |\n| Shartnoma narxi | 6,000 |\n| Shu sanagacha qilingan xarajatlar | 3,000 |\n| Tugatish uchun taxminiy xarajatlar | 4,000 |\n| Shu sanagacha tasdiqlangan ishlar (bajarilish 40%) | 2,400 |\n| Shu sanagacha berilgan hisob-fakturalar | 2,600 |\n| Xaridordan olingan pul | 2,000 |"
+    },
+    "FR-M09-B3": {
+      "title": "Lemur Co guruhi",
+      "scenario": "Lemur Co 20X4 yil 1 yanvarda Sloth Co ning 75% ini sotib oldi. Nazorat qilmaydigan ulush $2,500,000 haqqoniy qiymatda o‘lchangan. Sotib olishda Sloth Co ning taqsimlanmagan foydasi $4,000,000 edi, binolarining haqqoniy qiymati balans qiymatidan $1,600,000 yuqori, qolgan muddati 40 yil edi.\n\n20X6 yil 31 dekabrda taqsimlanmagan foyda: Lemur Co $12,000,000; Sloth Co $6,400,000.\n\n20X6 yil 1 yanvarda Lemur Co Sloth Co ga uskunani $900,000 ga sotdi. Uskunaning Lemur Co dagi balans qiymati $600,000, qolgan foydali xizmat muddati uch yil. Sotib olishdan beri gudvill $160,000 ga qadrsizlangan."
+    },
+    "FR-M09-C1": {
+      "title": "Nimbus Co guruhi",
+      "scenario": "20X6 yil 1 aprelda Nimbus Co Cirrus Co ning 70% ini sotib oldi. U o‘sha sanada $7,000,000 naqd to‘ladi va 20X8 yil 1 aprelda yana $2,420,000 to‘lashi kerak. Nimbus Co ning kapital qiymati 10%, kechiktirilgan to‘lov qayd etilmagan. Nazorat qilmaydigan ulush sof aktivlardagi mutanosib ulushi bo‘yicha o‘lchanadi.\n\n20X7 yil 1 aprelda Nimbus Co Stratus Co ning 30% i uchun $1,500,000 to‘ladi. Stratus Co ning 20X8 yil 31 martda tugagan yil uchun foydasi $600,000.\n\n20X8 yil 31 mart holatiga moliyaviy holat hisobotlari:\n\n| | Nimbus Co $000 | Cirrus Co $000 |\n| --- | ---: | ---: |\n| Asosiy vositalar | 20,000 | 9,000 |\n| Cirrus Co ga investitsiya | 7,000 | - |\n| Stratus Co ga investitsiya | 1,500 | - |\n| Joriy aktivlar | 8,000 | 5,000 |\n| Jami aktivlar | 36,500 | 14,000 |\n| Oddiy aksiyalar | 15,000 | 5,000 |\n| Taqsimlanmagan foyda | 16,000 | 6,500 |\n| Majburiyatlar | 5,500 | 2,500 |\n| Jami kapital va majburiyatlar | 36,500 | 14,000 |\n\nSotib olishda Cirrus Co ning taqsimlanmagan foydasi $4,000,000 edi. Zaxirasining haqqoniy qiymati balans qiymatidan $200,000 yuqori edi; bu zaxiraning hammasi 20X7 yil 31 martgacha sotilgan. Boshqa haqqoniy qiymatlar balans qiymatlariga teng edi. Qadrsizlanish bo‘lmagan."
+    },
+    "FR-M09-C2": {
+      "title": "Tapir Co",
+      "scenario": "Tapir Co — listingdagi kompaniya. 20X9 yilda u kengayishni moliyalash uchun huquqlar emissiyasi orqali yangi kapital jalb qildi. 31 dekabrda tugagan yillar uchun ko‘chirmalar:\n\n| | 20X9 | 20X8 |\n| --- | ---: | ---: |\n| Soliqdan keyingi foyda ($000) | 6,000 | 5,000 |\n| Aksiyalarning o‘rtacha tortilgan soni (mln) | 30 | 20 |\n| Aksiyaga dividend (sent) | 10 | 10 |\n| 31 dekabrdagi aksiya narxi ($) | 3.00 | 3.50 |\n| Operatsion faoliyatdan foyda ($000) | 8,400 | 7,200 |\n| Jalb qilingan kapital ($000) | 60,000 | 40,000 |\n\n20X8 ko‘rsatkichlari huquqlar emissiyasining bonus elementiga allaqachon tuzatilgan."
+    }
+  }
+}
