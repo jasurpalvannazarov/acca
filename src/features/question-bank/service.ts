@@ -4,11 +4,14 @@ import { join } from "node:path";
 import type { Prisma } from "@/generated/prisma/client";
 import { db } from "@/lib/db";
 import {
+  LESSON_LOCALES,
+  lessonErrors,
   PAPERS,
   toStoredParts,
   validateBank,
   type BankCase,
   type BankPart,
+  type LessonFile,
   type MockFile,
   type Paper,
 } from "@/features/question-bank/schema";
@@ -241,8 +244,44 @@ async function upsertMocks(
   return locked;
 }
 
-export async function seedPaper(userId: string, paper: Paper, mocks: MockFile[]): Promise<SeedSummary> {
+/** Reads and validates the paper's lessons (prisma/data/<paper>/lessons/<area>.<locale>.md). */
+export function loadLessons(paper: Paper, root: string = process.cwd()): LessonFile[] {
+  const dir = join(root, "prisma", "data", PAPERS[paper].folder, "lessons");
+  const lessons = readdirSync(dir).flatMap((name): LessonFile[] => {
+    const match = /^([A-Z])\.(uz|ru|en)\.md$/.exec(name);
+    const locale = LESSON_LOCALES.find((l) => l === match?.[2]);
+    if (!match?.[1] || !locale) return [];
+    return [{ area: match[1], locale, body: readFileSync(join(dir, name), "utf8") }];
+  });
+  const errors = lessonErrors(paper, lessons);
+  if (errors.length > 0) throw new BankInvalidError(errors);
+  return lessons;
+}
+
+async function upsertLessons(lessons: LessonFile[], moduleIds: Map<string, string>): Promise<void> {
+  await runInBatches(
+    lessons.flatMap(({ area, locale, body }) => {
+      const moduleId = moduleIds.get(area);
+      if (!moduleId) return [];
+      return [
+        db.moduleLesson.upsert({
+          where: { moduleId_locale: { moduleId, locale } },
+          create: { moduleId, locale, body },
+          update: { body },
+        }),
+      ];
+    }),
+  );
+}
+
+export async function seedPaper(
+  userId: string,
+  paper: Paper,
+  mocks: MockFile[],
+  lessons: LessonFile[] = [],
+): Promise<SeedSummary> {
   const { courseId, moduleIds } = await ensureCourse(userId, paper);
+  await upsertLessons(lessons, moduleIds);
   const layout = plan(mocks, moduleIds);
   const caseIds = await upsertCases(layout.cases);
   const questionIds = await upsertQuestions(layout.questions, caseIds);
@@ -259,10 +298,14 @@ export async function seedPaper(userId: string, paper: Paper, mocks: MockFile[])
 
 /** Validates both papers first (nothing is written if any file is invalid), then seeds them for the single account. */
 export async function seedQuestionBank(root?: string): Promise<SeedSummary[]> {
-  const banks = (Object.keys(PAPERS) as Paper[]).map((paper) => ({ paper, mocks: loadPaper(paper, root) }));
+  const banks = (Object.keys(PAPERS) as Paper[]).map((paper) => ({
+    paper,
+    mocks: loadPaper(paper, root),
+    lessons: loadLessons(paper, root),
+  }));
   const owner = await db.user.findFirst({ orderBy: { createdAt: "asc" }, select: { id: true } });
   if (!owner) throw new NoAccountError();
   const summaries: SeedSummary[] = [];
-  for (const { paper, mocks } of banks) summaries.push(await seedPaper(owner.id, paper, mocks));
+  for (const { paper, mocks, lessons } of banks) summaries.push(await seedPaper(owner.id, paper, mocks, lessons));
   return summaries;
 }

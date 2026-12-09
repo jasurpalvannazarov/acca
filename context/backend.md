@@ -163,6 +163,14 @@ Better Auth tables (`user`, `session`, `account`, `verification`) — generated 
 | ExamAnswer | marked | Boolean | no | true | false until a WRITTEN answer is self-marked |
 | ExamAnswer | isCorrect | Boolean | no | false | |
 
+### 08 lessons
+
+| Model | Field | Type | Null | Default | Notes |
+| --- | --- | --- | --- | --- | --- |
+| ModuleLesson | moduleId | String | no | — | FK module, cascade |
+| ModuleLesson | locale | enum Locale | no | — | unique (moduleId, locale) |
+| ModuleLesson | body | Text | no | — | Markdown lesson (seeded from `prisma/data/<paper>/lessons/<area>.<locale>.md`) |
+
 ### Integrity rules (HARD)
 
 - Options per question type (validated in the service, in a transaction):
@@ -193,6 +201,7 @@ Better Auth tables (`user`, `session`, `account`, `verification`) — generated 
 
 Dated, newest first: what changed and which feature asked for it.
 
+- 2026-12-09 `20261209142657_lessons` — `module_lessons` (unique module_id + locale, cascade from module) — FEAT-08
 - 2026-12-07 `20261207145804_mock_exams` — enum `ExamSection`; `mock_exams`, `mock_exam_questions` (unique exam + question), `exam_attempts`, `exam_answers` (unique attempt + question); cascades from user, course, question — FEAT-04
 - 2026-12-07 `20261207141031_practice` — enum `QuestionType`; `questions` (incl. marks, case, WRITTEN fields, `external_id` unique), `question_options` (unique question + position), `question_cases`, `practice_attempts` — FEAT-03
 - 2026-12-07 `20261207123658_courses` — `courses`, `modules` (unique course_id + position), `module_completions` (unique user_id + module_id); cascades from user and course — FEAT-02

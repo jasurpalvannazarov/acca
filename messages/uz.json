@@ -169,7 +169,8 @@
       "descriptionTooLong": "500 belgidan oshmasin.",
       "notesTooLong": "Konspekt juda uzun."
     },
-    "breadcrumb": "Yoʻl"
+    "breadcrumb": "Yoʻl",
+    "ownNotes": "Mening qaydlarim"
   },
   "notFound": {
     "title": "Topilmadi",

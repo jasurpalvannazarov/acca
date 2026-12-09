@@ -141,3 +141,18 @@ test("a large seeded module lists its questions 50 per page (BUG-03-c)", async (
   await page.getByRole("link", { name: "Previous page" }).click();
   await expect(page.getByText("Page 1 of 5")).toBeVisible();
 });
+
+test("a seeded module shows its lesson in the interface language (FEAT-08)", async () => {
+  await page.goto("/courses");
+  await page.getByRole("link", { name: "FA — Financial Accounting" }).click();
+  await page.getByRole("link", { name: "A. The context and purpose of financial reporting", exact: true }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
+  await expect(page.getByRole("heading", { name: "Why financial reporting exists" })).toBeVisible();
+  await page.getByRole("button", { name: "Русский" }).click();
+  await expect(page.getByRole("heading", { name: "Зачем нужна финансовая отчётность" })).toBeVisible();
+  await expect(page.getByText("A. Контекст и цель финансовой отчётности")).toBeVisible();
+  await page.getByRole("button", { name: "Oʻzbekcha" }).click();
+  await expect(page.getByRole("heading", { name: "Moliyaviy hisobot nima uchun kerak" })).toBeVisible();
+  await page.getByRole("button", { name: "English" }).click();
+  await expect(page.getByRole("heading", { name: "Why financial reporting exists" })).toBeVisible();
+});

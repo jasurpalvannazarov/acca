@@ -6,6 +6,7 @@ const db = vi.hoisted(() => {
     user: { findFirst: fn() },
     course: { findFirst: fn(), create: fn() },
     module: { findMany: fn(), create: fn() },
+    moduleLesson: { upsert: fn() },
     questionCase: { upsert: fn(), findMany: fn() },
     question: { findMany: fn(), create: fn(), update: fn() },
     questionOption: { upsert: fn(), deleteMany: fn() },
@@ -19,6 +20,7 @@ vi.mock("@/lib/db", () => ({ db }));
 import { PAPERS } from "@/features/question-bank/schema";
 import {
   BankInvalidError,
+  loadLessons,
   loadPaper,
   NoAccountError,
   seedPaper,
@@ -113,5 +115,30 @@ describe("question bank seed", () => {
       expect((operations as unknown[]).length).toBeLessThanOrEqual(100);
       expect(options).toMatchObject({ timeout: 120_000 });
     }
+  });
+
+  it("stores each lesson per module and language, idempotently (FEAT-08)", async () => {
+    const lessons = [
+      { area: "A", locale: "en" as const, body: "# A" },
+      { area: "A", locale: "ru" as const, body: "# А" },
+    ];
+    await seedPaper("u1", "FA", MOCKS, lessons);
+    expect(db.moduleLesson.upsert.mock.calls.map((c) => c[0])).toEqual([
+      {
+        where: { moduleId_locale: { moduleId: "m1", locale: "en" } },
+        create: { moduleId: "m1", locale: "en", body: "# A" },
+        update: { body: "# A" },
+      },
+      {
+        where: { moduleId_locale: { moduleId: "m1", locale: "ru" } },
+        create: { moduleId: "m1", locale: "ru", body: "# А" },
+        update: { body: "# А" },
+      },
+    ]);
+  });
+
+  it("loads the real lesson files of both papers", () => {
+    expect(loadLessons("FA")).toHaveLength(24);
+    expect(loadLessons("FR")).toHaveLength(12);
   });
 });

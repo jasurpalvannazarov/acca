@@ -134,9 +134,43 @@ describe("courses service", () => {
       courseTitle: "FA",
       title: "Two",
       notes: "# Hi",
+      lesson: null,
       completed: false,
       previous: { id: "m1", title: "One" },
       next: null,
     });
+  });
+
+  it("returns the seeded lesson in the interface language, falling back to English (FEAT-08)", async () => {
+    const base = {
+      id: "m2",
+      courseId: "c1",
+      title: "Two",
+      notes: "",
+      position: 2,
+      course: { title: "FA" },
+      completions: [],
+    };
+    db.module.findFirst
+      .mockResolvedValueOnce({
+        ...base,
+        lessons: [
+          { locale: "en", body: "# Lesson" },
+          { locale: "ru", body: "# Урок" },
+        ],
+      })
+      .mockResolvedValueOnce(null)
+      .mockResolvedValueOnce(null);
+    expect((await service.getModule("u1", "c1", "m2", "ru")).lesson).toBe("# Урок");
+    expect(db.module.findFirst.mock.calls[0]?.[0].select.lessons).toEqual({
+      where: { locale: { in: ["ru", "en"] } },
+      select: { locale: true, body: true },
+    });
+
+    db.module.findFirst
+      .mockResolvedValueOnce({ ...base, lessons: [{ locale: "en", body: "# Lesson" }] })
+      .mockResolvedValueOnce(null)
+      .mockResolvedValueOnce(null);
+    expect((await service.getModule("u1", "c1", "m2", "uz")).lesson).toBe("# Lesson");
   });
 });

@@ -54,6 +54,10 @@ entry instead of duplicating it.
   `useSyncExternalStore(noSubscribe, () => localDate(new Date()), () => null)` — no hydration mismatch, no effect.
 - E2E specs share one owner: a spec that needs a clean slate resets the owner's rows with `pg` (dashboard spec), and
   forms pick their own course explicitly instead of relying on a single-course default.
+- Seeded study content per language lives in its own table keyed by locale (`ModuleLesson`) and falls back to English;
+  the three language files of one lesson must share the same heading outline (`lessonErrors`).
+- Lesson Markdown starts with "# Title"; the page strips it (`splitLessonTitle`) so there is one h1, and shows the
+  localised title under the module title.
 
 ## Decisions
 

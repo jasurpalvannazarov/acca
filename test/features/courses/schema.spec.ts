@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { completionPercent, courseInputSchema, moduleInputSchema } from "@/features/courses/schema";
+import { completionPercent, courseInputSchema, moduleInputSchema, splitLessonTitle } from "@/features/courses/schema";
 
 describe("courseInputSchema", () => {
   it("trims the title and turns an empty description into null", () => {
@@ -30,5 +30,15 @@ describe("completionPercent", () => {
     expect(completionPercent(1, 3)).toBe(33);
     expect(completionPercent(0, 0)).toBe(0);
     expect(completionPercent(4, 4)).toBe(100);
+  });
+});
+
+describe("splitLessonTitle (FEAT-08)", () => {
+  it("takes the leading # title off the lesson body", () => {
+    expect(splitLessonTitle("# A. Урок\n\n## Раздел\nТекст")).toEqual({ title: "A. Урок", body: "## Раздел\nТекст" });
+  });
+
+  it("leaves a lesson without a title as it is", () => {
+    expect(splitLessonTitle("## Only a section\nText")).toEqual({ title: null, body: "## Only a section\nText" });
   });
 });

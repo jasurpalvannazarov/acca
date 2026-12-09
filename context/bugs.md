@@ -5,6 +5,8 @@ Every bug for this app. `/review` adds bugs, `/solve` fixes them, the developer 
 
 | Bug | Feature | Severity | Status |
 | --- | --- | --- | --- |
+| BUG-08-b | FEAT-08 | minor | solved |
+| BUG-08-a | FEAT-08 | minor | solved |
 | BUG-05-b | FEAT-05 | minor | solved |
 | BUG-05-a | FEAT-05 | minor | solved |
 | BUG-06-a | FEAT-06 | critical | solved |
@@ -25,6 +27,30 @@ Every bug for this app. `/review` adds bugs, `/solve` fixes them, the developer 
 | BUG-01-a | FEAT-01 | minor | wont-fix |
 
 <!-- Bug blocks go below this line, newest first. -->
+
+### BUG-08-b — Lesson subtitle sat inside the page h1
+
+- Feature: FEAT-08 · Capability: Module reading view shows the lesson in the interface language
+- Severity: minor
+- Status: solved
+- Found: 2026-12-09 by design-check
+- Where: `src/app/(app)/courses/[courseId]/modules/[moduleId]/page.tsx`
+- Expected: one clean h1 per page (ui.md §1, a11y)
+- Actual: the localised lesson title was a span inside the h1. A) a muted paragraph under the h1 · B) keep. Recommendation: A.
+- Decision: A — the developer's standing instruction "всё по рекомендациям" and "go in order without stopping" (2026-12-09)
+- Fix: subtitle is a `<p class="text-lg text-muted-foreground">` below the h1; e2e lesson test asserts one h1 (2026-12-09)
+
+### BUG-08-a — Lesson tables were held to the text measure
+
+- Feature: FEAT-08 · Capability: Module reading view shows the lesson in the interface language
+- Severity: minor
+- Status: solved
+- Found: 2026-12-09 by design-check
+- Where: `src/components/Markdown.tsx`
+- Expected: numeric example tables readable without sideways scrolling on desktop
+- Actual: the whole Markdown block was `max-w-prose`. A) text blocks keep the measure, tables widen (`max-w-4xl`) · B) keep. Recommendation: A.
+- Decision: A — the developer's standing instruction "всё по рекомендациям" (2026-12-09)
+- Fix: `max-w-prose` moved onto paragraphs, lists and quotes; tables up to `max-w-4xl` with `overflow-x-auto`; design lint 0, screenshot checked (2026-12-09)
 
 ### BUG-05-b — Dashboard empty-state panel padding differs from the other panels
 

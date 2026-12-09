@@ -169,7 +169,8 @@
       "descriptionTooLong": "Use 500 characters or fewer.",
       "notesTooLong": "The notes are too long."
     },
-    "breadcrumb": "Breadcrumb"
+    "breadcrumb": "Breadcrumb",
+    "ownNotes": "My notes"
   },
   "notFound": {
     "title": "Not found",

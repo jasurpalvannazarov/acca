@@ -169,7 +169,8 @@
       "descriptionTooLong": "Не больше 500 символов.",
       "notesTooLong": "Конспект слишком длинный."
     },
-    "breadcrumb": "Навигационная цепочка"
+    "breadcrumb": "Навигационная цепочка",
+    "ownNotes": "Мои заметки"
   },
   "notFound": {
     "title": "Не найдено",

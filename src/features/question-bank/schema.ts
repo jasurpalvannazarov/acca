@@ -222,3 +222,48 @@ export function toStoredParts(q: ObjectiveQuestion | WrittenPart): {
   }));
   return { type, options, numberAnswer: null };
 }
+
+// ---------- lessons (FEAT-08) ----------
+
+export const LESSON_LOCALES = ["uz", "ru", "en"] as const;
+export type LessonLocale = (typeof LESSON_LOCALES)[number];
+export type LessonFile = { area: string; locale: LessonLocale; body: string };
+
+const MIN_LESSON_LENGTH = 400;
+
+/** The heading levels of a Markdown text in order, e.g. ["#", "##", "##", "###"] (code fences ignored). */
+export function headingOutline(markdown: string): string[] {
+  let inFence = false;
+  return markdown.split("\n").flatMap((line) => {
+    if (line.trimStart().startsWith("```")) inFence = !inFence;
+    const match = inFence ? null : /^(#{1,6})\s+\S/.exec(line);
+    return match?.[1] ? [match[1]] : [];
+  });
+}
+
+/**
+ * Every area of the paper needs a lesson in every language; the three languages of one area share the same heading
+ * structure (so they stay translations of each other); lessons are Markdown without raw HTML.
+ */
+export function lessonErrors(paper: Paper, lessons: LessonFile[]): string[] {
+  const errors: string[] = [];
+  for (const area of Object.keys(PAPERS[paper].areas)) {
+    const outlines = new Map<string, string>();
+    for (const locale of LESSON_LOCALES) {
+      const where = `${PAPERS[paper].folder}/lessons/${area}.${locale}.md`;
+      const lesson = lessons.find((l) => l.area === area && l.locale === locale);
+      if (!lesson) {
+        errors.push(`${where}: missing`);
+        continue;
+      }
+      if (lesson.body.trim().length < MIN_LESSON_LENGTH) errors.push(`${where}: too short`);
+      if (/<[a-z][\s\S]*?>/i.test(lesson.body)) errors.push(`${where}: raw HTML is not allowed`);
+      if (!lesson.body.trimStart().startsWith("# ")) errors.push(`${where}: must start with a "# " title`);
+      outlines.set(locale, headingOutline(lesson.body).join(" "));
+    }
+    if (new Set(outlines.values()).size > 1) {
+      errors.push(`${PAPERS[paper].folder}/lessons/${area}: the languages have different heading structures`);
+    }
+  }
+  return errors;
+}

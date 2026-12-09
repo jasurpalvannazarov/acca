@@ -50,9 +50,18 @@ export type ModuleDetail = {
   courseTitle: string;
   title: string;
   notes: string;
+  /** The seeded lesson in the interface language (FEAT-08); null for the owner's own modules. */
+  lesson: string | null;
   completed: boolean;
   previous: { id: string; title: string } | null;
   next: { id: string; title: string } | null;
 };
 
 export { percentOf as completionPercent } from "@/lib/percent";
+
+/** Splits a lesson's leading "# Title" line from its body, so the page keeps a single h1 (FEAT-08). */
+export function splitLessonTitle(markdown: string): { title: string | null; body: string } {
+  const match = /^#\s+(.+)\r?\n/.exec(markdown.trimStart());
+  if (!match?.[1]) return { title: null, body: markdown };
+  return { title: match[1].trim(), body: markdown.trimStart().slice(match[0].length).trimStart() };
+}

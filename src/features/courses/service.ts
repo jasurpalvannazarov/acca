@@ -1,5 +1,6 @@
 import "server-only";
 import { db } from "@/lib/db";
+import type { Locale } from "@/i18n/locales";
 import {
   completionPercent,
   type CourseDetail,
@@ -177,7 +178,16 @@ export async function setModuleCompleted(
   return { courseId: courseModule.courseId };
 }
 
-export async function getModule(userId: string, courseId: string, moduleId: string): Promise<ModuleDetail> {
+/**
+ * One module of the owner's course. With `locale`, also its seeded lesson in that language
+ * (English when that language is missing, null when the module has no lesson).
+ */
+export async function getModule(
+  userId: string,
+  courseId: string,
+  moduleId: string,
+  locale?: Locale,
+): Promise<ModuleDetail> {
   const courseModule = await db.module.findFirst({
     where: { id: moduleId, courseId, course: { userId } },
     select: {
@@ -188,9 +198,12 @@ export async function getModule(userId: string, courseId: string, moduleId: stri
       position: true,
       course: { select: { title: true } },
       completions: { where: { userId }, select: { id: true } },
+      lessons: locale ? { where: { locale: { in: [locale, "en"] } }, select: { locale: true, body: true } } : false,
     },
   });
   if (!courseModule) throw new NotFoundError();
+  const lessons = courseModule.lessons ?? [];
+  const lesson = (lessons.find((l) => l.locale === locale) ?? lessons.find((l) => l.locale === "en"))?.body ?? null;
   const [previous, next] = await Promise.all([
     db.module.findFirst({
       where: { courseId, position: { lt: courseModule.position } },
@@ -209,6 +222,7 @@ export async function getModule(userId: string, courseId: string, moduleId: stri
     courseTitle: courseModule.course.title,
     title: courseModule.title,
     notes: courseModule.notes,
+    lesson,
     completed: courseModule.completions.length > 0,
     previous,
     next,

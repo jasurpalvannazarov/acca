@@ -109,6 +109,7 @@ model Module {
   notes       String             @default("") @db.Text
   position    Int
   completions ModuleCompletion[]
+  lessons     ModuleLesson[]
   questions   Question[]
   cases       QuestionCase[]
   createdAt   DateTime           @default(now()) @map("created_at") @db.Timestamptz
@@ -130,6 +131,24 @@ model ModuleCompletion {
 
   @@unique([userId, moduleId])
   @@map("module_completions")
+}
+
+// ---------- 08 lessons ----------
+
+/**
+ * A seeded lesson for a module, one row per interface language (FEAT-08).
+ */
+model ModuleLesson {
+  id        String   @id @default(cuid())
+  moduleId  String   @map("module_id")
+  module    Module   @relation(fields: [moduleId], references: [id], onDelete: Cascade)
+  locale    Locale
+  body      String   @db.Text
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz
+
+  @@unique([moduleId, locale])
+  @@map("module_lessons")
 }
 
 // ---------- 03 practice ----------

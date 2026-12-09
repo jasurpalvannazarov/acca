@@ -1,7 +1,18 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { formatErrors, mockFileSchema, toStoredParts, validateBank, type Paper } from "@/features/question-bank/schema";
+import {
+  formatErrors,
+  headingOutline,
+  LESSON_LOCALES,
+  lessonErrors,
+  mockFileSchema,
+  PAPERS,
+  toStoredParts,
+  validateBank,
+  type LessonFile,
+  type Paper,
+} from "@/features/question-bank/schema";
 
 function loadFiles(paper: Paper): { name: string; content: unknown }[] {
   const dir = join(process.cwd(), "prisma", "data", paper.toLowerCase());
@@ -115,5 +126,51 @@ describe("FR section B format", () => {
     };
     const errors = formatErrors("FR", { ...fr, sectionB: [merged as (typeof fr.sectionB)[number], ...rest] });
     expect(errors).toContain("FR-M01-B1: needs 5 parts of 2 marks");
+  });
+});
+
+describe("lessons (FEAT-08)", () => {
+  const body = (title: string, sections: string[]) =>
+    [`# ${title}`, "", ...sections.flatMap((h) => [`## ${h}`, "", "Text ".repeat(100), ""])].join("\n");
+  const lessonsFor = (areas: string[], override?: Partial<LessonFile>) =>
+    areas.flatMap((area) =>
+      LESSON_LOCALES.map((locale) => ({ area, locale, body: body(area, ["One", "Two"]), ...override })),
+    );
+
+  it("reads the heading structure, ignoring code fences", () => {
+    expect(headingOutline("# T\n## A\n```\n# not a heading\n```\n### B")).toEqual(["#", "##", "###"]);
+  });
+
+  it("accepts a complete set of lessons", () => {
+    expect(lessonErrors("FR", lessonsFor(["A", "B", "C", "D"]))).toEqual([]);
+  });
+
+  it("reports a missing language, a different structure and raw HTML", () => {
+    const lessons = lessonsFor(["A", "B", "C", "D"]).filter((l) => !(l.area === "D" && l.locale === "uz"));
+    const changed = lessons.map((l) =>
+      l.area === "B" && l.locale === "ru"
+        ? { ...l, body: body("B", ["One"]) }
+        : l.area === "C" && l.locale === "en"
+          ? { ...l, body: `${l.body}\n<script>x</script>` }
+          : l,
+    );
+    expect(lessonErrors("FR", changed)).toEqual([
+      "fr/lessons/B: the languages have different heading structures",
+      "fr/lessons/C.en.md: raw HTML is not allowed",
+      "fr/lessons/D.uz.md: missing",
+    ]);
+  });
+});
+
+describe.each(["FA", "FR"] as const)("%s lesson files (FEAT-08)", (paper) => {
+  it("every area has a lesson in uz, ru and en with the same structure", () => {
+    const dir = join(process.cwd(), "prisma", "data", paper.toLowerCase(), "lessons");
+    const lessons = readdirSync(dir).flatMap((name) => {
+      const match = /^([A-Z])\.(uz|ru|en)\.md$/.exec(name);
+      const locale = LESSON_LOCALES.find((l) => l === match?.[2]);
+      return match?.[1] && locale ? [{ area: match[1], locale, body: readFileSync(join(dir, name), "utf8") }] : [];
+    });
+    expect(lessons).toHaveLength(Object.keys(PAPERS[paper].areas).length * 3);
+    expect(lessonErrors(paper, lessons)).toEqual([]);
   });
 });
