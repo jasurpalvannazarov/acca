@@ -1,0 +1,428 @@
+{
+  "questions": {
+    "FA-M07-A01": {
+      "prompt": "Moliyaviy hisobot «haqqoniy va xolis tasavvur» beradi degani umuman nimani anglatadi?",
+      "options": [
+        "U muhim buzilishlardan xoli va korxonaning holati va natijalarini haqqoniy aks ettiradi",
+        "Undagi har bir raqam mutlaqo aniq",
+        "U biznesning bozor qiymatini ko‘rsatadi",
+        "U soliq organi tomonidan tasdiqlangan"
+      ],
+      "explanation": "Haqqoniy va xolis tasavvur hisobot muhim buzilishlardan xoli va korxonani haqqoniy aks ettirishini anglatadi, har bir raqam aniq ekanini emas.",
+      "optionNotes": [
+        null,
+        "Haqqoniylik har bir raqam aniqligini anglatmaydi — baholar va ahamiyatsiz farqlarga yo‘l qo‘yiladi.",
+        "Moliyaviy hisobot asosan tannarxda; u biznesning bozor qiymatini ko‘rsatmaydi.",
+        "Soliq organi moliyaviy hisobotni tasdiqlamaydi."
+      ]
+    },
+    "FA-M07-A02": {
+      "prompt": "Direktorlar tegishli buxgalteriya yozuvlarini yuritishga majbur. Bu majburiyat odatda qayerdan kelib chiqadi?",
+      "options": [
+        "Milliy kompaniyalar to‘g‘risidagi qonundan",
+        "IASB dan",
+        "Tashqi auditorlardan",
+        "Aksiyadorlar yig‘ilishidagi ovozdan"
+      ],
+      "explanation": "Direktorlarning qonuniy majburiyatlari, shu jumladan buxgalteriya yozuvlarini yuritish, kompaniyalar to‘g‘risidagi qonunchilik bilan belgilanadi.",
+      "optionNotes": [
+        null,
+        "IASB buxgalteriya standartlarini chiqaradi; u direktorlarning huquqiy majburiyatlarini belgilamaydi.",
+        "Auditorlar yozuvlarni tekshiradi, ularni yuritish majburiyatini yuklamaydi.",
+        "Majburiyat aksiyadorlar ovozi bilan emas, qonun bilan belgilanadi."
+      ]
+    },
+    "FA-M07-A03": {
+      "prompt": "Quyidagilardan qaysi biri Konseptual asoslarda belgilangan moliyaviy hisobot elementlaridan biri EMAS?",
+      "options": ["Aktivlar", "Majburiyatlar", "Kapital", "Foyda"],
+      "explanation": "Elementlar — aktivlar, majburiyatlar, kapital, daromadlar va xarajatlar. Foyda — daromadlar minus xarajatlar natijasi, alohida element emas.",
+      "optionNotes": [
+        "Aktivlar moliyaviy hisobot elementi HISOBLANADI.",
+        "Majburiyatlar element HISOBLANADI.",
+        "Kapital element HISOBLANADI.",
+        null
+      ]
+    },
+    "FA-M07-A04": {
+      "prompt": "Konseptual asoslarga ko‘ra, mukammal haqqoniy aks ettirish qaysi UCHTA xususiyatga ega?",
+      "options": ["To‘liqlik", "Neytrallik", "Xatolardan xolilik", "O‘z vaqtidalik", "Muhimlik"],
+      "explanation": "Haqqoniy aks ettirish to‘liq, neytral va xatolardan xoli. O‘z vaqtidalik kuchaytiruvchi xususiyat; muhimlik muvofiqlikka tegishli.",
+      "optionNotes": [
+        null,
+        null,
+        null,
+        "O‘z vaqtidalik haqqoniy aks ettirishning qismi emas, kuchaytiruvchi xususiyat.",
+        "Muhimlik muvofiqlikning bir jihati."
+      ]
+    },
+    "FA-M07-A05": {
+      "prompt": "Xaridlar jurnalida qaysi birlamchi hujjatlar qayd etiladi?",
+      "options": [
+        "Yetkazib beruvchilardan olingan hisob-fakturalar",
+        "Xaridorlarga yuborilgan hisob-fakturalar",
+        "Xaridorlarga yuborilgan kredit-notalar",
+        "Bank ko‘chirmalari"
+      ],
+      "explanation": "Xaridlar jurnali yetkazib beruvchilar hisob-fakturalari asosida nasiya xaridlarni qayd etadi.",
+      "optionNotes": [
+        null,
+        "Xaridorlarga yuborilgan hisob-fakturalar sotuvlar jurnaliga yoziladi.",
+        "Xaridorlarga yuborilgan kredit-notalar xaridorlardan qaytarishlar jurnaliga yoziladi.",
+        "Bank ko‘chirmalari kassa kitobi bilan solishtiriladi; ular jurnalga yozilmaydi."
+      ]
+    },
+    "FA-M07-A06": {
+      "prompt": "Sinov balansida debet qoldiqlar: aktivlar $85,000, xarajatlar $41,000 va shaxsiy olishlar $9,000. Kredit qoldiqlar: majburiyatlar $22,000, daromadlar $70,000 va kapital. Kapital qoldig‘i, $ da, qancha?",
+      "explanation": "Debetlar jami $135,000. Kreditlar ham $135,000 bo‘lishi kerak: $22,000 + $70,000 + kapital, demak kapital = $43,000."
+    },
+    "FA-M07-A07": {
+      "prompt": "Savdo solig‘i to‘lovchisi sifatida ro‘yxatdan o‘tgan korxona nasiyaga tovar sotib oladi. Xarid bo‘yicha savdo solig‘i qanday qayd etiladi?",
+      "options": [
+        "Soliq organidan qaytariladigan summa sifatida savdo solig‘i hisobining debetiga",
+        "Xaridlar qiymatiga qo‘shiladi",
+        "Savdo solig‘i hisobining kreditiga",
+        "Ma’muriy xarajat sifatida"
+      ],
+      "explanation": "Kiruvchi soliqni qaytarish mumkin, shuning uchun u savdo solig‘i hisobining debetiga yoziladi va to‘lanadigan summani kamaytiradi.",
+      "optionNotes": [
+        null,
+        "Ro‘yxatdan o‘tgan korxona kiruvchi soliqni qaytaradi, shuning uchun u xaridlar qiymatiga kirmaydi.",
+        "Kiruvchi soliq qaytariladi, shuning uchun bu kredit emas, debet.",
+        "Qaytariladigan savdo solig‘i xarajat emas."
+      ]
+    },
+    "FA-M07-A08": {
+      "prompt": "31 dekabrdagi zaxira inventarizatsiyada $46,800 tannarxda sanaldi. Keyin $1,600 tannarxli tovarlar ikki marta sanalgani va $2,400 tannarxli, NRV i $1,500 bo‘lgan tovarlar tannarxda kiritilgani aniqlandi. Zaxiraning to‘g‘ri qiymati, $ da, qancha?",
+      "explanation": "$46,800 - takrorlangan $1,600 - NRV gacha kamaytirish $900 = $44,300."
+    },
+    "FA-M07-A09": {
+      "prompt": "IAS 2 zaxiralarni sotish narxidan normal foyda marjasini ayirgan holda baholashni talab qiladi.",
+      "explanation": "Noto‘g‘ri. Zaxiralar tannarx va sof sotish qiymatidan kichigi bo‘yicha baholanadi.",
+      "optionNotes": ["IAS 2 sotish narxi minus marjani emas, tannarx va NRV dan kichigini qo‘llaydi.", null]
+    },
+    "FA-M07-A10": {
+      "prompt": "Avtomobil 20X7 yil 1 mayda $27,000 ga sotib olingan. Qoldiq qiymati $3,000, foydali xizmat muddati 4 yil, vaqtga mutanosib to‘g‘ri chiziqli usulda amortizatsiya qilinadi. 20X7 yil 31 dekabrda tugagan yil uchun amortizatsiya, $ da, qancha?",
+      "explanation": "Yillik summa = ($27,000 - $3,000) / 4 = $6,000. 8 oy uchun: $6,000 x 8/12 = $4,000."
+    },
+    "FA-M07-A11": {
+      "prompt": "Amortizatsiyaning maqsadi nima?",
+      "options": [
+        "Aktivning amortizatsiyalanadigan summasini foydali xizmat muddati davomida taqsimlash",
+        "Aktivni almashtirish uchun pul to‘plash",
+        "Aktivni bozor qiymatida ko‘rsatish",
+        "To‘lanadigan soliqni kamaytirish"
+      ],
+      "explanation": "Amortizatsiya — qiymatni (qoldiq qiymat ayirilgan holda) aktivning foydali xizmat muddati davomida tizimli taqsimlash. Bu baholash ham, pul jamg‘armasi ham emas.",
+      "optionNotes": [
+        null,
+        "Amortizatsiya pul jamg‘armasi emas; pul ajratib qo‘yilmaydi.",
+        "Amortizatsiya — qiymatni taqsimlash, bozor bahosi emas.",
+        "Soliq amortizatsiyasi soliq qoidalariga amal qiladi; buxgalteriya amortizatsiyasi qiymatni taqsimlash haqida."
+      ]
+    },
+    "FA-M07-A12": {
+      "prompt": "$200,000 lik yer 20X3 da $170,000 gacha pasaytirib qayta baholandi va $30,000 zarar foyda yoki zararga olindi. 20X6 da u $230,000 ga qayta baholandi. 20X6 da qayta baholash zaxirasiga qancha, $ da, kreditlanadi?",
+      "explanation": "Oshish $60,000. Dastlabki $30,000 avvalgi zararni qaytaradi va foyda yoki zararga o‘tadi; qolgan $30,000 qayta baholash zaxirasiga o‘tadi."
+    },
+    "FA-M07-A13": {
+      "prompt": "Lumi Co dasturiy ta’minot litsenziyasini alohida $24,000 ga sotib oldi. U qanday tan olinishi kerak?",
+      "options": [
+        "Tannarxda nomoddiy aktiv sifatida",
+        "Darhol xarajat sifatida",
+        "Asosiy vosita sifatida",
+        "Zaxira sifatida"
+      ],
+      "explanation": "Alohida sotib olingan nomoddiy aktiv IAS 38 bo‘yicha tannarxda tan olinadi.",
+      "optionNotes": [
+        null,
+        "Alohida sotib olingan litsenziyaning ishonchli tannarxi bor va u aktiv ta’rifiga mos — uni xarajatga olmang.",
+        "Dasturiy ta’minot moddiy emas, shuning uchun u asosiy vosita emas, nomoddiy aktiv.",
+        "Litsenziya sotish uchun emas, biznesda foydalanish uchun."
+      ]
+    },
+    "FA-M07-A14": {
+      "prompt": "Mavi Co yil davomida $15,600 ijara to‘ladi. Yil boshida $1,300 ijara oldindan to‘langan edi; yil oxirida $1,200 ijara hisoblangan. Yil uchun ijara xarajati, $ da, qancha?",
+      "explanation": "$15,600 + boshlang‘ich oldindan to‘lov $1,300 + yakuniy hisoblangan $1,200 = $18,100."
+    },
+    "FA-M07-A15": {
+      "prompt": "Debitorlik qarzlari bo‘yicha rezervni oshirish uchun ikki yoqlama yozuv qanday?",
+      "options": [
+        "Dt Umidsiz qarzlar xarajati, Kt Debitorlik qarzlari bo‘yicha rezerv",
+        "Dt Debitorlik qarzlari bo‘yicha rezerv, Kt Umidsiz qarzlar xarajati",
+        "Dt Debitorlar, Kt Debitorlik qarzlari bo‘yicha rezerv",
+        "Dt Debitorlik qarzlari bo‘yicha rezerv, Kt Debitorlar"
+      ],
+      "explanation": "Rezervning oshishi — xarajat (Dt) va rezervning kredit qoldig‘ini oshiradi (Kt).",
+      "optionNotes": [
+        null,
+        "Bu teskari yozuv — u rezervni kamaytirardi.",
+        "Debitorlar debetlanmaydi; rezerv alohida kredit qoldiq.",
+        "Bu qarzni rezerv hisobidan chiqaradi va rezervni kamaytiradi, oshirmaydi."
+      ]
+    },
+    "FA-M07-A16": {
+      "prompt": "Yil boshida Nova Co da $18,000 rezerv bor edi. Yil davomida majburiyat $15,500 ga so‘ndirildi va rezervning qolgan qismi bekor qilindi. Foyda yoki zararga qancha, $ da, kreditlanadi?",
+      "explanation": "Rezerv kerakligidan $2,500 ga ko‘p edi ($18,000 - $15,500), shuning uchun $2,500 foyda yoki zararga qaytariladi."
+    },
+    "FA-M07-A17": {
+      "prompt": "Aksiya emissiyalari haqidagi qaysi fikr to‘g‘ri?",
+      "options": [
+        "Huquqlar emissiyasi pul jalb qiladi, bonus emissiya esa yo‘q",
+        "Bonus emissiya pul jalb qiladi, huquqlar emissiyasi esa yo‘q",
+        "Ikkalasi ham pul jalb qiladi",
+        "Hech biri ustav kapitalini o‘zgartirmaydi"
+      ],
+      "explanation": "Huquqlar emissiyasida aksiyadorlar yangi aksiyalar uchun to‘laydi. Bonus emissiya bepul va faqat zaxiralarni kapitallashtiradi.",
+      "optionNotes": [
+        null,
+        "Aksincha: huquqlar emissiyasi pul jalb qiladi, bonus emissiya — yo‘q.",
+        "Bonus emissiya pul jalb qilmaydi.",
+        "Ikkala emissiya ham ustav kapitalini oshiradi."
+      ]
+    },
+    "FA-M07-A18": {
+      "prompt": "Orla Co ning ustav kapitali $0.50 lik aksiyalarda $500,000, emissiya daromadi $120,000, taqsimlanmagan foydasi $340,000. U emissiya daromadi hisobidan 1 ga 5 nisbatda bonus emissiya o‘tkazadi. Emissiyadan keyin emissiya daromadi, $ da, qancha?",
+      "explanation": "Muomaladagi aksiyalar = 1,000,000. Bonus aksiyalar = 200,000 x $0.50 = $100,000. Emissiya daromadi = $120,000 - $100,000 = $20,000."
+    },
+    "FA-M07-A19": {
+      "prompt": "Obligatsiyalar bo‘yicha hisoblangan foiz yil oxirida qanday ko‘rsatiladi?",
+      "options": [
+        "Qisqa muddatli majburiyat sifatida",
+        "Uzoq muddatli majburiyat sifatida",
+        "Kapitalning bir qismi sifatida",
+        "Joriy aktiv sifatida"
+      ],
+      "explanation": "Davr uchun foiz 12 oy ichida to‘lanadi, shuning uchun u qisqa muddatli majburiyat.",
+      "optionNotes": [
+        null,
+        "Davr uchun foiz 12 oy ichida to‘lanadi, shuning uchun u qisqa muddatli.",
+        "Qarz bo‘lgan foiz kapital emas, majburiyat.",
+        "Kompaniya qarzdor bo‘lgan foiz aktiv emas, majburiyat."
+      ]
+    },
+    "FA-M07-A20": {
+      "prompt": "Pino Co ning $70,000 lik boshlang‘ich foyda solig‘i majburiyati $66,000 ga to‘landi. Joriy yil uchun baho $82,000. Joriy yil uchun foyda solig‘i xarajati, $ da, qancha?",
+      "explanation": "$82,000 minus o‘tgan yilning ortiqcha hisoblangan $4,000 = $78,000."
+    },
+    "FA-M07-A21": {
+      "prompt": "Debitorlik qarzlari nazorat hisobining boshlang‘ich debet qoldig‘i $30,400. Yil davomida: nasiya sotuvlar $245,000, xaridorlardan qaytarishlar $4,600, olingan pul $228,000, berilgan chegirmalar $2,300, kreditorlar bilan o‘zaro hisob-kitob $1,500 va hisobdan chiqarilgan umidsiz qarzlar $900. Yakuniy qoldiq, $ da, qancha?",
+      "explanation": "$30,400 + $245,000 - $4,600 - $228,000 - $2,300 - $1,500 - $900 = $38,100."
+    },
+    "FA-M07-A22": {
+      "prompt": "Quyidagilardan qaysi biri kreditorlik qarzlari nazorat hisobi qoldig‘ini oshiradi?",
+      "options": [
+        "Nasiya xaridlar",
+        "Yetkazib beruvchilarga to‘lovlar",
+        "Olingan chegirmalar",
+        "Yetkazib beruvchilarga qaytarishlar"
+      ],
+      "explanation": "Nasiya xaridlar yetkazib beruvchilarga qarzni oshiradi. Qolganlari uni kamaytiradi.",
+      "optionNotes": [
+        null,
+        "Yetkazib beruvchilarga to‘lash qarzni kamaytiradi.",
+        "Olingan chegirmalar qarzni kamaytiradi.",
+        "Yetkazib beruvchilarga qaytarishlar qarzni kamaytiradi."
+      ]
+    },
+    "FA-M07-A23": {
+      "prompt": "Quin Co ning tuzatilgan kassa kitobi $7,300 debet qoldiqni ko‘rsatadi. Taqdim etilmagan cheklar $2,450, bankka yetib bormagan topshirishlar $3,900. Bank ko‘chirmasi qanday qoldiqni, $ da, ko‘rsatadi?",
+      "explanation": "Bank ko‘chirmasi = $7,300 + taqdim etilmagan cheklar $2,450 - yetib bormagan topshirishlar $3,900 = $5,850."
+    },
+    "FA-M07-A24": {
+      "prompt": "Yetkazib beruvchilarga $520 lik qaytarishlar kreditorlar nazorat hisobiga to‘g‘ri o‘tkazilgan, lekin yetkazib beruvchilarga qaytarishlar hisobining debetiga yozilgan. Farq suspense ga o‘tkazilgan. Buni qaysi yozuv tuzatadi?",
+      "options": [
+        "Dt Suspense $1,040, Kt Yetkazib beruvchilarga qaytarishlar $1,040",
+        "Dt Yetkazib beruvchilarga qaytarishlar $1,040, Kt Suspense $1,040",
+        "Dt Suspense $520, Kt Yetkazib beruvchilarga qaytarishlar $520",
+        "Dt Kreditorlar $520, Kt Yetkazib beruvchilarga qaytarishlar $520"
+      ],
+      "explanation": "Hisob $520 ga kreditlanish o‘rniga $520 ga debetlangan, shuning uchun debetlar $1,040 ga ko‘p va suspense da $1,040 kredit bor. Tuzatish: Dt Suspense $1,040, Kt Yetkazib beruvchilarga qaytarishlar $1,040.",
+      "optionNotes": [
+        null,
+        "Bu teskari tuzatish: qaytarishlar kam ko‘rsatilgan, ularni kreditlash kerak.",
+        "Xato ikki barobar: noto‘g‘ri $520 debet plyus yetishmayotgan $520 kredit = $1,040.",
+        "Kreditorlar to‘g‘ri o‘tkazilgan; tuzatishning ikkinchi tomoni — suspense."
+      ]
+    },
+    "FA-M07-A25": {
+      "prompt": "Kompensatsiyalovchi xato nima?",
+      "options": [
+        "Bir-birini qoplaydigan ikki yoki undan ortiq xato, shuning uchun sinov balansi baribir mos keladi",
+        "Suspense hisobi orqali tuzatiladigan xato",
+        "Operatsiyani noto‘g‘ri turdagi hisobda qayd etish",
+        "Operatsiyani butunlay tushirib qoldirish"
+      ],
+      "explanation": "Kompensatsiyalovchi xatolar bir-birini muvozanatlaydi, shuning uchun sinov balansi ularni aniqlamaydi.",
+      "optionNotes": [
+        null,
+        "Kompensatsiyalovchi xatolar sinov balansida ko‘rinmaydi, shuning uchun suspense orqali o‘tmaydi.",
+        "Noto‘g‘ri turdagi hisob — prinsip xatosi.",
+        "Operatsiyani tushirib qoldirish — tushirib qoldirish xatosi."
+      ]
+    },
+    "FA-M07-A26": {
+      "prompt": "Rafining boshlang‘ich kapitali $48,000. Yil davomida uning foydasi $31,500, u $5,000 kapital kiritdi, $18,000 naqd shaxsiy olish qildi va o‘zi uchun $1,200 tannarxli tovar oldi. Uning yakuniy kapitali, $ da, qancha?",
+      "explanation": "$48,000 + $31,500 + $5,000 - $18,000 - $1,200 = $65,300."
+    },
+    "FA-M07-A27": {
+      "prompt": "Sami tovarlarni tannarxga 40% ustama bilan sotadi. Boshlang‘ich zaxira $18,000, xaridlar $126,000, yakuniy zaxira $24,000. Uning sotuvlari, $ da, qancha?",
+      "explanation": "Sotuv tannarxi = $18,000 + $126,000 - $24,000 = $120,000. Sotuvlar = $120,000 x 1.4 = $168,000."
+    },
+    "FA-M07-A28": {
+      "prompt": "Quyidagilardan qaysi biri joriy aktiv sifatida tasniflanadi?",
+      "options": [
+        "Normal operatsion siklda sotish uchun saqlanadigan zaxiralar",
+        "Bosh ofis sifatida foydalaniladigan bino",
+        "O‘n yillik litsenziya",
+        "Kompaniya chiqargan obligatsiyalar"
+      ],
+      "explanation": "Zaxiralar normal operatsion sikl ichida sotiladi. Bino va litsenziya — uzoq muddatli aktivlar; chiqarilgan obligatsiyalar — majburiyat.",
+      "optionNotes": [
+        null,
+        "Bosh ofis binosi uzoq muddat foydalaniladi — uzoq muddatli aktiv.",
+        "O‘n yillik litsenziya uzoq muddat foydalaniladi — uzoq muddatli nomoddiy aktiv.",
+        "Chiqarilgan obligatsiyalar aktiv emas, majburiyat."
+      ]
+    },
+    "FA-M07-A29": {
+      "prompt": "Bilvosita usulda operatsiyalardan olingan pulni hisoblashda quyidagilardan qaysi IKKITASI soliqqa tortishgacha foydaga qo‘shiladi?",
+      "options": [
+        "Amortizatsiya",
+        "Asosiy vositalarni chiqarishdan zarar",
+        "Debitorlik qarzlarining oshishi",
+        "Asosiy vositalarni chiqarishdan foyda",
+        "Kreditorlik qarzlarining kamayishi"
+      ],
+      "explanation": "Amortizatsiya va chiqib ketishdan zararlar pulsiz xarajatlar, shuning uchun ular qayta qo‘shiladi. Qolgan moddalar ayiriladi.",
+      "optionNotes": [
+        null,
+        null,
+        "Debitorlikning oshishi kamroq pul undirilganini bildiradi, shuning uchun u ayiriladi.",
+        "Chiqib ketishdan foyda operatsion pul emas, shuning uchun u ayiriladi.",
+        "Kreditorlikning kamayishi ko‘proq pul to‘langanini bildiradi, shuning uchun u ayiriladi."
+      ]
+    },
+    "FA-M07-A30": {
+      "prompt": "To‘lanadigan dividendlar yil boshida $20,000, oxirida $25,000 edi. Yil davomida $60,000 dividend e’lon qilindi. Qancha dividend, $ da, to‘langan?",
+      "explanation": "$20,000 + $60,000 - $25,000 = $55,000."
+    },
+    "FA-M07-A31": {
+      "prompt": "IAS 10 bo‘yicha hisobot davridan keyingi voqealar qaysi davrni qamrab oladi?",
+      "options": [
+        "Hisobot davri oxiridan moliyaviy hisobot chiqarishga tasdiqlangan sanagacha",
+        "Hisobot davri oxiridan keyingi 12 oy",
+        "Hisobot davri oxiridan yillik umumiy yig‘ilishgacha",
+        "Hisobot davrining oxirgi oyi"
+      ],
+      "explanation": "IAS 10 hisobot sanasi va moliyaviy hisobot chiqarishga tasdiqlangan sana orasidagi voqealarni qamrab oladi.",
+      "optionNotes": [
+        null,
+        "Davr 12 oydan keyin emas, hisobot tasdiqlanganda tugaydi.",
+        "Chegara — yillik umumiy yig‘ilish emas, chiqarishga tasdiqlash.",
+        "Bu voqealar oxirgi oyda emas, hisobot sanasidan keyin sodir bo‘ladi."
+      ]
+    },
+    "FA-M07-A32": {
+      "prompt": "Qaysi turdagi investitsiya konsolidatsiyalangan moliyaviy hisobotga qatorma-qator kiritiladi?",
+      "options": [
+        "Sho‘ba korxona",
+        "Assotsiatsiyalangan korxona",
+        "Aksiyalarning 5% idagi oddiy investitsiya",
+        "Yirik yetkazib beruvchi"
+      ],
+      "explanation": "Sho‘ba korxonalar qatorma-qator konsolidatsiya qilinadi. Assotsiatsiyalanganlar uchun ulushli qatnashish usuli; oddiy investitsiyalar tannarx yoki haqqoniy qiymatda yuritiladi.",
+      "optionNotes": [
+        null,
+        "Assotsiatsiyalangan korxona uchun qatorma-qator konsolidatsiya emas, ulushli qatnashish usuli qo‘llaniladi.",
+        "5% lik investitsiya oddiy investitsiya, konsolidatsiya qilinmaydi.",
+        "Yetkazib beruvchi umuman guruhga tegishli emas."
+      ]
+    },
+    "FA-M07-A33": {
+      "prompt": "Bosh kompaniya sho‘ba korxonaning 70% iga egalik qiladi. Yil oxirida bosh kompaniyaning taqsimlanmagan foydasi $1,200,000. Sho‘ba korxonaniki $400,000, sotib olishda esa $250,000 edi. Bosh kompaniya sho‘ba korxonaga sotgan tovarlar bo‘yicha $5,000 amalga oshmagan foyda va $20,000 gudvill qadrsizlanishi bor (nazorat qilmaydigan ulush mutanosib). Konsolidatsiyalangan taqsimlanmagan foyda, $ da, qancha?",
+      "explanation": "$1,200,000 - amalga oshmagan foyda $5,000 + 70% x ($400,000 - $250,000) = $105,000 - qadrsizlanish $20,000 = $1,280,000."
+    },
+    "FA-M07-A34": {
+      "prompt": "Tala Co ning tushumi $640,000, soliqqa tortishgacha foydasi $48,000. Uning soliqqa tortishgacha foyda marjasi, foizda, qancha?",
+      "explanation": "$48,000 / $640,000 x 100 = 7.5%."
+    },
+    "FA-M07-A35": {
+      "prompt": "Yil davomida kompaniyaning moliyaviy dastagi 20% dan 45% ga oshdi. Eng ehtimoliy sabab qaysi?",
+      "options": [
+        "U kengayishni moliyalash uchun katta uzoq muddatli kredit oldi",
+        "U pulga yangi oddiy aksiyalar chiqardi",
+        "U uzoq muddatli kreditni qaytardi",
+        "U ko‘chmas mulkni qayta baholashdan foyda tan oldi"
+      ],
+      "explanation": "Yangi qarz olish qarzni kapitalga nisbatan oshiradi. Aksiya emissiyasi va qayta baholash foydasi kapitalni oshiradi, qarzni qaytarish esa dastakni pasaytiradi.",
+      "optionNotes": [
+        null,
+        "Aksiya chiqarish kapitalni oshiradi, shuning uchun dastak pasayardi.",
+        "Qarzni qaytarish dastakni pasaytiradi.",
+        "Qayta baholash foydasi kapitalni oshiradi, shuning uchun dastak pasayardi."
+      ]
+    },
+    "FA-M07-B1-1": {
+      "prompt": "Nickel Co ni sotib olishda qancha gudvill, $ da, yuzaga keladi?",
+      "explanation": "$960,000 + nazorat qilmaydigan ulush $600,000 - sof aktivlar ($500,000 + $400,000) = $660,000."
+    },
+    "FA-M07-B1-2": {
+      "prompt": "20X7 yil 31 dekabr holatiga konsolidatsiyalangan moliyaviy holat hisobotida Zinc Co ga investitsiya qancha summada, $ da, ko‘rsatiladi?",
+      "explanation": "Ulushli qatnashish usuli: tannarx $240,000 + 30% x sotib olishdan keyingi foyda ($420,000 - $300,000 = $120,000) = $240,000 + $36,000 = $276,000."
+    },
+    "FA-M07-B1-3": {
+      "prompt": "20X7 yil 31 dekabr holatiga nazorat qilmaydigan ulush, $ da, qancha?",
+      "explanation": "$600,000 + 40% x Nickel Co ning sotib olishdan keyingi foydasi ($520,000 - $400,000 = $120,000) = $600,000 + $48,000 = $648,000."
+    },
+    "FA-M07-B1-4": {
+      "prompt": "20X7 yil 31 dekabr holatiga konsolidatsiyalangan taqsimlanmagan foyda, $ da, qancha?",
+      "explanation": "$2,000,000 + 60% x $120,000 (Nickel Co) $72,000 + 30% x $120,000 (Zinc Co) $36,000 = $2,108,000."
+    },
+    "FA-M07-B1-5": {
+      "prompt": "Zinc Co natijalari konsolidatsiyalangan foyda yoki zarar hisobotida qanday ko‘rsatiladi?",
+      "options": [
+        "Bitta qatorda: assotsiatsiyalangan korxona foydasidagi ulush",
+        "Zinc Co tushumi va xarajatlari qatorma-qator qo‘shiladi",
+        "Faqat Zinc Co dan olingan dividendlar kiritiladi",
+        "Zinc Co sotilmaguncha kiritilmaydi"
+      ],
+      "explanation": "Ulushli qatnashish usulida guruhning assotsiatsiyalangan korxona foydasidagi ulushi bitta qatorda ko‘rsatiladi; qatorma-qator konsolidatsiya yo‘q.",
+      "optionNotes": [
+        null,
+        "Qatorma-qator konsolidatsiya assotsiatsiyalanganlar uchun emas, sho‘ba korxonalar uchun.",
+        "Guruh faqat dividendni emas, assotsiatsiyalangan korxona foydasidagi ulushini ko‘rsatadi.",
+        "Ulushli qatnashish usulida assotsiatsiyalangan korxona natijalari har yili kiritiladi."
+      ]
+    },
+    "FA-M07-B2-1": {
+      "prompt": "Tuzatilgan sotuv tannarxi, $ da, qancha?",
+      "explanation": "Shikastlangan tovarlar $3,000 - $800 = $2,200 ga kamaytiriladi, bu yakuniy zaxirani kamaytiradi va sotuv tannarxini oshiradi: $610,000 + $2,200 = $612,200."
+    },
+    "FA-M07-B2-2": {
+      "prompt": "Tuzatilgan ma’muriy xarajatlar, $ da, qancha?",
+      "explanation": "$140,000 - oldindan to‘langan reklama $9,000 + hisobdan chiqarish $4,000 + rezerv oshishi $820 (2% x $116,000 = $2,320 minus $1,500) + da’vo rezervi $15,000 = $150,820."
+    },
+    "FA-M07-B2-3": {
+      "prompt": "Hawthorn Co ning soliqqa tortishgacha foydasi, $ da, qancha?",
+      "explanation": "$960,000 - $612,200 - $150,820 - $85,000 = $111,980."
+    },
+    "FA-M07-B2-4": {
+      "prompt": "Yil uchun foyda solig‘i xarajati, $ da, qancha?",
+      "explanation": "Joriy baho $38,000 minus o‘tgan yilning ortiqcha hisoblangan $2,000 = $36,000."
+    },
+    "FA-M07-B2-5": {
+      "prompt": "20X0 yil 31 dekabr holatiga moliyaviy holat hisobotida savdo debitorlik qarzlari qancha summada, $ da, ko‘rsatiladi?",
+      "explanation": "$120,000 - hisobdan chiqarish $4,000 = $116,000, minus $2,320 rezerv = $113,680."
+    }
+  },
+  "cases": {
+    "FA-M07-B1": {
+      "title": "Cobalt Co guruhi",
+      "scenario": "20X5 yil 1 iyulda Cobalt Co Nickel Co oddiy aksiyalarining 60% ini $960,000 naqd pulga sotib oldi. O‘sha sanada Nickel Co ning ustav kapitali $500,000, taqsimlanmagan foydasi $400,000 edi; sof aktivlarining haqqoniy qiymati balans qiymatiga teng edi. Nazorat qilmaydigan ulush $600,000 lik haqqoniy qiymatda o‘lchangan.\n\n20X6 yil 1 yanvarda Cobalt Co Zinc Co oddiy aksiyalarining 30% ini $240,000 ga sotib oldi va sezilarli ta’sirga ega bo‘ldi. O‘sha sanada Zinc Co ning taqsimlanmagan foydasi $300,000 edi.\n\n20X7 yil 31 dekabr holatiga taqsimlanmagan foyda:\n\n| | $ |\n| --- | ---: |\n| Cobalt Co | 2,000,000 |\n| Nickel Co | 520,000 |\n| Zinc Co | 420,000 |\n\nQadrsizlanishlar va guruh ichidagi operatsiyalar bo‘lmagan."
+    },
+    "FA-M07-B2": {
+      "title": "Hawthorn Co",
+      "scenario": "Hawthorn Co ning 20X0 yil 31 dekabrda tugagan yil uchun dastlabki ko‘rsatkichlari:\n\n| | $ |\n| --- | ---: |\n| Tushum | 960,000 |\n| Sotuv tannarxi ($75,000 yakuniy zaxiradan keyin) | 610,000 |\n| Ma’muriy xarajatlar | 140,000 |\n| Tarqatish xarajatlari | 85,000 |\n| Savdo debitorlik qarzlari | 120,000 |\n| 20X0 yil 1 yanvar holatiga debitorlik qarzlari bo‘yicha rezerv | 1,500 |\n\nQuyidagilar hali tuzatilmagan:\n\n1. Yakuniy zaxiraga $3,000 tannarxli, faqat $800 ga sotilishi mumkin bo‘lgan shikastlangan tovarlar kiradi.\n2. Ma’muriy xarajatlar 20X0 yil dekabrda 20X1 yil yanvar–mart oylarida o‘tadigan reklama kampaniyasi uchun to‘langan $9,000 ni o‘z ichiga oladi.\n3. $4,000 lik debitorlik qarzi umidsiz va hisobdan chiqarilishi kerak. Keyin debitorlik qarzlari bo‘yicha rezerv qolgan qarzlarning 2% i bo‘lishi kerak. Ikkalasi ham ma’muriy xarajatlar.\n4. Xaridor Hawthorn Co ga qarshi sudga da’vo qildi. Yuristlar Hawthorn Co ehtimol $15,000 to‘lashi kerakligini aytishmoqda. Bu ma’muriy xarajat.\n5. Yil uchun foyda solig‘i $38,000 deb baholanadi. O‘tgan yilgi soliq $2,000 ga ortiqcha hisoblangan."
+    }
+  }
+}
