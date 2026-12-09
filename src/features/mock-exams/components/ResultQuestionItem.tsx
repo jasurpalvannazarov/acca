@@ -62,12 +62,13 @@ export async function ResultQuestionItem({ attemptId, question: q, showCase }: P
 
       {written ? (
         <>
-          <div className="rounded-md border border-border p-4">
+          {/* Inner blocks are borderless: only correct / incorrect keeps a border (BUG-04-c). */}
+          <div>
             <p className="mb-2 text-sm font-medium text-muted-foreground">{t("exam.writtenLabel")}</p>
             <p className="whitespace-pre-line">{q.text?.trim() ? q.text : t("results.noAnswer")}</p>
           </div>
           {q.modelAnswer ? (
-            <div className="rounded-md border border-border bg-muted/40 p-4">
+            <div className="border-l-2 border-border pl-4">
               <p className="mb-2 text-sm font-medium text-muted-foreground">{t("results.modelAnswer")}</p>
               <Markdown source={q.modelAnswer} />
             </div>

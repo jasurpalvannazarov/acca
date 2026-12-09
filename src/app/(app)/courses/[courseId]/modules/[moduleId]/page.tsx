@@ -64,7 +64,8 @@ export default async function ModulePage({ params }: { params: Params }): Promis
           </Button>
         </div>
       </div>
-      <div className="rounded-lg border border-border bg-card p-6 md:p-8">
+      {/* BUG-02-b: notes read as plain page text — no card around them. */}
+      <div className="border-t border-border pt-6">
         {courseModule.notes.trim() ? (
           <Markdown source={courseModule.notes} />
         ) : (

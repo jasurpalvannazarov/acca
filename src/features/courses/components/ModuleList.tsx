@@ -1,6 +1,7 @@
-import { CheckCircle2Icon, CircleIcon } from "lucide-react";
+import { CheckCircle2Icon, CircleIcon, PlusIcon } from "lucide-react";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
+import { Button } from "@/components/ui/button";
 import { ModuleRowActions } from "@/features/courses/components/ModuleRowActions";
 import type { ModuleSummary } from "@/features/courses/schema";
 
@@ -14,7 +15,18 @@ export async function ModuleList({
   const t = await getTranslations("courses");
 
   if (modules.length === 0) {
-    return <p className="rounded-lg border border-border bg-card p-6 text-muted-foreground">{t("emptyModules")}</p>;
+    // Empty state = one sentence + the page's one primary action (ui.md §7 list recipe, BUG-02-a).
+    return (
+      <div className="flex flex-col items-start gap-4 rounded-lg border border-border bg-card p-6">
+        <p className="max-w-prose text-muted-foreground">{t("emptyModules")}</p>
+        <Button asChild className="h-11 px-4">
+          <Link href={`/courses/${courseId}/modules/new`}>
+            <PlusIcon aria-hidden="true" />
+            {t("newModule")}
+          </Link>
+        </Button>
+      </div>
+    );
   }
 
   return (

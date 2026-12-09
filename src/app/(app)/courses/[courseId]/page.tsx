@@ -38,12 +38,14 @@ export default async function CoursePage({
           {course.description ? <p className="max-w-prose text-muted-foreground">{course.description}</p> : null}
         </div>
         <div className="flex flex-wrap gap-2">
-          <Button asChild className="h-11 px-4">
-            <Link href={`/courses/${course.id}/modules/new`}>
-              <PlusIcon aria-hidden="true" />
-              {t("newModule")}
-            </Link>
-          </Button>
+          {course.moduleCount > 0 ? (
+            <Button asChild className="h-11 px-4">
+              <Link href={`/courses/${course.id}/modules/new`}>
+                <PlusIcon aria-hidden="true" />
+                {t("newModule")}
+              </Link>
+            </Button>
+          ) : null}
           <CourseFormDialog course={course} />
           <DeleteCourseButton course={course} redirectTo="/courses" />
         </div>

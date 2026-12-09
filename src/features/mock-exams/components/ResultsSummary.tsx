@@ -1,7 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import { Alert, AlertDescription } from "@/components/ui/alert";
-import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
+import { PassBadge } from "@/features/mock-exams/components/PassBadge";
 import { formatClock, percentOf, type AttemptResult } from "@/features/mock-exams/schema";
 
 export async function ResultsSummary({ result }: { result: AttemptResult }): Promise<React.JSX.Element> {
@@ -13,9 +13,7 @@ export async function ResultsSummary({ result }: { result: AttemptResult }): Pro
           {t("score", { score: result.score, total: result.total, percent: result.percent })}
         </p>
         {result.pendingWritten === 0 ? (
-          <Badge variant={result.passed ? "default" : "destructive"} className="text-sm">
-            {result.passed ? t("passed") : t("failed")}
-          </Badge>
+          <PassBadge passed={result.passed} passLabel={t("passed")} failLabel={t("failed")} className="text-sm" />
         ) : null}
       </div>
       <p className="text-muted-foreground">

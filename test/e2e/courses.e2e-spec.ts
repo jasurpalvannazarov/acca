@@ -51,6 +51,9 @@ test("the empty list offers to create the first course", async () => {
   await expect(page.getByRole("heading", { level: 1, name: "FA - Financial Accounting" })).toBeVisible();
   courseUrl = new URL(page.url()).pathname;
   expect(courseUrl).toMatch(/^\/courses\/[a-z0-9]+$/);
+  // BUG-02-a: an empty course offers "New module" once, beside the empty-state sentence.
+  await expect(page.getByText("No modules yet. Add the first one.")).toBeVisible();
+  await expect(page.getByRole("link", { name: "New module" })).toHaveCount(1);
 });
 
 test("a course can be renamed in a dialog, with inline validation", async () => {

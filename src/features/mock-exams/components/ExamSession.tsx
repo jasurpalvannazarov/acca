@@ -1,7 +1,7 @@
 "use client";
 
 // Client component: the exam screen — server-timed countdown, answers saved as the owner goes, navigation, submit.
-import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
+import { CheckIcon, ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useRef, useState, useTransition } from "react";
@@ -189,15 +189,19 @@ export function ExamSession({ session }: { session: AttemptSession }): React.JSX
                     key={q.id}
                     type="button"
                     variant={current ? "default" : "outline"}
-                    className={cn(
-                      "size-11 p-0 tabular-nums",
-                      !current && answered ? "border-primary bg-primary/10" : null,
-                    )}
+                    // Accent only for the current question; answered ones are neutral with a check (BUG-04-b).
+                    className={cn("relative size-11 p-0 tabular-nums", !current && answered ? "bg-muted" : null)}
                     aria-current={current ? "step" : undefined}
                     aria-label={`${t("exam.goTo", { number: q.number })}${answered ? `, ${t("exam.answered")}` : ""}`}
                     onClick={() => go(q.number - 1)}
                   >
                     {q.number}
+                    {!current && answered ? (
+                      <CheckIcon
+                        className="absolute top-0.5 right-0.5 size-3 text-muted-foreground"
+                        aria-hidden="true"
+                      />
+                    ) : null}
                   </Button>
                 );
               })}

@@ -28,6 +28,8 @@ Colour changed to navy on 2026-12-07 (was green).
 - Motion: 150 ms fade on dialogs and popovers only; nothing else animates; `prefers-reduced-motion` respected
 - Imagery: none
 - Gradients / glass effects: never
+  - Exception (developer, 2026-12-09, BUG-01-c): the `backdrop-blur-xs` that shadcn generates on Dialog / AlertDialog / Sheet
+    overlays is allowed. Generated files are never hand-edited; feature code never adds blur of its own.
 - Shell: sidebar (logo, Dashboard, Courses, Mock exams; profile at the foot — initials avatar, name, email); header (page title, language switch UZ / RU / EN, theme toggle, sign-out)
 - Languages: every screen must fit Russian, the longest of the three — no fixed-width labels, no truncated buttons
 
@@ -348,6 +350,12 @@ Updated by the build after every new shared or feature component; checked before
 - Built on: shadcn pagination
 - Purpose: Previous / "Page x of y" / Next for the questions list (`?page=`, 50 per page); hidden for one page
 - Used by: modules/[moduleId]/questions
+
+### PassBadge
+- Path: `src/features/mock-exams/components/PassBadge.tsx`
+- Built on: shadcn badge
+- Purpose: Pass (success token) / Fail (destructive) state badge
+- Used by: ResultsSummary, AttemptHistory
 
 ## 6. Banned patterns (the generic "AI-made" look)
 

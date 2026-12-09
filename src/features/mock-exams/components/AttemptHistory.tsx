@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getFormatter, getTranslations } from "next-intl/server";
 import { Badge } from "@/components/ui/badge";
+import { PassBadge } from "@/features/mock-exams/components/PassBadge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { formatClock, type AttemptRow } from "@/features/mock-exams/schema";
 
@@ -45,9 +46,11 @@ export async function AttemptHistory({ examId, attempts }: Props): Promise<React
                   ) : attempt.pendingWritten > 0 ? (
                     <Badge variant="outline">{t("detail.pending", { count: attempt.pendingWritten })}</Badge>
                   ) : attempt.score !== null ? (
-                    <Badge variant={attempt.passed ? "default" : "destructive"}>
-                      {attempt.passed ? t("results.passed") : t("results.failed")}
-                    </Badge>
+                    <PassBadge
+                      passed={attempt.passed === true}
+                      passLabel={t("results.passed")}
+                      failLabel={t("results.failed")}
+                    />
                   ) : null}
                 </TableCell>
                 <TableCell className="text-right">
