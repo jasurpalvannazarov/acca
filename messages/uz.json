@@ -170,7 +170,20 @@
       "notesTooLong": "Konspekt juda uzun."
     },
     "breadcrumb": "Yoʻl",
-    "ownNotes": "Mening qaydlarim"
+    "ownNotes": "Mening qaydlarim",
+    "path": {
+      "pathHeading": "O‘qish yo‘li",
+      "nextStep": "Keyingi qadam",
+      "practiceAccuracy": "Mashq: {accuracy}% to‘g‘ri",
+      "practiceNotStarted": "Mashq boshlanmagan",
+      "sectionTest": "Oraliq imtihon",
+      "notTaken": "Hali topshirilmagan",
+      "bestScore": "Eng yaxshi: {percent}%",
+      "passedTest": "Topshirildi",
+      "courseMocks": "Kursning sinov imtihonlari",
+      "lessonStudied": "Dars o‘rganildi",
+      "lessonNotStudied": "Dars o‘rganilmagan"
+    }
   },
   "notFound": {
     "title": "Topilmadi",
@@ -430,6 +443,8 @@
       "countInvalid": "0 yoki undan katta butun son kiriting.",
       "questionsRequired": "Kamida bitta savol yoki keys tanlang."
     },
-    "breadcrumb": "Yoʻl"
+    "breadcrumb": "Yoʻl",
+    "sectionTests": "Oraliq imtihonlar",
+    "fullMocks": "To‘liq sinov imtihonlari"
   }
 }

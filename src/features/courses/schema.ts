@@ -65,3 +65,74 @@ export function splitLessonTitle(markdown: string): { title: string | null; body
   if (!match?.[1]) return { title: null, body: markdown };
   return { title: match[1].trim(), body: markdown.trimStart().slice(match[0].length).trimStart() };
 }
+
+// ---------- learning path (FEAT-09) ----------
+
+export type PathModuleStep = {
+  kind: "module";
+  id: string;
+  title: string;
+  completed: boolean;
+  /** Practice accuracy in %, null before the first practice answer. */
+  accuracy: number | null;
+};
+
+export type PathExam = {
+  id: string;
+  title: string;
+  bestPercent: number | null;
+  passed: boolean;
+};
+
+export type PathTestStep = PathExam & { kind: "test" };
+export type PathStep = PathModuleStep | PathTestStep;
+
+export type LearningPath = {
+  steps: PathStep[];
+  mocks: PathExam[];
+  /** The recommended next step (module, section test or mock); null when everything is done. */
+  nextId: string | null;
+};
+
+type PathInput = {
+  modules: Omit<PathModuleStep, "kind">[];
+  exams: (PathExam & { kind: "MOCK" | "SECTION_TEST"; moduleIds: string[] })[];
+};
+
+/**
+ * Lesson → practice → section test → … → mocks. A section test follows the last of its modules; nothing is locked,
+ * the first unfinished step (module not studied, test not passed, mock not taken) is the recommended one.
+ */
+export function buildLearningPath({ modules, exams }: PathInput): LearningPath {
+  const order = new Map(modules.map((m, index) => [m.id, index]));
+  const tests = exams.filter((e) => e.kind === "SECTION_TEST");
+  const placeOf = (moduleIds: string[]): number =>
+    Math.max(-1, ...moduleIds.map((id) => order.get(id) ?? -1)) === -1
+      ? modules.length - 1
+      : Math.max(...moduleIds.map((id) => order.get(id) ?? -1));
+  const steps: PathStep[] = modules.flatMap((m, index): PathStep[] => [
+    { kind: "module", ...m },
+    ...tests
+      .filter((test) => placeOf(test.moduleIds) === index)
+      .map(({ id, title, bestPercent, passed }): PathTestStep => ({ kind: "test", id, title, bestPercent, passed })),
+  ]);
+  const mocks = exams
+    .filter((e) => e.kind === "MOCK")
+    .map(({ id, title, bestPercent, passed }) => ({ id, title, bestPercent, passed }));
+  const nextStep = steps.find((s) => (s.kind === "module" ? !s.completed : !s.passed));
+  const nextMock = mocks.find((m) => m.bestPercent === null);
+  return { steps, mocks, nextId: nextStep?.id ?? nextMock?.id ?? null };
+}
+
+/** The recommended next step as a link: a module's lesson, or a section test / mock exam page. */
+export function nextStepLink(courseId: string, path: LearningPath): { title: string; href: string } | null {
+  const step = path.steps.find((s) => s.id === path.nextId);
+  if (step) {
+    return {
+      title: step.title,
+      href: step.kind === "module" ? `/courses/${courseId}/modules/${step.id}` : `/mock-exams/${step.id}`,
+    };
+  }
+  const mock = path.mocks.find((m) => m.id === path.nextId);
+  return mock ? { title: mock.title, href: `/mock-exams/${mock.id}` } : null;
+}

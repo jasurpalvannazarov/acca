@@ -170,7 +170,20 @@
       "notesTooLong": "Конспект слишком длинный."
     },
     "breadcrumb": "Навигационная цепочка",
-    "ownNotes": "Мои заметки"
+    "ownNotes": "Мои заметки",
+    "path": {
+      "pathHeading": "Путь обучения",
+      "nextStep": "Следующий шаг",
+      "practiceAccuracy": "Практика: {accuracy}% верно",
+      "practiceNotStarted": "Практика не начата",
+      "sectionTest": "Промежуточный экзамен",
+      "notTaken": "Ещё не сдавался",
+      "bestScore": "Лучший: {percent}%",
+      "passedTest": "Сдан",
+      "courseMocks": "Пробные экзамены курса",
+      "lessonStudied": "Урок изучен",
+      "lessonNotStudied": "Урок не изучен"
+    }
   },
   "notFound": {
     "title": "Не найдено",
@@ -430,6 +443,8 @@
       "countInvalid": "Введите целое число, 0 или больше.",
       "questionsRequired": "Выберите хотя бы один вопрос или кейс."
     },
-    "breadcrumb": "Навигационная цепочка"
+    "breadcrumb": "Навигационная цепочка",
+    "sectionTests": "Промежуточные экзамены",
+    "fullMocks": "Полные пробные экзамены"
   }
 }

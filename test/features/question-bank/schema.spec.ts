@@ -8,6 +8,8 @@ import {
   lessonErrors,
   mockFileSchema,
   PAPERS,
+  pickSectionTestQuestions,
+  sectionTestTitle,
   toStoredParts,
   validateBank,
   type LessonFile,
@@ -172,5 +174,32 @@ describe.each(["FA", "FR"] as const)("%s lesson files (FEAT-08)", (paper) => {
     });
     expect(lessons).toHaveLength(Object.keys(PAPERS[paper].areas).length * 3);
     expect(lessonErrors(paper, lessons)).toEqual([]);
+  });
+});
+
+describe("section tests (FEAT-09)", () => {
+  it("draws 25 questions in turn from every area of the group, the same way each time", () => {
+    const mocks = validateBank("FA", loadFiles("FA")).mocks;
+    const ids = pickSectionTestQuestions(mocks, ["A", "B", "C"]);
+    expect(ids).toHaveLength(25);
+    expect(new Set(ids).size).toBe(25);
+    const areaOf = new Map(mocks.flatMap((m) => m.sectionA.map((q) => [q.id, q.area] as const)));
+    expect(ids.slice(0, 3).map((id) => areaOf.get(id))).toEqual(["A", "B", "C"]);
+    expect(pickSectionTestQuestions(mocks, ["A", "B", "C"])).toEqual(ids);
+  });
+
+  it("returns what there is when an area group is small, and names the test by its areas", () => {
+    const mocks = validateBank("FA", loadFiles("FA")).mocks.slice(0, 1);
+    expect(pickSectionTestQuestions(mocks, ["A"]).length).toBeLessThan(25);
+    expect(sectionTestTitle("FA", 1, ["D", "E"])).toBe("FA section test 2: D–E");
+  });
+
+  it("every configured group has at least 25 questions", () => {
+    for (const paper of ["FA", "FR"] as const) {
+      const mocks = validateBank(paper, loadFiles(paper)).mocks;
+      for (const test of PAPERS[paper].sectionTests) {
+        expect(pickSectionTestQuestions(mocks, test.areas)).toHaveLength(25);
+      }
+    }
   });
 });

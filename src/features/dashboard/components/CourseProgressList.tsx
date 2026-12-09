@@ -38,7 +38,7 @@ export async function CourseProgressList({ courses }: { courses: CourseProgress[
             </div>
             {course.next ? (
               <Link
-                href={`/courses/${course.id}/modules/${course.next.id}`}
+                href={course.next.href}
                 className="flex min-h-11 max-w-xs items-center gap-2 font-medium text-primary hover:underline"
               >
                 <span className="truncate">{t("continue", { title: course.next.title })}</span>

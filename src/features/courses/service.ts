@@ -1,11 +1,14 @@
 import "server-only";
 import { db } from "@/lib/db";
+import { isPassed, percentOf } from "@/lib/percent";
 import type { Locale } from "@/i18n/locales";
 import {
   completionPercent,
   type CourseDetail,
   type CourseSummary,
+  buildLearningPath,
   type CourseValues,
+  type LearningPath,
   type ModuleDetail,
   type ModuleInput,
   type MoveDirection,
@@ -227,4 +230,59 @@ export async function getModule(
     previous,
     next,
   };
+}
+
+/** The course as a learning path: modules with lesson tick and practice accuracy, section tests, then mocks. */
+export async function getLearningPath(userId: string, courseId: string): Promise<LearningPath> {
+  await assertCourseOwner(userId, courseId);
+  const [modules, practice, exams] = await Promise.all([
+    db.module.findMany({
+      where: { courseId },
+      orderBy: { position: "asc" },
+      select: { id: true, title: true, completions: { where: { userId }, select: { id: true } } },
+    }),
+    db.practiceAttempt.findMany({
+      where: { userId, question: { module: { courseId } } },
+      select: { isCorrect: true, question: { select: { moduleId: true } } },
+    }),
+    db.mockExam.findMany({
+      where: { courseId, userId },
+      orderBy: [{ createdAt: "asc" }, { title: "asc" }],
+      select: {
+        id: true,
+        title: true,
+        kind: true,
+        passPercent: true,
+        attempts: { where: { submittedAt: { not: null } }, select: { score: true, total: true } },
+        questions: { select: { question: { select: { moduleId: true } } } },
+      },
+    }),
+  ]);
+  const tally = new Map<string, { correct: number; total: number }>();
+  for (const a of practice) {
+    const row = tally.get(a.question.moduleId) ?? { correct: 0, total: 0 };
+    tally.set(a.question.moduleId, { correct: row.correct + (a.isCorrect ? 1 : 0), total: row.total + 1 });
+  }
+  return buildLearningPath({
+    modules: modules.map((m) => {
+      const t = tally.get(m.id);
+      return {
+        id: m.id,
+        title: m.title,
+        completed: m.completions.length > 0,
+        accuracy: t ? percentOf(t.correct, t.total) : null,
+      };
+    }),
+    exams: exams.map((e) => {
+      const scored = e.attempts.filter((a) => a.score !== null);
+      return {
+        id: e.id,
+        title: e.title,
+        kind: e.kind,
+        bestPercent: scored.length > 0 ? Math.max(...scored.map((a) => percentOf(a.score ?? 0, a.total))) : null,
+        passed: scored.some((a) => isPassed(a.score ?? 0, a.total, e.passPercent)),
+        moduleIds: [...new Set(e.questions.map((q) => q.question.moduleId))],
+      };
+    }),
+  });
 }

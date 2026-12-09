@@ -7,6 +7,8 @@ const db = vi.hoisted(() => ({
   userSettings: { findUnique: vi.fn(), upsert: vi.fn() },
 }));
 vi.mock("@/lib/db", () => ({ db }));
+const paths = vi.hoisted(() => ({ getLearningPath: vi.fn() }));
+vi.mock("@/features/courses/service", () => paths);
 
 import { getDashboard, setExamDate } from "@/features/dashboard/service";
 
@@ -15,6 +17,7 @@ const open = { completions: [] };
 
 beforeEach(() => {
   vi.resetAllMocks();
+  paths.getLearningPath.mockResolvedValue({ steps: [], mocks: [], nextId: null });
   db.course.findMany.mockResolvedValue([]);
   db.examAttempt.findMany.mockResolvedValue([]);
   db.practiceAttempt.findMany.mockResolvedValue([]);
@@ -22,7 +25,18 @@ beforeEach(() => {
 });
 
 describe("dashboard service", () => {
-  it("shows course progress with the first incomplete module to continue", async () => {
+  it("shows course progress with the learning path's next step to continue (FEAT-09)", async () => {
+    paths.getLearningPath.mockImplementation((_user: string, courseId: string) =>
+      Promise.resolve(
+        courseId === "c1"
+          ? {
+              steps: [{ kind: "test", id: "t1", title: "FA section test 1", bestPercent: null, passed: false }],
+              mocks: [],
+              nextId: "t1",
+            }
+          : { steps: [], mocks: [], nextId: null },
+      ),
+    );
     db.course.findMany.mockResolvedValue([
       {
         id: "c1",
@@ -37,7 +51,14 @@ describe("dashboard service", () => {
     ]);
     const data = await getDashboard("u1");
     expect(data.courses).toEqual([
-      { id: "c1", title: "FA", completed: 1, total: 3, percent: 33, next: { id: "m2", title: "B" } },
+      {
+        id: "c1",
+        title: "FA",
+        completed: 1,
+        total: 3,
+        percent: 33,
+        next: { title: "FA section test 1", href: "/mock-exams/t1" },
+      },
       { id: "c2", title: "FR", completed: 1, total: 1, percent: 100, next: null },
     ]);
     expect(db.course.findMany.mock.calls[0]?.[0].where).toEqual({ userId: "u1" });

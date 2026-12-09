@@ -141,4 +141,16 @@ describe("question bank seed", () => {
     expect(loadLessons("FA")).toHaveLength(24);
     expect(loadLessons("FR")).toHaveLength(12);
   });
+
+  it("seeds the paper's section tests by externalId (FEAT-09)", async () => {
+    db.question.findMany.mockResolvedValueOnce([]).mockResolvedValueOnce(ids("q-", allQuestionIds));
+    const summary = await seedPaper("u1", "FA", MOCKS);
+    expect(summary.sectionTests).toBe(3);
+    const tests = db.mockExam.upsert.mock.calls.map((c) => c[0]).filter((a) => a.create.kind === "SECTION_TEST");
+    expect(tests.map((a) => [a.where.externalId, a.create.title])).toEqual([
+      ["FA-T1", "FA section test 1: A–C"],
+      ["FA-T2", "FA section test 2: D–E"],
+      ["FA-T3", "FA section test 3: F–H"],
+    ]);
+  });
 });

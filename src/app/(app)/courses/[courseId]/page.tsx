@@ -7,8 +7,9 @@ import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { CourseFormDialog } from "@/features/courses/components/CourseFormDialog";
 import { DeleteCourseButton } from "@/features/courses/components/DeleteCourseButton";
+import { LearningPathList } from "@/features/courses/components/LearningPathList";
 import { ModuleList } from "@/features/courses/components/ModuleList";
-import { getCourse, NotFoundError } from "@/features/courses/service";
+import { getCourse, getLearningPath, NotFoundError } from "@/features/courses/service";
 import type { CourseDetail } from "@/features/courses/schema";
 import { requirePageUser } from "@/lib/auth";
 
@@ -29,6 +30,7 @@ export default async function CoursePage({
   const { courseId } = await params;
   const user = await requirePageUser();
   const [t, course] = await Promise.all([getTranslations("courses"), loadCourse(user.id, courseId)]);
+  const path = await getLearningPath(user.id, courseId);
   return (
     <div className="flex flex-col gap-6">
       <Breadcrumbs label={t("breadcrumb")} items={[{ label: t("title"), href: "/courses" }, { label: course.title }]} />
@@ -64,9 +66,13 @@ export default async function CoursePage({
       ) : null}
       <section className="flex flex-col gap-3" aria-labelledby="modules-heading">
         <h2 id="modules-heading" className="font-heading text-xl font-semibold">
-          {t("modules")}
+          {course.modules.length > 0 ? t("path.pathHeading") : t("modules")}
         </h2>
-        <ModuleList courseId={course.id} modules={course.modules} />
+        {/* No modules yet: the empty state, plus any mocks the course already has (BUG-09-b). */}
+        {course.modules.length === 0 ? <ModuleList courseId={course.id} modules={course.modules} /> : null}
+        {course.modules.length > 0 || path.mocks.length > 0 ? (
+          <LearningPathList courseId={course.id} path={path} />
+        ) : null}
       </section>
     </div>
   );

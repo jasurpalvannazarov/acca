@@ -10,7 +10,9 @@ async function main(): Promise<number> {
     const summaries = await seedQuestionBank();
     for (const s of summaries) {
       const locked = s.lockedMocks > 0 ? ` (${s.lockedMocks} with attempts kept their questions)` : "";
-      console.log(`Seeded ${s.course}: ${s.questions} questions, ${s.cases} cases, ${s.mocks} mock exams${locked}`);
+      console.log(
+        `Seeded ${s.course}: ${s.questions} questions, ${s.cases} cases, ${s.mocks} mock exams, ${s.sectionTests} section tests${locked}`,
+      );
     }
     return 0;
   } catch (error) {

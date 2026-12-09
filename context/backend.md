@@ -147,6 +147,7 @@ Better Auth tables (`user`, `session`, `account`, `verification`) — generated 
 | MockExam | title | String | no | — | |
 | MockExam | durationMinutes | Int | no | — | 1–300 |
 | MockExam | passPercent | Int | no | 50 | |
+| MockExam | kind | enum ExamKind (`MOCK`, `SECTION_TEST`) | no | `MOCK` | FEAT-09: section tests per group of modules |
 | MockExam | externalId | String | yes | null | e.g. `FA-M01`; unique per user |
 | MockExamQuestion | mockExamId, questionId | String | no | — | unique pair; FK cascade |
 | MockExamQuestion | position | Int | no | — | |
@@ -201,6 +202,7 @@ Better Auth tables (`user`, `session`, `account`, `verification`) — generated 
 
 Dated, newest first: what changed and which feature asked for it.
 
+- 2026-12-09 `20261209144629_exam_kind` — enum `ExamKind`, `mock_exams.kind` (default MOCK) — FEAT-09
 - 2026-12-09 `20261209142657_lessons` — `module_lessons` (unique module_id + locale, cascade from module) — FEAT-08
 - 2026-12-07 `20261207145804_mock_exams` — enum `ExamSection`; `mock_exams`, `mock_exam_questions` (unique exam + question), `exam_attempts`, `exam_answers` (unique attempt + question); cascades from user, course, question — FEAT-04
 - 2026-12-07 `20261207141031_practice` — enum `QuestionType`; `questions` (incl. marks, case, WRITTEN fields, `external_id` unique), `question_options` (unique question + position), `question_cases`, `practice_attempts` — FEAT-03

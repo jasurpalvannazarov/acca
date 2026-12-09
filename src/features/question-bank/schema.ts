@@ -17,6 +17,11 @@ export const PAPERS = {
       H: "H. Interpretation of financial statements",
     },
     sectionA: 35,
+    sectionTests: [
+      { id: "FA-T1", areas: ["A", "B", "C"] },
+      { id: "FA-T2", areas: ["D", "E"] },
+      { id: "FA-T3", areas: ["F", "G", "H"] },
+    ],
     sectionB: { cases: 2, marks: 15, areas: ["F", "G"], parts: null },
     sectionC: null,
   },
@@ -31,6 +36,10 @@ export const PAPERS = {
       D: "D. Preparation of financial statements",
     },
     sectionA: 15,
+    sectionTests: [
+      { id: "FR-T1", areas: ["A", "B"] },
+      { id: "FR-T2", areas: ["C", "D"] },
+    ],
     sectionB: { cases: 3, marks: 10, areas: null, parts: { count: 5, marks: 2 } },
     sectionC: { cases: 2, marks: 20, areas: ["C", "D"], parts: null },
   },
@@ -266,4 +275,34 @@ export function lessonErrors(paper: Paper, lessons: LessonFile[]): string[] {
     }
   }
   return errors;
+}
+
+// ---------- section tests (FEAT-09) ----------
+
+export const SECTION_TEST = { questions: 25, durationMinutes: 45, passPercent: 50 } as const;
+
+/**
+ * The section test of a group of areas: Section A questions of those areas, taken in turn from each area (so every
+ * area is covered), in file order — deterministic, so re-seeding keeps the same test.
+ */
+export function pickSectionTestQuestions(
+  mocks: MockFile[],
+  areas: readonly string[],
+  count: number = SECTION_TEST.questions,
+): string[] {
+  const byArea = areas.map((area) => mocks.flatMap((m) => m.sectionA.filter((q) => q.area === area).map((q) => q.id)));
+  const picked: string[] = [];
+  for (let round = 0; picked.length < count && byArea.some((list) => round < list.length); round += 1) {
+    for (const list of byArea) {
+      const id = list[round];
+      if (id && picked.length < count) picked.push(id);
+    }
+  }
+  return picked;
+}
+
+/** "FA section test 1: A–C" */
+export function sectionTestTitle(paper: Paper, index: number, areas: readonly string[]): string {
+  const range = areas.length > 1 ? `${areas[0]}–${areas[areas.length - 1]}` : (areas[0] ?? "");
+  return `${paper} section test ${index + 1}: ${range}`;
 }

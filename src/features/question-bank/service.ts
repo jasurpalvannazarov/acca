@@ -7,6 +7,9 @@ import {
   LESSON_LOCALES,
   lessonErrors,
   PAPERS,
+  pickSectionTestQuestions,
+  SECTION_TEST,
+  sectionTestTitle,
   toStoredParts,
   validateBank,
   type BankCase,
@@ -39,6 +42,7 @@ export type SeedSummary = {
   cases: number;
   mocks: number;
   lockedMocks: number;
+  sectionTests: number;
 };
 
 const BATCH = 100;
@@ -274,6 +278,54 @@ async function upsertLessons(lessons: LessonFile[], moduleIds: Map<string, strin
   );
 }
 
+/** Upserts the paper's section tests (FEAT-09); a test with attempts keeps its question set. */
+async function upsertSectionTests(
+  userId: string,
+  courseId: string,
+  paper: Paper,
+  mocks: MockFile[],
+  questionIds: Map<string, string>,
+): Promise<number> {
+  let count = 0;
+  for (const [index, test] of PAPERS[paper].sectionTests.entries()) {
+    const ids = pickSectionTestQuestions(mocks, test.areas).flatMap((id) => {
+      const questionId = questionIds.get(id);
+      return questionId ? [questionId] : [];
+    });
+    const data = {
+      userId,
+      courseId,
+      title: sectionTestTitle(paper, index, test.areas),
+      durationMinutes: SECTION_TEST.durationMinutes,
+      passPercent: SECTION_TEST.passPercent,
+      kind: "SECTION_TEST" as const,
+    };
+    const exam = await db.mockExam.upsert({
+      where: { externalId: test.id },
+      create: { ...data, externalId: test.id },
+      update: data,
+      select: { id: true, _count: { select: { attempts: true } } },
+    });
+    count += 1;
+    if (exam._count.attempts > 0) continue;
+    await db.$transaction(
+      [
+        db.mockExamQuestion.deleteMany({ where: { mockExamId: exam.id } }),
+        db.mockExamQuestion.createMany({
+          data: ids.map((questionId, i) => ({
+            mockExamId: exam.id,
+            questionId,
+            section: "A" as const,
+            position: i + 1,
+          })),
+        }),
+      ],
+      TRANSACTION_OPTIONS,
+    );
+  }
+  return count;
+}
+
 export async function seedPaper(
   userId: string,
   paper: Paper,
@@ -286,6 +338,7 @@ export async function seedPaper(
   const caseIds = await upsertCases(layout.cases);
   const questionIds = await upsertQuestions(layout.questions, caseIds);
   const lockedMocks = await upsertMocks(userId, courseId, mocks, questionIds);
+  const sectionTests = await upsertSectionTests(userId, courseId, paper, mocks, questionIds);
   return {
     paper,
     course: PAPERS[paper].courseTitle,
@@ -293,6 +346,7 @@ export async function seedPaper(
     cases: layout.cases.length,
     mocks: mocks.length,
     lockedMocks,
+    sectionTests,
   };
 }
 

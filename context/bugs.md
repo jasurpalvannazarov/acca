@@ -5,6 +5,8 @@ Every bug for this app. `/review` adds bugs, `/solve` fixes them, the developer 
 
 | Bug | Feature | Severity | Status |
 | --- | --- | --- | --- |
+| BUG-09-b | FEAT-09 | minor | solved |
+| BUG-09-a | FEAT-09 | minor | solved |
 | BUG-08-b | FEAT-08 | minor | solved |
 | BUG-08-a | FEAT-08 | minor | solved |
 | BUG-05-b | FEAT-05 | minor | solved |
@@ -27,6 +29,30 @@ Every bug for this app. `/review` adds bugs, `/solve` fixes them, the developer 
 | BUG-01-a | FEAT-01 | minor | wont-fix |
 
 <!-- Bug blocks go below this line, newest first. -->
+
+### BUG-09-b — Course mocks hidden when the course has no modules
+
+- Feature: FEAT-09 · Capability: Course page shows the path
+- Severity: minor
+- Status: solved
+- Found: 2026-12-09 by design-check
+- Where: `src/app/(app)/courses/[courseId]/page.tsx`
+- Expected: the course's full mocks always appear after the path
+- Actual: an empty course showed only the module empty state. A) show the mocks section whenever there are mocks · B) keep. Recommendation: A.
+- Decision: A — the developer's standing instruction "всё по рекомендациям" (2026-12-09)
+- Fix: the page renders the module empty state and `LearningPathList` (mocks only) together; courses e2e pass (2026-12-09)
+
+### BUG-09-a — Next step marked only by a small badge
+
+- Feature: FEAT-09 · Capability: Nothing is locked: every step is a link; the next recommended step is highlighted
+- Severity: minor
+- Status: solved
+- Found: 2026-12-09 by design-check
+- Where: `src/features/courses/components/LearningPathList.tsx`
+- Expected: the recommended step is easy to find on a long path
+- Actual: only a secondary badge marked it. A) badge + accent left rule on the row · B) badge only. Recommendation: A.
+- Decision: A — the developer's standing instruction "всё по рекомендациям" (2026-12-09)
+- Fix: `border-l-2 border-l-primary` on the next row (module, test or mock); design lint 0 (2026-12-09)
 
 ### BUG-08-b — Lesson subtitle sat inside the page h1
 

@@ -1,4 +1,6 @@
 import "server-only";
+import { nextStepLink } from "@/features/courses/schema";
+import { getLearningPath } from "@/features/courses/service";
 import { db } from "@/lib/db";
 import { isPassed, percentOf } from "@/lib/percent";
 import {
@@ -26,14 +28,13 @@ async function courseProgress(userId: string): Promise<CourseProgress[]> {
   });
   return courses.map((course) => {
     const completed = course.modules.filter((m) => m.completions.length > 0).length;
-    const next = course.modules.find((m) => m.completions.length === 0);
     return {
       id: course.id,
       title: course.title,
       completed,
       total: course.modules.length,
       percent: percentOf(completed, course.modules.length),
-      next: next ? { id: next.id, title: next.title } : null,
+      next: null,
     };
   });
 }
@@ -86,12 +87,19 @@ async function weakAreas(userId: string): Promise<WeakArea[]> {
 
 /** Everything the dashboard shows, read for the signed-in owner only. */
 export async function getDashboard(userId: string): Promise<DashboardData> {
-  const [courses, scores, weak, settings] = await Promise.all([
+  const [progress, scores, weak, settings] = await Promise.all([
     courseProgress(userId),
     recentScores(userId),
     weakAreas(userId),
     db.userSettings.findUnique({ where: { userId }, select: { examDate: true } }),
   ]);
+  // The next step comes from each course's learning path (FEAT-09), through the courses service.
+  const courses = await Promise.all(
+    progress.map(async (course) => ({
+      ...course,
+      next: nextStepLink(course.id, await getLearningPath(userId, course.id)),
+    })),
+  );
   return {
     courses,
     recentScores: scores,

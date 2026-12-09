@@ -30,8 +30,8 @@ export type CourseProgress = {
   completed: number;
   total: number;
   percent: number;
-  /** The first incomplete module, or null when every module is complete (or there are none). */
-  next: { id: string; title: string } | null;
+  /** The recommended next step of the learning path (lesson, section test or mock); null when all is done. */
+  next: { title: string; href: string } | null;
 };
 
 export type RecentScore = {

@@ -61,9 +61,10 @@ function bestPercent(attempts: { score: number | null; total: number; submittedA
 export async function listMockExams(userId: string): Promise<MockExamSummary[]> {
   const exams = await db.mockExam.findMany({
     where: { userId },
-    orderBy: [{ createdAt: "asc" }],
+    orderBy: [{ createdAt: "asc" }, { title: "asc" }],
     select: {
       id: true,
+      kind: true,
       title: true,
       durationMinutes: true,
       course: { select: { title: true } },
@@ -73,6 +74,7 @@ export async function listMockExams(userId: string): Promise<MockExamSummary[]> 
   });
   return exams.map((exam) => ({
     id: exam.id,
+    kind: exam.kind,
     title: exam.title,
     courseTitle: exam.course.title,
     questionCount: exam._count.questions,

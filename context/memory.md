@@ -58,6 +58,8 @@ entry instead of duplicating it.
   the three language files of one lesson must share the same heading outline (`lessonErrors`).
 - Lesson Markdown starts with "# Title"; the page strips it (`splitLessonTitle`) so there is one h1, and shows the
   localised title under the module title.
+- The learning path is derived, not stored: a section test's modules are the modules of its questions; it is placed
+  after the last of them (`buildLearningPath`). Dashboard "Continue" reuses it through the courses service.
 
 ## Decisions
 

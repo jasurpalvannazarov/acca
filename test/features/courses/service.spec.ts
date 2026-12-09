@@ -10,7 +10,16 @@ const db = vi.hoisted(() => {
       update: vi.fn(),
       delete: vi.fn(),
     },
-    module: { findFirst: vi.fn(), aggregate: vi.fn(), create: vi.fn(), update: vi.fn(), delete: vi.fn() },
+    module: {
+      findFirst: vi.fn(),
+      findMany: vi.fn(),
+      aggregate: vi.fn(),
+      create: vi.fn(),
+      update: vi.fn(),
+      delete: vi.fn(),
+    },
+    practiceAttempt: { findMany: vi.fn() },
+    mockExam: { findMany: vi.fn() },
     moduleCompletion: { upsert: vi.fn(), deleteMany: vi.fn() },
     $transaction: vi.fn(),
   };
@@ -172,5 +181,45 @@ describe("courses service", () => {
       .mockResolvedValueOnce(null)
       .mockResolvedValueOnce(null);
     expect((await service.getModule("u1", "c1", "m2", "uz")).lesson).toBe("# Lesson");
+  });
+
+  it("builds the learning path from the owner's progress, practice and exams (FEAT-09)", async () => {
+    db.course.count.mockResolvedValue(1);
+    db.module.findMany.mockResolvedValue([
+      { id: "m1", title: "A", completions: [{ id: "x" }] },
+      { id: "m2", title: "B", completions: [] },
+    ]);
+    db.practiceAttempt.findMany.mockResolvedValue([
+      { isCorrect: true, question: { moduleId: "m1" } },
+      { isCorrect: false, question: { moduleId: "m1" } },
+      { isCorrect: true, question: { moduleId: "m1" } },
+    ]);
+    db.mockExam.findMany.mockResolvedValue([
+      {
+        id: "t1",
+        title: "FA section test 1",
+        kind: "SECTION_TEST",
+        passPercent: 50,
+        attempts: [{ score: 99, total: 200 }],
+        questions: [{ question: { moduleId: "m1" } }, { question: { moduleId: "m1" } }],
+      },
+      { id: "x1", title: "FA mock 1", kind: "MOCK", passPercent: 50, attempts: [], questions: [] },
+    ]);
+    const path = await service.getLearningPath("u1", "c1");
+    expect(path.steps).toEqual([
+      { kind: "module", id: "m1", title: "A", completed: true, accuracy: 67 },
+      { kind: "test", id: "t1", title: "FA section test 1", bestPercent: 50, passed: false },
+      { kind: "module", id: "m2", title: "B", completed: false, accuracy: null },
+    ]);
+    expect(path.nextId).toBe("t1");
+    expect(db.practiceAttempt.findMany.mock.calls[0]?.[0].where).toEqual({
+      userId: "u1",
+      question: { module: { courseId: "c1" } },
+    });
+  });
+
+  it("refuses another user's course for the learning path", async () => {
+    db.course.count.mockResolvedValue(0);
+    await expect(service.getLearningPath("u2", "c1")).rejects.toBeInstanceOf(service.NotFoundError);
   });
 });

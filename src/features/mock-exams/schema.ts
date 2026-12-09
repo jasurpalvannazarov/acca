@@ -146,8 +146,11 @@ export { isPassed, percentOf } from "@/lib/percent";
 
 // ---------- shapes the UI receives (never raw Prisma records) ----------
 
+export type ExamKind = "MOCK" | "SECTION_TEST";
+
 export type MockExamSummary = {
   id: string;
+  kind: ExamKind;
   title: string;
   courseTitle: string;
   questionCount: number;

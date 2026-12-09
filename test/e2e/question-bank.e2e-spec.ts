@@ -88,7 +88,8 @@ test("the seed loads both banks for the account and a second run duplicates noth
   expect(output).toContain("Seeded FA — Financial Accounting: 450 questions, 20 cases, 10 mock exams");
   expect(output).toContain("Seeded FR — Financial Reporting: 430 questions, 50 cases, 10 mock exams");
   expect(await count("SELECT count(*) AS n FROM questions WHERE external_id IS NOT NULL")).toBe(880);
-  expect(await count("SELECT count(*) AS n FROM mock_exams WHERE external_id IS NOT NULL")).toBe(20);
+  expect(await count("SELECT count(*) AS n FROM mock_exams WHERE external_id IS NOT NULL AND kind = 'MOCK'")).toBe(20);
+  expect(await count("SELECT count(*) AS n FROM mock_exams WHERE kind = 'SECTION_TEST'")).toBe(5);
   expect(
     await count(
       "SELECT count(*) AS n FROM courses WHERE title IN ('FA — Financial Accounting', 'FR — Financial Reporting')",
@@ -155,4 +156,28 @@ test("a seeded module shows its lesson in the interface language (FEAT-08)", asy
   await expect(page.getByRole("heading", { name: "Moliyaviy hisobot nima uchun kerak" })).toBeVisible();
   await page.getByRole("button", { name: "English" }).click();
   await expect(page.getByRole("heading", { name: "Why financial reporting exists" })).toBeVisible();
+});
+
+test("the course page shows the learning path with section tests, and they are sat like mocks (FEAT-09)", async () => {
+  await page.goto("/courses");
+  await page.getByRole("link", { name: "FA — Financial Accounting" }).click();
+  await expect(page.getByRole("heading", { name: "Learning path" })).toBeVisible();
+  const steps = page.getByRole("region", { name: "Learning path" }).getByRole("list").first().getByRole("listitem");
+  const titles = await steps.allInnerTexts();
+  const indexOf = (text: string) => titles.findIndex((t) => t.includes(text));
+  expect(indexOf("FA section test 1: A–C")).toBe(indexOf("C. The use of double-entry and accounting systems") + 1);
+  expect(indexOf("FA section test 3: F–H")).toBe(titles.length - 1);
+  await expect(page.getByRole("heading", { name: "Mock exams for this course" })).toBeVisible();
+
+  await page.goto("/mock-exams");
+  await expect(page.getByRole("heading", { name: "Section tests" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Full mock exams" })).toBeVisible();
+  await page.getByRole("link", { name: "FA section test 2: D–E", exact: true }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "FA section test 2: D–E" })).toBeVisible();
+  await expect(page.getByText("25 questions", { exact: false })).toBeVisible();
+  await page.getByRole("button", { name: "Start exam" }).click();
+  await expect(page.getByText("Question 1 of 25")).toBeVisible();
+  await page.getByRole("button", { name: "Submit exam" }).click();
+  await page.getByRole("button", { name: "Submit", exact: true }).click();
+  await expect(page.getByText("0 / 50 marks · 0%")).toBeVisible();
 });

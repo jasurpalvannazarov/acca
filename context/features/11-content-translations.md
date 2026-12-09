@@ -17,6 +17,7 @@ the interface language (uz, ru or en), so switching the language switches the st
 - [ ] The data-file test checks every translation exists and keeps the same numbers (all numerals in a translation match the English)
 - [ ] Translations are stored per language and loaded by the seed, idempotent
 - [ ] Practice, exam screen and results show the current language; an "EN" toggle shows the English original (the real exam is in English)
+- [ ] Seeded course, module and exam titles (e.g. "FA section test 1", "FA mock 1") also follow the interface language
 - [ ] Marking is unchanged: answers are stored by option id / number, never by text
 
 ## Contract

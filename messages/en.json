@@ -170,7 +170,20 @@
       "notesTooLong": "The notes are too long."
     },
     "breadcrumb": "Breadcrumb",
-    "ownNotes": "My notes"
+    "ownNotes": "My notes",
+    "path": {
+      "pathHeading": "Learning path",
+      "nextStep": "Next step",
+      "practiceAccuracy": "Practice: {accuracy}% correct",
+      "practiceNotStarted": "Practice not started",
+      "sectionTest": "Section test",
+      "notTaken": "Not taken yet",
+      "bestScore": "Best: {percent}%",
+      "passedTest": "Passed",
+      "courseMocks": "Mock exams for this course",
+      "lessonStudied": "Lesson studied",
+      "lessonNotStudied": "Lesson not studied"
+    }
   },
   "notFound": {
     "title": "Not found",
@@ -430,6 +443,8 @@
       "countInvalid": "Enter a whole number, 0 or more.",
       "questionsRequired": "Choose at least one question or case."
     },
-    "breadcrumb": "Breadcrumb"
+    "breadcrumb": "Breadcrumb",
+    "sectionTests": "Section tests",
+    "fullMocks": "Full mock exams"
   }
 }

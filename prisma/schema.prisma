@@ -234,6 +234,14 @@ model PracticeAttempt {
 
 // ---------- 04 mock exams ----------
 
+/**
+ * A full mock exam or an intermediate section test over a group of modules (FEAT-09).
+ */
+enum ExamKind {
+  MOCK
+  SECTION_TEST
+}
+
 enum ExamSection {
   A
   B
@@ -249,6 +257,7 @@ model MockExam {
   title           String
   durationMinutes Int                @map("duration_minutes")
   passPercent     Int                @default(50) @map("pass_percent")
+  kind            ExamKind           @default(MOCK)
   externalId      String?            @unique @map("external_id")
   questions       MockExamQuestion[]
   attempts        ExamAttempt[]

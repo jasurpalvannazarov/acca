@@ -393,6 +393,18 @@ Updated by the build after every new shared or feature component; checked before
 - Purpose: new-account guide to the first course
 - Used by: /dashboard
 
+### LearningPathList
+- Path: `src/features/courses/components/LearningPathList.tsx`
+- Built on: shadcn badge; ModuleRowActions
+- Purpose: course path — modules (lesson tick, practice accuracy, row actions), section tests after their group, course mocks; next step = badge + accent rule
+- Used by: /courses/[courseId]
+
+### MockExamRows
+- Path: `src/features/mock-exams/components/MockExamRows.tsx`
+- Built on: shadcn button; DeleteMockExamButton
+- Purpose: rows of exams (title, course, size, best score, edit/delete)
+- Used by: MockExamList (grouped: section tests / full mocks)
+
 ## 6. Banned patterns (the generic "AI-made" look)
 
 Findings for `design-check` and `/review` unless §1 allows them:
