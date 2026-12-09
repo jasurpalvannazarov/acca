@@ -1,0 +1,353 @@
+{
+  "questions": {
+    "FR-M07-A01": {
+      "prompt": "Narxlar oshib borayotgan davrda tarixiy tannarx hisobining qaysi biri zaif tomoni?",
+      "options": [
+        "Amortizatsiya va sotuv tannarxi eski, pastroq narxlarni aks ettirgani uchun foyda oshirib ko‘rsatilishi mumkin",
+        "Aktivlar joriy qiymatidan yuqori ko‘rsatiladi",
+        "U obyektiv va tekshiriladigan emas",
+        "U tez-tez kasbiy baholashni talab qiladi"
+      ],
+      "explanation": "Narxlar oshganda tarixiy tannarx aktivlarning joriy qiymatini kam ko‘rsatadi va joriy tushumga eski, pastroq xarajatlarni olib boradi, shuning uchun foyda real ifodada oshirib ko‘rsatiladi.",
+      "optionNotes": [
+        null,
+        "Narxlar oshganda tarixiy tannarx aktivlarni joriy qiymatidan YUQORI emas, PAST ko‘rsatadi.",
+        "Tarixiy tannarx obyektiv va tekshiriladigan — bu uning kuchli tomoni.",
+        "Tarixiy tannarx baholashni talab qilmaydi; joriy qiymat asoslari talab qiladi."
+      ]
+    },
+    "FR-M07-A02": {
+      "prompt": "IAS 16 bo‘yicha qayta baholash modeli haqidagi qaysi IKKI fikr to‘g‘ri?",
+      "options": [
+        "Agar obyekt qayta baholansa, uning butun aktivlar sinfi qayta baholanishi kerak",
+        "Qayta baholash balans qiymati haqqoniy qiymatdan sezilarli farq qilmasligi uchun yetarlicha tez-tez o‘tkazilishi kerak",
+        "Qayta baholangan aktivlar endi amortizatsiya qilinmaydi",
+        "Qayta baholash zararlari doim boshqa umumlashgan daromadga o‘tadi",
+        "Qayta baholash har yili majburiy"
+      ],
+      "explanation": "Butun sinf qayta baholanadi va haqqoniy qiymatga yaqin qolish uchun yetarlicha muntazam. Qayta baholangan aktivlar amortizatsiya qilinishda davom etadi, zararlar esa faqat o‘sha aktiv bo‘yicha zaxira doirasida boshqa umumlashgan daromadga o‘tadi.",
+      "optionNotes": [
+        null,
+        null,
+        "Qayta baholangan aktivlar endi qayta baholangan summadan amortizatsiya qilinishda davom etadi.",
+        "Zarar faqat o‘sha aktiv bo‘yicha zaxira doirasida boshqa umumlashgan daromadga o‘tadi; qolgani foyda yoki zararga.",
+        "Yillik talab yo‘q — faqat haqqoniy qiymatga yaqin qolish uchun yetarlicha tez-tez."
+      ]
+    },
+    "FR-M07-A03": {
+      "prompt": "Dastgoh bir yildan keyin $100,000 va ikki yildan keyin $120,000 sof pul kirimi keltirishi kutilmoqda, keyin u hisobdan chiqariladi. Diskont stavkasi 10% (koeffitsiyentlar: 1-yil 0.909, 2-yil 0.826). Uning foydalanish qiymati, $ da, qancha?",
+      "explanation": "$100,000 x 0.909 = $90,900 + $120,000 x 0.826 = $99,120. Foydalanish qiymati = $190,020."
+    },
+    "FR-M07-A04": {
+      "prompt": "IAS 20 bo‘yicha aktiv bilan bog‘liq grant moliyaviy holat hisobotida qanday taqdim etilishi mumkin?",
+      "options": [
+        "Kelgusi davr daromadi sifatida yoki aktiv balans qiymatidan ayirish orqali",
+        "Faqat kelgusi davr daromadi sifatida",
+        "Faqat aktivdan ayirma sifatida",
+        "Kapitalning bir qismi sifatida"
+      ],
+      "explanation": "IAS 20 ikkala taqdimotga ham ruxsat beradi; har qanday holatda grant aktivning foydali xizmat muddati davomida foyda yoki zararga o‘tadi.",
+      "optionNotes": [
+        null,
+        "Grantni aktivdan ayirishga ham ruxsat bor.",
+        "Kelgusi davr daromadi sifatida taqdim etishga ham ruxsat bor.",
+        "Grantlar kapital emas, vaqt o‘tishi bilan daromad."
+      ]
+    },
+    "FR-M07-A05": {
+      "prompt": "Lima Co uskunani to‘rt yilga ijaraga oldi, yillik $50,000 to‘lovlar oldindan, birinchisi boshlanish sanasida to‘lanadi. Keyingi uchta to‘lovning shartnomadagi 7% stavkadagi joriy qiymati $131,215. Boshqa xarajatlar yo‘q. Foydalanish huquqi aktivi dastlab qancha summada, $ da, tan olinadi?",
+      "explanation": "Foydalanish huquqi aktivi = ijara majburiyati $131,215 + boshlanish sanasidagi to‘lov $50,000 = $181,215."
+    },
+    "FR-M07-A06": {
+      "prompt": "IFRS 15 bo‘yicha quyidagilardan qaysi IKKITASI bajarish majburiyati vaqt davomida bajarilishini anglatadi?",
+      "options": [
+        "Xaridor korxona bajarishiga qarab naflarni bir vaqtda oladi va iste’mol qiladi",
+        "Korxonaning bajarishi xaridor yaratilishi bilan nazorat qiladigan aktivni yaratadi yoki yaxshilaydi",
+        "Xaridor depozit to‘lagan",
+        "Shartnoma 12 oydan ortiq davom etadi",
+        "Korxona xaridorga har oy hisob-faktura beradi"
+      ],
+      "explanation": "Bular vaqt davomida tan olishning IFRS 15 dagi uchta mezonidan ikkitasi (uchinchisi — muqobil foydalanishsiz aktiv va to‘lovga majburiy huquq). Depozit, shartnoma muddati va hisob-faktura berish buni hal qilmaydi.",
+      "optionNotes": [
+        null,
+        null,
+        "Depozit nazorat o‘tish vaqtini belgilamaydi.",
+        "Shartnoma muddati vaqt davomida tan olishni belgilamaydi.",
+        "Hisob-faktura berish chastotasi majburiyatni bajarish emas, hisob-kitob."
+      ]
+    },
+    "FR-M07-A07": {
+      "prompt": "Mona Co uch yildan keyin $1,000,000 to‘lash majburiyatiga ega. Soliqqa tortishgacha diskont stavkasi 5%, uch yillik diskont koeffitsiyenti 0.864. Rezerv dastlab qancha summada, $ da, tan olinadi?",
+      "explanation": "Pulning vaqt qiymati muhim bo‘lsa, rezerv diskontlanadi: $1,000,000 x 0.864 = $864,000."
+    },
+    "FR-M07-A08": {
+      "prompt": "Nuri Co yil uchun joriy soliqni $300,000 deb baholaydi. Yil davomida u bu majburiyat hisobiga bo‘lib-bo‘lib $220,000 to‘ladi. Yil oxirida qancha joriy soliq majburiyati, $ da, ko‘rsatiladi?",
+      "explanation": "$300,000 - to‘langan $220,000 = $80,000 hali qarz."
+    },
+    "FR-M07-A09": {
+      "prompt": "Olla Co savdo debitorlik qarzlarini faktorga sotadi, lekin undirilmagan qarzlar uchun faktorga qaytarishi shart (regress bilan). Olla Co buni qanday hisobga olishi kerak?",
+      "options": [
+        "Debitorlik qarzlarini moliyaviy holat hisobotida qoldirish va olingan pulni majburiyat sifatida qayd etish",
+        "Debitorlikni tan olishni to‘xtatish va foyda yoki zarar tan olish",
+        "Debitorlikni tan olishni to‘xtatish va shartli majburiyatni oshkor qilish",
+        "Olingan pulni tushum sifatida hisobga olish"
+      ],
+      "explanation": "Olla Co kredit xavfini saqlaydi, shuning uchun deyarli barcha xavf va naflarni o‘tkazmagan. Debitorlik hisobda qoladi, pul esa mohiyatan qarz.",
+      "optionNotes": [
+        null,
+        "Regress bilan Olla Co kredit xavfini saqlaydi, shuning uchun debitorlikni tan olish to‘xtatilmaydi.",
+        "Debitorlik hisobda qoladi; olingan pul majburiyat.",
+        "Regressli faktoringdan pul — tushum emas, qarz."
+      ]
+    },
+    "FR-M07-A10": {
+      "prompt": "Pema Co da 20X5 yil 1 yanvarda 8 mln aksiya bor edi va 20X5 yil 1 aprelda to‘liq bozor narxida yana 2 mln chiqardi. 20X5 uchun foydasi $3,800,000. Aksiyaga asosiy foyda, sentda, qancha?",
+      "explanation": "O‘rtacha tortilgan aksiyalar = 8,000,000 + 2,000,000 x 9/12 = 9,500,000. EPS = $3,800,000 / 9,500,000 = 40 sent."
+    },
+    "FR-M07-A11": {
+      "prompt": "Haqqoniy qiymatda yuritiladigan investitsion mulkni egasi o‘zi egallay boshlaydi. U asosiy vositalarga qancha summada o‘tkaziladi?",
+      "options": [
+        "O‘zgarish sanasidagi haqqoniy qiymatda, bu uning shartli tannarxiga aylanadi",
+        "Boshlang‘ich tannarxida",
+        "Shartli amortizatsiya ayirilgan boshlang‘ich tannarxida",
+        "Foydalanish qiymatida"
+      ],
+      "explanation": "IAS 40 bo‘yicha foydalanish o‘zgargan sanadagi haqqoniy qiymat IAS 16 uchun shartli tannarxga aylanadi.",
+      "optionNotes": [
+        null,
+        "IAS 40 shartli tannarx sifatida boshlang‘ich tannarxni emas, o‘zgarish sanasidagi haqqoniy qiymatni ishlatadi.",
+        "Shartli amortizatsiya hisoblanmaydi; o‘zgarish sanasidagi haqqoniy qiymat shartli tannarx.",
+        "Foydalanish qiymati — qadrsizlanish o‘lchovi, o‘tkazish summasi emas."
+      ]
+    },
+    "FR-M07-A12": {
+      "prompt": "IAS 21 bo‘yicha quyidagilardan qaysi IKKITASI yakuniy kursda qayta hisoblanadigan pul moddalari?",
+      "options": [
+        "Xorijiy valyutadagi savdo kreditorlik qarzi",
+        "Xorijiy valyutadagi bank krediti",
+        "Xorijiy yetkazib beruvchidan sotib olingan zaxiralar",
+        "Xorijiy yetkazib beruvchidan sotib olingan uskunalar",
+        "Chet eldan tovarlar uchun oldindan to‘lov"
+      ],
+      "explanation": "Pul moddalari — belgilangan yoki aniqlanadigan valyuta birliklarini olish yoki to‘lash huquq yoki majburiyatlari: kreditorlik va kreditlar. Zaxiralar, uskunalar va tovarlar uchun oldindan to‘lovlar nopul moddalar va tarixiy kursda qoladi.",
+      "optionNotes": [
+        null,
+        null,
+        "Zaxiralar nopul modda — tarixiy kursda qoladi.",
+        "Uskunalar nopul modda — tarixiy kursda qoladi.",
+        "Tovarlar uchun oldindan to‘lov tovarlar bilan so‘ndiriladi, shuning uchun u nopul modda."
+      ]
+    },
+    "FR-M07-A13": {
+      "prompt": "Quba Co sho‘ba korxonaning 80% iga egalik qiladi va nazorat qilmaydigan ulushni sof aktivlardagi mutanosib ulushi bo‘yicha o‘lchaydi. Gudvill $400,000. Sho‘ba korxona identifikatsiyalanadigan sof aktivlari $2,000,000 va qoplanadigan qiymati $2,300,000 bo‘lgan pul oqimlarini yaratuvchi birlik. Konsolidatsiyalangan hisobotda qancha gudvill qadrsizlanishi, $ da, tan olinadi?",
+      "explanation": "Test uchun gudvill to‘liq summaga keltiriladi: $400,000 / 80% = $500,000. Shartli balans qiymati = $2,500,000 ga qarshi $2,300,000 qoplanadigan qiymat: zarar $200,000. Gudvillning faqat 80% i tan olingan, shuning uchun qadrsizlanish $160,000."
+    },
+    "FR-M07-A14": {
+      "prompt": "Sotib olish sanasida sho‘ba korxonada joriy majburiyat bo‘lgan va ishonchli o‘lchanadigan, lekin chiqim ehtimoli yuqori bo‘lmagan shartli majburiyat bor. U konsolidatsiyalangan hisobotda qanday hisobga olinadi?",
+      "options": [
+        "Sotib olingan sof aktivlar tarkibida haqqoniy qiymatda tan olinadi",
+        "Sho‘ba korxonaning o‘z hisobotidagidek faqat oshkor qilinadi",
+        "E’tiborsiz qoldiriladi",
+        "Alohida aktiv sifatida gudvilldan ayiriladi"
+      ],
+      "explanation": "IFRS 3 haqqoniy qiymati ishonchli o‘lchanadigan joriy majburiyat bo‘lgan shartli majburiyatlarni, chiqim ehtimoli yuqori bo‘lmasa ham, sotib olishda tan olishni talab qiladi. Bu sof aktivlarni kamaytiradi va gudvillni oshiradi.",
+      "optionNotes": [
+        null,
+        "Sotib olishda IFRS 3 bunday shartli majburiyatni tan oladi, garchi sho‘ba korxona uni faqat oshkor qilsa ham.",
+        "U e’tiborsiz qoldirilmaydi, haqqoniy qiymatda tan olinishi kerak.",
+        "Bu gudvillni oshiradigan majburiyat; gudvilldan ayiriladigan aktiv emas."
+      ]
+    },
+    "FR-M07-A15": {
+      "prompt": "Rosa Co ning joriy aktivlari $5,000,000, shu jumladan $2,000,000 zaxiralar, qisqa muddatli majburiyatlari $2,500,000. Uning tezkor likvidlik koeffitsiyenti qancha?",
+      "explanation": "($5,000,000 - $2,000,000) / $2,500,000 = 1.2."
+    },
+    "FR-M07-B1-1": {
+      "prompt": "Alpha Co aksiyalari bo‘yicha foyda yoki zararda qancha haqqoniy qiymat foydasi, $ da, tan olinadi?",
+      "explanation": "Dastlabki o‘lchov bitim xarajatlarini o‘z ichiga olmaydi (ular xarajatga olinadi): $50,000. Foyda = 10,000 x ($5.60 - $5.00) = $6,000."
+    },
+    "FR-M07-B1-2": {
+      "prompt": "Beta Co aksiyalari bo‘yicha boshqa umumlashgan daromadda qancha zarar, $ da, tan olinadi?",
+      "explanation": "Dastlabki o‘lchov xarajatlarni o‘z ichiga oladi: $60,000 + $2,000 = $62,000. Haqqoniy qiymat = 20,000 x $2.80 = $56,000. Zarar = $6,000."
+    },
+    "FR-M07-B1-3": {
+      "prompt": "20X6 uchun obligatsiyalar bo‘yicha qancha foiz daromadi, $ da, tan olinadi?",
+      "explanation": "$96,000 x 6.2% = $5,952."
+    },
+    "FR-M07-B1-4": {
+      "prompt": "20X6 yil 31 dekabr holatiga obligatsiyalarning balans qiymati, $ da, qancha?",
+      "explanation": "$96,000 + $5,952 - naqd foiz $5,000 = $96,952."
+    },
+    "FR-M07-B1-5": {
+      "prompt": "Agar Hawk Co keyinchalik Beta Co aksiyalarini sotsa, boshqa umumlashgan daromadda to‘plangan foyda va zararlar bilan nima bo‘ladi?",
+      "options": [
+        "Ular hech qachon foyda yoki zararga qayta tasniflanmaydi; kapital ichida o‘tkazilishi mumkin",
+        "Ular sotishda foyda yoki zararga qayta tasniflanadi",
+        "Ular emissiya daromadidan ayiriladi",
+        "Ular besh yilga taqsimlanadi"
+      ],
+      "explanation": "FVOCI dagi kapital investitsiyalari uchun IFRS 9 foyda yoki zararga qayta tasniflashni taqiqlaydi; to‘plangan summa taqsimlanmagan foydaga o‘tkazilishi mumkin.",
+      "optionNotes": [
+        null,
+        "IFRS 9 FVOCI kapital foydalarini foyda yoki zararga qaytarishni taqiqlaydi.",
+        "To‘plangan boshqa umumlashgan daromad emissiya daromadidan ayirilmaydi.",
+        "To‘plangan summa amortizatsiya qilinmaydi."
+      ]
+    },
+    "FR-M07-B2-1": {
+      "prompt": "Narxning qancha qismi, $ da, dasturiy ta’minot litsenziyasiga taqsimlanadi?",
+      "explanation": "Alohida sotish narxlari jami = $160,000. Dasturiy ta’minot = $150,000 x 100/160 = $93,750."
+    },
+    "FR-M07-B2-2": {
+      "prompt": "Narxning qancha qismi, $ da, qo‘llab-quvvatlashga taqsimlanadi?",
+      "explanation": "$150,000 x 40/160 = $37,500 (o‘rnatish: $18,750)."
+    },
+    "FR-M07-B2-3": {
+      "prompt": "20X5 yil 31 dekabrda tugagan yil uchun Ibex Co qancha tushum, $ da, tan oladi?",
+      "explanation": "Dasturiy ta’minot $93,750 + o‘rnatish $18,750 + qo‘llab-quvvatlash $37,500 x 4/24 ($6,250) = $118,750."
+    },
+    "FR-M07-B2-4": {
+      "prompt": "20X5 yil 31 dekabr holatiga qanday shartnoma majburiyati, $ da, ko‘rsatiladi?",
+      "explanation": "Olingan pul $150,000 - tan olingan tushum $118,750 = $31,250 hali ko‘rsatilmagan qo‘llab-quvvatlash."
+    },
+    "FR-M07-B2-5": {
+      "prompt": "Nima uchun o‘rnatish alohida bajarish majburiyati sifatida hisobga olinadi?",
+      "options": [
+        "U alohida: xaridor undan mustaqil naf olishi mumkin va u alohida aniqlanadi",
+        "Chunki unga alohida hisob-faktura beriladi",
+        "Chunki u bir yildan kam davom etadi",
+        "Chunki usiz dasturiy ta’minot ishlamaydi"
+      ],
+      "explanation": "Tovar yoki xizmat alohida bo‘lsa, u alohida bajarish majburiyati. Bu yerda dasturiy ta’minotni boshqa firmalar ham o‘rnatishi mumkin, shuning uchun u litsenziya bilan kuchli o‘zaro bog‘liq emas.",
+      "optionNotes": [
+        null,
+        "Alohida hisob-faktura xizmatni alohida qilmaydi.",
+        "Davomiylik IFRS 15 da alohidalik mezoni emas.",
+        "Agar dasturiy ta’minot usiz ishlamasa, o‘rnatish alohida BO‘LMAS edi."
+      ]
+    },
+    "FR-M07-B3-1": {
+      "prompt": "Sotib olish sanasida Kit Co ning taqsimlanmagan foydasi, $000 da, qancha edi?",
+      "explanation": "3,000 + 800 x 6/12 = 3,400."
+    },
+    "FR-M07-B3-2": {
+      "prompt": "Sotib olishda qancha gudvill, $000 da, yuzaga kelgan?",
+      "explanation": "Sof aktivlar = 1,000 + 3,400 = 4,400. Nazorat qilmaydigan ulush = 10% x 4,400 = 440. Gudvill = 4,500 + 440 - 4,400 = 540."
+    },
+    "FR-M07-B3-3": {
+      "prompt": "20X6 yil 31 dekabr holatiga konsolidatsiyalangan taqsimlanmagan foydaga Kit Co ning sotib olishdan keyingi foydasidan qancha, $000 da, kiritiladi?",
+      "explanation": "Sotib olishdan keyingi foyda = 800 x 6/12 = 400. Guruh ulushi 90% = 360."
+    },
+    "FR-M07-B3-4": {
+      "prompt": "20X6 yil 31 dekabr holatiga nazorat qilmaydigan ulush, $000 da, qancha?",
+      "explanation": "10% x Kit Co ning yil oxiridagi sof aktivlari (1,000 + 3,800) = 480."
+    },
+    "FR-M07-B3-5": {
+      "prompt": "Kit Co ning daromad va xarajatlari konsolidatsiyalangan foyda yoki zarar hisobotiga qachondan kiritiladi?",
+      "options": [
+        "20X6 yil 1 iyuldan, nazorat olingan sanadan",
+        "20X6 yil 1 yanvardan, butun yil uchun",
+        "Sotib olish narxi kelishilgan sanadan",
+        "Faqat 20X7 yil 1 yanvardan"
+      ],
+      "explanation": "Sho‘ba korxona natijalari bosh kompaniya nazorat olgan sanadan konsolidatsiya qilinadi.",
+      "optionNotes": [
+        null,
+        "Nazorat olinishidan oldingi natijalar sotib olishdan oldingi bo‘lib, konsolidatsiya qilinmaydi.",
+        "Konsolidatsiya narx kelishilganda emas, nazorat olinganda boshlanadi.",
+        "Nazorat 20X6 yil 1 iyulda olingan, shuning uchun natijalar o‘shandan kiritiladi."
+      ]
+    },
+    "FR-M07-C1-1": {
+      "prompt": "Operatsiyalardan olingan pul mablag‘lari, $000 da, qancha?",
+      "explanation": "5,500 + moliyaviy xarajatlar 500 + amortizatsiya 1,800 + sotishdan zarar 100 - zaxira oshishi 600 + debitorlik kamayishi 200 + kreditorlik oshishi 400 = 7,900."
+    },
+    "FR-M07-C1-2": {
+      "prompt": "Qancha foiz, $000 da, to‘langan?",
+      "explanation": "100 + 500 - 150 = 450."
+    },
+    "FR-M07-C1-3": {
+      "prompt": "Qancha foyda solig‘i, $000 da, to‘langan?",
+      "explanation": "1,100 + 1,400 - 1,300 = 1,200."
+    },
+    "FR-M07-C1-4": {
+      "prompt": "Asosiy vositalarni sotib olish uchun qancha pul, $000 da, to‘langan?",
+      "explanation": "11,000 + qayta baholash 1,000 - amortizatsiya 1,800 - chiqib ketish 500 + kirimlar = 14,000, demak kirimlar = 4,300."
+    },
+    "FR-M07-C1-5": {
+      "prompt": "Dividendlarga qancha, $000 da, to‘langan?",
+      "explanation": "9,000 + 4,100 - 10,600 = 2,500."
+    },
+    "FR-M07-C1-6": {
+      "prompt": "20X8 uchun pul mablag‘lari va ularning ekvivalentlarining sof oshishi, $000 da, qancha?",
+      "explanation": "Operatsion: 7,900 - 450 - 1,200 = 6,250. Investitsion: -4,300 + tushum (500 - 100) 400 = -3,900. Moliyaviy: aksiyalar 2,000 + kreditlar 2,000 - dividendlar 2,500 = 1,500. Sof oshish = 6,250 - 3,900 + 1,500 = 3,850."
+    },
+    "FR-M07-C1-7": {
+      "prompt": "Marten Co ning pul oqimlari hisobotida nima uchun amortizatsiya va sotishdan zarar qayta qo‘shilishini va nima uchun qayta baholash ko‘rinmasligini tushuntiring.",
+      "modelAnswer": "Bilvosita usul hisoblash asosida o‘lchangan va pulsiz moddalarni o‘z ichiga olgan foydadan boshlanadi. Amortizatsiya aktivlar qiymatini ularning xizmat muddatiga taqsimlaydi va yil davomida pul bilan bog‘liq emas (pul aktivlar sotib olinganda chiqib ketgan va investitsion faoliyatda ko‘rsatilgan), shuning uchun u qayta qo‘shiladi. Sotishdan zarar — balans qiymati va tushum o‘rtasidagi farq. Bu pul oqimi emas: haqiqatda olingan pul ($400,000) investitsion faoliyatda ko‘rsatiladi, shuning uchun operatsion pul oqimini buzmaslik uchun zarar qayta qo‘shiladi. Qayta baholash ko‘chmas mulk va kapitalni oshiradi, lekin umuman pul bilan bog‘liq emas. U foydada yo‘q, shuning uchun tuzatish kerak emas va yangi aktivlarga to‘langan pulni hisoblashda chiqariladi.",
+      "markingGuide": [
+        "Bilvosita usul pulsiz moddalarni o‘z ichiga olgan hisoblash asosidagi foydadan boshlanadi",
+        "Amortizatsiya qiymatning pulsiz taqsimoti: qayta qo‘shiladi",
+        "Aktivlar uchun pul ular sotib olinganda investitsion faoliyatda ko‘rsatiladi",
+        "Sotishdan zarar pul oqimi emas; $400,000 tushum investitsion faoliyatda ko‘rsatiladi",
+        "Qayta baholash pul bilan bog‘liq emas: chiqariladi va kirimlarni hisoblashda olib tashlanadi"
+      ]
+    },
+    "FR-M07-C2-1": {
+      "prompt": "20X8 uchun e’lon qilingan operatsion foyda marjasi, foizda, qancha?",
+      "explanation": "5,850 / 45,000 x 100 = 13% (20X7: 4,200 / 42,000 = 10%)."
+    },
+    "FR-M07-C2-2": {
+      "prompt": "Sotuvdan foydasiz 20X8 uchun operatsion foyda marjasi, foizda, qancha?",
+      "explanation": "(5,850 - 1,350) / 45,000 x 100 = 4,500 / 45,000 = 10%, 20X7 dagidek."
+    },
+    "FR-M07-C2-3": {
+      "prompt": "20X8 uchun e’lon qilingan jalb qilingan kapital rentabelligi, foizda, qancha?",
+      "explanation": "5,850 / 30,000 x 100 = 19.5% (20X7: 4,200 / 35,000 = 12%)."
+    },
+    "FR-M07-C2-4": {
+      "prompt": "20X8 yil 31 dekabr holatiga joriy likvidlik koeffitsiyenti qancha?",
+      "explanation": "15,000 / 7,500 = 2.0 (20X7: 9,000 / 7,500 = 1.2)."
+    },
+    "FR-M07-C2-5": {
+      "prompt": "Direktorlarning 20X8 a’lo yil bo‘ldi degan da’vosini baholang.",
+      "modelAnswer": "**E’lon qilingan ko‘rsatkichlar.** Ular da’voni qo‘llab-quvvatlaydi: operatsion marja 10% dan 13% ga, ROCE 12% dan 19.5% ga, joriy likvidlik 1.2 dan 2.0 ga oshdi, pul esa $0.5 mln dan $6 mln ga ko‘paydi.\n\n**Sotib qayta ijaraga olish ta’siri.** Yaxshilanishning katta qismi $1.35 mln lik bir martalik foydadan. Usiz operatsion foyda $4.5 mln, operatsion marja o‘zgarmagan (10%), asosiy foyda esa atigi taxminan 7% ga ($4.2 mln dan $4.5 mln ga) o‘sgan. Tushum o‘zgarmagan 30% yalpi marja bilan taxminan 7% ga o‘sdi: barqaror, lekin a’lo emas.\n\nROCE ikki marta bezatilgan. Sotuvdan foyda suratni oshiradi, sotuv esa binoni jalb qilingan kapitaldan olib tashladi ($35 mln dan $30 mln ga kamaydi). Asosiy ROCE 15% (4,500 / 30,000) hali ham 12% dan yaxshi, qisman aktiv bazasi kichikroq bo‘lgani uchun. Kelajakdagi foyda ijara xarajatlarini ham ko‘taradi: foydalanish huquqi aktivi amortizatsiyasi va ijara majburiyati foizi.\n\n**Likvidlik.** Katta pul qoldig‘i va yuqoriroq joriy likvidlik asosan savdodan emas, bir martalik sotuv tushumidan. Pul qarzni qaytarish yoki investitsiya uchun kerak bo‘lishi mumkin.\n\n**Xulosa.** Asosiy natijalar mo‘tadil o‘sish bilan barqaror, lekin a’lo emas. Direktorlar da’vosi bir martalik foyda va moliyaviy operatsiyaga tayanadi. Foydalanuvchilar ijara majburiyatlarini, pul nimaga ishlatilishini va bir necha yillik tendensiyalarni hisobga olishi kerak.",
+      "markingGuide": [
+        "E’lon qilingan koeffitsiyentlar yaxshilandi: marja 10% dan 13% ga, ROCE 12% dan 19.5% ga, joriy likvidlik 1.2 dan 2.0 ga",
+        "Sotuvdan $1.35m foyda bir martalik / takrorlanmaydi",
+        "Asosiy operatsion marja 10% da o‘zgarmagan",
+        "Asosiy foyda atigi taxminan 7% ga o‘sdi ($4.2m dan $4.5m ga)",
+        "O‘zgarmagan 30% yalpi marja bilan tushum o‘sishi taxminan 7%",
+        "ROCE sotuvdan foyda va sotuvdan keyin kamaygan kapital bilan bezatilgan",
+        "Asosiy ROCE taxminan 15%: 12% dan yaxshi, lekin kichikroq aktiv bazasi yordamida",
+        "Kelajakdagi foyda foydalanish huquqi amortizatsiyasi va ijara foizini ko‘taradi",
+        "Pul va joriy likvidlik oshishi savdodan emas, sotuv tushumidan",
+        "Puldan foydalanish (qarzni qaytarish, investitsiya) kelajakdagi koeffitsiyentlarga ta’sir qiladi",
+        "Xulosa: barqaror, a’lo emas; da’vo bir martalik operatsiyaga tayanadi",
+        "Qo‘shimcha ma’lumot: ijara majburiyatlari, bir necha yillik tendensiyalar"
+      ]
+    }
+  },
+  "cases": {
+    "FR-M07-B1": {
+      "title": "Hawk Co",
+      "scenario": "20X6 yil 31 dekabrda tugagan yil davomida Hawk Co uchta investitsiya qildi:\n\n1. Savdo uchun ushlab turiladigan (foyda yoki zarar orqali haqqoniy qiymat) Alpha Co ning har biri $5.00 dan 10,000 aksiyasi, plyus $1,000 bitim xarajatlari. Yil oxiridagi narx: $5.60.\n2. Beta Co ning har biri $3.00 dan 20,000 aksiyasi, plyus $2,000 bitim xarajatlari. Hawk Co boshqa umumlashgan daromad orqali haqqoniy qiymatni qaytarib bo‘lmaydigan tarzda tanladi. Yil oxiridagi narx: $2.80.\n3. 20X6 yil 1 yanvarda $96,000 ga sotib olingan, pul oqimlarini olish uchun ushlab turiladigan nominali $100,000 bo‘lgan obligatsiyalar. Nominalning 5% i miqdorida foiz har yili 31 dekabrda olinadi. Samarali foiz stavkasi 6.2%."
+    },
+    "FR-M07-B2": {
+      "title": "Ibex Co",
+      "scenario": "20X5 yil 1 iyulda Ibex Co xaridorga dasturiy ta’minot paketi, uni o‘rnatish va ikki yillik qo‘llab-quvvatlashni jami $150,000 ga sotdi, u 20X5 yil 1 iyulda to‘liq to‘landi. Alohida sotish narxlari:\n\n| | $ |\n| --- | ---: |\n| Dasturiy ta’minot litsenziyasi | 100,000 |\n| O‘rnatish | 20,000 |\n| Ikki yillik qo‘llab-quvvatlash | 40,000 |\n\nDasturiy ta’minot 20X5 yil 1 iyulda yetkazildi. Boshqa firmalar ham bajarishi mumkin bo‘lgan o‘rnatish 20X5 yil 31 avgustda yakunlandi. Qo‘llab-quvvatlash 20X5 yil 1 sentyabrdan 20X7 yil 31 avgustgacha davom etadi. Ibex Co ning hisobot yili 31 dekabrda tugaydi."
+    },
+    "FR-M07-B3": {
+      "title": "Jay Co guruhi",
+      "scenario": "20X6 yil 1 iyulda Jay Co Kit Co ning 90% ini $4,500,000 naqd pulga sotib oldi. Nazorat qilmaydigan ulush sof aktivlardagi mutanosib ulushi bo‘yicha o‘lchanadi. Haqqoniy qiymatlar balans qiymatlariga teng edi.\n\nKit Co ning ustav kapitali $1,000,000. Uning 20X6 yil 1 yanvardagi taqsimlanmagan foydasi $3,000,000, 20X6 yil uchun $800,000 foydasi bir tekis olingan. Kit Co dividend to‘lamagan."
+    },
+    "FR-M07-C1": {
+      "title": "Marten Co",
+      "scenario": "Marten Co 20X8 yil 31 dekabrda tugagan yil uchun pul oqimlari hisobotini bilvosita usulda tayyorlamoqda.\n\nFoyda yoki zarar hisobotidan ko‘chirma:\n\n| | $000 |\n| --- | ---: |\n| Operatsion faoliyatdan foyda | 6,000 |\n| Moliyaviy xarajatlar | (500) |\n| Soliqqa tortishgacha foyda | 5,500 |\n| Foyda solig‘i | (1,400) |\n| Yillik foyda | 4,100 |\n\nOperatsion faoliyatdan foyda $1,800,000 amortizatsiya va uskunani sotishdan $100,000 zarardan keyin ko‘rsatilgan. Uskunaning balans qiymati $500,000 edi.\n\nMoliyaviy holat hisobotlaridan ko‘chirmalar:\n\n| | 20X8 $000 | 20X7 $000 |\n| --- | ---: | ---: |\n| Asosiy vositalar | 14,000 | 11,000 |\n| Zaxiralar | 3,200 | 2,600 |\n| Savdo debitorlik qarzlari | 2,900 | 3,100 |\n| Savdo kreditorlik qarzlari | 2,400 | 2,000 |\n| Hisoblangan foiz | 150 | 100 |\n| To‘lanadigan foyda solig‘i | 1,300 | 1,100 |\n| Uzoq muddatli kreditlar | 5,000 | 3,000 |\n| Oddiy aksiyalar va emissiya daromadi | 8,000 | 6,000 |\n| Taqsimlanmagan foyda | 10,600 | 9,000 |\n\n20X8 yilda yer $1,000,000 ga oshirib qayta baholandi. Dividendlar taqsimlanmagan foydadagi yagona boshqa harakat."
+    },
+    "FR-M07-C2": {
+      "title": "Otter Co",
+      "scenario": "20X8 yil 1 iyulda Otter Co bosh ofisini pulga sotdi va uning bir qismini qayta ijaraga oldi. Sotilgan deb hisoblangan qism bo‘yicha $1,350,000 foyda operatsion faoliyatdan foydaga kiritilgan. 31 dekabrda tugagan yillar uchun ko‘chirmalar:\n\n| | 20X8 $000 | 20X7 $000 |\n| --- | ---: | ---: |\n| Tushum | 45,000 | 42,000 |\n| Yalpi foyda | 13,500 | 12,600 |\n| Operatsion faoliyatdan foyda | 5,850 | 4,200 |\n| Jalb qilingan kapital | 30,000 | 35,000 |\n| Joriy aktivlar (pul bilan birga) | 15,000 | 9,000 |\n| Pul mablag‘lari | 6,000 | 500 |\n| Qisqa muddatli majburiyatlar | 7,500 | 7,500 |\n\nOtter Co direktorlari 20X8 a’lo yil bo‘ldi deb aytmoqda."
+    }
+  }
+}
