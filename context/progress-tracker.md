@@ -9,7 +9,7 @@ before finishing. Sessions resume from this file, not from chat history.
 
 > The single next action. Every stage updates this line as its last step.
 
-- All features are done. Optional: `/review 01`…`/review 05` to confirm; release with "push to main".
+- `build FEAT-08` (lessons in uz/ru/en), then FEAT-09, FEAT-10, FEAT-11 in order.
 
 ---
 
@@ -26,6 +26,10 @@ Statuses: `todo` · `in-progress` · `done` (derived from the capability checkbo
 | FEAT-05 | Dashboard | done | 6/6 | 0 | 2026-12-09 |
 | FEAT-06 | FA question bank | done | 5/5 | 0 | 2026-12-07 |
 | FEAT-07 | FR question bank | done | 4/4 | 0 | 2026-12-07 |
+| FEAT-08 | Lessons | todo | 0/5 | 0 | 2026-12-09 |
+| FEAT-09 | Learning path and section tests | todo | 0/5 | 0 | 2026-12-09 |
+| FEAT-10 | Mistake explanations | todo | 0/4 | 0 | 2026-12-09 |
+| FEAT-11 | Question bank in Uzbek and Russian | todo | 0/5 | 0 | 2026-12-09 |
 
 
 ---
@@ -35,6 +39,8 @@ Statuses: `todo` · `in-progress` · `done` (derived from the capability checkbo
 Append-only, newest first. One dated line per significant event (build, review, solve,
 scope change), with the gates that ran.
 
+- 2026-12-09: app renamed "ACCA balans" (`BrandMark`); developer feedback → new features FEAT-08 lessons, FEAT-09 learning
+  path + section tests, FEAT-10 mistake explanations, FEAT-11 uz/ru question bank (specs written).
 - 2026-12-09: BUG-05-a/b solved (recommended A). All 7 features done, no open bugs.
 - 2026-12-09: build FEAT-05 — dashboard (course progress, recent scores, weak areas, exam date + countdown, empty state); 4/6
   ticked (countdown and empty state wait on BUG-05-a/b). `src/lib/percent.ts` shared. Gates: lint ✓ typecheck ✓ build ✓

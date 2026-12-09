@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
+import { BrandMark } from "@/components/layout/BrandMark";
 import { LanguageSwitch } from "@/components/layout/LanguageSwitch";
 import { getCurrentUser } from "@/lib/auth";
 
@@ -9,12 +10,7 @@ export default async function AuthLayout({ children }: { children: React.ReactNo
   return (
     <div className="flex min-h-screen flex-wrap">
       <aside className="flex flex-[1_1_26rem] flex-col justify-between gap-10 bg-sidebar px-6 py-10 text-sidebar-foreground md:px-16">
-        <div className="flex items-center gap-2.5">
-          <span className="grid size-8 place-items-center rounded-md bg-sidebar-primary font-bold text-sidebar-primary-foreground">
-            a
-          </span>
-          <span className="text-xl font-bold text-sidebar-accent-foreground">{t("app.name")}</span>
-        </div>
+        <BrandMark name={t("app.name")} size="lg" />
         <div className="max-w-md">
           <h2 className="font-heading text-3xl font-semibold leading-tight tracking-tight text-sidebar-accent-foreground md:text-4xl">
             {t("authShell.title")}

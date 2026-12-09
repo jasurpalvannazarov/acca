@@ -3,6 +3,7 @@
 // Client component: highlights the active route and uses the sidebar's open/close state.
 import { BookOpenIcon, ClipboardCheckIcon, HouseIcon } from "lucide-react";
 import Link from "next/link";
+import { BrandMark } from "@/components/layout/BrandMark";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
@@ -42,11 +43,8 @@ export function AppSidebar({ user }: { user: { name: string; email: string } }):
   return (
     <Sidebar>
       <SidebarHeader className="px-4 py-5">
-        <Link href="/dashboard" className="flex items-center gap-2.5 text-sidebar-foreground">
-          <span className="grid size-8 place-items-center rounded-md bg-sidebar-primary font-bold text-sidebar-primary-foreground">
-            a
-          </span>
-          <span className="text-lg font-bold text-sidebar-accent-foreground">{tApp("name")}</span>
+        <Link href="/dashboard" className="text-sidebar-foreground" aria-label={tApp("name")}>
+          <BrandMark name={tApp("name")} />
         </Link>
       </SidebarHeader>
       <SidebarContent>

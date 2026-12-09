@@ -76,6 +76,10 @@ weak areas and the days left to the exam. The interface is in Uzbek, Russian and
 - FEAT-05 Dashboard — course progress, recent scores, weak areas, exam-date countdown
 - FEAT-06 FA question bank — 10 original full FA mocks (Section A + B) in `prisma/data/fa/`, loaded by the seed
 - FEAT-07 FR question bank — FR (F7) course and 10 original full FR mocks (Sections A, B, C) in `prisma/data/fr/`, loaded by the seed
+- FEAT-08 Lessons — a lesson per seeded module (FA A–H, FR A–D) in uz, ru and en, shown in the interface language
+- FEAT-09 Learning path and section tests — course path lesson → practice → section test → mocks (all open); section tests per module group
+- FEAT-10 Mistake explanations — why a chosen answer is wrong, in practice and in results
+- FEAT-11 Question bank in Uzbek and Russian — seeded questions, cases and explanations in the interface language
 
 ## Out of scope
 
