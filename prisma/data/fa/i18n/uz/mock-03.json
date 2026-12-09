@@ -1,0 +1,436 @@
+{
+  "questions": {
+    "FA-M03-A01": {
+      "prompt": "Konseptual asoslarga ko‘ra, umumiy maqsadli moliyaviy hisobotning maqsadi nima?",
+      "options": [
+        "Asosiy foydalanuvchilarga korxonaga resurs berish bo‘yicha qaror qabul qilishda foydali moliyaviy ma’lumot taqdim etish",
+        "Korxonaning soliqqa tortiladigan foydasini hisoblash",
+        "Korxonaning bozor qiymatini ko‘rsatish",
+        "Kompaniyalar to‘g‘risidagi qonunga rioya qilinganini ko‘rsatish"
+      ],
+      "explanation": "Maqsad — mavjud va potensial investorlar, qarz beruvchilar va boshqa kreditorlarga resurs taqsimlash qarorlari uchun foydali moliyaviy ma’lumot berish.",
+      "optionNotes": [
+        null,
+        "Soliqqa tortiladigan foyda soliq qonunchiligi bo‘yicha hisoblanadi; bu umumiy maqsadli hisobotning maqsadi emas.",
+        "Moliyaviy hisobot asosan tannarxda tuziladi va korxonaning bozor qiymatini ko‘rsatmaydi.",
+        "Qonunga rioya qilish — tuzuvchilarga qo‘yiladigan talab, ma’lumotning maqsadi emas."
+      ]
+    },
+    "FA-M03-A02": {
+      "prompt": "Qaysi fikr moliyaviy buxgalteriyani boshqaruv hisobi bilan taqqoslab eng yaxshi tavsiflaydi?",
+      "options": [
+        "Moliyaviy buxgalteriya asosan tashqi foydalanuvchilar uchun tartibga solingan shaklda tarixiy ma’lumot beradi",
+        "Moliyaviy buxgalteriya faqat biznes rahbarlari uchun tayyorlanadi",
+        "Boshqaruv hisobi MHXS standartlariga amal qilishi shart",
+        "Boshqaruv hisobi kompaniyalar to‘g‘risidagi qonun bilan talab qilinadi"
+      ],
+      "explanation": "Moliyaviy hisobotlar tashqi foydalanuvchilar uchun bo‘lib, qonun va standartlar bilan tartibga solinadi. Boshqaruv hisobotlari ichki, tartibga solinmagan va ko‘pincha kelajakka yo‘naltirilgan.",
+      "optionNotes": [
+        null,
+        "Faqat rahbarlar uchun ma’lumot — bu boshqaruv hisobi.",
+        "Boshqaruv hisobi ichki bo‘lib, MHXS ga amal qilishi shart emas.",
+        "Hech qanday qonun boshqaruv hisobotini talab qilmaydi; tartibga solinadigani — moliyaviy hisobot."
+      ]
+    },
+    "FA-M03-A03": {
+      "prompt": "Konseptual asoslar aktivni qanday ta’riflaydi?",
+      "options": [
+        "O‘tgan voqealar natijasida korxona nazorat qiladigan mavjud iqtisodiy resurs",
+        "Korxonaga tegishli va bozor qiymatiga ega bo‘lgan narsa",
+        "Keyingi yilda foyda keltirishi kutilayotgan resurs",
+        "Hisobda tannarxda qayd etilgan har qanday modda"
+      ],
+      "explanation": "Aktiv — o‘tgan voqealar natijasida korxona nazorat qiladigan mavjud iqtisodiy resurs; iqtisodiy resurs — iqtisodiy naf keltirish imkoniyatiga ega huquq.",
+      "optionNotes": [
+        null,
+        "Egalik va bozor qiymati shart emas — iqtisodiy naf keltira oladigan resurs ustidan nazorat kerak.",
+        "Ta’rif keyingi yildagi foyda bilan cheklanmaydi.",
+        "Tannarxda qayd etilish moddani aktiv qilmaydi; u ta’rifga mos kelishi kerak."
+      ]
+    },
+    "FA-M03-A04": {
+      "prompt": "Moddaning muhimligi uning tabiatiga emas, faqat hajmiga bog‘liq.",
+      "explanation": "Noto‘g‘ri. Muhimlik korxona moliyaviy hisoboti kontekstida moddaning tabiati yoki hajmiga (yoki ikkalasiga) bog‘liq.",
+      "optionNotes": [
+        "Muhimlik hajm bilan birga tabiatga ham bog‘liq — kichik modda o‘z tabiatiga ko‘ra muhim bo‘lishi mumkin.",
+        null
+      ]
+    },
+    "FA-M03-A05": {
+      "prompt": "Quyidagilardan qaysi biri birlamchi yozuv kitobi EMAS?",
+      "options": ["Jurnal (journal)", "Mayda kassa kitobi", "Debitorlar kitobi", "Sotuvlar jurnali"],
+      "explanation": "Debitorlar kitobida xaridorlarning shaxsiy hisoblari yuritiladi; yozuvlar unga birlamchi yozuv kitoblaridan o‘tkaziladi.",
+      "optionNotes": [
+        "Jurnal — boshqa kitobga mos kelmaydigan moddalar uchun birlamchi yozuv kitobi.",
+        "Mayda kassa kitobi kichik naqd to‘lovlarni sodir bo‘lganda qayd etadi — birlamchi yozuv kitobi.",
+        null,
+        "Sotuvlar jurnali nasiya sotuv hisob-fakturalarini qayd etadi — birlamchi yozuv kitobi."
+      ]
+    },
+    "FA-M03-A06": {
+      "prompt": "Mayda kassa avansi (imprest) $250. Oy davomida kvitansiyalar $186 ni tashkil etdi, xodimlar esa shaxsiy telefon qo‘ng‘iroqlari uchun kassaga $20 to‘lashdi. Avansni tiklash uchun qancha pul, $ da, kerak?",
+      "explanation": "Kassadagi pul = $250 - $186 + $20 = $84. To‘ldirish = $250 - $84 = $166."
+    },
+    "FA-M03-A07": {
+      "prompt": "Savdo solig‘i to‘lovchisi sifatida ro‘yxatdan O‘TMAGAN korxona 20% savdo solig‘i bilan birga $1,200 ga tovar sotib oladi. Xaridlar qancha summada qayd etiladi?",
+      "options": ["$1,200", "$1,000", "$960", "$1,440"],
+      "explanation": "Ro‘yxatdan o‘tmagan korxona kiruvchi soliqni qaytara olmaydi, shuning uchun butun $1,200 xaridlar qiymati hisoblanadi.",
+      "optionNotes": [
+        null,
+        "$1,000 soliqsiz summa, soliqni esa faqat ro‘yxatdan o‘tgan korxona qaytara oladi.",
+        "Bu yerda yalpi summaning 20% i ayirilgan — buning ustiga soliqni baribir qaytarib bo‘lmaydi.",
+        "Bu yerda soliqni allaqachon o‘z ichiga olgan narxga yana soliq qo‘shilgan."
+      ]
+    },
+    "FA-M03-A08": {
+      "prompt": "Boshlang‘ich zaxira — $5 dan 200 dona, $6 dan 300 dona sotib olindi. 250 dona sotildi. Davriy o‘rtacha tortilgan tannarx usulida yakuniy zaxira qiymati, $ da, qancha?",
+      "explanation": "O‘rtacha tannarx = ($1,000 + $1,800) / 500 = $5.60. Yakuniy zaxira = 250 x $5.60 = $1,400."
+    },
+    "FA-M03-A09": {
+      "prompt": "1-yil oxiridagi yakuniy zaxira $5,000 ga oshirib ko‘rsatilgan va xato aniqlanmagan. Bu 1-yil va 2-yil foydasiga qanday ta’sir qiladi?",
+      "options": [
+        "1-yil $5,000 ga oshirilgan; 2-yil $5,000 ga kamaytirilgan",
+        "1-yil $5,000 ga kamaytirilgan; 2-yil $5,000 ga oshirilgan",
+        "1-yil $5,000 ga oshirilgan; 2-yilga ta’sir yo‘q",
+        "Ikkala yil ham $5,000 ga oshirilgan"
+      ],
+      "explanation": "Oshirib ko‘rsatilgan yakuniy zaxira 1-yilda sotuv tannarxini kamaytiradi (foyda juda yuqori). U 2-yilning boshlang‘ich zaxirasiga aylanib, sotuv tannarxini oshiradi (foyda juda past).",
+      "optionNotes": [
+        null,
+        "Yo‘nalish teskari olingan: oshirilgan yakuniy zaxira 1-yil foydasini juda yuqori qiladi.",
+        "Xato 2-yilga boshlang‘ich zaxira sifatida o‘tadi, shuning uchun 2-yilga ham ta’sir qiladi.",
+        "2-yil foydasi oshirilmagan, kamaytirilgan — xato teskari aylanadi."
+      ]
+    },
+    "FA-M03-A10": {
+      "prompt": "20X3 yil 1 yanvarda Tilo Co uskunalarining qiymati $200,000. 20X3 yil 1 iyulda $40,000 lik uskuna sotildi, 20X3 yil 1 oktyabrda esa $60,000 ga yangi uskuna sotib olindi. Uskunalar qiymatdan yiliga 10% vaqtga mutanosib amortizatsiya qilinadi. 20X3 yil 31 dekabrda tugagan yil uchun amortizatsiya summasi, $ da, qancha?",
+      "explanation": "Yil bo‘yi ishlatilgan uskuna: $160,000 x 10% = $16,000. Sotilgan uskuna: $40,000 x 10% x 6/12 = $2,000. Yangi uskuna: $60,000 x 10% x 3/12 = $1,500. Jami = $19,500."
+    },
+    "FA-M03-A11": {
+      "prompt": "20X1 yil 1 yanvarda $90,000 ga sotib olingan dastgohning foydali xizmat muddati 10 yil, qoldiq qiymati yo‘q edi. 20X4 yil 1 yanvarda qolgan muddat 5 yil deb qayta baholandi. 20X4 uchun amortizatsiya qancha?",
+      "options": ["$12,600", "$9,000", "$18,000", "$10,500"],
+      "explanation": "20X4 yil 1 yanvardagi balans qiymati = $90,000 - 3 x $9,000 = $63,000, qolgan 5 yilga taqsimlanadi: $12,600.",
+      "optionNotes": [
+        null,
+        "$9,000 — dastlabki yillik summa; yangi muddat balans qiymatiga qo‘llanilishi kerak.",
+        "Bu yerda balans qiymati o‘rniga boshlang‘ich qiymat 5 yilga taqsimlangan.",
+        "Bu yerda balans qiymati qolgan 5 yil o‘rniga 6 yilga taqsimlangan."
+      ]
+    },
+    "FA-M03-A12": {
+      "prompt": "20X6 yil 1 yanvarda balans qiymati $300,000 bo‘lgan bino $450,000 ga qayta baholandi. Qolgan foydali xizmat muddati 25 yil. Wiko Co har yili ortiqcha amortizatsiyani qayta baholash zaxirasidan taqsimlanmagan foydaga o‘tkazadi. Yillik o‘tkazma, $ da, qancha?",
+      "explanation": "Qayta baholangan summadan amortizatsiya = $450,000 / 25 = $18,000. Eski summadan amortizatsiya = $300,000 / 25 = $12,000. O‘tkazma = $6,000."
+    },
+    "FA-M03-A13": {
+      "prompt": "$120,000 lik ishlanma xarajatlari kapitallashtirildi. Mahsulot sotuvi 20X5 yil 1 iyulda boshlandi va 4 yil davom etishi kutilmoqda. 20X5 yil 31 dekabrda tugagan yil uchun amortizatsiya summasi qancha?",
+      "options": ["$15,000", "$30,000", "$120,000", "$0"],
+      "explanation": "Amortizatsiya sotuv boshlanganda boshlanadi: $120,000 / 4 = yiliga $30,000 x 6/12 = $15,000.",
+      "optionNotes": [
+        null,
+        "$30,000 — to‘liq yil; amortizatsiya 1 iyulda boshlanadi, shuning uchun faqat 6 oy hisoblanadi.",
+        "Ishlanma xarajatlari bir yo‘la xarajatga olinmaydi, mahsulotning hayot muddati davomida amortizatsiya qilinadi.",
+        "Amortizatsiya 20X5 yil 1 iyulda sotuv boshlanganda boshlanadi, shuning uchun bu yil summa bor."
+      ]
+    },
+    "FA-M03-A14": {
+      "prompt": "Xavi Co ning hisobot yili 31 dekabrda tugaydi. 20X5 yil 1 yanvarda 20X5 yil yanvar–aprel uchun $1,200 sug‘urta oldindan to‘langan edi. 20X5 yil 1 mayda u 20X6 yil 30 aprelgacha bo‘lgan yil uchun $4,200 to‘ladi. 20X5 uchun sug‘urta xarajati, $ da, qancha?",
+      "explanation": "Boshlang‘ich oldindan to‘lov $1,200 + 8/12 x $4,200 ($2,800) = $4,000. Qolgan $1,400 yil oxirida oldindan to‘lov sifatida qoladi."
+    },
+    "FA-M03-A15": {
+      "prompt": "Umidsiz qarzni hisobdan chiqarish haqidagi qaysi fikr to‘g‘ri?",
+      "options": [
+        "Qarz debitorlik qarzlaridan chiqariladi va foyda yoki zararda xarajatga olinadi",
+        "Qarz sotuvlar hisobining debetiga yoziladi",
+        "Hisobdan chiqarilgan summa majburiyat sifatida ko‘rsatiladi",
+        "Hisobdan chiqarish boshqa umumlashgan daromadda qayd etiladi"
+      ],
+      "explanation": "Dt Umidsiz qarzlar xarajati, Kt Debitorlar: aktiv kamayadi, zarar esa foyda yoki zararga olinadi.",
+      "optionNotes": [
+        null,
+        "Sotuvlar kamaytirilmaydi; zarar umidsiz qarzlar xarajati hisoblanadi.",
+        "Hisobdan chiqarish aktivni kamaytiradi; majburiyat yuzaga kelmaydi.",
+        "Umidsiz qarz boshqa umumlashgan daromadda emas, foyda yoki zararda xarajat."
+      ]
+    },
+    "FA-M03-A16": {
+      "prompt": "IAS 37 bo‘yicha rezerv tan olinishidan oldin qaysi UCHTA shart birgalikda bajarilishi kerak?",
+      "options": [
+        "O‘tgan voqea natijasida joriy majburiyat mavjud",
+        "Iqtisodiy naf chiqimi ehtimoli yuqori",
+        "Majburiyatni ishonchli baholash mumkin",
+        "Summa foydaning 5% idan oshadi",
+        "Aksiyadorlar uni tasdiqlagan"
+      ],
+      "explanation": "IAS 37 o‘tgan voqeadan kelib chiqqan joriy majburiyat, ehtimoli yuqori chiqim va ishonchli bahoni talab qiladi. Hajm mezoni yoki aksiyadorlar tasdig‘i yo‘q.",
+      "optionNotes": [
+        null,
+        null,
+        null,
+        "IAS 37 da rezervlar uchun hajm chegarasi yo‘q.",
+        "Aksiyadorlar tasdig‘i tan olish sharti emas."
+      ]
+    },
+    "FA-M03-A17": {
+      "prompt": "Yuki Co nominali $0.25 bo‘lgan 80,000 oddiy aksiyani bir aksiyasi $0.90 dan chiqardi. Ustav kapitaliga qancha summa, $ da, kreditlanadi?",
+      "explanation": "Ustav kapitaliga nominal qiymat kreditlanadi: 80,000 x $0.25 = $20,000. Qolgan $52,000 emissiya daromadiga o‘tadi."
+    },
+    "FA-M03-A18": {
+      "prompt": "Uch yildan keyin qaytariladigan obligatsiyalar moliyaviy holat hisobotida qanday ko‘rsatilishi kerak?",
+      "options": ["Uzoq muddatli majburiyat", "Qisqa muddatli majburiyat", "Kapital", "Uzoq muddatli aktiv"],
+      "explanation": "Ular hisobot sanasidan keyin 12 oy ichida to‘lanmaydi, shuning uchun bu uzoq muddatli majburiyat.",
+      "optionNotes": [
+        null,
+        "Ular hisobot sanasidan keyin 12 oy ichida to‘lanmaydi, shuning uchun qisqa muddatli emas.",
+        "Obligatsiyalar kapital emas, qarz mablag‘lari.",
+        "Kompaniya obligatsiyalar bo‘yicha qarzdor — bu aktiv emas, majburiyat."
+      ]
+    },
+    "FA-M03-A19": {
+      "prompt": "O‘tgan yilgi $40,000 lik foyda solig‘i majburiyati $43,000 ga to‘landi. Joriy yil uchun baho $48,000. Joriy yil oxirida moliyaviy holat hisobotidagi foyda solig‘i majburiyati, $ da, qancha?",
+      "explanation": "Majburiyat — joriy yilning $48,000 lik bahosi. $3,000 lik kam hisoblangan summa yakuniy majburiyatga emas, bu yilgi soliq xarajatiga ta’sir qiladi."
+    },
+    "FA-M03-A20": {
+      "prompt": "Debitorlik qarzlari nazorat hisobining asosiy maqsadi nima?",
+      "options": [
+        "Debitorlar kitobining to‘g‘riligini tekshirish va jami qoldiqni tez berish",
+        "Naqd sotuvlarni qayd etish",
+        "Sotuvlar jurnalini almashtirish",
+        "Debitorlik qarzlari bo‘yicha rezervni hisoblash"
+      ],
+      "explanation": "Nazorat hisobi barcha o‘tkazmalarni jamlaydi; uni xaridorlar qoldiqlari ro‘yxati bilan solishtirish kitobning to‘g‘riligini tekshiradi.",
+      "optionNotes": [
+        null,
+        "Naqd sotuvlar hech qachon debitorlar orqali o‘tmaydi.",
+        "Sotuvlar jurnali birlamchi yozuv kitobi sifatida baribir kerak.",
+        "Rezerv alohida baholanadi; nazorat hisobi uni hisoblamaydi."
+      ]
+    },
+    "FA-M03-A21": {
+      "prompt": "Debitorlik qarzlari nazorat hisobining boshlang‘ich qoldig‘i $62,000. Yil davomida: nasiya sotuvlar $400,000, naqd sotuvlar $50,000, nasiya xaridorlardan tushumlar $380,000, qaytarilgan (to‘lanmagan) chek $2,000 va berilgan chegirmalar $3,000. Yakuniy qoldiq, $ da, qancha?",
+      "explanation": "$62,000 + $400,000 - $380,000 + $2,000 - $3,000 = $81,000. Naqd sotuvlar hech qachon debitorlar orqali o‘tmaydi."
+    },
+    "FA-M03-A22": {
+      "prompt": "Bank solishtirmasini tayyorlashda qaysi modda kassa kitobini tuzatishni talab qiladi?",
+      "options": [
+        "Taqdim etilmagan chek",
+        "Bankka yetib bormagan topshirish",
+        "Korxona hali qayd etmagan bank komissiyalari",
+        "Bank xatosi"
+      ],
+      "explanation": "Bank komissiyalari — korxona qayd etmagan haqiqiy operatsiyalar, shuning uchun kassa kitobi yangilanadi. Qolganlari bank ko‘chirmasi tomonida tuzatiladi.",
+      "optionNotes": [
+        "Taqdim etilmagan chek kassa kitobida allaqachon bor; bu bank tomonida tuzatiladigan vaqtinchalik farq.",
+        "Yetib bormagan topshirish kassa kitobida allaqachon bor; u bank tomonida tuzatiladi.",
+        null,
+        "Bank xatosi — bankning o‘z xatosi, shuning uchun u bank ko‘chirmasi tomonida tuzatiladi."
+      ]
+    },
+    "FA-M03-A23": {
+      "prompt": "Berilgan $620 lik chegirmalar debitorlik qarzlari nazorat hisobiga to‘g‘ri o‘tkazilgan, lekin berilgan chegirmalar hisobining kreditiga yozilgan. Farq suspense ga o‘tkazilgan. Xatoni qaysi yozuv tuzatadi?",
+      "options": [
+        "Dt Berilgan chegirmalar $1,240, Kt Suspense $1,240",
+        "Dt Berilgan chegirmalar $620, Kt Suspense $620",
+        "Dt Suspense $1,240, Kt Berilgan chegirmalar $1,240",
+        "Dt Debitorlar $620, Kt Suspense $620"
+      ],
+      "explanation": "Hisob $620 ga debetlanish o‘rniga $620 ga kreditlangan — farq $1,240. Kreditni bekor qilib, debetni o‘tkazish kerak: Dt Berilgan chegirmalar $1,240, Kt Suspense $1,240.",
+      "optionNotes": [
+        null,
+        "$620 faqat noto‘g‘ri kreditni bekor qiladi; to‘g‘ri $620 lik debet hali ham yo‘q — xato $1,240.",
+        "Yo‘nalish teskari: berilgan chegirmalar (xarajat) debetlanishi kerak.",
+        "Debitorlar to‘g‘ri o‘tkazilgan; xato faqat berilgan chegirmalar hisobida."
+      ]
+    },
+    "FA-M03-A24": {
+      "prompt": "$360 lik xarid hisob-fakturasi xaridlar jurnaliga $630 deb yozilgan va u yerdan o‘tkazilgan. Bu qanday turdagi xato?",
+      "options": [
+        "Birlamchi yozuv xatosi",
+        "Bajarish xatosi (commission)",
+        "Prinsip xatosi",
+        "Yozuvlarning teskari almashishi"
+      ],
+      "explanation": "Birlamchi yozuv kitobiga noto‘g‘ri summa yozilgan, shuning uchun ikkala tomon bir xil summaga xato: bu birlamchi yozuv xatosi.",
+      "optionNotes": [
+        null,
+        "Bajarish xatosi — to‘g‘ri turdagi noto‘g‘ri hisobga o‘tkazish; bu yerda summa noto‘g‘ri.",
+        "Prinsip xatosi — noto‘g‘ri turdagi hisobdan foydalanish.",
+        "Teskari almashish — debet va kredit o‘rin almashgan; bu yerda ikkala tomonda summalar noto‘g‘ri."
+      ]
+    },
+    "FA-M03-A25": {
+      "prompt": "Yakka tadbirkorning sof aktivlari yil boshida $54,000, oxirida $71,000. Yil davomida u $10,000 kapital kiritdi va $15,000 shaxsiy olishlar qildi. Uning yillik foydasi, $ da, qancha?",
+      "explanation": "Sof aktivlar o‘sishi = $17,000 = foyda + kiritilgan kapital - shaxsiy olishlar. Foyda = $17,000 - $10,000 + $15,000 = $22,000."
+    },
+    "FA-M03-A26": {
+      "prompt": "Quyidagilardan qaysi IKKITASI uzoq muddatli aktiv sifatida ko‘rsatiladi?",
+      "options": [
+        "Oldindan to‘langan ijara",
+        "Savdo debitorlik qarzlari",
+        "Kapitallashtirilgan ishlanma xarajatlari",
+        "Zaxiralar",
+        "Korxona foydalanadigan yer"
+      ],
+      "explanation": "Kapitallashtirilgan ishlanma xarajatlari (nomoddiy) va yer (asosiy vositalar) bir yildan ortiq foydalaniladi. Qolganlari joriy aktivlar.",
+      "optionNotes": [
+        "Oldindan to‘langan ijara keyingi yil ichida ishlatiladi — joriy aktiv.",
+        "Savdo debitorlik qarzlari operatsion sikl ichida undiriladi — joriy aktiv.",
+        null,
+        "Zaxiralar operatsion sikl ichida sotiladi — joriy aktiv.",
+        null
+      ]
+    },
+    "FA-M03-A27": {
+      "prompt": "Zola Co da nominali $0.50 bo‘lgan 2,000,000 oddiy aksiya bor va u har bir aksiyaga 6 sent dividend to‘ladi. To‘langan dividend, $ da, qancha?",
+      "explanation": "Dividendlar aksiya boshiga to‘lanadi: 2,000,000 x $0.06 = $120,000."
+    },
+    "FA-M03-A28": {
+      "prompt": "Operatsiyalardan olingan pulni hisoblashning bilvosita usulida savdo kreditorlik qarzlarining oshishi qanday hisobga olinadi?",
+      "options": [
+        "Foydaga qo‘shiladi",
+        "Foydadan ayiriladi",
+        "Investitsion faoliyatda ko‘rsatiladi",
+        "Moliyaviy faoliyatda ko‘rsatiladi"
+      ],
+      "explanation": "Kreditorlik qarzlarining oshishi ba’zi xarajatlar hali to‘lanmaganini bildiradi, shuning uchun oshish foydaga qayta qo‘shiladi.",
+      "optionNotes": [
+        null,
+        "Kreditorlikning oshishi pul hali to‘lanmaganini bildiradi, shuning uchun u pulni kamaytirmaydi, oshiradi.",
+        "Kreditorlik qarzlari investitsion emas, operatsion faoliyat bilan bog‘liq.",
+        "Savdo kreditorlik qarzlari moliyaviy emas, operatsion modda."
+      ]
+    },
+    "FA-M03-A29": {
+      "prompt": "Foyda solig‘i majburiyati yil boshida $30,000, oxirida $36,000 edi. Foyda yoki zarardagi soliq xarajati $41,000. Yil davomida qancha soliq, $ da, to‘langan?",
+      "explanation": "To‘langan soliq = $30,000 + $41,000 - $36,000 = $35,000."
+    },
+    "FA-M03-A30": {
+      "prompt": "Quyidagilardan qaysi biri kapitaldagi o‘zgarishlar hisobotida ko‘rsatiladi?",
+      "options": ["To‘langan dividendlar", "Amortizatsiya", "Tushum", "Sotuv tannarxi"],
+      "explanation": "Dividendlar egalar bilan operatsiyalar bo‘lib, kapitaldagi o‘zgarishlar hisobotida ko‘rsatiladi. Qolganlari foyda yoki zararda.",
+      "optionNotes": [
+        null,
+        "Amortizatsiya foyda yoki zarardagi xarajat.",
+        "Tushum foyda yoki zararda ko‘rsatiladi.",
+        "Sotuv tannarxi foyda yoki zararda ko‘rsatiladi."
+      ]
+    },
+    "FA-M03-A31": {
+      "prompt": "IFRS 10 bo‘yicha investor investitsiya obyektini qachon nazorat qiladi, agar unda quyidagilar bo‘lsa:",
+      "options": [
+        "Investitsiya obyekti ustidan vakolat, o‘zgaruvchan daromadga duchorlik va o‘sha daromadga ta’sir qilish uchun vakolatdan foydalanish qobiliyati",
+        "Ovoz beruvchi aksiyalarning 20% idan ko‘prog‘i",
+        "Investitsiya obyekti kengashida o‘rin",
+        "Investitsiya obyektiga sezilarli ta’sir"
+      ],
+      "explanation": "IFRS 10 nazoratni shu uchta element birgalikda bo‘lishi orqali belgilaydi. Sezilarli ta’sir (ko‘pincha 20% va undan ko‘p) sho‘ba emas, assotsiatsiyalangan korxonani bildiradi.",
+      "optionNotes": [
+        null,
+        "20% dan ko‘p ulush nazoratni emas, sezilarli ta’sirni (assotsiatsiyalangan korxona) bildiradi.",
+        "Kengashdagi bitta o‘rin o‘z-o‘zidan investitsiya obyekti ustidan vakolat bermaydi.",
+        "Sezilarli ta’sir nazorat emas, assotsiatsiyalangan korxonani bildiradi."
+      ]
+    },
+    "FA-M03-A32": {
+      "prompt": "Ace Co Bay Co ning 90% ini $720,000 ga sotib oldi. Bay Co sof aktivlarining balans qiymati $650,000, uskunasining haqqoniy qiymati esa balans qiymatidan $30,000 yuqori edi. Nazorat qilmaydigan ulushning haqqoniy qiymati $78,000. Qancha gudvill, $ da, yuzaga keladi?",
+      "explanation": "Sof aktivlarning haqqoniy qiymati = $650,000 + $30,000 = $680,000. Gudvill = $720,000 + $78,000 - $680,000 = $118,000."
+    },
+    "FA-M03-A33": {
+      "prompt": "Bosh kompaniyaning savdo debitorlik qarzlari $82,000, sho‘ba korxonaniki $47,000. Sho‘ba korxona bosh kompaniyaga $6,000 qarzdor va ikkalasi bu qoldiqni qayd etgan. Konsolidatsiyalangan savdo debitorlik qarzlari, $ da, qancha?",
+      "explanation": "$82,000 + $47,000 - guruh ichidagi $6,000 qoldiq = $123,000."
+    },
+    "FA-M03-A34": {
+      "prompt": "Cove Co ning $200,000 obligatsiyalari va $600,000 kapitali bor. Qarz / (qarz + kapital) formulasi bo‘yicha uning moliyaviy dastagi (gearing), foizda, qancha?",
+      "explanation": "$200,000 / ($200,000 + $600,000) x 100 = 25%."
+    },
+    "FA-M03-A35": {
+      "prompt": "Kompaniyaning yalpi foyda marjasi 32% dan 27% ga tushdi, tushumi esa oshdi. Eng ehtimoliy izoh qaysi?",
+      "options": [
+        "U bozor ulushini egallash uchun sotish narxlarini pasaytirdi",
+        "Ma’muriy xodimlar maoshi oshdi",
+        "Kreditlari bo‘yicha foiz stavkalari oshdi",
+        "Bir dona mahsulotning sotuv tannarxi pasaydi"
+      ],
+      "explanation": "Narxlarni pasaytirish sotuv hajmini oshiradi, lekin har bir sotuvdagi marjani kamaytiradi. Maosh va foizlar yalpi foydadan pastda; arzonroq xarajatlar marjani oshirardi.",
+      "optionNotes": [
+        null,
+        "Ma’muriy maoshlar yalpi foydadan pastda, shuning uchun yalpi marjaga ta’sir qilmaydi.",
+        "Foizlar moliyaviy xarajat bo‘lib, yalpi foydadan pastda.",
+        "Bir dona tannarxining pasayishi yalpi marjani kamaytirmaydi, oshiradi."
+      ]
+    },
+    "FA-M03-B1-1": {
+      "prompt": "Willow Co ni sotib olishda (qadrsizlanishdan oldin) qancha gudvill, $ da, yuzaga keladi?",
+      "explanation": "Sotib olingan aksiyalar = 240,000; chiqarilgan Maple Co aksiyalari = 240,000 x 2/5 = 96,000 x $3.50 = $336,000. To‘lov = $336,000 + $100,000 = $436,000. Nazorat qilmaydigan ulush = 40% x ($400,000 + $120,000) = $208,000. Gudvill = $436,000 + $208,000 - $520,000 = $124,000."
+    },
+    "FA-M03-B1-2": {
+      "prompt": "Maple Co aksiya emissiyasini o‘z moliyaviy hisobotida qanday qayd etadi?",
+      "options": [
+        "Dt Investitsiya $336,000, Kt Ustav kapitali $96,000, Kt Emissiya daromadi $240,000",
+        "Dt Investitsiya $336,000, Kt Ustav kapitali $336,000",
+        "Dt Investitsiya $336,000, Kt Taqsimlanmagan foyda $336,000",
+        "Aksiyalar sotilmaguncha yozuv kerak emas"
+      ],
+      "explanation": "Aksiyalar $3.50 lik haqqoniy qiymatda chiqariladi: nominal 96,000 x $1 = $96,000 ustav kapitaliga, ortig‘i $240,000 emissiya daromadiga.",
+      "optionNotes": [
+        null,
+        "Ustav kapitaliga faqat nominal qiymat o‘tadi; ortig‘i emissiya daromadiga o‘tadi.",
+        "Aksiya chiqarish taqsimlanmagan foydani emas, ustav kapitali va emissiya daromadini yaratadi.",
+        "Aksiyalar hozir to‘lov sifatida chiqariladi, shuning uchun investitsiya hozir qayd etiladi."
+      ]
+    },
+    "FA-M03-B1-3": {
+      "prompt": "20X5 yil 31 dekabr holatiga nazorat qilmaydigan ulush, $ da, qancha?",
+      "explanation": "Amalga oshmagan foyda = $50,000 x 30% x 1/2 = $7,500; sotuvchi Willow Co edi, shuning uchun u Willow Co sof aktivlarini kamaytiradi. Nazorat qilmaydigan ulush = 40% x ($400,000 + $210,000 - $7,500) = 40% x $602,500 = $241,000."
+    },
+    "FA-M03-B1-4": {
+      "prompt": "20X5 yil 31 dekabr holatiga konsolidatsiyalangan taqsimlanmagan foyda, $ da, qancha?",
+      "explanation": "Willow Co ning tuzatilgan sotib olishdan keyingi foydasi = $210,000 - $120,000 - $7,500 = $82,500; guruh ulushi 60% = $49,500. Taqsimlanmagan foyda = $980,000 + $49,500 - qadrsizlanish $20,000 = $1,009,500 (mutanosib nazorat qilmaydigan ulushda butun qadrsizlanish bosh kompaniyaga tushadi)."
+    },
+    "FA-M03-B1-5": {
+      "prompt": "Nazorat qilmaydigan ulush sof aktivlardagi mutanosib ulushi bo‘yicha o‘lchanganda qaysi IKKI fikr to‘g‘ri?",
+      "options": [
+        "Gudvill qadrsizlanishi to‘liq bosh kompaniya ulushiga olinadi",
+        "Nazorat qilmaydigan ulush gudvillning bir qismini o‘z ichiga oladi",
+        "Yil oxiridagi nazorat qilmaydigan ulush uning o‘sha sanadagi sho‘ba korxona tuzatilgan sof aktivlaridagi ulushiga teng",
+        "Nazorat qilmaydigan ulush majburiyat sifatida ko‘rsatiladi"
+      ],
+      "explanation": "Bu usulda gudvill faqat bosh kompaniyaga tegishli, shuning uchun butun qadrsizlanish uniki, nazorat qilmaydigan ulush esa = ulush % x sho‘ba korxonaning tuzatilgan sof aktivlari. Nazorat qilmaydigan ulush kapital tarkibida ko‘rsatiladi.",
+      "optionNotes": [
+        null,
+        "Mutanosib usulda gudvill faqat bosh kompaniyaga tegishli, nazorat qilmaydigan ulushning unda hissasi yo‘q.",
+        null,
+        "Nazorat qilmaydigan ulush majburiyat emas, kapitalning bir qismi."
+      ]
+    },
+    "FA-M03-B2-1": {
+      "prompt": "20X7 yil 31 dekabrda tugagan yil uchun Spruce Co ning tushumi, $ da, qancha?",
+      "explanation": "$12,000 lik sotuv 20X8 ga tegishli, chunki tovarlar jo‘natilmagan edi: $1,250,000 - $12,000 = $1,238,000."
+    },
+    "FA-M03-B2-2": {
+      "prompt": "Yil uchun yalpi foyda, $ da, qancha?",
+      "explanation": "Sotuv tannarxi = $95,000 + $780,000 - $110,000 = $765,000. Yalpi foyda = $1,238,000 - $765,000 = $473,000."
+    },
+    "FA-M03-B2-3": {
+      "prompt": "Yil uchun tarqatish xarajatlari, $ da, qancha?",
+      "explanation": "Ish haqi 30% x $160,000 = $48,000 + amortizatsiya ($120,000 - $50,000) x 25% = $17,500. Jami = $65,500."
+    },
+    "FA-M03-B2-4": {
+      "prompt": "Yil uchun ma’muriy xarajatlar, $ da, qancha?",
+      "explanation": "Ish haqi 70% x $160,000 = $112,000 + ijara $48,000 x 12/15 = $38,400 + boshqa $62,000 + umidsiz qarz $3,000 = $215,400."
+    },
+    "FA-M03-B2-5": {
+      "prompt": "Yil uchun Spruce Co ning soliqqa tortishgacha foydasi, $ da, qancha?",
+      "explanation": "Moliyaviy xarajat = $150,000 x 10% x 6/12 = $7,500. Soliqqa tortishgacha foyda = $473,000 - $65,500 - $215,400 - $7,500 = $184,600."
+    }
+  },
+  "cases": {
+    "FA-M03-B1": {
+      "title": "Maple Co guruhi",
+      "scenario": "20X4 yil 1 yanvarda Maple Co Willow Co ning 400,000 oddiy aksiyasining (har biri $1) 60% ini sotib oldi. Maple Co $100,000 naqd pul to‘ladi va sotib olingan har 5 ta Willow Co aksiyasi uchun o‘zining $1 lik 2 ta oddiy aksiyasini chiqardi. O‘sha sanada Maple Co aksiyasining narxi $3.50 edi.\n\nSotib olish sanasida Willow Co ning taqsimlanmagan foydasi $120,000 edi, sof aktivlarining haqqoniy qiymati esa balans qiymatiga teng edi. Nazorat qilmaydigan ulush Willow Co ning identifikatsiyalanadigan sof aktivlaridagi mutanosib ulushi bo‘yicha o‘lchanadi.\n\n20X5 yil 31 dekabr holatiga:\n\n| | Maple Co $ | Willow Co $ |\n| --- | ---: | ---: |\n| Taqsimlanmagan foyda | 980,000 | 210,000 |\n\n20X5 yil davomida Willow Co Maple Co ga 30% yalpi marja bilan $50,000 lik tovar sotdi. 20X5 yil 31 dekabrda Maple Co da bu tovarlarning yarmi qolgan edi. Sotib olishdan beri gudvill $20,000 ga qadrsizlangan."
+    },
+    "FA-M03-B2": {
+      "title": "Spruce Co",
+      "scenario": "Spruce Co ning 20X7 yil 31 dekabr holatidagi sinov balansidan ko‘chirma:\n\n| | $ |\n| --- | ---: |\n| Tushum | 1,250,000 |\n| 20X7 yil 1 yanvar holatiga zaxiralar | 95,000 |\n| Xaridlar | 780,000 |\n| Ish haqi | 160,000 |\n| Ijara | 48,000 |\n| Boshqa ma’muriy xarajatlar | 62,000 |\n| Yetkazib berish transporti boshlang‘ich qiymatda | 120,000 |\n| Yetkazib berish transporti: 20X7 yil 1 yanvar holatiga to‘plangan amortizatsiya | 50,000 |\n| 10% bank krediti, 20X7 yil 1 iyulda olingan | 150,000 |\n\nQo‘shimcha ma’lumot:\n\n1. Tushum xaridorga faqat 20X8 yil 3 yanvarda jo‘natilgan tovarlar uchun $12,000 ni o‘z ichiga oladi. Tovarlar inventarizatsiyada hisobga olingan.\n2. 20X7 yil 31 dekabrdagi yakuniy zaxira $110,000.\n3. Ish haqi 70% ma’muriy va 30% tarqatish xarajatlariga bo‘linadi.\n4. Ijara 20X8 yil 31 martgacha bo‘lgan 15 oyni qoplaydi va ma’muriy xarajat hisoblanadi.\n5. Yetkazib berish transporti kamayuvchi qoldiq usulida yiliga 25% amortizatsiya qilinadi (tarqatish xarajatlari).\n6. $3,000 lik qarz umidsiz va hisobdan chiqarilishi kerak (ma’muriy xarajatlar).\n7. Bank krediti bo‘yicha foiz to‘lanmagan va hisoblanmagan."
+    }
+  }
+}
