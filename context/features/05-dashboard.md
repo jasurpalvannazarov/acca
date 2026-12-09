@@ -1,7 +1,7 @@
 # Feature 05 — Dashboard
 
 - Feature ID: FEAT-05
-- Status: todo
+- Status: in-progress
 - Depends on: FEAT-02, FEAT-03, FEAT-04
 - App: `acca`
 - Out of scope: charts beyond simple progress bars, notifications, study streaks
@@ -13,10 +13,10 @@ scores, their weakest modules, and how many days are left until the exam.
 
 ## Capabilities
 
-- [ ] Course progress — each course with completed/total modules and a "Continue" link to the first incomplete module
-- [ ] Recent mock exam scores — the latest 5 submitted attempts with exam title, date and score %
-- [ ] Weak areas — the 3 modules with the lowest practice accuracy (modules with at least one attempt), each linking to practice
-- [ ] Exam date — set or change the ACCA exam date (UserSettings.examDate)
+- [x] Course progress — each course with completed/total modules and a "Continue" link to the first incomplete module — evidence: `CourseProgressList.tsx`, `getDashboard` (`courseProgress`); service spec "…first incomplete module to continue", e2e "course progress shows completed modules and continues…"
+- [x] Recent mock exam scores — the latest 5 submitted attempts with exam title, date and score % — evidence: `RecentScores.tsx` (Pass/Fail colour via shared `isPassed`, "not final" while written answers wait); service spec "lists the latest 5 submitted attempts…"
+- [x] Weak areas — the 3 modules with the lowest practice accuracy (modules with at least one attempt), each linking to practice — evidence: `WeakAreas.tsx`, `pickWeakAreas`; schema spec (lowest 3, ties by attempts), service spec (owner's attempts only)
+- [x] Exam date — set or change the ACCA exam date (UserSettings.examDate) — evidence: `ExamDatePicker.tsx` (shadcn calendar + popover, uz/ru/en), `setExamDateAction`; schema spec (real dates only), actions spec, e2e "the exam date is picked in a calendar…"
 - [ ] Exam countdown — days left until the exam date; "Set your exam date" prompt when none; "Exam day" / past states
 - [ ] Empty states for a new account — guide to create the first course
 

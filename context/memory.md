@@ -49,6 +49,11 @@ entry instead of duplicating it.
 - Shared UI text helpers that both practice and mock exams need live in `src/lib/` (e.g. `optionLabel`).
 - Prisma transactions default to 5 s; against Neon from a Vercel build, give batch transactions an explicit timeout
   (the seed uses 100 operations per batch, 120 s).
+- Percentages and pass/fail live in `src/lib/percent.ts` (`percentOf`, `isPassed`); courses and mock exams re-export them.
+- Values that depend on the browser's local date (exam countdown) are computed client-side with
+  `useSyncExternalStore(noSubscribe, () => localDate(new Date()), () => null)` — no hydration mismatch, no effect.
+- E2E specs share one owner: a spec that needs a clean slate resets the owner's rows with `pg` (dashboard spec), and
+  forms pick their own course explicitly instead of relying on a single-course default.
 
 ## Decisions
 

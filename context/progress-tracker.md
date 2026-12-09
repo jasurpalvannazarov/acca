@@ -9,7 +9,7 @@ before finishing. Sessions resume from this file, not from chat history.
 
 > The single next action. Every stage updates this line as its last step.
 
-- Run `/review 01`…`/review 04` to confirm, then `build FEAT-05` (dashboard) — the last unbuilt feature; release with "push to main".
+- Answer BUG-05-a/b (design decisions), then `/review 05`; release with "push to main".
 
 ---
 
@@ -23,7 +23,7 @@ Statuses: `todo` · `in-progress` · `done` (derived from the capability checkbo
 | FEAT-02 | Courses & modules | done | 7/7 | 0 | 2026-12-09 |
 | FEAT-03 | Practice questions | done | 8/8 | 0 | 2026-12-09 |
 | FEAT-04 | Mock exams | done | 9/9 | 0 | 2026-12-09 |
-| FEAT-05 | Dashboard | todo | 0/6 | 0 | 2026-12-07 |
+| FEAT-05 | Dashboard | in-progress | 4/6 | 2 | 2026-12-09 |
 | FEAT-06 | FA question bank | done | 5/5 | 0 | 2026-12-07 |
 | FEAT-07 | FR question bank | done | 4/4 | 0 | 2026-12-07 |
 
@@ -35,6 +35,9 @@ Statuses: `todo` · `in-progress` · `done` (derived from the capability checkbo
 Append-only, newest first. One dated line per significant event (build, review, solve,
 scope change), with the gates that ran.
 
+- 2026-12-09: build FEAT-05 — dashboard (course progress, recent scores, weak areas, exam date + countdown, empty state); 4/6
+  ticked (countdown and empty state wait on BUG-05-a/b). `src/lib/percent.ts` shared. Gates: lint ✓ typecheck ✓ build ✓
+  vitest 157 ✓ playwright 35 ✓ design lint 0; design check: 3 fixes applied, 2 decisions.
 - 2026-12-09: release `main` 35b01b9 failed on Vercel (seed transaction timeout on Neon) → BUG-06-a solved (100 per batch, 120 s
   timeout); re-released.
 - 2026-12-09: design decisions applied (all recommendations): BUG-01-c, 02-a, 02-b, 04-a, 04-b, 04-c solved; BUG-01-a, 01-b,

@@ -230,3 +230,4 @@ one (reuse over duplicate).
 | Server Action | `saveAnswerAction` | owner; rejected after `endsAt` (`attemptClosed`) | FEAT-04 | save one answer during an attempt |
 | Server Action | `submitAttemptAction` | owner | FEAT-04 | score the attempt (all or nothing); idempotent |
 | Server Action | `markWrittenAnswerAction` | owner; submitted attempts only | FEAT-04 | self-mark a written answer against its guide, rescore |
+| Server Action | `setExamDateAction` (`src/features/dashboard/actions.ts`) | owner | FEAT-05 | set or clear `UserSettings.examDate` ("YYYY-MM-DD" or null) |

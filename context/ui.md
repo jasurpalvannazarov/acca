@@ -357,6 +357,42 @@ Updated by the build after every new shared or feature component; checked before
 - Purpose: Pass (success token) / Fail (destructive) state badge
 - Used by: ResultsSummary, AttemptHistory
 
+### ExamCountdown
+- Path: `src/features/dashboard/components/ExamCountdown.tsx`
+- Built on: shadcn skeleton; ExamDatePicker
+- Purpose: days left / exam day / past / no-date prompt, computed from the browser's local date
+- Used by: /dashboard
+
+### ExamDatePicker
+- Path: `src/features/dashboard/components/ExamDatePicker.tsx`
+- Built on: shadcn popover, calendar (react-day-picker locales uz/ru/en), button
+- Purpose: set, change or clear the exam date
+- Used by: ExamCountdown
+
+### CourseProgressList
+- Path: `src/features/dashboard/components/CourseProgressList.tsx`
+- Built on: shadcn progress
+- Purpose: per-course completed/total modules with a "Continue" link
+- Used by: /dashboard
+
+### RecentScores
+- Path: `src/features/dashboard/components/RecentScores.tsx`
+- Built on: shadcn table
+- Purpose: latest 5 submitted mock attempts with date and score %
+- Used by: /dashboard
+
+### WeakAreas
+- Path: `src/features/dashboard/components/WeakAreas.tsx`
+- Built on: shadcn progress
+- Purpose: 3 lowest-accuracy practice modules with a link to practise
+- Used by: /dashboard
+
+### EmptyDashboard
+- Path: `src/features/dashboard/components/EmptyDashboard.tsx`
+- Built on: shadcn button
+- Purpose: new-account guide to the first course
+- Used by: /dashboard
+
 ## 6. Banned patterns (the generic "AI-made" look)
 
 Findings for `design-check` and `/review` unless §1 allows them:

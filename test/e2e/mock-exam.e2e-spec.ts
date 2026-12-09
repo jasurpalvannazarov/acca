@@ -46,6 +46,9 @@ test("an empty list offers to create a mock exam, and the form validates", async
 
 test("a hand-picked exam puts the single question in A and the written case in C", async () => {
   await page.getByLabel("Title").fill("Groups mock");
+  // Other specs may leave more courses behind, so pick this spec's course explicitly.
+  await page.getByLabel("Course").click();
+  await page.getByRole("option", { name: "Mock course" }).click();
   await page.getByLabel("Duration (minutes)").fill("30");
   await page.getByText("Choose by hand").click();
   await page.getByText("Which is an asset?").click();

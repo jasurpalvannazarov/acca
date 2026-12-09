@@ -145,3 +145,4 @@ Locked decisions agents must not re-litigate. One line each: decision, why.
 - 2026-12-07: look = "Quiet study" content area + dark-navy sidebar, blue accent, Inter, profile in the sidebar footer (navy replaced green the same day).
 - 2026-12-07: hosting on Vercel with Neon (Postgres) and Upstash (Redis) from the Vercel Marketplace — chosen by the developer.
 - 2026-12-07: `tsx` (dev dependency) runs `prisma/seed.ts` with `--conditions=react-server`; the seed runs on every Vercel deploy (idempotent) — chosen by the developer.
+- 2026-12-09: `react-day-picker` + `date-fns` come with the shadcn `calendar` that FEAT-05's contract names (date picker).

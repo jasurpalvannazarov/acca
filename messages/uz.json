@@ -66,7 +66,52 @@
   },
   "dashboard": {
     "title": "Bosh sahifa",
-    "placeholder": "Bu yerda kurslar boʻyicha holat, oxirgi natijalar, zaif mavzular va imtihongacha qolgan kunlar chiqadi."
+    "subtitle": "Qayerdasiz: o‘zlashtirish, so‘nggi natijalar, zaif joylar va imtihon sanasi.",
+    "emptyTitle": "Birinchi kursdan boshlang",
+    "emptyText": "O‘qiyotgan har bir ACCA imtihoni uchun kurs yarating, modul va savollar qo‘shing — keyin o‘zlashtirishni shu yerda kuzating.",
+    "emptyAction": "Kurslarga o‘tish",
+    "countdown": {
+      "heading": "Imtihongacha",
+      "daysLeft": "{days} kun qoldi",
+      "until": "{date} dagi imtihongacha",
+      "today": "Bugun imtihon — omad!",
+      "past": "{date} dagi imtihon {days} kun oldin bo‘lgan.",
+      "none": "Necha kun qolganini ko‘rish uchun imtihon sanasini belgilang.",
+      "setDate": "Sanani belgilash",
+      "changeDate": "Sanani o‘zgartirish",
+      "clear": "Sanani olib tashlash",
+      "saved": "Imtihon sanasi saqlandi",
+      "cleared": "Imtihon sanasi olib tashlandi",
+      "pickLabel": "Imtihon sanasini tanlang"
+    },
+    "progress": {
+      "heading": "Kurslar bo‘yicha o‘zlashtirish",
+      "modules": "{completed} / {total} modul · {percent}%",
+      "continue": "Davom ettirish: {title}",
+      "done": "Barcha modullar tugallangan",
+      "noModules": "Hali modullar yo‘q",
+      "open": "Kursni ochish"
+    },
+    "scores": {
+      "heading": "So‘nggi sinov imtihonlari",
+      "empty": "Hali sinov imtihonlari topshirilmagan.",
+      "exam": "Sinov imtihoni",
+      "date": "Sana",
+      "score": "Natija",
+      "notFinal": "yakuniy emas",
+      "allExams": "Barcha sinov imtihonlari"
+    },
+    "weak": {
+      "heading": "Zaif joylar",
+      "empty": "Bir nechta savol yeching — qaysi modullarni kuchaytirish kerakligi shu yerda chiqadi.",
+      "accuracy": "{accuracy}% to‘g‘ri · {correct} / {total}",
+      "practise": "Mashq qilish"
+    },
+    "errors": {
+      "validation": "To‘g‘ri sanani tanlang.",
+      "unauthorized": "Sessiya tugadi. Qaytadan kiring.",
+      "generic": "Nimadir xato ketdi. Qayta urinib ko‘ring."
+    }
   },
   "courses": {
     "title": "Kurslar",

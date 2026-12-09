@@ -66,7 +66,52 @@
   },
   "dashboard": {
     "title": "Dashboard",
-    "placeholder": "Your progress, recent scores, weak areas and exam countdown will appear here."
+    "subtitle": "Where you stand: progress, recent scores, weak areas and your exam date.",
+    "emptyTitle": "Start with your first course",
+    "emptyText": "Create a course for each ACCA paper you study, add modules and questions, then come back here to follow your progress.",
+    "emptyAction": "Go to courses",
+    "countdown": {
+      "heading": "Exam countdown",
+      "daysLeft": "{days, plural, one {# day} other {# days}} left",
+      "until": "until your exam on {date}",
+      "today": "Exam day — good luck!",
+      "past": "Your exam on {date} was {days, plural, one {# day} other {# days}} ago.",
+      "none": "Set your exam date to see how many days are left.",
+      "setDate": "Set exam date",
+      "changeDate": "Change date",
+      "clear": "Clear date",
+      "saved": "Exam date saved",
+      "cleared": "Exam date cleared",
+      "pickLabel": "Choose your exam date"
+    },
+    "progress": {
+      "heading": "Course progress",
+      "modules": "{completed} / {total} modules · {percent}%",
+      "continue": "Continue: {title}",
+      "done": "All modules complete",
+      "noModules": "No modules yet",
+      "open": "Open course"
+    },
+    "scores": {
+      "heading": "Recent mock exam scores",
+      "empty": "No mock exams taken yet.",
+      "exam": "Mock exam",
+      "date": "Date",
+      "score": "Score",
+      "notFinal": "not final",
+      "allExams": "All mock exams"
+    },
+    "weak": {
+      "heading": "Weak areas",
+      "empty": "Practise a few questions to see which modules need more work.",
+      "accuracy": "{accuracy}% correct · {correct} / {total}",
+      "practise": "Practise"
+    },
+    "errors": {
+      "validation": "Choose a valid date.",
+      "unauthorized": "Your session has ended. Sign in again.",
+      "generic": "Something went wrong. Try again."
+    }
   },
   "courses": {
     "title": "Courses",

@@ -55,6 +55,4 @@ export type ModuleDetail = {
   next: { id: string; title: string } | null;
 };
 
-export function completionPercent(completed: number, total: number): number {
-  return total === 0 ? 0 : Math.round((completed / total) * 100);
-}
+export { percentOf as completionPercent } from "@/lib/percent";
