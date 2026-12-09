@@ -1,0 +1,350 @@
+{
+  "questions": {
+    "FR-M08-A01": {
+      "prompt": "IASB Konseptual asoslari ehtiyotkorlikni qanday tavsiflaydi?",
+      "options": [
+        "Noaniqlik sharoitida mulohaza qilishda ehtiyot bo‘lish, neytrallikni qo‘llab-quvvatlaydi",
+        "Aktivlarni ataylab kamaytirish va majburiyatlarni oshirish",
+        "Barcha mumkin bo‘lgan zararlarni tan olish, lekin foydalarni emas",
+        "Eng past foyda beradigan hisob siyosatini tanlash"
+      ],
+      "explanation": "Ehtiyotkorlik neytrallikni qo‘llab-quvvatlaydi: aktiv yoki daromadlarni ataylab kamaytirmasdan yoki majburiyat va xarajatlarni oshirmasdan noaniqlikda ehtiyot bo‘lish.",
+      "optionNotes": [
+        null,
+        "Ataylab kamaytirish ehtiyotkorlik EMAS — u neytrallikni buzadi.",
+        "Konseptual asoslar zararlarni tan olib, foydalarni e’tiborsiz qoldirishga ruxsat bermaydi.",
+        "Eng past foydani tanlash — ehtiyotkorlik emas, tarafkashlik."
+      ]
+    },
+    "FR-M08-A02": {
+      "prompt": "$100,000 ga sotib olingan dastgoh besh yilga to‘g‘ri chiziqli usulda ikki yil amortizatsiya qilindi, balans qiymati $60,000. 3-yildan Rhea Co naflardan foydalanishni yaxshiroq aks ettiradigan 30% kamayuvchi qoldiq usuliga o‘tadi. 3-yil uchun amortizatsiya, $ da, qancha?",
+      "explanation": "Amortizatsiya usulining o‘zgarishi — buxgalteriya bahosining o‘zgarishi, istiqbolli qo‘llaniladi: $60,000 x 30% = $18,000."
+    },
+    "FR-M08-A03": {
+      "prompt": "IAS 36 bo‘yicha gudvill qadrsizlanishi zarari keyingi davrda tiklanishi mumkinmi?",
+      "options": [
+        "Yo‘q, hech qachon",
+        "Ha, qoplanadigan qiymat oshsa",
+        "Ha, lekin faqat boshqa umumlashgan daromad orqali",
+        "Ha, lekin faqat uch yil ichida"
+      ],
+      "explanation": "IAS 36 gudvill qadrsizlanishini tiklashni taqiqlaydi, chunki keyingi har qanday oshish, ehtimol, ichki yaratilgan gudvill.",
+      "optionNotes": [
+        null,
+        "Qoplanadigan qiymat qanday bo‘lmasin, gudvill qadrsizlanishi hech qachon tiklanmaydi.",
+        "Hech qanday yo‘l bilan tiklashga ruxsat yo‘q.",
+        "Tiklash uchun muddat yo‘q — u taqiqlangan."
+      ]
+    },
+    "FR-M08-A04": {
+      "prompt": "Sana Co aktiv uchun $100,000 grant oldi va hozirgacha $40,000 ni foyda yoki zararga o‘tkazdi, $60,000 kelgusi davr daromadi qoldi. Endi u grant shartlarini buzdi va butun $100,000 ni qaytarishi kerak. Foyda yoki zararga qancha summa, $ da, olinadi?",
+      "explanation": "Qaytarish avval tan olinmagan kelgusi davr daromadidan ($60,000) qoplanadi; $40,000 ortig‘i darhol xarajatga olinadi."
+    },
+    "FR-M08-A05": {
+      "prompt": "Tali Co investitsion mulkni $2,000,000 ga sotib oldi va $50,000 yuridik xizmat va o‘tkazish soliqlarini to‘ladi. U haqqoniy qiymat modelidan foydalanadi. Mulk dastlab qancha summada, $ da, o‘lchanadi?",
+      "explanation": "Investitsion mulk dastlab bitim xarajatlari bilan birga tannarxda o‘lchanadi: $2,050,000. Haqqoniy qiymat modeli keyin qo‘llaniladi."
+    },
+    "FR-M08-A06": {
+      "prompt": "Ijara egalik huquqini o‘tkazmaydi va sotib olish opsioni yo‘q. Foydalanish huquqi aktivi qaysi davr davomida amortizatsiya qilinadi?",
+      "options": [
+        "Ijara muddati va aktiv foydali xizmat muddatidan qisqasi",
+        "Aktivning foydali xizmat muddati",
+        "Ijara muddati plyus har qanday uzaytirish opsionlari",
+        "Besh yil"
+      ],
+      "explanation": "Egalik huquqi o‘tishi kutilmasa, IFRS 16 foydalanish huquqi aktivini ijara muddati va foydali xizmat muddatidan qisqasi davomida amortizatsiya qiladi.",
+      "optionNotes": [
+        null,
+        "Egalik o‘tmasa, ijara muddati foydali xizmat muddatidan qisqa bo‘lishi mumkin — qisqasini oling.",
+        "Uzaytirish opsionlari faqat yetarlicha aniq bo‘lsa hisoblanadi va qisqaroq davr qo‘llaniladi.",
+        "Belgilangan besh yillik davr yo‘q."
+      ]
+    },
+    "FR-M08-A07": {
+      "prompt": "Ula Co uch yillik xizmat shartnomasini yutgani uchun xodimga $20,000 komissiya to‘ladi va bu xarajatni shartnomadan qoplashni kutmoqda. IFRS 15 bo‘yicha komissiya qanday hisobga olinadi?",
+      "options": [
+        "Aktiv sifatida tan olinadi va shartnoma muddati davomida amortizatsiya qilinadi",
+        "Darhol xarajatga olinadi",
+        "Tushumdan ayiriladi",
+        "Asosiy vosita sifatida tan olinadi"
+      ],
+      "explanation": "Qoplanishi kutilgan shartnoma olishning qo‘shimcha xarajatlari kapitallashtiriladi va xizmatlar ko‘rsatilishiga qarab amortizatsiya qilinadi.",
+      "optionNotes": [
+        null,
+        "Qoplanishi kutilgan qo‘shimcha xarajatlar xarajatga olinmaydi, kapitallashtiriladi.",
+        "Komissiya narxning kamayishi emas, xarajat.",
+        "Bu asosiy vosita emas, shartnoma xarajati aktivi."
+      ]
+    },
+    "FR-M08-A08": {
+      "prompt": "Vara Co ning qonun talab qilmasa ham ifloslantirgan har qanday yerni tozalash haqida keng e’lon qilingan siyosati bor. U hududni ifloslantirdi. Rezerv tan olinishi kerakmi?",
+      "options": [
+        "Ha: e’lon qilingan siyosat konstruktiv majburiyat yaratadi",
+        "Yo‘q: huquqiy majburiyat yo‘q",
+        "Yo‘q: faqat shartli majburiyatni oshkor qilish",
+        "Ha, lekin faqat tozalash boshlanganda"
+      ],
+      "explanation": "Uning qaror topgan amaliyoti boshqalarda asosli kutish yaratgan — konstruktiv majburiyat. Ehtimoli yuqori chiqim va ishonchli baho bilan rezerv talab qilinadi.",
+      "optionNotes": [
+        null,
+        "E’lon qilingan siyosatdan kelib chiqqan konstruktiv majburiyat yetarli — huquqiy majburiyat shart emas.",
+        "Chiqim ehtimoli yuqori va baholanadi, shuning uchun faqat oshkor qilinmaydi, rezerv tan olinadi.",
+        "Majburiyat ifloslantirishdan keyin hozir mavjud, ish boshlanganda emas."
+      ]
+    },
+    "FR-M08-A09": {
+      "prompt": "Wena Co da faqat to‘langanda soliqdan chegiriladigan $30,000 hisoblangan xarajatlar bor, shuning uchun ularning soliq bazasi nol. Soliq stavkasi 20%. Qancha kechiktirilgan soliq aktivi, $ da, yuzaga keladi?",
+      "explanation": "Chegiriladigan vaqtinchalik farq = $30,000 x 20% = $6,000."
+    },
+    "FR-M08-A10": {
+      "prompt": "Amortizatsiyalangan qiymatda o‘lchanadigan moliyaviy majburiyatni chiqarishdagi bitim xarajatlari qanday hisobga olinadi?",
+      "options": [
+        "Dastlabki balans qiymatidan ayiriladi va samarali foiz stavkasi orqali taqsimlanadi",
+        "Darhol xarajatga olinadi",
+        "Majburiyatga qo‘shiladi",
+        "Kapitalga olinadi"
+      ],
+      "explanation": "Emissiya xarajatlari dastlabki balans qiymatini kamaytiradi, shuning uchun ular samarali foiz usulida muddat davomida tan olinadigan moliyaviy xarajatning bir qismi bo‘ladi.",
+      "optionNotes": [
+        null,
+        "Amortizatsiyalangan qiymatdagi majburiyatlar emissiya xarajatlari darhol xarajatga olinmaydi.",
+        "Xarajatlar majburiyatning dastlabki summasini kamaytiradi, unga qo‘shilmaydi.",
+        "Qarz emissiyasi xarajatlari kapitalga olinmaydi (bu aksiya emissiyasi uchun)."
+      ]
+    },
+    "FR-M08-A11": {
+      "prompt": "Suyultirilgan aksiyaga foydani hisoblashda aksiyaga foydani oshiradigan potensial oddiy aksiyalar qanday hisobga olinadi?",
+      "options": [
+        "Chiqariladi, chunki ular antisuyultiruvchi",
+        "To‘liq kiritiladi",
+        "Sonining yarmi kiritiladi",
+        "Faqat bir yil ichida chiqarilsa kiritiladi"
+      ],
+      "explanation": "Suyultirilgan EPS faqat suyultiruvchi potensial aksiyalarni o‘z ichiga oladi; antisuyultiruvchilar e’tiborsiz qoldiriladi.",
+      "optionNotes": [
+        null,
+        "EPS ni oshiradigan potensial aksiyalar antisuyultiruvchi va chiqariladi.",
+        "Yarmini olish qoidasi yo‘q.",
+        "Mezon chiqarish vaqti emas, suyultirish."
+      ]
+    },
+    "FR-M08-A12": {
+      "prompt": "Yil oxiridan keyin, lekin moliyaviy hisobot tasdiqlanishidan oldin Xera Co direktorlari kompaniyani tugatishga qaror qildi. Bu moliyaviy hisobotga qanday ta’sir qiladi?",
+      "options": [
+        "U faoliyat uzluksizligi asosida tuzilmasligi kerak",
+        "Ta’sir yo‘q, chunki qaror yil oxiridan keyin qabul qilingan",
+        "Faqat qarorni tuzatmaydigan voqea sifatida oshkor qilish",
+        "Kelajakdagi operatsion zararlarga rezervlar tan olish"
+      ],
+      "explanation": "IAS 10 hisobot davridan keyin rahbariyat tugatishga qaror qilsa, moliyaviy hisobotni faoliyat uzluksizligi asosida tuzmaslikni talab qiladi.",
+      "optionNotes": [
+        null,
+        "Tasdiqlashdan oldingi tugatish qarori faoliyat uzluksizligi asosini bekor qiladi.",
+        "Bu shunchaki oshkor qilish emas — butun tuzish asosi o‘zgaradi.",
+        "IAS 37 kelajakdagi operatsion zararlarga rezervni taqiqlaydi."
+      ]
+    },
+    "FR-M08-A13": {
+      "prompt": "Yari Co sho‘ba korxonaning 80% iga egalik qiladi, u yil davomida $150,000 dividend to‘ladi. Yari Co o‘z ulushini investitsiya daromadi sifatida qayd etdi. Konsolidatsiyada investitsiya daromadidan qancha summa, $ da, chiqariladi?",
+      "explanation": "Bosh kompaniya olgan dividend guruh ichidagi: 80% x $150,000 = $120,000 chiqariladi. Nazorat qilmaydigan ulushga to‘langan $30,000 — guruhdan tashqari egalar bilan operatsiya."
+    },
+    "FR-M08-A14": {
+      "prompt": "Guruhning assotsiatsiyalangan korxona foydasidagi ulushi konsolidatsiyalangan foyda yoki zarar hisobotida qanday ko‘rsatiladi?",
+      "options": [
+        "Guruhning soliqqa tortishgacha foydasidan oldin «assotsiatsiyalangan korxonalar foydasidagi ulush» degan bitta qatorda",
+        "Tushum va xarajatlar bilan qatorma-qator",
+        "Boshqa umumlashgan daromadda",
+        "Faqat dividendlar olinganda"
+      ],
+      "explanation": "Ulushli qatnashish usulida guruhning assotsiatsiyalangan korxona soliqdan keyingi foydasidagi ulushi bitta qatorda ko‘rsatiladi.",
+      "optionNotes": [
+        null,
+        "Qatorma-qator sho‘ba korxonalar uchun; assotsiatsiyalanganlar bitta qatorda.",
+        "Assotsiatsiyalangan korxona foydasidagi ulush boshqa umumlashgan daromadda emas, foyda yoki zararda.",
+        "Foyda ulushi faqat dividend kelganda emas, foyda topilishiga qarab tan olinadi."
+      ]
+    },
+    "FR-M08-A15": {
+      "prompt": "Zane Co ning sotuv tannarxi $600,000, o‘rtacha zaxirasi $100,000. Uning zaxiralar aylanmasi (marta) qancha?",
+      "explanation": "Zaxiralar aylanmasi = sotuv tannarxi / o‘rtacha zaxira = $600,000 / $100,000 = 6 marta (taxminan 61 kun)."
+    },
+    "FR-M08-B1-1": {
+      "prompt": "Dastgoh qancha tannarxda, $ da, tan olinadi?",
+      "explanation": "Operatsiya sanasidagi spot kursda: 600,000 / 3.0 = $200,000."
+    },
+    "FR-M08-B1-2": {
+      "prompt": "20X6 yil 31 martda yetkazib beruvchiga to‘langanda qancha valyuta kursi zarari, $ da, yuzaga keladi?",
+      "explanation": "$200,000 lik kreditorlikka qarshi 600,000 / 2.5 = $240,000 to‘landi: foyda yoki zararda $40,000 zarar."
+    },
+    "FR-M08-B1-3": {
+      "prompt": "20X6 yil 31 dekabr holatiga kredit qancha summada, $ da, ko‘rsatiladi?",
+      "explanation": "Kredit — pul moddasi, yakuniy kursda qayta hisoblanadi: 900,000 / 3.6 = $250,000."
+    },
+    "FR-M08-B1-4": {
+      "prompt": "20X6 yilda kredit bo‘yicha qancha valyuta kursi foydasi, $ da, yuzaga keladi?",
+      "explanation": "Dastlab 900,000 / 3.0 = $300,000; endi $250,000. Majburiyat $50,000 ga kamaydi — foyda yoki zarardagi foyda."
+    },
+    "FR-M08-B1-5": {
+      "prompt": "20X6 yil 31 dekabr holatiga dastgoh qanday o‘lchanadi?",
+      "options": [
+        "$200,000 tarixiy tannarxda amortizatsiya ayirilgan holda; qayta hisoblanmaydi",
+        "Yakuniy kursda qayta hisoblanadi",
+        "O‘rtacha kursda qayta hisoblanadi",
+        "31 martda to‘langan summada, $240,000"
+      ],
+      "explanation": "Dastgoh tannarxda yuritiladigan nopul modda, shuning uchun tarixiy kursda qoladi: $200,000 minus $20,000 amortizatsiya.",
+      "optionNotes": [
+        null,
+        "Tannarxdagi dastgoh nopul modda, shuning uchun qayta hisoblanmaydi.",
+        "Tannarxdagi nopul moddalar tarixiy kursda qoladi.",
+        "To‘lov summasi dastgoh tannarxiga emas, kreditorlik bo‘yicha kurs farqiga ta’sir qiladi."
+      ]
+    },
+    "FR-M08-B2-1": {
+      "prompt": "Tiklash rezervi dastlab qancha summada, $ da, tan olinadi?",
+      "explanation": "$10,000,000 x 0.215 = $2,150,000."
+    },
+    "FR-M08-B2-2": {
+      "prompt": "Kon qancha jami qiymatda, $ da, tan olinadi?",
+      "explanation": "Tiklash xarajati aktivga qo‘shiladi: $20,000,000 + $2,150,000 = $22,150,000."
+    },
+    "FR-M08-B2-3": {
+      "prompt": "20X6 uchun amortizatsiya, $ da, qancha?",
+      "explanation": "$22,150,000 / 20 = $1,107,500."
+    },
+    "FR-M08-B2-4": {
+      "prompt": "20X6 yilda diskontning ochilishidan qancha moliyaviy xarajat, $ da, yuzaga keladi?",
+      "explanation": "$2,150,000 x 8% = $172,000."
+    },
+    "FR-M08-B2-5": {
+      "prompt": "20X6 yil 31 dekabr holatiga rezerv, $ da, qancha?",
+      "explanation": "$2,150,000 + $172,000 = $2,322,000."
+    },
+    "FR-M08-B3-1": {
+      "prompt": "20X7 yil 31 dekabr holatiga gudvillning balans qiymati, $000 da, qancha?",
+      "explanation": "Gudvill = 6,000 + 1,400 - 6,000 = 1,400, minus qadrsizlanish 200 = 1,200."
+    },
+    "FR-M08-B3-2": {
+      "prompt": "20X7 yil 31 dekabr holatiga nazorat qilmaydigan ulush, $000 da, qancha?",
+      "explanation": "1,400 + 20% x 1,500 (300) - 20% x qadrsizlanish 200 (40) = 1,660."
+    },
+    "FR-M08-B3-3": {
+      "prompt": "Owl Co ga investitsiya qancha summada, $000 da, ko‘rsatiladi?",
+      "explanation": "2,000 + 25% x 800 (200) - guruhning amalga oshmagan foydadagi ulushi (25% x 80 = 20) = 2,180."
+    },
+    "FR-M08-B3-4": {
+      "prompt": "20X7 yil 31 dekabr holatiga konsolidatsiyalangan taqsimlanmagan foyda, $000 da, qancha?",
+      "explanation": "9,000 + 80% x 1,500 (1,200) - 80% x 200 (160) + 25% x 800 (200) - amalga oshmagan foyda 20 = 10,220."
+    },
+    "FR-M08-B3-5": {
+      "prompt": "Nima uchun Owl Co ga sotuvlardan $80,000 foydaning faqat $20,000 i chiqariladi?",
+      "options": [
+        "Guruh nuqtai nazaridan foydaning faqat guruhning 25% lik ulushi amalga oshmagan",
+        "Chunki assotsiatsiyalangan korxona tovarlar uchun to‘lagan",
+        "Chunki assotsiatsiyalangan korxonalar umuman guruhga kirmaydi",
+        "Chunki tovarlarning faqat choragi qolgan"
+      ],
+      "explanation": "Assotsiatsiyalangan korxona konsolidatsiya qilinmaydi; guruh u bilan operatsiyalardagi foydaning faqat o‘z ulushini (25%) chiqaradi.",
+      "optionNotes": [
+        null,
+        "To‘lov nima amalga oshmaganini belgilamaydi.",
+        "Guruhning assotsiatsiyalangan korxonada ulushi bor, shuning uchun uning o‘z 25% lik ulushi chiqariladi.",
+        "Chiqariladigan qism qolgan tovarlar ulushi emas, guruhning egalik ulushi."
+      ]
+    },
+    "FR-M08-C1-1": {
+      "prompt": "Davom etayotgan faoliyatning sotuv tannarxi, $000 da, qancha?",
+      "explanation": "31,000 + qadrsizlanish 600 + zaxirani kamaytirish 300 = 31,900."
+    },
+    "FR-M08-C1-2": {
+      "prompt": "Davom etayotgan faoliyatning operatsion foydasi, $000 da, qancha?",
+      "explanation": "Yalpi foyda 52,000 - 31,900 = 20,100, minus tarqatish 4,000 va ma’muriy 5,500 = 10,600."
+    },
+    "FR-M08-C1-3": {
+      "prompt": "Davom etayotgan faoliyatdan yillik foyda, $000 da, qancha?",
+      "explanation": "Soliqqa tortishgacha foyda = 10,600 - 900 = 9,700. 3,000 soliqdan keyin: 6,700."
+    },
+    "FR-M08-C1-4": {
+      "prompt": "To‘xtatilgan faoliyatdan yillik zarar, $000 da, qancha (musbat son sifatida kiriting)?",
+      "explanation": "6,000 - 7,200 - chiqib ketishdan zarar 500 + soliq krediti 300 = -1,400, 1,400 zarar bitta qatorda ko‘rsatiladi."
+    },
+    "FR-M08-C1-5": {
+      "prompt": "Quail Co ning yillik foydasi, $000 da, qancha?",
+      "explanation": "6,700 - 1,400 = 5,300."
+    },
+    "FR-M08-C1-6": {
+      "prompt": "Yil uchun aksiyaga asosiy foyda, sentda, qancha?",
+      "explanation": "5,300,000 / 20,000,000 = $0.265, ya’ni 26.5 sent."
+    },
+    "FR-M08-C1-7": {
+      "prompt": "Davom etayotgan faoliyatdan aksiyaga asosiy foyda, sentda, qancha?",
+      "explanation": "6,700,000 / 20,000,000 = $0.335, ya’ni 33.5 sent."
+    },
+    "FR-M08-C1-8": {
+      "prompt": "Nima uchun katering bo‘linmasi alohida ko‘rsatilishini va bu Quail Co moliyaviy hisoboti foydalanuvchilariga qanday yordam berishini tushuntiring.",
+      "modelAnswer": "Katering bo‘linmasi chiqib ketgan alohida yirik faoliyat yo‘nalishi, shuning uchun u IFRS 5 bo‘yicha to‘xtatilgan faoliyat ta’rifiga mos keladi. Uning soliqdan keyingi natijasi (savdo zarari plyus chiqib ketishdan zarar, soliqni ayirgan holda) davom etayotgan faoliyatdan foydadan keyin bitta summa sifatida ko‘rsatiladi, tahlili esa izohlarda. Foydalanuvchilar takrorlanadigan natijalarni takrorlanmaydiganlardan ajrata oladi: prognozlar katering zararlari bilan birga jami natijaga (26.5 sent) emas, davom etayotgan faoliyatga (EPS 33.5 sent) asoslanishi kerak. Ajratish shuningdek chiqib ketish zarar keltiruvchi faoliyatni olib tashlaganini ko‘rsatadi, bu rahbariyat qarori va kelajakdagi natijalarni baholashga yordam beradi.",
+      "markingGuide": [
+        "Chiqib ketgan alohida yirik faoliyat yo‘nalishi: to‘xtatilgan faoliyat (IFRS 5)",
+        "Soliqdan keyingi bitta summa (savdo natijasi plyus chiqib ketish zarari) sifatida ko‘rsatiladi, izohlarda tahlil qilinadi",
+        "Takrorlanadigan va takrorlanmaydigan natijalarni ajratish va davom etayotgan faoliyat bo‘yicha prognoz qilish imkonini beradi",
+        "Misol: davom etayotgan faoliyat EPS 33.5c ga qarshi jami 26.5c; chiqib ketish zararli faoliyatni olib tashladi"
+      ]
+    },
+    "FR-M08-C2-1": {
+      "prompt": "20X8 yilda jami xarajatlarning necha foizi xayriya faoliyatiga sarflangan?",
+      "explanation": "7,000 / 10,000 x 100 = 70% (20X7: 80%)."
+    },
+    "FR-M08-C2-2": {
+      "prompt": "20X8 yilda har $1 xayriya uchun mablag‘ yig‘ish xarajatiga necha sent sarflangan?",
+      "explanation": "1,800 / 8,000 = $0.225, ya’ni 22.5 sent (20X7: 1,200 / 9,000 = 13.3 sent)."
+    },
+    "FR-M08-C2-3": {
+      "prompt": "20X8 yilda jami xarajatlarning necha foizi ma’muriyat va boshqaruvga ketgan?",
+      "explanation": "1,200 / 10,000 x 100 = 12% (20X7: 8%)."
+    },
+    "FR-M08-C2-4": {
+      "prompt": "20X8 yil 31 dekabr holatiga pul zaxiralari necha oylik xarajatni qoplaydi?",
+      "explanation": "3,000 / 10,000 x 12 = 3.6 oy (20X7: 3.0 oy)."
+    },
+    "FR-M08-C2-5": {
+      "prompt": "Yirik xayriyachi nuqtai nazaridan Hope Trust ning 20X8 yildagi natijalarini, bu ko‘rsatkichlar cheklovlarini ham qo‘shib baholang.",
+      "modelAnswer": "**Mablag‘lardan foydalanish.** Xarajatlarning kichikroq ulushi tashkilot maqsadiga yetdi: 80% ga qarshi 70%. Xayriya faoliyatiga xarajatlar $1 mln (12.5%) ga, qo‘llab-quvvatlangan oilalar soni esa 7.5% ga kamaydi. Bir oilaga xarajat biroz kamaydi — $2,000 dan taxminan $1,892 gacha. Bu samaradorlikni yoki har bir oilaga kamroq yordamni ko‘rsatishi mumkin.\n\n**Mablag‘ yig‘ish.** Mablag‘ yig‘ish xarajatlari 50% ga oshdi, xayriyalar esa $1 mln ga kamaydi. Har $1 xayriya endi 13.3 sent o‘rniga 22.5 sentga tushadi. Qo‘shimcha mablag‘ yig‘ish, hech bo‘lmaganda hozircha, natija bermadi; bu keyinroq o‘zini oqlaydigan investitsiya bo‘lishi mumkin, masalan xayriyachilar bazasini kengaytirish orqali. Jami daromad faqat davlat grantlari ikki barobar oshgani uchun barqaror qoldi. Grantlarning shartlari bo‘lishi yoki ular vaqtinchalik bo‘lishi mumkin, shuning uchun daromad kamroq diversifikatsiyalangan va davlatga ko‘proq bog‘liq.\n\n**Ma’muriyat.** Ma’muriyat va boshqaruv xarajatlari 50% ga oshib, xarajatlarning 12% iga yetdi. Tashkilot sababini (masalan, yangi tizim yoki ko‘proq xodim) tushuntirishi kerak, chunki xayriyachilar ustama xarajatlarga sezgir.\n\n**Zaxiralar.** Pul zaxiralari 3.6 oylik xarajatgacha oshdi. Bu ehtiyotkorlik, lekin xayriyachilar xayriya xarajatlari kamayayotganda ko‘proq pul saqlashga shubha bilan qarashi mumkin.\n\n**Cheklovlar.** Moliyaviy koeffitsiyentlar ko‘rsatilgan yordam sifati yoki natijalarini o‘lchamaydi. Qo‘llab-quvvatlangan oilalar soni — natijaning qo‘pol o‘lchovi. Xarajatlarni faoliyat, mablag‘ yig‘ish va ma’muriyat o‘rtasida taqsimlash mulohazani talab qiladi. Faqat ikki yil ko‘rsatilgan, o‘xshash tashkilotlar bilan taqqoslash yordam berardi.\n\n**Xulosa.** Samaradorlik va natijalilik pasaygan ko‘rinadi. Xayriyachi yuqoriroq mablag‘ yig‘ish va ma’muriy xarajatlar hamda yordam olgan oilalar kamayishi uchun tushuntirish so‘rashi kerak.",
+      "markingGuide": [
+        "Xayriya xarajatlari jami xarajatlarning 80% idan 70% iga tushdi",
+        "Xayriya xarajatlari $1m (12.5%) ga kamaydi; oilalar 7.5% ga kam qo‘llab-quvvatlandi",
+        "Bir oilaga xarajat biroz kamaydi ($2,000 dan taxminan $1,892 ga): samaradorlik yoki har biriga kamroq yordam",
+        "Mablag‘ yig‘ish xarajatlari +50%, xayriyalar esa kamaydi: $1 ga 22.5c v 13.3c",
+        "Mablag‘ yig‘ish keyinroq o‘zini oqlaydigan investitsiya bo‘lishi mumkin",
+        "Daromad faqat grantlar ikki barobar oshgani uchun saqlandi: bog‘liqlik, shartlar, vaqtinchalik bo‘lishi mumkin",
+        "Ma’muriy xarajatlar +50%, endi 12%: tushuntirish kerak",
+        "Zaxiralar 3.6 oy: ehtiyotkorlik, lekin xarajatlar kamayayotganda pul saqlash shubha uyg‘otishi mumkin",
+        "Cheklov: koeffitsiyentlar sifat yoki natijalarni o‘lchamaydi",
+        "Cheklov: qo‘llab-quvvatlangan oilalar soni — qo‘pol natija o‘lchovi",
+        "Cheklov: xarajat taqsimlashda mulohaza; faqat ikki yil; mezon yo‘q",
+        "Xulosa va xayriyachi berishi kerak bo‘lgan savollar"
+      ]
+    }
+  },
+  "cases": {
+    "FR-M08-B1": {
+      "title": "Kiwi Co",
+      "scenario": "Kiwi Co ning funksional valyutasi dollar, hisobot yili 20X6 yil 31 dekabrda tugaydi.\n\n1. 20X6 yil 1 yanvarda u xorijiy yetkazib beruvchidan 20X6 yil 31 martda to‘lanadigan 600,000 dinorga dastgoh sotib oldi. Dastgohning foydali xizmat muddati 10 yil.\n2. 20X6 yil 1 iyulda u xorijiy bankdan 20X9 da qaytariladigan 900,000 dinor qarz oldi.\n\n| Sana | $1 ga dinor |\n| --- | ---: |\n| 20X6 yil 1 yanvar | 3.0 |\n| 20X6 yil 31 mart | 2.5 |\n| 20X6 yil 1 iyul | 3.0 |\n| 20X6 yil 31 dekabr | 3.6 |"
+    },
+    "FR-M08-B2": {
+      "title": "Lark Mining Co",
+      "scenario": "20X6 yil 1 yanvarda Lark Mining Co $20,000,000 ga yangi konni qurib bitirdi. U kon 20 yildan keyin yopilganda hududni tiklashi qonunan shart. Tiklash o‘shanda $10,000,000 ga tushishi kutilmoqda.\n\nMos diskont stavkasi 8%, 8% da 20 yillik diskont koeffitsiyenti 0.215. Kon 20 yil davomida to‘g‘ri chiziqli usulda amortizatsiya qilinadi. Hisobot yili 31 dekabrda tugaydi."
+    },
+    "FR-M08-B3": {
+      "title": "Mink Co guruhi",
+      "scenario": "20X5 yil 1 yanvarda Mink Co Newt Co ning 80% ini $6,000,000 ga sotib oldi. Nazorat qilmaydigan ulush $1,400,000 haqqoniy qiymatda o‘lchangan. O‘sha sanada Newt Co ning haqqoniy qiymatdagi sof aktivlari $6,000,000 edi. Sotib olishdan beri Newt Co $1,500,000 sotib olishdan keyingi foyda (haqqoniy qiymat tuzatishlaridan keyin) oldi, gudvill esa $200,000 ga qadrsizlandi.\n\n20X6 yil 1 yanvarda Mink Co assotsiatsiyalangan korxona Owl Co ning 25% i uchun $2,000,000 to‘ladi. Owl Co ning 20X7 yil 31 dekabrgacha sotib olishdan keyingi foydasi $800,000. 20X7 yil 31 dekabrda Owl Co da Mink Co dan sotib olingan, Mink Co $80,000 foyda olgan tovarlar bor.\n\nMink Co ning 20X7 yil 31 dekabrdagi o‘z taqsimlanmagan foydasi $9,000,000."
+    },
+    "FR-M08-C1": {
+      "title": "Quail Co",
+      "scenario": "20X7 yil 30 sentyabrda Quail Co zararli katering bo‘linmasini — alohida yirik faoliyat yo‘nalishini sotdi. 20X7 yil 31 dekabrda tugagan yil uchun dastlabki ko‘rsatkichlar ($000):\n\n**Davom etayotgan faoliyat**\n\n| | $000 |\n| --- | ---: |\n| Tushum | 52,000 |\n| Sotuv tannarxi | 31,000 |\n| Tarqatish xarajatlari | 4,000 |\n| Ma’muriy xarajatlar | 5,500 |\n| Moliyaviy xarajatlar | 900 |\n| Foyda solig‘i | 3,000 |\n\n**Katering bo‘linmasi (20X7 yil 30 sentyabrgacha)**\n\n| | $000 |\n| --- | ---: |\n| Tushum | 6,000 |\n| Operatsion xarajatlar | 7,200 |\n| Bo‘linma sof aktivlarini chiqarishdan zarar | 500 |\n| Soliq krediti | 300 |\n\nHali qilinmagan tuzatishlar (davom etayotgan faoliyat, sotuv tannarxiga olinadi):\n\n1. Uskunalar $600,000 ga qadrsizlangan.\n2. Shikastlangan zaxiralar $300,000 ga kamaytirilishi kerak.\n\nQuail Co da butun yil davomida 20 mln oddiy aksiya muomalada."
+    },
+    "FR-M08-C2": {
+      "title": "Hope Trust",
+      "scenario": "Hope Trust — oilalarni qo‘llab-quvvatlaydigan xayriya tashkiloti. Yirik xayriyachi uning natijalarini ko‘rib chiqmoqda. 31 dekabrda tugagan yillar uchun ko‘chirmalar:\n\n| | 20X8 $000 | 20X7 $000 |\n| --- | ---: | ---: |\n| Xayriyalar | 8,000 | 9,000 |\n| Davlat grantlari | 2,000 | 1,000 |\n| Jami daromad | 10,000 | 10,000 |\n| Xayriya faoliyatiga xarajatlar | 7,000 | 8,000 |\n| Mablag‘ yig‘ish xarajatlari | 1,800 | 1,200 |\n| Ma’muriyat va boshqaruv | 1,200 | 800 |\n| Jami xarajatlar | 10,000 | 10,000 |\n| 31 dekabr holatiga pul zaxiralari | 3,000 | 2,500 |\n\nQo‘llab-quvvatlangan oilalar soni 20X7 dagi 4,000 dan 20X8 da 3,700 ga kamaydi."
+    }
+  }
+}
