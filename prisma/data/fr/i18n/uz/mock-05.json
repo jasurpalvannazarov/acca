@@ -1,0 +1,340 @@
+{
+  "questions": {
+    "FR-M05-A01": {
+      "prompt": "MHXS standartlari qoidalarga emas, prinsiplarga asoslangan deb tavsiflanadi. Quyidagilardan qaysi biri prinsiplarga asoslangan yondashuvning afzalligi?",
+      "options": [
+        "U batafsil qoidalarni chetlab o‘tib bitimlarni tuzish imkoniyatlarini kamaytiradi",
+        "U kasbiy mulohaza zaruratini yo‘q qiladi",
+        "U barcha kompaniyalar bir xil raqamlarni ko‘rsatishini kafolatlaydi",
+        "U standartlarni har bir holatda qo‘llashni osonlashtiradi"
+      ],
+      "explanation": "Prinsiplar operatsiyalar mohiyatiga e’tibor qaratadi, shuning uchun qoida harfiga rioya qilib talabni chetlab o‘tish qiyinroq. Ular ko‘proq kasbiy mulohaza talab qiladi.",
+      "optionNotes": [
+        null,
+        "Prinsiplar kamroq emas, KO‘PROQ kasbiy mulohaza talab qiladi.",
+        "Hech bir yondashuv bir xil raqamlarni kafolatlamaydi; mulohaza farqlarga olib keladi.",
+        "Prinsiplarni har bir holatda qo‘llash osonroq emas, qiyinroq bo‘lishi mumkin."
+      ]
+    },
+    "FR-M05-A02": {
+      "prompt": "Yara Co $400,000 ga dastgoh sotib oldi. Yetkazib berish $10,000, o‘rnatish $15,000, xodimlarni o‘qitish $5,000 turdi. Xizmat muddati oxirida Yara Co dastgohni demontaj qilishi shart; demontaj xarajatining joriy qiymati $50,000. Dastgoh dastlab qancha summada, $ da, tan olinadi?",
+      "explanation": "$400,000 + yetkazib berish $10,000 + o‘rnatish $15,000 + demontaj $50,000 = $475,000. O‘qitish xarajatga olinadi."
+    },
+    "FR-M05-A03": {
+      "prompt": "Quyidagilardan qaysi biri Zuma Co ning o‘z moliyaviy hisobotida nomoddiy aktiv sifatida tan olinishi mumkin?",
+      "options": [
+        "Raqobatchidan sotib olingan mijozlar ro‘yxati",
+        "Zuma Co o‘zi yaratgan brend",
+        "Yangi jarayon bo‘yicha tadqiqot xarajatlari",
+        "Ichki yaratilgan gudvill"
+      ],
+      "explanation": "Alohida sotib olingan mijozlar ro‘yxati IAS 38 mezonlariga mos keladi. Ichki yaratilgan brend va gudvill hamda tadqiqot xarajatlarini kapitallashtirib bo‘lmaydi.",
+      "optionNotes": [
+        null,
+        "IAS 38 bo‘yicha ichki yaratilgan brendlar hech qachon kapitallashtirilmaydi.",
+        "Tadqiqot xarajatlari doim xarajatga olinadi.",
+        "Ichki yaratilgan gudvill hech qachon tan olinmaydi."
+      ]
+    },
+    "FR-M05-A04": {
+      "prompt": "IAS 36 bo‘yicha quyidagilardan qaysi biri mumkin bo‘lgan qadrsizlanishning tashqi belgisi?",
+      "options": [
+        "Bozor foiz stavkalarining sezilarli oshishi",
+        "Aktivning jismoniy shikastlanishi",
+        "Aktivdan foydalanadigan faoliyatni qayta tashkil etish rejalari",
+        "Natijalar kutilganidan yomonroq ekanini ko‘rsatuvchi ichki hisobotlar"
+      ],
+      "explanation": "Bozor foiz stavkalarining oshishi foydalanish qiymatida qo‘llaniladigan diskont stavkasini oshiradi — bu tashqi belgi. Qolganlari ichki belgilar.",
+      "optionNotes": [
+        null,
+        "Jismoniy shikastlanish ichki belgi.",
+        "Qayta tashkil etish rejalari ichki belgi.",
+        "Ichki natija hisobotlari ichki belgi."
+      ]
+    },
+    "FR-M05-A05": {
+      "prompt": "Abba Co dastgohni uch yilga ijaraga oldi va ijara oxirida uni sotib olish opsionini bajarishiga yetarlicha ishonchi bor. Dastgohning foydali xizmat muddati sakkiz yil, foydalanish huquqi aktivi $240,000 da tan olingan. Yillik amortizatsiya, $ da, qancha?",
+      "explanation": "Egalik huquqi o‘tishi kutilgani uchun foydalanish huquqi aktivi aktivning foydali xizmat muddati davomida amortizatsiya qilinadi: $240,000 / 8 = $30,000."
+    },
+    "FR-M05-A06": {
+      "prompt": "Bora Co $100,000 ga tovar sotdi va xaridorga kelajakdagi xaridlarda ishlatish mumkin bo‘lgan sodiqlik ballarini berdi. Tovarlarning alohida sotish narxi $100,000, ballarniki $25,000. Sotuv sanasida qancha tushum, $ da, tan olinadi?",
+      "explanation": "Narx taqsimlanadi: tovarlar $100,000 x 100/125 = $80,000 (hozir tan olinadi); ballar $20,000 (ishlatilguncha shartnoma majburiyati)."
+    },
+    "FR-M05-A07": {
+      "prompt": "Cova Co bo‘linmalaridan biri keyingi yili $2 mln operatsion zarar ko‘rishini kutmoqda. Yil oxirida u nimani tan olishi kerak?",
+      "options": [
+        "Hech narsa: kelajakdagi operatsion zararlarga rezerv yaratilmaydi",
+        "$2 mln rezerv",
+        "$2 mln shartli majburiyat",
+        "Gudvillga nisbatan avtomatik $2 mln qadrsizlanish"
+      ],
+      "explanation": "IAS 37 kelajakdagi operatsion zararlarga rezervni taqiqlaydi, chunki joriy majburiyat yo‘q. Kutilgan zararlar qadrsizlanish belgisi bo‘lishi mumkin, u alohida tekshiriladi.",
+      "optionNotes": [
+        null,
+        "Kelajakdagi operatsion zararlar joriy majburiyat emas, shuning uchun rezerv yo‘q.",
+        "Shartli majburiyat uchun o‘tgan voqeadan kelib chiqqan mumkin bo‘lgan majburiyat kerak; kutilgan zararlar bunday emas.",
+        "Kutilgan zararlar faqat qadrsizlanish testini boshlaydi; gudvill avtomatik kamaytirilmaydi."
+      ]
+    },
+    "FR-M05-A08": {
+      "prompt": "Deva Co $300,000 ishlanma xarajatlarini kapitallashtirdi. Soliq maqsadida bu xarajatlar to‘langanda to‘liq chegirilgan, shuning uchun ularning soliq bazasi nol. Soliq stavkasi 25%. Qancha kechiktirilgan soliq majburiyati, $ da, yuzaga keladi?",
+      "explanation": "Soliqqa tortiladigan vaqtinchalik farq = $300,000 - $0 = $300,000 x 25% = $75,000."
+    },
+    "FR-M05-A09": {
+      "prompt": "IFRS 9 bo‘yicha qarz investitsiyasi maqsadi shartnomaviy pul oqimlarini olish bo‘lgan biznes modelida ushlab turiladi va bu oqimlar faqat asosiy summa va foiz to‘lovlaridan iborat. U qanday o‘lchanadi?",
+      "options": [
+        "Amortizatsiyalangan qiymatda",
+        "Foyda yoki zarar orqali haqqoniy qiymatda",
+        "Boshqa umumlashgan daromad orqali haqqoniy qiymatda",
+        "Tannarx va bozor narxidan kichigida"
+      ],
+      "explanation": "Amortizatsiyalangan qiymat uchun ikkala test bajarilgan: «olish uchun ushlab turish» biznes modeli va faqat asosiy summa va foizdan iborat pul oqimlari.",
+      "optionNotes": [
+        null,
+        "FVTPL biznes model yoki pul oqimi testidan o‘tmagan instrumentlar uchun.",
+        "FVOCI «olish va sotish» biznes modeli uchun.",
+        "IFRS 9 da tannarx va bozor narxidan kichigi qoidasi yo‘q."
+      ]
+    },
+    "FR-M05-A10": {
+      "prompt": "20X5 yil 1 yanvarda Eko Co da muomalada 3 mln aksiya bor edi. 20X5 yil 1 oktyabrda u emissiyadan oldingi bozor narxi $2.00 bo‘lganda (huquqlardan keyingi nazariy narx $1.80) $1.20 dan 1 ga 3 nisbatda huquqlar emissiyasini o‘tkazdi. 20X5 uchun foyda $1,750,000. 20X5 uchun aksiyaga asosiy foyda, sentda, qancha?",
+      "explanation": "Bonus kasr = 2.00 / 1.80. O‘rtacha tortilgan aksiyalar = 3,000,000 x 9/12 x 2.00/1.80 (2,500,000) + 4,000,000 x 3/12 (1,000,000) = 3,500,000. EPS = $1,750,000 / 3,500,000 = 50 sent."
+    },
+    "FR-M05-A11": {
+      "prompt": "Fawn Co o‘tgan yilgi e’lon qilingan moliyaviy hisobotda zaxiralar xato bilan sezilarli oshirib ko‘rsatilganini aniqladi. IAS 8 bo‘yicha xato qanday tuzatilishi kerak?",
+      "options": [
+        "Retrospektiv, taqqoslama ko‘rsatkichlar va boshlang‘ich taqsimlanmagan foydani qayta hisoblab",
+        "Joriy yil foyda yoki zararida",
+        "Istiqbolli, aniqlangan sanadan boshlab",
+        "Faqat izohlarda oshkor qilish orqali"
+      ],
+      "explanation": "O‘tgan davrlarning muhim xatolari taqqoslama ma’lumotlarni (va taqdim etilgan eng erta davrning boshlang‘ich qoldiqlarini) qayta hisoblab retrospektiv tuzatiladi.",
+      "optionNotes": [
+        null,
+        "O‘tgan davrlarning muhim xatolari joriy foyda yoki zarar orqali tuzatilmaydi.",
+        "Istiqbolli usul baholar o‘zgarishi uchun, xatolar uchun emas.",
+        "Faqat oshkor qilish yetarli emas; raqamlar qayta hisoblanadi."
+      ]
+    },
+    "FR-M05-A12": {
+      "prompt": "Gira Co ning malakaviy aktivi qurilishi qurilishning odatiy qismi bo‘lmagan rejali loyiha ko‘rib chiqilishi sababli olti oyga to‘xtatildi. Shu davr uchun qarz xarajatlari qanday hisobga olinishi kerak?",
+      "options": [
+        "Xarajatga olinadi: uzoq faoliyatsizlik davrlarida kapitallashtirish to‘xtatiladi",
+        "Odatdagidek kapitallashtiriladi",
+        "Aktiv qiymatidan ayiriladi",
+        "Kechiktiriladi va ish qayta boshlanganda kapitallashtiriladi"
+      ],
+      "explanation": "IAS 23 faol ishlanma uzilgan uzoq davrlarda kapitallashtirishni to‘xtatadi.",
+      "optionNotes": [
+        null,
+        "Odatiy qurilish qismi bo‘lmagan uzoq faoliyatsizlikda kapitallashtirish to‘xtatiladi.",
+        "Qarz xarajatlari aktiv qiymatidan ayirilmaydi.",
+        "To‘xtab turish davri xarajatlari kechiktirilmaydi, xarajatga olinadi."
+      ]
+    },
+    "FR-M05-A13": {
+      "prompt": "Hoya Co sotib olingan har uchta Inca Co aksiyasi uchun ikkita Hoya Co aksiyasini chiqarib, Inca Co ning 1,000,000 aksiyasidan 600,000 tasini sotib oldi. Hoya Co aksiyasi narxi $4.50, Inca Co niki $2.80. Nazorat qilmaydigan ulush haqqoniy qiymatda (Inca Co aksiya narxi) o‘lchanadi, Inca Co sof aktivlarining haqqoniy qiymati $2,400,000. Qancha gudvill, $ da, yuzaga keladi?",
+      "explanation": "To‘lov = 400,000 Hoya Co aksiyasi x $4.50 = $1,800,000. Nazorat qilmaydigan ulush = 400,000 x $2.80 = $1,120,000. Gudvill = $1,800,000 + $1,120,000 - $2,400,000 = $520,000."
+    },
+    "FR-M05-A14": {
+      "prompt": "Yil boshida Jett Co sho‘ba korxonasiga uskunani $500,000 ga sotdi. Uskunaning Jett Co dagi balans qiymati $400,000 edi, sho‘ba korxona uni besh yil davomida amortizatsiya qiladi. Yil oxirida qancha amalga oshmagan foyda, $ da, chiqarilishi kerak?",
+      "explanation": "O‘tkazishdan foyda $100,000 minus allaqachon hisoblangan ortiqcha amortizatsiya ($100,000 / 5 = $20,000) = $80,000."
+    },
+    "FR-M05-A15": {
+      "prompt": "Kompaniya yetkazib beruvchilarga to‘lovni yil oxiridan keyinga qoldiradi va pulni yil oxiridan sal oldin overdraftni qaytarishga ishlatadi. Bu koeffitsiyent tahlilining qaysi cheklovini ko‘rsatadi?",
+      "options": [
+        "Yil oxiri ko‘rsatkichlarini bezash (window dressing)",
+        "Kompaniyalar o‘rtasidagi turli hisob siyosatlari",
+        "Inflyatsiya ta’siri",
+        "Mavsumiy savdo"
+      ],
+      "explanation": "Ko‘rsatkichlarni yaxshiroq ko‘rsatish uchun yil oxiri atrofidagi harakatlar, masalan to‘lovlarni kechiktirish yoki overdraftni qaytarish, — window dressing.",
+      "optionNotes": [
+        null,
+        "Turli hisob siyosatlari — boshqa cheklov.",
+        "Inflyatsiya tarixiy tannarxdagi ko‘rsatkichlarga ta’sir qiladi, bu yil oxiri harakatiga emas.",
+        "Mavsumiylik biznes sikli vaqti bilan bog‘liq, ataylab qilingan yil oxiri harakatlari bilan emas."
+      ]
+    },
+    "FR-M05-B1-1": {
+      "prompt": "Jami qadrsizlanish zarari, $ da, qancha?",
+      "explanation": "$2,000,000 - $1,600,000 = $400,000."
+    },
+    "FR-M05-B1-2": {
+      "prompt": "Zararning qancha qismi, $ da, boshqa umumlashgan daromadda tan olinadi?",
+      "explanation": "Qayta baholangan aktivning qadrsizlanishi avval uning qayta baholash zaxirasidan qoplanadi: $300,000."
+    },
+    "FR-M05-B1-3": {
+      "prompt": "Zararning qancha qismi, $ da, foyda yoki zararda tan olinadi?",
+      "explanation": "Zaxiradan ortig‘i: $400,000 - $300,000 = $100,000."
+    },
+    "FR-M05-B1-4": {
+      "prompt": "20X7 uchun amortizatsiya, $ da, qancha?",
+      "explanation": "$1,600,000 / 20 yil = $80,000."
+    },
+    "FR-M05-B1-5": {
+      "prompt": "Agar foyda yoki zararga olingan qadrsizlanish keyinchalik tiklansa, tiklash qanday tan olinadi?",
+      "options": [
+        "Foyda yoki zararda, ilgari u yerga olingan summa (amortizatsiyani hisobga olib) doirasida, ortig‘i boshqa umumlashgan daromadda",
+        "To‘liq boshqa umumlashgan daromadda",
+        "To‘liq foyda yoki zararda, cheklovsiz",
+        "Binolar uchun qadrsizlanishni tiklashga ruxsat yo‘q"
+      ],
+      "explanation": "Tiklash dastlabki zararni oyna kabi aks ettiradi: u zarar olingan darajada foyda yoki zararga kreditlanadi, keyingi oshish esa boshqa umumlashgan daromaddagi qayta baholash foydasi.",
+      "optionNotes": [
+        null,
+        "Foyda yoki zarardagi avvalgi xarajatni qaytaradigan qism foyda yoki zararga qaytadi.",
+        "Tiklash qadrsizlanishsiz bo‘ladigan balans qiymati bilan cheklangan.",
+        "Binolar qadrsizlanishini tiklashga ruxsat bor (faqat gudvill qadrsizlanishi tiklanmaydi)."
+      ]
+    },
+    "FR-M05-B2-1": {
+      "prompt": "20X6 yil 1 yanvar holatiga ijara majburiyati, $ da, qancha?",
+      "explanation": "$100,000 x 3.993 = $399,300."
+    },
+    "FR-M05-B2-2": {
+      "prompt": "Foydalanish huquqi aktivi dastlab qancha summada, $ da, tan olinadi?",
+      "explanation": "Ijara majburiyati $399,300 minus olingan ijara rag‘bati $9,300 = $390,000."
+    },
+    "FR-M05-B2-3": {
+      "prompt": "20X6 uchun amortizatsiya, $ da, qancha?",
+      "explanation": "$390,000 / 5 = $78,000."
+    },
+    "FR-M05-B2-4": {
+      "prompt": "20X6 uchun moliyaviy xarajat, $ da, qancha?",
+      "explanation": "$399,300 x 8% = $31,944."
+    },
+    "FR-M05-B2-5": {
+      "prompt": "20X6 yil 31 dekabr holatiga ijara majburiyati, $ da, qancha?",
+      "explanation": "$399,300 + $31,944 - $100,000 = $331,244."
+    },
+    "FR-M05-B3-1": {
+      "prompt": "Konsolidatsiyalangan foyda yoki zarar hisobotida assotsiatsiyalangan korxona foydasidagi ulush, $000 da, qancha?",
+      "explanation": "30% x 400 x 9/12 = 90."
+    },
+    "FR-M05-B3-2": {
+      "prompt": "Kama Co dan olingan $60,000 dividend konsolidatsiyada qanday hisobga olinadi?",
+      "options": [
+        "Guruh foydasidan chiqariladi, chunki assotsiatsiyalangan korxona foydasidagi ulush uni allaqachon o‘z ichiga oladi",
+        "Foyda ulushiga qo‘shimcha ravishda investitsiya daromadi sifatida qoldiriladi",
+        "Nazorat qilmaydigan ulushga qo‘shiladi",
+        "Gudvilldan ayiriladi"
+      ],
+      "explanation": "Ulushli qatnashish usulida guruh assotsiatsiyalangan korxona foydasidagi ulushini tan oladi; olingan dividendlar investitsiya balans qiymatini kamaytiradi va qayta daromad bo‘lmaydi.",
+      "optionNotes": [
+        null,
+        "Dividendni ham, foyda ulushini ham hisoblash assotsiatsiyalangan korxona foydasini ikki marta hisoblaydi.",
+        "Assotsiatsiyalangan korxona dividendi nazorat qilmaydigan ulushga tegishli emas.",
+        "Assotsiatsiyalangan korxona dividendlari gudvillga ta’sir qilmaydi."
+      ]
+    },
+    "FR-M05-B3-3": {
+      "prompt": "Nazorat qilmaydigan ulushga qancha foyda, $000 da, tegishli?",
+      "explanation": "Sotuvchi Volga Co edi, shuning uchun uning foydasi amalga oshmagan foydaga kamaytiriladi: 30% x (800 - 50) = 225. Mutanosib usulda gudvill qadrsizlanishi faqat bosh kompaniyaga tushadi."
+    },
+    "FR-M05-B3-4": {
+      "prompt": "Yil uchun konsolidatsiyalangan foyda, $000 da, qancha?",
+      "explanation": "3,000 - assotsiatsiyalangan korxona dividendi 60 + 800 - amalga oshmagan foyda 50 - qadrsizlanish 40 + assotsiatsiyalangan korxonadagi ulush 90 = 3,740."
+    },
+    "FR-M05-B3-5": {
+      "prompt": "Ural Co egalariga qancha foyda, $000 da, tegishli?",
+      "explanation": "3,740 - 225 = 3,515."
+    },
+    "FR-M05-C1-1": {
+      "prompt": "Konsolidatsiyalangan tushum, $000 da, qancha?",
+      "explanation": "60,000 + 24,000 x 6/12 (12,000) - guruh ichidagi sotuvlar 3,000 = 69,000."
+    },
+    "FR-M05-C1-2": {
+      "prompt": "Konsolidatsiyalangan sotuv tannarxi, $000 da, qancha?",
+      "explanation": "40,000 + 16,000 x 6/12 (8,000) - 3,000 + amalga oshmagan foyda (3,000 x 25% x 40%) 300 + qo‘shimcha amortizatsiya (1,200 / 4 x 6/12) 150 = 45,450."
+    },
+    "FR-M05-C1-3": {
+      "prompt": "Konsolidatsiyalangan ma’muriy xarajatlar, $000 da, qancha?",
+      "explanation": "4,000 + 2,000 x 6/12 (1,000) + qadrsizlanish 250 = 5,250."
+    },
+    "FR-M05-C1-4": {
+      "prompt": "Konsolidatsiyalangan moliyaviy xarajatlar, $000 da, qancha?",
+      "explanation": "800 + 400 x 6/12 (200) - guruh ichidagi foiz 200 = 800. Investitsiya daromadi = 600 - 200 = 400."
+    },
+    "FR-M05-C1-5": {
+      "prompt": "Konsolidatsiyalangan soliqqa tortishgacha foyda, $000 da, qancha?",
+      "explanation": "Yalpi foyda 69,000 - 45,450 = 23,550. Tarqatish 3,000 + 600 = 3,600. 23,550 - 3,600 - 5,250 + investitsiya daromadi 400 - moliyaviy xarajatlar 800 = 14,300."
+    },
+    "FR-M05-C1-6": {
+      "prompt": "Nazorat qilmaydigan ulushga qancha foyda, $000 da, tegishli?",
+      "explanation": "Elk Co ning sotib olishdan keyingi foydasi 3,400 x 6/12 = 1,700, minus qo‘shimcha amortizatsiya 150 va qadrsizlanish 250 (ulush haqqoniy qiymatda) = 1,300. Nazorat qilmaydigan ulush = 25% x 1,300 = 325. Amalga oshmagan foyda Bison Co sotuvida, shuning uchun nazorat qilmaydigan ulushga olinmaydi."
+    },
+    "FR-M05-C1-7": {
+      "prompt": "Bison Co egalariga qancha foyda, $000 da, tegishli?",
+      "explanation": "Soliq = 3,000 + 1,000 x 6/12 = 3,500. Yillik foyda = 14,300 - 3,500 = 10,800. Egalarga = 10,800 - 325 = 10,475."
+    },
+    "FR-M05-C1-8": {
+      "prompt": "Konsolidatsiyalangan foyda yoki zarar hisobotini tayyorlashda nima uchun guruh ichidagi sotuvlar, guruh ichidagi foiz va amalga oshmagan foyda chiqarilishini tushuntiring.",
+      "modelAnswer": "Konsolidatsiyalangan moliyaviy hisobot guruhni yagona iqtisodiy subyekt sifatida taqdim etadi. Guruh o‘zi bilan savdo qila olmaydi yoki o‘zidan daromad ola olmaydi: Bison Co ning Elk Co ga sotuvi va Elk Co ning Bison Co ga to‘lagan foizi — guruh ichidagi o‘tkazmalar. Ularni qoldirish guruh tushumi va sotuv tannarxini, shuningdek investitsiya daromadi va moliyaviy xarajatlarni oshirib ko‘rsatadi, shuning uchun ular to‘liq chiqariladi. Elk Co da hali turgan tovarlar uchinchi shaxsdan hali olinmagan Bison Co foydasini o‘z ichiga oladi. Bu amalga oshmagan foyda guruh foydasidan chiqariladi (sotuv tannarxini oshirish orqali), zaxira esa guruh uchun tannarxigacha kamaytiriladi.",
+      "markingGuide": [
+        "Guruh yagona iqtisodiy subyekt sifatida taqdim etiladi",
+        "Guruh ichidagi sotuv va xaridlar chiqariladi: aks holda tushum va sotuv tannarxi oshib ketadi",
+        "Guruh ichidagi foiz investitsiya daromadiga qarshi chiqariladi",
+        "Hali sotilmagan tovarlar bo‘yicha foyda guruhdan tashqariga sotilguncha amalga oshmagan: chiqariladi va zaxira guruh uchun tannarxda ko‘rsatiladi"
+      ]
+    },
+    "FR-M05-C2-1": {
+      "prompt": "Moose Co ning yalpi foyda marjasi, foizda, qancha?",
+      "explanation": "(30,000 - 21,000) / 30,000 x 100 = 30%."
+    },
+    "FR-M05-C2-2": {
+      "prompt": "Uning jalb qilingan kapital rentabelligi, foizda, qancha?",
+      "explanation": "3,000 / 12,000 x 100 = 25%."
+    },
+    "FR-M05-C2-3": {
+      "prompt": "Uning aktivlar aylanmasi (marta) qancha?",
+      "explanation": "30,000 / 12,000 = 2.5 marta."
+    },
+    "FR-M05-C2-4": {
+      "prompt": "Uning joriy likvidlik koeffitsiyenti qancha?",
+      "explanation": "(3,500 + 4,000 + 500) / 4,000 = 2.0."
+    },
+    "FR-M05-C2-5": {
+      "prompt": "Uning zaxiralarni saqlash muddati, kunlarda, qancha?",
+      "explanation": "3,500 / 21,000 x 365 = 60.8, ya’ni 61 kun."
+    },
+    "FR-M05-C2-6": {
+      "prompt": "Moose Co ni soha o‘rtachalari bilan taqqoslang va uning natijalari va holatini, soha o‘rtachalaridan foydalanish cheklovlarini ham qo‘shib izohlang.",
+      "modelAnswer": "**Rentabellik.** Moose Co ning 25% lik ROCE i soha bo‘yicha 20% dan yuqori. Uning marjalari pastroq: yalpi 35% ga qarshi 30%, operatsion 12% ga qarshi 10%. Demak, u har bir sotuvdan kamroq topadi — ehtimol past narx strategiyasi, boshqa assortiment yoki yuqoriroq xarid xarajatlari tufayli. Yuqoriroq ROCE aktivlardan ancha yaxshi foydalanishdan: aylanma 1.7 ga qarshi 2.5 marta. Bu aktivlardan samarali foydalanishni, shuningdek jalb qilingan kapitalni kamaytiradigan eskiroq, ko‘proq amortizatsiya qilingan aktivlar yoki ijaraga olingan binolarni ham aks ettirishi mumkin.\n\n**Likvidlik va aylanma kapital.** Joriy likvidlik koeffitsiyenti 2.0 sohadagi 1.6 dan yuqori, shuning uchun likvidlik qulay ko‘rinadi. Biroq zaxiralar 45 ga qarshi 61 kun saqlanadi, shuning uchun pul band va sekin aylanadigan yoki eskirgan tovarlar bo‘lishi mumkin. Zaxirasiz tezkor likvidlik taxminan 1.1. $4 mln debitorlik — taxminan 49 kunlik sotuv, buni soha bilan solishtirish kerak.\n\n**Cheklovlar.** Soha o‘rtachalari kompaniyalar orasidagi katta farqlarni yashiradi. Boshqa kompaniyalar turli hisob siyosatidan (qayta baholash, amortizatsiya, ijara) foydalanishi, boshqa hisobot sanalariga ega bo‘lishi yoki koeffitsiyentlarni boshqacha ta’riflashi mumkin. Moose Co ning hajmi va biznes modeli odatiy kompaniyadan farq qilishi mumkin. Bir yillik ko‘rsatkichlar reprezentativ bo‘lmasligi mumkin.",
+      "markingGuide": [
+        "ROCE 25% soha bo‘yicha 20% dan yuqori",
+        "Yalpi va operatsion marjalar sohadan past (30% v 35%; 10% v 12%)",
+        "Past marja sabablari: narx strategiyasi, assortiment, xarid xarajatlari",
+        "Yuqoriroq ROCE aktivlar aylanmasi 2.5 v 1.7 hisobidan",
+        "Yuqori aylanma faqat samaradorlik emas, eski/amortizatsiya qilingan aktivlar yoki ijarani aks ettirishi mumkin",
+        "Joriy likvidlik 2.0 sohadagi 1.6 dan yuqori: qulay likvidlik",
+        "Zaxira muddati 61 kun v 45: pul band, eskirgan zaxira xavfi",
+        "Tezkor likvidlik taxminan 1.1 / debitorlik taxminan 49 kun: o‘rganish kerak",
+        "Cheklov: o‘rtachalar farqlarni yashiradi; turli siyosat va ta’riflar",
+        "Cheklov: hajm, biznes model, hisobot sanalari farq qiladi; faqat bir yil"
+      ]
+    }
+  },
+  "cases": {
+    "FR-M05-B1": {
+      "title": "Swift Co",
+      "scenario": "Swift Co bosh ofis binosini qayta baholangan qiymatda yuritadi. 20X6 yil 31 dekabrda binoning balans qiymati $2,000,000, unga tegishli qayta baholash zaxirasi $300,000 edi.\n\n20X6 yil 31 dekabrdagi tekshiruv binoning qoplanadigan qiymati $1,600,000 ga tushganini ko‘rsatdi. O‘sha sanada qolgan foydali xizmat muddati 20 yil."
+    },
+    "FR-M05-B2": {
+      "title": "Tern Co",
+      "scenario": "20X6 yil 1 yanvarda Tern Co avtomobilni besh yilga ijaraga oldi. U har yili yil oxirida $100,000 to‘laydi, ijara shartnomasidagi foiz stavkasi 8%. 8% da besh yillik annuitet koeffitsiyenti 3.993.\n\nIjara boshida ijaraga beruvchi Tern Co ga $9,300 ijara rag‘batini to‘ladi. Avtomobilning foydali xizmat muddati besh yil, egalik huquqi o‘tmaydi."
+    },
+    "FR-M05-B3": {
+      "title": "Ural Co guruhi",
+      "scenario": "Ural Co bir necha yildan beri Volga Co ning 70% iga egalik qiladi va nazorat qilmaydigan ulushni sof aktivlardagi mutanosib ulushi bo‘yicha o‘lchaydi. 20X6 yil 1 aprelda u Kama Co ning 30% ini sotib olib, sezilarli ta’sirga ega bo‘ldi.\n\n20X6 yil 31 dekabrda tugagan yil uchun foyda:\n\n| | $000 |\n| --- | ---: |\n| Ural Co (Kama Co dan olingan 60 dividend bilan) | 3,000 |\n| Volga Co | 800 |\n| Kama Co (bir tekis olingan) | 400 |\n\nYil oxirida Ural Co da Volga Co dan $50,000 amalga oshmagan foyda bilan sotib olingan tovarlar bor. Bu yil Volga Co gudvilli $40,000 ga qadrsizlandi. Soliqni hisobga olmang."
+    },
+    "FR-M05-C1": {
+      "title": "Bison Co guruhi",
+      "scenario": "20X6 yil 1 oktyabrda Bison Co Elk Co ning 75% ini sotib oldi. Nazorat qilmaydigan ulush haqqoniy qiymatda o‘lchanadi. 20X7 yil 31 martda tugagan yil uchun foyda yoki zarar hisobotlari:\n\n| | Bison Co $000 | Elk Co $000 |\n| --- | ---: | ---: |\n| Tushum | 60,000 | 24,000 |\n| Sotuv tannarxi | (40,000) | (16,000) |\n| Tarqatish xarajatlari | (3,000) | (1,200) |\n| Ma’muriy xarajatlar | (4,000) | (2,000) |\n| Investitsiya daromadi | 600 | - |\n| Moliyaviy xarajatlar | (800) | (400) |\n| Soliqqa tortishgacha foyda | 12,800 | 4,400 |\n| Foyda solig‘i | (3,000) | (1,000) |\n| Yillik foyda | 9,800 | 3,400 |\n\nIzohlar:\n\n1. Elk Co natijalari yil davomida bir tekis yuzaga keladi.\n2. Sotib olishdan keyin Bison Co Elk Co ga 25% yalpi marja bilan $3,000,000 lik tovar sotdi. 20X7 yil 31 martda Elk Co da bu tovarlarning 40% i qolgan edi.\n3. Sotib olishda Elk Co uskunasining haqqoniy qiymati balans qiymatidan $1,200,000 yuqori, qolgan muddati to‘rt yil edi. Amortizatsiya sotuv tannarxiga olinadi.\n4. Bison Co ning investitsiya daromadi sotib olishdan keyin Bison Co Elk Co ga bergan qarz bo‘yicha Elk Co dan olingan $200,000 foizni o‘z ichiga oladi.\n5. 20X7 yil 31 martda gudvill $250,000 ga qadrsizlandi (ma’muriy xarajatlar)."
+    },
+    "FR-M05-C2": {
+      "title": "Moose Co",
+      "scenario": "Moose Co ning banki uning soha bilan qanday taqqoslanishini so‘radi. 20X8 yil 31 dekabrda tugagan yil uchun ko‘chirmalar:\n\n| | $000 |\n| --- | ---: |\n| Tushum | 30,000 |\n| Sotuv tannarxi | 21,000 |\n| Operatsion faoliyatdan foyda | 3,000 |\n| Jalb qilingan kapital | 12,000 |\n| Zaxiralar | 3,500 |\n| Savdo debitorlik qarzlari | 4,000 |\n| Pul mablag‘lari | 500 |\n| Qisqa muddatli majburiyatlar | 4,000 |\n\nSoha o‘rtachalari: yalpi foyda marjasi 35%; operatsion marja 12%; ROCE 20%; aktivlar aylanmasi 1.7 marta; joriy likvidlik 1.6; zaxirani saqlash muddati 45 kun.\n\nYil oxiri ko‘rsatkichlari va 365 kundan foydalaning; kunlarni butun songacha yaxlitlang."
+    }
+  }
+}
