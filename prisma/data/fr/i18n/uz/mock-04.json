@@ -1,0 +1,326 @@
+{
+  "questions": {
+    "FR-M04-A01": {
+      "prompt": "Avtomobil ishlab chiqaruvchi Delta Co dilerga avtomobillarni konsignatsiyaga yuboradi. Diler sotilmagan mashinalarni istalgan vaqtda jarimasiz qaytarishi mumkin, sotish narxini Delta Co belgilaydi, diler esa Delta Co ga faqat mashina sotilganda to‘laydi. Mohiyatning shakldan ustunligini qo‘llab, sotilmagan mashinalar kimning zaxirasi?",
+      "options": [
+        "Delta Co niki, chunki u xavf, naf va nazoratni saqlaydi",
+        "Dilerniki, chunki mashinalar unda",
+        "Ikki kompaniya o‘rtasida teng",
+        "Mashinalar sotilguncha hech kimniki emas"
+      ],
+      "explanation": "Delta Co nazoratni saqlaydi: u narxni belgilaydi, sotilmagan mashinalar xavfini ko‘taradi va faqat sotuvda to‘lov oladi. Mashinalar Delta Co zaxirasida qoladi va dilerga yetkazilganda sotuv tan olinmaydi.",
+      "optionNotes": [
+        null,
+        "Mashinalarning dilerda turishi yetarli emas — diler ularni qaytarishi mumkin, nazorat esa Delta Co da.",
+        "Nazorat bo‘linmaydi; narxni Delta Co belgilaydi va sotilmagan mashinalar xavfini ko‘taradi.",
+        "Mashinalar mavjud va Delta Co nazoratida, shuning uchun ular hozir uning zaxirasi."
+      ]
+    },
+    "FR-M04-A02": {
+      "prompt": "Ebb Co kemasi har uch yilda $600,000 qiymatda dokda katta tekshiruvdan o‘tishi kerak. Tekshiruv qiymati kemaning alohida komponenti sifatida tan olinadi. Bu komponentga yillik qancha amortizatsiya, $ da, hisoblanadi?",
+      "explanation": "Tekshiruv komponenti keyingi tekshiruvgacha amortizatsiya qilinadi: $600,000 / 3 = yiliga $200,000."
+    },
+    "FR-M04-A03": {
+      "prompt": "Pul oqimlarini yaratuvchi birlik $100,000 gudvill, $600,000 asosiy vositalar va $200,000 patentlarni o‘z ichiga oladi. Uning qoplanadigan qiymati $700,000. Qadrsizlanish zarari taqsimlangandan keyin asosiy vositalarning balans qiymati, $ da, qancha?",
+      "explanation": "Zarar = $900,000 - $700,000 = $200,000. Avval gudvill hisobdan chiqariladi ($100,000); qolgan $100,000 mutanosib taqsimlanadi: asosiy vositalar 600/800 x $100,000 = $75,000. Asosiy vositalar = $600,000 - $75,000 = $525,000."
+    },
+    "FR-M04-A04": {
+      "prompt": "Faro Co $500,000 ga dastgoh sotib oldi va unga $100,000 davlat granti oldi. U grantlarni aktiv qiymatidan ayiradi. Dastgohning foydali xizmat muddati to‘rt yil, qoldiq qiymati yo‘q. Yillik amortizatsiya, $ da, qancha?",
+      "explanation": "Sof qiymat = $500,000 - $100,000 = $400,000, to‘rt yil davomida amortizatsiya qilinadi: yiliga $100,000."
+    },
+    "FR-M04-A05": {
+      "prompt": "Gaia Co investitsion mulki uchun tannarx modelidan foydalanadi. Ular dastlabki tan olishdan keyin qanday o‘lchanadi?",
+      "options": [
+        "To‘plangan amortizatsiya va qadrsizlanish ayirilgan tannarxda, haqqoniy qiymat oshkor qilinadi",
+        "Haqqoniy qiymatda, o‘zgarishlar foyda yoki zararda",
+        "Haqqoniy qiymatda, o‘zgarishlar boshqa umumlashgan daromadda",
+        "Tannarxda, hech qachon amortizatsiya qilinmaydi"
+      ],
+      "explanation": "IAS 40 tannarx modelida investitsion mulk IAS 16 tannarx modelidagidek o‘lchanadi va uning haqqoniy qiymati oshkor qilinishi shart.",
+      "optionNotes": [
+        null,
+        "Foyda yoki zarar orqali haqqoniy qiymat — bu tannarx emas, haqqoniy qiymat modeli.",
+        "Investitsion mulkning haqqoniy qiymat o‘zgarishlari hech qachon boshqa umumlashgan daromadga o‘tmaydi.",
+        "Tannarx modelida binolar IAS 16 aktivlari kabi amortizatsiya qilinadi."
+      ]
+    },
+    "FR-M04-A06": {
+      "prompt": "Hale Co balans qiymati $1,000,000 bo‘lgan binoni bankka $1,500,000 haqqoniy qiymatda sotdi va darhol uni qayta ijaraga oldi. O‘tkazish IFRS 15 bo‘yicha sotuv hisoblanadi. Ijara to‘lovlarining joriy qiymati $600,000. Hale Co sotuvdan qancha foyda, $ da, tan oladi?",
+      "explanation": "Faqat bankka o‘tkazilgan huquqlar bo‘yicha foyda tan olinadi. Jami foyda = $500,000; saqlangan huquqlar = 600/1,500 = 40%. Foyda = $500,000 x 60% = $300,000."
+    },
+    "FR-M04-A07": {
+      "prompt": "Iris Co mahsulotni donasi $100 dan sotadi, lekin xaridor kalendar yilida 1,000 donadan ko‘p sotib olsa, barcha donalar narxi $90 ga tushadi. Xaridor birinchi chorakda 400 dona sotib oldi va yil davomida 1,000 donadan ko‘p sotib olishi kutilmoqda. Birinchi chorak sotuvlari uchun Iris Co qancha tushum, $ da, tan olishi kerak?",
+      "explanation": "O‘zgaruvchan to‘lov kutilgan $90 narxda baholanadi: 400 x $90 = $36,000."
+    },
+    "FR-M04-A08": {
+      "prompt": "Jade Co boshqa kompaniyaning bank kreditiga kafolat bergan. Yil oxirida o‘sha kompaniyaning defolti mumkin, lekin ehtimoli yuqori emas. Jade Co kafolatni qanday hisobga olishi kerak?",
+      "options": [
+        "Shartli majburiyatni oshkor qilish",
+        "Rezerv tan olish",
+        "Shartli aktiv tan olish",
+        "E’tiborsiz qoldirish"
+      ],
+      "explanation": "Chiqim mumkin, lekin ehtimoli yuqori emas, shuning uchun kafolat shartli majburiyat sifatida oshkor qilinadi (agar chiqim juda kam ehtimolli bo‘lmasa).",
+      "optionNotes": [
+        null,
+        "Rezerv uchun ehtimoli yuqori chiqim kerak; bu yerda defolt faqat mumkin.",
+        "Kafolat — kirim emas, mumkin bo‘lgan chiqim.",
+        "Mumkin bo‘lgan chiqim, juda kam ehtimolli bo‘lmasa, oshkor qilinishi kerak."
+      ]
+    },
+    "FR-M04-A09": {
+      "prompt": "Kana Co da foydalanilmagan soliq zararlari bor. U ular bo‘yicha kechiktirilgan soliq aktivini qachon tan olishi mumkin?",
+      "options": [
+        "Ulardan foydalanish mumkin bo‘lgan kelajakdagi soliqqa tortiladigan foyda ehtimoli yuqori bo‘lgan darajada",
+        "Faqat zararlar ishlatilgandan keyin",
+        "Doim, to‘liq",
+        "Hech qachon, chunki zararlar vaqtinchalik farq yaratmaydi"
+      ],
+      "explanation": "IAS 12 foydalanilmagan zararlar bo‘yicha kechiktirilgan soliq aktiviga faqat kelajakdagi soliqqa tortiladigan foyda ehtimoli yuqori bo‘lgan darajada ruxsat beradi.",
+      "optionNotes": [
+        null,
+        "Kelajakdagi foyda ehtimoli yuqori bo‘lsa, aktiv zararlar ishlatilishidan oldin tan olinadi.",
+        "Tan olish kelajakdagi soliqqa tortiladigan foyda ehtimoli darajasi bilan cheklanadi.",
+        "IAS 12 bo‘yicha foydalanilmagan soliq zararlari kechiktirilgan soliq aktivlarini yaratadi."
+      ]
+    },
+    "FR-M04-A10": {
+      "prompt": "Lark Co aksiyalarni $200,000 plyus $4,000 bitim xarajatlariga sotib oldi va ularni foyda yoki zarar orqali haqqoniy qiymatda tasnifladi. Yil oxirida ularning haqqoniy qiymati $230,000. Lark Co ning yillik foydasiga jami ta’sir, $ da, qancha?",
+      "explanation": "FVTPL aktivlari uchun bitim xarajatlari xarajatga olinadi ($4,000), investitsiya dastlab $200,000. Haqqoniy qiymat foydasi = $30,000. Foydaga sof ta’sir = $30,000 - $4,000 = $26,000."
+    },
+    "FR-M04-A11": {
+      "prompt": "Mira Co ning soliqdan keyingi foydasi $2,000,000. Kapital sifatida tasniflangan qaytarilmaydigan imtiyozli aksiyalari bo‘yicha dividendlar $200,000. Butun yil davomida muomalada 6 mln oddiy aksiya bor. Uning aksiyaga asosiy foydasi, sentda, qancha?",
+      "explanation": "EPS uchun foyda = $2,000,000 - imtiyozli dividendlar $200,000 = $1,800,000. EPS = $1,800,000 / 6,000,000 = $0.30, ya’ni 30 sent."
+    },
+    "FR-M04-A12": {
+      "prompt": "Nils Co kurs $1 ga 1.25 yevro bo‘lganda 40,000 yevrolik tovarni nasiyaga sotdi. Xaridor kurs $1 ga 1.28 yevro bo‘lganda to‘ladi. Hisob-kitobda qancha valyuta kursi farqi, $ da, yuzaga keladi (summani kiriting)?",
+      "explanation": "Debitorlik = 40,000 / 1.25 = $32,000. Olingan pul = 40,000 / 1.28 = $31,250. Valyuta kursi zarari = $750."
+    },
+    "FR-M04-A13": {
+      "prompt": "Oak Co 20X5 yil 1 yanvarda sho‘ba korxona sotib oldi. To‘lovning bir qismi kechiktirilgan, uning sotib olish sanasidagi joriy qiymati 10% da diskontlangan holda $2,000,000. 20X5 uchun konsolidatsiyalangan foyda yoki zarar hisobotida kechiktirilgan to‘lov bo‘yicha qancha moliyaviy xarajat, $ da, tan olinadi?",
+      "explanation": "Diskont vaqt o‘tishi bilan ochiladi: $2,000,000 x 10% = $200,000, moliyaviy xarajat sifatida olinadi."
+    },
+    "FR-M04-A14": {
+      "prompt": "Pine Co Quill Co ning 75% iga egalik qiladi. Quill Co ning yillik foydasi $600,000. Yil davomida Quill Co Pine Co ga tovar sotdi, yil oxirida amalga oshmagan foyda $40,000. Nazorat qilmaydigan ulushga qancha foyda, $ da, tegishli?",
+      "explanation": "Sotuvni sho‘ba korxona qilgan, shuning uchun uning foydasi tuzatiladi: $600,000 - $40,000 = $560,000. Nazorat qilmaydigan ulush = 25% x $560,000 = $140,000."
+    },
+    "FR-M04-A15": {
+      "prompt": "Notijorat xayriya tashkilotining faoliyatini baholashda odatda qaysi ko‘rsatkich eng muvofiq?",
+      "options": [
+        "U o‘z maqsadlariga erishish uchun mablag‘lardan qanchalik samarali va natijali foydalanishi",
+        "Aksiyaga foyda",
+        "Aksiyadorlar kapitali rentabelligi",
+        "Dividendlarni qoplash"
+      ],
+      "explanation": "Xayriya tashkiloti egalar uchun foyda olishni maqsad qilmaydi; foydalanuvchilar sarf va natija nisbatini, masalan xayriyaga sarflangan mablag‘ ulushi va erishilgan natijalarni baholaydi.",
+      "optionNotes": [
+        null,
+        "Xayriya tashkilotining aksiyadorlari yo‘q, shuning uchun EPS ma’nosiz.",
+        "Daromad olinadigan aksiyadorlar kapitali yo‘q.",
+        "Xayriya tashkilotlari dividend to‘lamaydi."
+      ]
+    },
+    "FR-M04-B1-1": {
+      "prompt": "Xaridor uchun saqlanayotgan tovarlar (1-izoh) 20X5 yil 31 dekabr holatiga qanday hisobga olinishi kerak?",
+      "options": [
+        "$50,000 tushum tan olish: bill-and-hold kelishuvi bo‘yicha nazorat o‘tgan",
+        "Tovarlar olib ketilmaguncha tushum tan olmaslik",
+        "Faqat pul olinganda tushum tan olish",
+        "$50,000 ni olingan depozit sifatida hisobga olish"
+      ],
+      "explanation": "Bill-and-hold mezonlari bajarilgan: xaridor o‘zi so‘ragan, tovarlar uniki sifatida aniqlangan va tayyor, Osprey Co ulardan foydalana olmaydi. Nazorat o‘tgan.",
+      "optionNotes": [
+        null,
+        "Bill-and-hold da barcha mezonlar bajarilsa, nazorat olib ketilishidan oldin o‘tishi mumkin.",
+        "Tushum pul olinishiga emas, nazorat o‘tishiga ergashadi.",
+        "Xaridorga u nazorat qiladigan tovarlar uchun hisob-faktura berilgan; bu depozit emas, tushum."
+      ]
+    },
+    "FR-M04-B1-2": {
+      "prompt": "20X5 yil 1 yanvarda uskuna sotuvi (2-izoh) bo‘yicha qancha tushum, $ da, tan olinadi?",
+      "explanation": "Shartnomada muhim moliyalash komponenti bor: tushum — joriy qiymat, $1,210,000 / 1.10^2 = $1,000,000."
+    },
+    "FR-M04-B1-3": {
+      "prompt": "20X5 uchun uskuna sotuvi bo‘yicha qancha foiz daromadi, $ da, tan olinadi?",
+      "explanation": "$1,000,000 x 10% = $100,000. 20X5 yil 31 dekabrda debitorlik $1,100,000 ga aylanadi."
+    },
+    "FR-M04-B1-4": {
+      "prompt": "20X5 yilda kengaytirilgan kafolat (3-izoh) bo‘yicha qancha tushum, $ da, tan olinadi?",
+      "explanation": "Kengaytirilgan kafolat uch yil davomida bajariladigan alohida bajarish majburiyati: $30,000 / 3 = $10,000."
+    },
+    "FR-M04-B1-5": {
+      "prompt": "Konsignatsiyaga yuborilgan tovarlar (4-izoh) 20X5 yil 31 dekabr holatiga qanday hisobga olinishi kerak?",
+      "options": [
+        "Osprey Co zaxirasida tannarxda qoldirish; tushum tan olmaslik",
+        "Tovarlar yuborilganda tushum tan olish",
+        "Zaxiradan chiqarib, debitorlik qayd etish",
+        "Dilerning kutilgan sotuvlari bo‘yicha tushum tan olish"
+      ],
+      "explanation": "Nazorat tovarlarni qaytara oladigan dilerga o‘tmagan, shuning uchun tushum tan olinmaydi va tovarlar Osprey Co zaxirasida qoladi.",
+      "optionNotes": [
+        null,
+        "Konsignatsiyaga yuborish nazoratni o‘tkazmaydi — hali tushum yo‘q.",
+        "Diler sotmaguncha hech narsa qarzdor emas, shuning uchun debitorlik yo‘q.",
+        "Tushum kutilgan sotuvlar bo‘yicha emas, diler xaridorga sotganda tan olinadi."
+      ]
+    },
+    "FR-M04-B2-1": {
+      "prompt": "Dastlabki tan olishda majburiyat komponenti, $ da, qancha?",
+      "explanation": "Foiz $250,000 x (0.926 + 0.857 + 0.794) = $644,250, plyus asosiy summa $5,000,000 x 0.794 = $3,970,000. Majburiyat = $4,614,250."
+    },
+    "FR-M04-B2-2": {
+      "prompt": "Dastlabki tan olishda kapital komponenti, $ da, qancha?",
+      "explanation": "Kapital = tushum $5,000,000 - majburiyat $4,614,250 = $385,750."
+    },
+    "FR-M04-B2-3": {
+      "prompt": "20X6 yil 31 martda tugagan yil uchun moliyaviy xarajat, $ da, qancha?",
+      "explanation": "$4,614,250 x 8% = $369,140."
+    },
+    "FR-M04-B2-4": {
+      "prompt": "20X6 yil 31 mart holatiga majburiyat komponentining balans qiymati, $ da, qancha?",
+      "explanation": "$4,614,250 + $369,140 - to‘langan foiz $250,000 = $4,733,390."
+    },
+    "FR-M04-B2-5": {
+      "prompt": "Dastlabki tan olishdan keyin kapital komponenti qanday hisobga olinadi?",
+      "options": [
+        "U kapitalda qoladi va qayta o‘lchanmaydi",
+        "U har yili foyda yoki zarar orqali haqqoniy qiymatga qayta o‘lchanadi",
+        "U uch yil davomida foyda yoki zararga amortizatsiya qilinadi",
+        "U har yili majburiyatga o‘tkaziladi"
+      ],
+      "explanation": "Kapital komponenti qayta o‘lchanmaydi; konvertatsiyada u kapital ichida o‘tkazilishi mumkin.",
+      "optionNotes": [
+        null,
+        "Kapital komponenti qayta o‘lchanmaydi.",
+        "Moliyaviy xarajatlar orqali faqat majburiyat komponenti ochiladi; kapital qismi amortizatsiya qilinmaydi.",
+        "Kapital komponenti kapitalda qoladi; u majburiyatga o‘tkazilmaydi."
+      ]
+    },
+    "FR-M04-B3-1": {
+      "prompt": "Operatsiyalardan olingan pul mablag‘lari, $000 da, qancha?",
+      "explanation": "1,200 + amortizatsiya 400 + moliyaviy xarajatlar 100 - foyda 50 - zaxira oshishi 120 + debitorlik kamayishi 60 + kreditorlik oshishi 40 = 1,630."
+    },
+    "FR-M04-B3-2": {
+      "prompt": "Qancha foyda solig‘i, $000 da, to‘langan?",
+      "explanation": "150 + 280 - 170 = 260."
+    },
+    "FR-M04-B3-3": {
+      "prompt": "Asosiy vositalarni sotib olish uchun qancha, $000 da, to‘langan?",
+      "explanation": "3,000 + qayta baholash 200 - amortizatsiya 400 - chiqib ketish 250 + kirimlar = 3,500, demak kirimlar = 950."
+    },
+    "FR-M04-B3-4": {
+      "prompt": "Qancha foiz, $000 da, to‘langan?",
+      "explanation": "Boshlang‘ich hisoblangan 20 + moliyaviy xarajat 100 - yakuniy hisoblangan 30 = 90."
+    },
+    "FR-M04-B3-5": {
+      "prompt": "Uskunani sotish pul oqimlari hisobotida qanday ko‘rsatiladi?",
+      "options": [
+        "$300,000 investitsion kirim, $50,000 foyda operatsion faoliyatda ayiriladi",
+        "$50,000 operatsion kirim",
+        "$250,000 investitsion kirim",
+        "$300,000 moliyaviy kirim"
+      ],
+      "explanation": "To‘liq tushum investitsion kirim; foyda — operatsion bo‘limda foydadan chiqariladigan pulsiz daromad.",
+      "optionNotes": [
+        null,
+        "$50,000 foyda pul oqimi emas — to‘liq tushum investitsion.",
+        "$250,000 — balans qiymati; olingan pul $300,000.",
+        "Uskunani sotish moliyaviy emas, investitsion faoliyat."
+      ]
+    },
+    "FR-M04-C1-1": {
+      "prompt": "20X7 uchun Kite Co ning tushumi, $000 da, qancha?",
+      "explanation": "Qaytarish huquqli tovarlar bo‘yicha qaytarish muddati tugaguncha tushum tan olinmaydi: 62,000 - 2,000 = 60,000."
+    },
+    "FR-M04-C1-2": {
+      "prompt": "Sotuv tannarxi, $000 da, qancha?",
+      "explanation": "Tovarlar yakuniy zaxiraga qaytariladi va sotuv tannarxini 1,500 ga kamaytiradi. Amortizatsiya = (24,000 - 6,000) x 20% = 3,600. Sotuv tannarxi = 38,000 - 1,500 + 3,600 = 40,100."
+    },
+    "FR-M04-C1-3": {
+      "prompt": "Ma’muriy xarajatlar, $000 da, qancha?",
+      "explanation": "6,200 + qadrsizlanish 1,000 = 7,200."
+    },
+    "FR-M04-C1-4": {
+      "prompt": "Moliyaviy xarajatlar, $000 da, qancha?",
+      "explanation": "20,000 x 6% = 1,200 (600 to‘langan, 600 hisoblangan)."
+    },
+    "FR-M04-C1-5": {
+      "prompt": "Kite Co ning soliqqa tortishgacha foydasi, $000 da, qancha?",
+      "explanation": "Yalpi foyda 60,000 - 40,100 = 19,900. Minus tarqatish 4,500 va ma’muriy 7,200, plyus investitsiya daromadi 300 va investitsion mulk foydasi (8,500 - 8,000) 500, minus moliyaviy xarajatlar 1,200 = 7,800."
+    },
+    "FR-M04-C1-6": {
+      "prompt": "Foyda solig‘i xarajati, $000 da, qancha?",
+      "explanation": "3,300 + kechiktirilgan soliq oshishi 200 = 3,500."
+    },
+    "FR-M04-C1-7": {
+      "prompt": "Kite Co ning yillik foydasi, $000 da, qancha?",
+      "explanation": "7,800 - 3,500 = 4,300."
+    },
+    "FR-M04-C1-8": {
+      "prompt": "20X7 yil 31 dekabrdagi qaytarish huquqli yetkazib berish nima uchun 20X7 yil tushumi sifatida tan olinmasligini va tovarlar qanday hisobga olinishini tushuntiring.",
+      "modelAnswer": "IFRS 15 bo‘yicha tushum tovarlar ustidan nazorat xaridorga o‘tganda tan olinadi, o‘zgaruvchan to‘lov (masalan, qaytarish huquqi) esa faqat tushumning sezilarli qaytarilishi yuz bermasligi ehtimoli juda yuqori bo‘lgan darajada kiritiladi. Xaridor barcha tovarlarni 20X8 yil 31 yanvargacha qaytarishi mumkin va Kite Co da qaytarishlarni baholash uchun asos yo‘q, shuning uchun tushum qaytarilmaydi degan xulosaga kelib bo‘lmaydi. Qaytarish muddati tugaguncha yoki xaridor tovarlarni qabul qilguncha tushum tan olinmaydi. Shu orada tovarlar ($1.5 mln tannarx) Kite Co zaxirasida qoladi, shuning uchun $2 mln tushum chiqariladi va yakuniy zaxira $1.5 mln ga oshiriladi.",
+      "markingGuide": [
+        "Tushum nazorat o‘tganda tan olinadi (IFRS 15)",
+        "Qaytarish huquqi o‘zgaruvchan to‘lov, faqat sezilarli qaytarilish ehtimoli juda past bo‘lsa kiritiladi",
+        "Qaytarishlarni baholashga asos yo‘q, shuning uchun qaytarish muddati tugaguncha yoki tovarlar qabul qilinguncha tushum yo‘q",
+        "Tovarlar $1.5m tannarxda zaxirada qoladi; $2m tushum chiqariladi"
+      ]
+    },
+    "FR-M04-C2-1": {
+      "prompt": "20X8 uchun Wren Co ning operatsion foyda marjasi, foizda, qancha?",
+      "explanation": "4,800 / 40,000 x 100 = 12% (20X7: 15%)."
+    },
+    "FR-M04-C2-2": {
+      "prompt": "20X8 yilda operatsion foydaning necha foizi operatsiyalardan olingan pulga aylandi?",
+      "explanation": "2,400 / 4,800 x 100 = 50% (20X7: 5,200 / 4,800 = 108.3%)."
+    },
+    "FR-M04-C2-3": {
+      "prompt": "Kreditlar / (kreditlar + kapital) formulasi bo‘yicha 20X8 yil 31 dekabr holatiga moliyaviy dastak, foizda, qancha?",
+      "explanation": "10,000 / (10,000 + 15,000) x 100 = 40% (20X7: 4,000 / 20,000 = 20%)."
+    },
+    "FR-M04-C2-4": {
+      "prompt": "20X8 uchun jalb qilingan kapital rentabelligi, foizda, qancha?",
+      "explanation": "4,800 / 25,000 x 100 = 19.2% (20X7: 4,800 / 20,000 = 24%)."
+    },
+    "FR-M04-C2-5": {
+      "prompt": "Wren Co ning 20X8 yildagi natijalari, pul oqimlari va moliyaviy holatini izohlang, shu jumladan dividend siyosati barqarormi.",
+      "modelAnswer": "**Natijalar.** Tushum 25% ga oshdi, lekin operatsion foyda o‘zgarmadi, shuning uchun operatsion marja 15% dan 12% ga tushdi. Bu yangi quvvatlarni ishga tushirish xarajatlari, ularning amortizatsiyasi yoki narx raqobatini aks ettirishi mumkin. ROCE 24% dan 19.2% ga tushdi, chunki jalb qilingan kapital oshdi, foyda esa yo‘q. Yangi quvvatlar hali to‘liq yil ishlamagan bo‘lishi mumkin. Yillik foyda uchdan bir qismga kamaydi, qisman yangi kreditlar bo‘yicha yuqoriroq foiz tufayli.\n\n**Pul oqimlari.** Operatsion foydaning faqat 50% i pulga aylandi, 20X7 da esa 108%. Bu aylanma kapital pulni yutganini ko‘rsatadi: ehtimol zaxira va debitorlik yuqori sotuvlar bilan birga o‘sgan. $9 mln investitsiya operatsion pul oqimidan ancha oshdi. U $6 mln yangi kreditlar va pulni sarflash hisobidan moliyalandi: $2.3 mln ijobiy qoldiq $1.5 mln overdraftga aylandi.\n\n**Moliyaviy holat.** Moliyaviy dastak 20% dan 40% ga ikki barobar oshdi, shuning uchun moliyaviy xavf va foiz xarajatlari yuqoriroq, overdraft esa qisqa muddatli likvidlik xavfini qo‘shadi. Kapital kamaydi, chunki dividendlar ($3 mln) foydadan ($2 mln) oshib ketdi.\n\n**Dividendlar.** Foyda atigi $2 mln bo‘lib, kompaniya qarz olayotgan paytda $3 mln to‘lash barqaror emas. Dividendlarni qoplash 1 dan past va dividend amalda qarz hisobidan moliyalangan. Yangi quvvatlar tez orada foyda va pul oqimini oshirmasa, Wren Co likvidlikni himoya qilish va kredit kovenantlariga rioya qilish uchun dividendni kamaytirishi kerak. Investitsiya qachon o‘zini oqlashi va aylanma kapital harakati haqida qo‘shimcha ma’lumot kerak.",
+      "markingGuide": [
+        "Tushum +25%, lekin operatsion foyda o‘zgarmadi: marja 15% dan 12% ga tushdi",
+        "Mumkin bo‘lgan sabablar: ishga tushirish xarajatlari, yangi aktivlar amortizatsiyasi, narxlar",
+        "ROCE 24% dan 19.2% ga tushdi: kapital oshdi, foyda hali yo‘q",
+        "Yillik foyda uchdan bir qismga kamaydi, qisman yuqoriroq foiz tufayli",
+        "Pulga aylanish 108% dan 50% ga tushdi: aylanma kapital pulni yutmoqda",
+        "$9m kapital xarajatlar operatsion pul oqimidan ancha oshadi",
+        "$6m yangi kreditlar va pulning $1.5m overdraftga aylanishi hisobidan moliyalangan",
+        "Moliyaviy dastak 20% dan 40% ga ikki barobar oshdi: yuqoriroq moliyaviy xavf",
+        "Overdraft qisqa muddatli likvidlik xavfini yaratadi",
+        "Dividendlar ($3m) foydadan ($2m) oshadi: qoplash 1 dan past, kapital kamaymoqda",
+        "Dividend amalda qarz hisobidan moliyalangan: barqaror emas, kamaytirilishi kerak",
+        "Qo‘shimcha ma’lumot: investitsiya qachon o‘zini oqlaydi, aylanma kapital tafsilotlari, kovenantlar"
+      ]
+    }
+  },
+  "cases": {
+    "FR-M04-B1": {
+      "title": "Osprey Co",
+      "scenario": "Osprey Co ning hisobot yili 20X5 yil 31 dekabrda tugaydi. Quyidagi operatsiyalar ko‘rib chiqilmoqda:\n\n1. 20X5 yil 20 dekabrda xaridor $50,000 lik tovar sotib oldi va Osprey Co dan ularni fevralgacha omborida saqlashni so‘radi. Tovarlar xaridorga tegishli deb alohida aniqlangan va olib ketishga tayyor.\n2. 20X5 yil 1 yanvarda Osprey Co uskunani 20X6 yil 31 dekabrda to‘lanadigan $1,210,000 ga sotdi. Uskuna 20X5 yil 1 yanvarda yetkazilgan. Mos diskont stavkasi yiliga 10%.\n3. 20X5 yil 1 yanvarda Osprey Co uch yillik kengaytirilgan kafolatni $30,000 ga sotdi. Xaridorlar uni alohida sotib olishi mumkin va u oddiy nuqsonlardan tashqari ta’mirni qoplaydi.\n4. 20X5 yil 15 dekabrda Osprey Co dilerga $60,000 tannarxli tovarlarni konsignatsiyaga yubordi. Diler ularni sotmagan va istalgan vaqtda qaytarishi mumkin."
+    },
+    "FR-M04-B2": {
+      "title": "Plover Co",
+      "scenario": "20X5 yil 1 aprelda Plover Co $5,000,000 lik 5% konvertatsiya qilinadigan obligatsiyalarni nominalda chiqardi. Foiz har yili 31 martda to‘lanadi. Obligatsiyalar 20X8 yil 31 martda oddiy aksiyalarga konvertatsiya qilinishi yoki nominalda qaytarilishi mumkin. Konvertatsiya opsionisiz o‘xshash obligatsiyalar bo‘yicha stavka 8%.\n\n8% da diskont koeffitsiyentlari: 1-yil 0.926; 2-yil 0.857; 3-yil 0.794."
+    },
+    "FR-M04-B3": {
+      "title": "Rook Co",
+      "scenario": "Rook Co 20X6 yil 31 dekabrda tugagan yil uchun pul oqimlari hisobotini bilvosita usulda tayyorlamoqda.\n\nSoliqqa tortishgacha foyda $400,000 amortizatsiya va $100,000 moliyaviy xarajatlar olingandan keyin hamda uskuna sotishdan $50,000 foydadan keyin $1,200,000 ni tashkil etdi. Uskunaning balans qiymati $250,000 edi va u $300,000 ga sotildi.\n\n| | 20X6 $000 | 20X5 $000 |\n| --- | ---: | ---: |\n| Asosiy vositalar | 3,500 | 3,000 |\n| Zaxiralar | 820 | 700 |\n| Savdo debitorlik qarzlari | 540 | 600 |\n| Savdo kreditorlik qarzlari | 440 | 400 |\n| To‘lanadigan foyda solig‘i | 170 | 150 |\n| Hisoblangan foiz | 30 | 20 |\n\n20X6 uchun foyda solig‘i xarajati $280,000. 20X6 yilda Rook Co yerni $200,000 ga oshirib qayta baholadi."
+    },
+    "FR-M04-C1": {
+      "title": "Kite Co",
+      "scenario": "Kite Co ning 20X7 yil 31 dekabr holatidagi sinov balansidan ko‘chirma:\n\n| | $000 |\n| --- | ---: |\n| Tushum | 62,000 |\n| Sotuv tannarxi (quyidagi izohlardan oldin) | 38,000 |\n| Tarqatish xarajatlari | 4,500 |\n| Ma’muriy xarajatlar | 6,200 |\n| Investitsiya daromadi | 300 |\n| 6% obligatsiyalar (butun yil muomalada) | 20,000 |\n| Obligatsiyalar bo‘yicha to‘langan foiz | 600 |\n| Uskunalar boshlang‘ich qiymatda | 24,000 |\n| Uskunalar: 20X7 yil 1 yanvar holatiga to‘plangan amortizatsiya | 6,000 |\n| Haqqoniy qiymatdagi investitsion mulk, 20X7 yil 1 yanvar | 8,000 |\n\nIzohlar:\n\n1. 20X7 yil 31 dekabrda Kite Co yangi xaridorga qaytarish huquqi bilan $2,000,000 lik (tannarxi $1,500,000) tovar yetkazdi. Xaridor ularni 20X8 yil 31 yanvargacha qaytarishi mumkin va Kite Co da qaytarishlarni baholash uchun asos yo‘q. Sotuv tushumga kiritilgan, tovarlar esa yakuniy zaxiradan chiqarilgan.\n2. Uskunalar kamayuvchi qoldiq usulida yiliga 20% amortizatsiya qilinadi va sotuv tannarxiga olinadi.\n3. Bosh ofis sifatida foydalaniladigan mulk 20X7 yil 31 dekabrda $1,000,000 ga qadrsizlandi. U tannarxda yuritiladi, zarar ma’muriy xarajat.\n4. Kite Co investitsion mulk uchun haqqoniy qiymat modelidan foydalanadi. Uning 20X7 yil 31 dekabrdagi haqqoniy qiymati $8,500,000. Bu qayd etilmagan.\n5. Yil uchun foyda solig‘i $3,300,000 deb baholanadi, kechiktirilgan soliq majburiyati esa $200,000 ga oshishi kerak."
+    },
+    "FR-M04-C2": {
+      "title": "Wren Co",
+      "scenario": "Wren Co yangi ishlab chiqarish quvvatlariga katta mablag‘ kiritdi. 31 dekabrda tugagan yillar uchun ko‘chirmalar:\n\n| | 20X8 $000 | 20X7 $000 |\n| --- | ---: | ---: |\n| Tushum | 40,000 | 32,000 |\n| Operatsion faoliyatdan foyda | 4,800 | 4,800 |\n| Yillik foyda | 2,000 | 3,000 |\n| Operatsiyalardan olingan pul | 2,400 | 5,200 |\n| Asosiy vositalarni sotib olish | 9,000 | 2,000 |\n| Jalb qilingan yangi uzoq muddatli kreditlar | 6,000 | - |\n| To‘langan dividendlar | 3,000 | 3,000 |\n| 31 dekabr holatiga pul / (overdraft) | (1,500) | 2,300 |\n| 31 dekabr holatiga kapital | 15,000 | 16,000 |\n| 31 dekabr holatiga uzoq muddatli kreditlar | 10,000 | 4,000 |\n\nJalb qilingan kapital — kapital plyus uzoq muddatli kreditlar."
+    }
+  }
+}
