@@ -1,0 +1,315 @@
+{
+  "questions": {
+    "FR-M03-A01": {
+      "prompt": "IASB Konseptual asoslariga ko‘ra, aktiv yoki majburiyat ta’rifiga mos keladigan modda qachon tan olinadi?",
+      "options": [
+        "Tan olish foydalanuvchilarga muvofiq ma’lumot va haqqoniy aks ettirish berganda",
+        "Faqat uni tarixiy tannarxda o‘lchash mumkin bo‘lganda",
+        "Faqat pul oqimi aniq bo‘lganda",
+        "Rahbariyat buni ehtiyotkorlik deb hisoblagan har safar"
+      ],
+      "explanation": "Konseptual asoslar element ta’rifiga mos keladigan moddani tan olish muvofiq ma’lumot va haqqoniy aks ettirish berganda tan oladi; endi ehtimollik yoki ishonchlilik chegarasi yo‘q.",
+      "optionNotes": [
+        null,
+        "Konseptual asoslar faqat tarixiy tannarxga emas, bir nechta o‘lchov asoslariga ruxsat beradi.",
+        "Pul oqimlarining aniqligi talab qilinmaydi.",
+        "Tan olish rahbariyatning ehtiyotkorlik haqidagi fikriga emas, muvofiqlik va haqqoniy aks ettirishga asoslanadi."
+      ]
+    },
+    "FR-M03-A02": {
+      "prompt": "Gull Co $10 mln ga samolyot sotib oldi. Uning $2 mln lik dvigatellarining foydali xizmat muddati 5 yil; samolyotning qolgan qismi 20 yil. Qoldiq qiymat yo‘q. Yillik amortizatsiya, $ da, qancha?",
+      "explanation": "Komponentlar alohida amortizatsiya qilinadi: dvigatellar $2,000,000 / 5 = $400,000; korpus $8,000,000 / 20 = $400,000. Jami $800,000."
+    },
+    "FR-M03-A03": {
+      "prompt": "Hart Co ning 8% li $4 mln va 6% li $6 mln umumiy qarzlari bor. 20X5 yil 1 iyulda u bu mablag‘lardan $3 mln ni malakaviy aktiv qurilishiga sarfladi, u 20X5 yil 31 dekabrda hali qurilmoqda. 20X5 uchun qancha qarz xarajatlari, $ da, kapitallashtirilishi kerak?",
+      "explanation": "Kapitallashtirish stavkasi = ($4m x 8% + $6m x 6%) / $10m = 6.8%. Kapitallashtiriladi = $3,000,000 x 6.8% x 6/12 = $102,000."
+    },
+    "FR-M03-A04": {
+      "prompt": "Iona Co allaqachon qilingan xarajatlar uchun kompensatsiya sifatida davlat granti oladi, kelajakdagi bog‘liq xarajatlar yo‘q. Grant qanday tan olinishi kerak?",
+      "options": [
+        "Olinishi lozim bo‘lgan davrda foyda yoki zararda",
+        "Besh yil davomida tan olinadigan kelgusi davr daromadi sifatida",
+        "Asosiy vositalardan ayirma sifatida",
+        "To‘g‘ridan-to‘g‘ri kapitalda"
+      ],
+      "explanation": "IAS 20 bo‘yicha allaqachon qilingan xarajatlarni qoplaydigan grant olinishi lozim bo‘lganda foyda yoki zararda tan olinadi.",
+      "optionNotes": [
+        null,
+        "Grant o‘tgan xarajatlarni qoplaydi, uni taqsimlash uchun kelajak yo‘q.",
+        "U aktiv bilan bog‘liq emas, shuning uchun asosiy vositalardan ayirilmaydi.",
+        "Grantlar to‘g‘ridan-to‘g‘ri kapitalda emas, foyda yoki zararda tan olinadi."
+      ]
+    },
+    "FR-M03-A05": {
+      "prompt": "Juba Co o‘zi egallagan binodan chiqib, uni uchinchi shaxslarga ijaraga beradi. U investitsion mulk uchun haqqoniy qiymat modelidan foydalanadi. O‘tkazish sanasida binoning balans qiymati va haqqoniy qiymati o‘rtasidagi farq qanday hisobga olinadi?",
+      "options": [
+        "IAS 16 bo‘yicha qayta baholash sifatida: foyda boshqa umumlashgan daromadga o‘tadi",
+        "Foyda yoki zararda tan olinadi",
+        "E’tiborsiz qoldiriladi; bino balans qiymatini saqlaydi",
+        "Taqsimlanmagan foydadan ayiriladi"
+      ],
+      "explanation": "O‘tkazish sanasigacha binoni egasi egallagan, shuning uchun u IAS 16 bo‘yicha qayta baholanadi: oshish boshqa umumlashgan daromad va qayta baholash zaxirasiga o‘tadi.",
+      "optionNotes": [
+        null,
+        "Foyda bino egasi egallagan paytda yuzaga kelgan — o‘tkazishgacha IAS 16 qoidalari qo‘llaniladi.",
+        "O‘tkazishda bino haqqoniy qiymatga qayta o‘lchanadi; farq e’tiborsiz qoldirilmaydi.",
+        "Foyda taqsimlanmagan foydadan ayirilmaydi."
+      ]
+    },
+    "FR-M03-A06": {
+      "prompt": "IFRS 16 bo‘yicha ijara majburiyatini o‘lchashda quyidagilardan qaysi IKKITASI kiritiladi?",
+      "options": [
+        "Belgilangan ijara to‘lovlari",
+        "Ijarachi bajarishiga yetarlicha ishonchi bor sotib olish opsionining bajarish narxi",
+        "Ijarachining kelajakdagi sotuvlariga bog‘liq o‘zgaruvchan to‘lovlar",
+        "Ijarachining o‘z texnik xizmat xarajatlari",
+        "Ijarachi foydalanishiga yetarlicha ishonchi bo‘lmagan muddatni uzaytirish opsioni to‘lovlari"
+      ],
+      "explanation": "Majburiyatga belgilangan to‘lovlar va bajarilishi yetarlicha aniq sotib olish opsionlari kiradi. Sotuvga bog‘liq o‘zgaruvchan to‘lovlar, o‘z joriy xarajatlari va noaniq uzaytirishlar chiqariladi.",
+      "optionNotes": [
+        null,
+        null,
+        "Kelajakdagi sotuvlarga bog‘liq o‘zgaruvchan to‘lovlar majburiyatdan chiqariladi.",
+        "Ijarachining o‘z texnik xizmat xarajatlari ijara to‘lovlari emas.",
+        "Uzaytirish to‘lovlari faqat uzaytirish yetarlicha aniq bo‘lganda kiritiladi."
+      ]
+    },
+    "FR-M03-A07": {
+      "prompt": "Kiri Co yil davomida reyslarni bajarish uchun javobgar bo‘lgan aviakompaniyalar nomidan $500,000 lik aviachiptalar sotadi. Kiri Co 8% komissiyani o‘zida qoldiradi. Kiri Co qancha tushum, $ da, tan olishi kerak?",
+      "explanation": "Kiri Co agent sifatida harakat qiladi, shuning uchun uning tushumi faqat komissiya: $500,000 x 8% = $40,000."
+    },
+    "FR-M03-A08": {
+      "prompt": "Loma Co ning shartnomasini bajarish endi $120,000 ga tushadi va iqtisodiy naf keltirmaydi. U $90,000 jarima to‘lab shartnomani bekor qilishi mumkin. Qancha rezerv, $ da, tan olinishi kerak?",
+      "explanation": "Og‘ir shartnoma bo‘yicha rezerv muqarrar xarajatda — bajarish qiymati ($120,000) va undan chiqish jarimasidan ($90,000) kichigida yaratiladi: $90,000."
+    },
+    "FR-M03-A09": {
+      "prompt": "Mola Co yil uchun joriy soliqni $500,000 deb baholaydi. O‘tgan yilgi soliq $20,000 ga kam hisoblangan, kechiktirilgan soliq majburiyati esa yil davomida $30,000 ga kamaydi. Foyda yoki zarardagi foyda solig‘i xarajati, $ da, qancha?",
+      "explanation": "$500,000 + kam hisoblangan $20,000 - kechiktirilgan soliq kamayishi $30,000 = $490,000."
+    },
+    "FR-M03-A10": {
+      "prompt": "20X5 yil 1 yanvarda Nema Co $500,000 ga obligatsiya sotib oldi va uni shartnomaviy pul oqimlarini olish uchun ushlab turadi. $520,000 nominalning 4% i miqdorida foiz har yili yil oxirida olinadi, samarali stavka 6%. 20X5 yil 31 dekabr holatiga obligatsiyaning balans qiymati, $ da, qancha?",
+      "explanation": "Amortizatsiyalangan qiymat: $500,000 + 6% bo‘yicha foiz daromadi ($30,000) - olingan pul ($520,000 x 4% = $20,800) = $509,200."
+    },
+    "FR-M03-A11": {
+      "prompt": "Quyidagilardan qaysi biri aksiyaga foydani suyultirishi mumkin bo‘lgan potensial oddiy aksiya?",
+      "options": [
+        "Konvertatsiya qilinadigan obligatsiyalar",
+        "Yil davomida pulga chiqarilgan oddiy aksiyalar",
+        "Bonus aksiyalar emissiyasi",
+        "Kompaniya o‘zi sotib olgan aksiyalar"
+      ],
+      "explanation": "Konvertatsiya qilinadigan obligatsiyalar kelajakda oddiy aksiyaga aylanishi mumkin, shuning uchun ular suyultirilgan EPS da hisobga olinadigan potensial oddiy aksiyalar.",
+      "optionNotes": [
+        null,
+        "Allaqachon chiqarilgan aksiyalar asosiy EPS ning o‘rtacha tortilgan sonida, ular potensial emas.",
+        "Bonus emissiya asosiy EPS da retrospektiv tuzatiladi; u suyultirmaydi.",
+        "O‘zi sotib olgan aksiyalar aksiyalar sonidan chiqariladi; ular suyultirmaydi."
+      ]
+    },
+    "FR-M03-A12": {
+      "prompt": "IAS 8 bo‘yicha hisob siyosatining o‘zgarishi odatda qanday qo‘llaniladi?",
+      "options": [
+        "Retrospektiv, taqqoslama ma’lumotlarni yangi siyosat doim qo‘llangandek qayta hisoblab",
+        "Istiqbolli, o‘zgarish sanasidan boshlab",
+        "Faqat izohlarda, hech qanday raqamni o‘zgartirmasdan",
+        "Joriy yilning boshqa umumlashgan daromadida"
+      ],
+      "explanation": "Hisob siyosati o‘zgarishi, amalda imkonsiz bo‘lmasa, boshlang‘ich kapital va taqqoslama ma’lumotlarni tuzatib retrospektiv qo‘llaniladi. Baholar o‘zgarishi istiqbolli qo‘llaniladi.",
+      "optionNotes": [
+        null,
+        "Istiqbolli qo‘llash buxgalteriya baholari o‘zgarishi uchun.",
+        "Raqamlar qayta hisoblanadi; faqat izohlar yetarli emas.",
+        "Siyosat o‘zgarishi joriy boshqa umumlashgan daromadni emas, boshlang‘ich kapital va taqqoslama ma’lumotlarni tuzatadi."
+      ]
+    },
+    "FR-M03-A13": {
+      "prompt": "Opus Co Pax Co ning 70% iga egalik qiladi. Nazorat qilmaydigan ulush sof aktivlardagi mutanosib ulushi bo‘yicha o‘lchanadi. Yil oxirida Pax Co ning haqqoniy qiymat tuzatishlari bilan sof aktivlari $5,000,000. Nazorat qilmaydigan ulush, $ da, qancha?",
+      "explanation": "Nazorat qilmaydigan ulush = 30% x $5,000,000 = $1,500,000."
+    },
+    "FR-M03-A14": {
+      "prompt": "Quill Co Reed Co ning 75% iga egalik qiladi va nazorat qilmaydigan ulushni haqqoniy qiymatda o‘lchaydi. Bu yil gudvill $80,000 ga qadrsizlandi. Qadrsizlanish konsolidatsiyalangan taqsimlanmagan foydani qanchaga, $ da, kamaytiradi?",
+      "explanation": "Ulush haqqoniy qiymatda bo‘lganda qadrsizlanish bo‘linadi: 75% x $80,000 = $60,000 guruh taqsimlanmagan foydasini, $20,000 esa nazorat qilmaydigan ulushni kamaytiradi."
+    },
+    "FR-M03-A15": {
+      "prompt": "Sora Co aksiyasining narxi $6.00, aksiyaga asosiy foyda 40 sent. Uning narx/foyda koeffitsiyenti qancha?",
+      "explanation": "P/E = $6.00 / $0.40 = 15."
+    },
+    "FR-M03-B1-1": {
+      "prompt": "20X5 yil 1 aprelda qancha qayta baholash foydasi, $ da, yuzaga keladi?",
+      "explanation": "Bino: $4,000,000 - 4 x $100,000 = $3,600,000; $1,000,000 yer bilan balans qiymati $4,600,000. Foyda = $6,000,000 - $4,600,000 = $1,400,000."
+    },
+    "FR-M03-B1-2": {
+      "prompt": "20X6 yil 31 martda tugagan yil uchun amortizatsiya, $ da, qancha?",
+      "explanation": "Qayta baholangan bino $4,800,000 / 32 yil = $150,000. Yer amortizatsiya qilinmaydi."
+    },
+    "FR-M03-B1-3": {
+      "prompt": "20X6 yil 31 martda tugagan yil uchun qayta baholash zaxirasidan taqsimlanmagan foydaga qancha summa, $ da, o‘tkaziladi?",
+      "explanation": "Ortiqcha amortizatsiya = $150,000 - tarixiy tannarx bo‘yicha amortizatsiya ($4,000,000 / 40 = $100,000) = $50,000."
+    },
+    "FR-M03-B1-4": {
+      "prompt": "20X6 yil 31 mart holatiga ko‘chmas mulkning balans qiymati, $ da, qancha?",
+      "explanation": "$6,000,000 - $150,000 = $5,850,000."
+    },
+    "FR-M03-B1-5": {
+      "prompt": "20X5 yil 1 apreldagi qayta baholash foydasi qayerda ko‘rsatiladi?",
+      "options": [
+        "Boshqa umumlashgan daromadda, qayta baholash zaxirasida to‘planadi",
+        "Foyda yoki zararda",
+        "Emissiya daromadida",
+        "Faqat moliyaviy hisobot izohlarida"
+      ],
+      "explanation": "Qayta baholashdagi oshish boshqa umumlashgan daromadda tan olinadi va kapitalda qayta baholash zaxirasi sifatida to‘planadi (agar u foyda yoki zarardagi avvalgi zararni qaytarmasa).",
+      "optionNotes": [
+        null,
+        "Oshish, foyda yoki zarardagi avvalgi zararni qaytarmasa, boshqa umumlashgan daromadga o‘tadi.",
+        "Qayta baholash foydasi emissiya daromadi emas.",
+        "Foyda hisobotda tan olinadi, faqat oshkor qilinmaydi."
+      ]
+    },
+    "FR-M03-B2-1": {
+      "prompt": "Uskunalar bo‘yicha qancha kechiktirilgan soliq majburiyati, $ da, yuzaga keladi?",
+      "explanation": "Soliqqa tortiladigan vaqtinchalik farq = $800,000 - $600,000 = $200,000 x 20% = $40,000."
+    },
+    "FR-M03-B2-2": {
+      "prompt": "Kafolat rezervi bo‘yicha qancha kechiktirilgan soliq aktivi, $ da, yuzaga keladi?",
+      "explanation": "Chegiriladigan vaqtinchalik farq = $50,000 x 20% = $10,000."
+    },
+    "FR-M03-B2-3": {
+      "prompt": "20X6 yil 31 dekabr holatiga sof kechiktirilgan soliq majburiyati, $ da, qancha?",
+      "explanation": "$40,000 - $10,000 = $30,000."
+    },
+    "FR-M03-B2-4": {
+      "prompt": "20X6 uchun foyda yoki zararda qancha kechiktirilgan soliq xarajati, $ da, tan olinadi?",
+      "explanation": "Sof majburiyat oshishi = $30,000 - $22,000 = $8,000."
+    },
+    "FR-M03-B2-5": {
+      "prompt": "20X6 uchun jami foyda solig‘i xarajati, $ da, qancha?",
+      "explanation": "$120,000 - ortiqcha hisoblangan $5,000 + kechiktirilgan soliq $8,000 = $123,000."
+    },
+    "FR-M03-B3-1": {
+      "prompt": "Heron Co ni sotib olishda qancha gudvill, $000 da, yuzaga kelgan?",
+      "explanation": "Sof aktivlar = 2,000 + 3,000 = 5,000. Nazorat qilmaydigan ulush = 40% x 5,000 = 2,000. Gudvill = 4,000 + 2,000 - 5,000 = 1,000."
+    },
+    "FR-M03-B3-2": {
+      "prompt": "20X6 yil 31 dekabr holatiga nazorat qilmaydigan ulush, $000 da, qancha?",
+      "explanation": "40% x Heron Co ning yil oxiridagi sof aktivlari (2,000 + 4,200 = 6,200) = 2,480."
+    },
+    "FR-M03-B3-3": {
+      "prompt": "20X6 yil 31 dekabr holatiga Ibex Co ga investitsiya qancha summada, $000 da, ko‘rsatiladi?",
+      "explanation": "Tannarx 900 + 25% x sotib olishdan keyingi foyda (2,400 - 1,600 = 800) 200 - qadrsizlanish 20 = 1,080."
+    },
+    "FR-M03-B3-4": {
+      "prompt": "20X6 yil 31 dekabr holatiga konsolidatsiyalangan taqsimlanmagan foyda, $000 da, qancha?",
+      "explanation": "8,000 + 60% x (4,200 - 3,000) 720 + 25% x 800 200 - qadrsizlanish 20 = 8,900."
+    },
+    "FR-M03-B3-5": {
+      "prompt": "Ibex Co konsolidatsiyalangan moliyaviy holat hisobotida qanday ko‘rsatiladi?",
+      "options": [
+        "Bitta uzoq muddatli aktiv sifatida: assotsiatsiyalangan korxonaga investitsiya",
+        "Uning aktiv va majburiyatlari qatorma-qator qo‘shiladi",
+        "Faqat olingan dividendlar ko‘rsatiladi",
+        "Haqqoniy qiymatdagi joriy aktiv investitsiyasi sifatida"
+      ],
+      "explanation": "Assotsiatsiyalangan korxona ulushli qatnashish usulida hisobga olinadi: uzoq muddatli aktivlarda bitta qator va foyda yoki zarar hisobotida foyda ulushi uchun bitta qator.",
+      "optionNotes": [
+        null,
+        "Qatorma-qator konsolidatsiya assotsiatsiyalanganlar uchun emas, sho‘ba korxonalar uchun.",
+        "Ulushli qatnashish usuli faqat dividendlarni emas, foyda ulushini ham o‘z ichiga oladi.",
+        "Assotsiatsiyalangan korxona — ulushli qatnashish usulidagi uzoq muddatli investitsiya."
+      ]
+    },
+    "FR-M03-C1-1": {
+      "prompt": "20X7 yil 31 mart holatiga gudvillning balans qiymati, $000 da, qancha?",
+      "explanation": "Sotib olish sanasidagi sof aktivlar = 8,000 + 7,000 + 2,000 = 17,000. Gudvill = 16,000 + 3,600 - 17,000 = 2,600, minus qadrsizlanish 300 = 2,300."
+    },
+    "FR-M03-C1-2": {
+      "prompt": "Konsolidatsiyalangan asosiy vositalar, $000 da, qancha?",
+      "explanation": "30,000 + 14,000 + haqqoniy qiymat tuzatishi 2,000 - ikki yillik qo‘shimcha amortizatsiya (2,000 / 4 x 2) 1,000 = 45,000."
+    },
+    "FR-M03-C1-3": {
+      "prompt": "Konsolidatsiyalangan zaxiralar, $000 da, qancha?",
+      "explanation": "Amalga oshmagan foyda = 2,400 x 20/120 x 1/4 = 100. Zaxiralar = 6,000 + 4,000 - 100 = 9,900."
+    },
+    "FR-M03-C1-4": {
+      "prompt": "Konsolidatsiyalangan savdo debitorlik qarzlari, $000 da, qancha?",
+      "explanation": "5,000 + 3,000 - guruh ichidagi qoldiq 600 = 7,400."
+    },
+    "FR-M03-C1-5": {
+      "prompt": "20X7 yil 31 mart holatiga nazorat qilmaydigan ulush, $000 da, qancha?",
+      "explanation": "Zeus Co ning sotib olishdan keyingi foydasi = 10,500 - 7,000 - qo‘shimcha amortizatsiya 1,000 = 2,500. Nazorat qilmaydigan ulush = 3,600 + 20% x 2,500 (500) - 20% x qadrsizlanish 300 (60) = 4,040. Amalga oshmagan foyda Atlas Co sotuvida yuzaga kelgan, shuning uchun nazorat qilmaydigan ulushga ta’sir qilmaydi."
+    },
+    "FR-M03-C1-6": {
+      "prompt": "20X7 yil 31 mart holatiga konsolidatsiyalangan taqsimlanmagan foyda, $000 da, qancha?",
+      "explanation": "30,000 - amalga oshmagan foyda 100 + 80% x 2,500 (2,000) - 80% x 300 (240) = 31,660. Tekshiruv: jami aktivlar 2,300 + 45,000 + 9,900 + 7,400 + 1,500 = 66,100 = aksiyalar 20,000 + taqsimlanmagan foyda 31,660 + nazorat qilmaydigan ulush 4,040 + obligatsiyalar 2,000 + kreditorlar 8,400."
+    },
+    "FR-M03-C1-7": {
+      "prompt": "Atlas Co nazorat qilmaydigan ulushni Zeus Co sof aktivlaridagi mutanosib ulushi bo‘yicha o‘lchashi mumkin edi. Bu tanlov gudvill, nazorat qilmaydigan ulush va gudvill qadrsizlanishini hisobga olishni qanday o‘zgartirishini tushuntiring.",
+      "modelAnswer": "Sotib olish sanasida nazorat qilmaydigan ulush $3.6 mln haqqoniy qiymat o‘rniga 20% x $17 mln = $3.4 mln bo‘lardi, shuning uchun gudvill $200,000 ga kam bo‘lardi ($2.6 mln o‘rniga $2.4 mln). Mutanosib usulda gudvill faqat bosh kompaniya ulushini ifodalaydi; nazorat qilmaydigan ulushga hech narsa tegishli emas. Yil oxiridagi nazorat qilmaydigan ulush shunchaki Zeus Co ning haqqoniy qiymatdagi sof aktivlarining 20% i — $3.9 mln bo‘lardi. Gudvill qadrsizlanishi to‘liq bosh kompaniya ulushiga (guruh taqsimlanmagan foydasiga) olinardi, haqqoniy qiymat usulida esa u bosh kompaniya va nazorat qilmaydigan ulush o‘rtasida 80:20 bo‘linadi. Haqqoniy qiymat usuli to‘liq (yalpi) gudvill beradi; mutanosib usul kamroq gudvill va nazorat qilmaydigan ulush beradi.",
+      "markingGuide": [
+        "Sotib olishda nazorat qilmaydigan ulush $3.6m o‘rniga 20% x $17m = $3.4m bo‘lardi",
+        "Gudvill $200,000 ga kam bo‘lardi ($2.4m)",
+        "Mutanosib gudvill faqat bosh kompaniya ulushi; nazorat qilmaydigan ulushga hech narsa tegishli emas",
+        "Yil oxiridagi ulush = Zeus Co ning haqqoniy qiymatdagi sof aktivlarining 20% i",
+        "Qadrsizlanish 80:20 bo‘linish o‘rniga to‘liq bosh kompaniyaga olinadi"
+      ]
+    },
+    "FR-M03-C2-1": {
+      "prompt": "Rigel Co ning jalb qilingan kapital rentabelligi, foizda, qancha?",
+      "explanation": "6,000 / (18,000 + 12,000) x 100 = 20%."
+    },
+    "FR-M03-C2-2": {
+      "prompt": "Sirius Co ning jalb qilingan kapital rentabelligi, foizda, qancha?",
+      "explanation": "6,000 / (45,000 + 5,000) x 100 = 12%."
+    },
+    "FR-M03-C2-3": {
+      "prompt": "Rigel Co ning operatsion foyda marjasi, foizda, qancha?",
+      "explanation": "6,000 / 50,000 x 100 = 12%."
+    },
+    "FR-M03-C2-4": {
+      "prompt": "Sirius Co ning operatsion foyda marjasi, foizda, qancha?",
+      "explanation": "6,000 / 40,000 x 100 = 15%."
+    },
+    "FR-M03-C2-5": {
+      "prompt": "Kreditlar / (kreditlar + kapital) formulasi bo‘yicha Rigel Co ning moliyaviy dastagi, foizda, qancha?",
+      "explanation": "12,000 / 30,000 x 100 = 40% (Sirius Co: 5,000 / 50,000 = 10%)."
+    },
+    "FR-M03-C2-6": {
+      "prompt": "Ikki kompaniyaning natijalari va moliyaviy holatini taqqoslang va bu taqqoslashning Pavo Co qarori uchun cheklovlarini tushuntiring.",
+      "modelAnswer": "**Rentabellik.** Rigel Co ning 20% lik ROCE i Sirius Co ning 12% idan ancha yaxshi ko‘rinadi. Biroq Sirius Co ning marjalari yuqoriroq: yalpi marja 30% ga qarshi 35%, operatsion marja 12% ga qarshi 15%. Demak, u xarajatlar yoki narxlarni yaxshiroq nazorat qiladi. Rigel Co ning ustunligi aktivlar aylanmasidan: u kichikroq kapitaldan ko‘proq tushum oladi.\n\n**Qayta baholash ta’siri.** Sirius Co ning qayta baholashi jalb qilingan kapitalga $15 mln qo‘shdi. Usiz jalb qilingan kapital $35 mln, ROCE esa taxminan 17.1% (6,000 / 35,000) bo‘lardi. Qayta baholash tufayli Sirius Co ning amortizatsiyasi ham yuqoriroq, shuning uchun bir xil asosda uning foydasi va ROCE i yanada yuqori bo‘lardi. Shuning uchun kompaniyalar orasidagi farq birinchi qarashdagidan ancha kichik.\n\n**Moliyaviy holat.** Rigel Co ning moliyaviy dastagi ancha yuqori (10% ga qarshi 40%), shuning uchun u ko‘proq moliyaviy xavf va foiz xarajatini ko‘taradi. Pavo Co Rigel Co ni sotib olsa, bu qarzni o‘z zimmasiga olishi yoki qayta moliyalashi kerak bo‘ladi. Sirius Co ning qarz olish imkoniyati ko‘proq.\n\n**Cheklovlar.** Ma’lumotlar faqat bir yil uchun, tendensiyalar yo‘q. Kompaniyalar turli hisob siyosatidan foydalanadi. Hajmi har xil, mahsulot assortimenti va biznes modellari ham farq qilishi mumkin. Pul oqimlari, likvidlik yoki bozor haqida ma’lumot berilmagan. Pavo Co to‘laydigan narx noma’lum. Pavo Co qaror qabul qilishdan oldin bir necha yillik ma’lumot olishi, siyosat farqlarini tuzatishi va sotib olish narxini hisobga olishi kerak.",
+      "markingGuide": [
+        "Rigel Co ning ROCE i (20%) Sirius Co nikidan (12%) yuqori",
+        "Sirius Co ning yalpi (35% v 30%) va operatsion (15% v 12%) marjalari yuqoriroq",
+        "Rigel Co ning yuqoriroq ROCE i yuqoriroq aktivlar aylanmasidan",
+        "Sirius Co ning qayta baholashi jalb qilingan kapitalni oshiradi; usiz ROCE taxminan 17.1%",
+        "Qayta baholash Sirius Co amortizatsiyasini ham oshirib, foydasini pasaytiradi",
+        "Rigel Co ning dastagi ancha yuqori (40% v 10%): yuqoriroq moliyaviy xavf va foiz",
+        "Xaridor Rigel Co qarzini oladi / Sirius Co ning qarz olish imkoniyati bor",
+        "Cheklov: faqat bir yil, tendensiyalar yo‘q",
+        "Cheklov: turli siyosatlar, hajmlar, biznes modellar; pul oqimi yoki likvidlik ma’lumoti yo‘q",
+        "Sotib olish narxi noma’lum / ko‘proq ma’lumot olish tavsiyasi"
+      ]
+    }
+  },
+  "cases": {
+    "FR-M03-B1": {
+      "title": "Falcon Co",
+      "scenario": "Falcon Co ning hisobot yili 31 martda tugaydi. 20X1 yil 1 aprelda u $5,000,000 ga ko‘chmas mulk sotib oldi, shundan $1,000,000 yerga tegishli edi. Binoning foydali xizmat muddati 40 yil edi.\n\n20X5 yil 1 aprelda mulk $6,000,000 ga qayta baholandi, shundan $1,200,000 yerga tegishli. Binoning qolgan foydali xizmat muddati 32 yil deb qayta baholandi. Falcon Co har yili ortiqcha amortizatsiyani qayta baholash zaxirasidan taqsimlanmagan foydaga o‘tkazadi."
+    },
+    "FR-M03-B2": {
+      "title": "Ibis Co",
+      "scenario": "Ibis Co ning hisobot yili 20X6 yil 31 dekabrda tugaydi, foyda solig‘i stavkasi 20%. 20X6 yil 31 dekabr holatiga ma’lumotlar:\n\n| | Balans qiymati $ | Soliq bazasi $ |\n| --- | ---: | ---: |\n| Uskunalar | 800,000 | 600,000 |\n| Kafolat rezervi (to‘langanda soliqdan chegiriladi) | 50,000 | nol |\n\n20X6 yil 1 yanvarda Ibis Co ning sof kechiktirilgan soliq majburiyati $22,000 edi. 20X6 uchun joriy soliq $120,000 deb baholanadi, o‘tgan yilgi joriy soliq esa $5,000 ga ortiqcha hisoblangan."
+    },
+    "FR-M03-B3": {
+      "title": "Gannet Co guruhi",
+      "scenario": "20X4 yil 1 yanvarda Gannet Co Heron Co ning 60% ini $4,000,000 naqd pulga sotib oldi. O‘sha sanada Heron Co ning ustav kapitali $2,000,000, taqsimlanmagan foydasi $3,000,000 edi; haqqoniy qiymatlar balans qiymatlariga teng edi. Nazorat qilmaydigan ulush sof aktivlardagi mutanosib ulushi bo‘yicha o‘lchanadi.\n\n20X5 yil 1 yanvarda Gannet Co Ibex Co ning 25% i uchun $900,000 to‘lab, sezilarli ta’sirga ega bo‘ldi. O‘sha sanada Ibex Co ning taqsimlanmagan foydasi $1,600,000 edi.\n\n20X6 yil 31 dekabr holatiga taqsimlanmagan foyda:\n\n| | $000 |\n| --- | ---: |\n| Gannet Co | 8,000 |\n| Heron Co | 4,200 |\n| Ibex Co | 2,400 |\n\nIbex Co ga investitsiya $20,000 ga qadrsizlangan. Guruh ichidagi operatsiyalar bo‘lmagan."
+    },
+    "FR-M03-C1": {
+      "title": "Atlas Co guruhi",
+      "scenario": "20X5 yil 1 aprelda Atlas Co Zeus Co oddiy aksiyalarining 80% ini $16,000,000 naqd pulga sotib oldi. 20X7 yil 31 mart holatiga moliyaviy holat hisobotlari:\n\n| | Atlas Co $000 | Zeus Co $000 |\n| --- | ---: | ---: |\n| Asosiy vositalar | 30,000 | 14,000 |\n| Zeus Co ga investitsiya | 16,000 | - |\n| Zaxiralar | 6,000 | 4,000 |\n| Savdo debitorlik qarzlari | 5,000 | 3,000 |\n| Pul mablag‘lari | 1,000 | 500 |\n| Jami aktivlar | 58,000 | 21,500 |\n| $1 lik oddiy aksiyalar | 20,000 | 8,000 |\n| Taqsimlanmagan foyda | 30,000 | 10,500 |\n| Obligatsiyalar | 2,000 | - |\n| Savdo kreditorlik qarzlari | 6,000 | 3,000 |\n| Jami kapital va majburiyatlar | 58,000 | 21,500 |\n\nIzohlar:\n\n1. Sotib olishda Zeus Co ning taqsimlanmagan foydasi $7,000,000 edi. Uskunasining haqqoniy qiymati balans qiymatidan $2,000,000 yuqori, qolgan muddati to‘rt yil edi.\n2. Nazorat qilmaydigan ulush sotib olishda $3,600,000 haqqoniy qiymatda o‘lchangan. Gudvill $300,000 ga qadrsizlangan.\n3. Yil davomida Atlas Co Zeus Co ga tannarxga 20% ustama bilan $2,400,000 lik tovar sotdi. Zeus Co da bu tovarlarning choragi qolgan.\n4. 20X7 yil 31 martda Zeus Co Atlas Co ga $600,000 qarzdor edi; ikkala kompaniya bu qoldiqni qayd etgan."
+    },
+    "FR-M03-C2": {
+      "title": "Rigel Co va Sirius Co",
+      "scenario": "Pavo Co bir sohadagi ikki kompaniyadan birini sotib olishni rejalashtirmoqda. 20X8 yil 31 dekabrda tugagan yil uchun ko‘chirmalar:\n\n| | Rigel Co $000 | Sirius Co $000 |\n| --- | ---: | ---: |\n| Tushum | 50,000 | 40,000 |\n| Yalpi foyda | 15,000 | 14,000 |\n| Operatsion faoliyatdan foyda | 6,000 | 6,000 |\n| Kapital | 18,000 | 45,000 |\n| Uzoq muddatli kreditlar | 12,000 | 5,000 |\n\nJalb qilingan kapital — kapital plyus uzoq muddatli kreditlar. Ikki yil oldin Sirius Co ko‘chmas mulkini $15,000,000 ga oshirib qayta baholagan; Rigel Co shunga o‘xshash mulk uchun tannarx modelidan foydalanadi."
+    }
+  }
+}
