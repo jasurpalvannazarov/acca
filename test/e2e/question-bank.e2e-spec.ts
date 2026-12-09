@@ -151,7 +151,7 @@ test("a seeded module shows its lesson in the interface language (FEAT-08)", asy
   await expect(page.getByRole("heading", { name: "Why financial reporting exists" })).toBeVisible();
   await page.getByRole("button", { name: "Русский" }).click();
   await expect(page.getByRole("heading", { name: "Зачем нужна финансовая отчётность" })).toBeVisible();
-  await expect(page.getByText("A. Контекст и цель финансовой отчётности")).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "A. Контекст и цель финансовой отчётности" })).toBeVisible();
   await page.getByRole("button", { name: "Oʻzbekcha" }).click();
   await expect(page.getByRole("heading", { name: "Moliyaviy hisobot nima uchun kerak" })).toBeVisible();
   await page.getByRole("button", { name: "English" }).click();

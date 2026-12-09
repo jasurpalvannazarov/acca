@@ -173,6 +173,12 @@ Better Auth tables (`user`, `session`, `account`, `verification`) — generated 
 | ModuleLesson | moduleId | String | no | — | FK module, cascade |
 | ModuleLesson | locale | enum Locale | no | — | unique (moduleId, locale) |
 | ModuleLesson | body | Text | no | — | Markdown lesson (seeded from `prisma/data/<paper>/lessons/<area>.<locale>.md`) |
+| QuestionTranslation | questionId + locale | String + enum Locale | no | — | unique (questionId, locale); FK question, cascade — FEAT-11 |
+| QuestionTranslation | prompt / explanation / modelAnswer | Text | explanation, modelAnswer yes | — | translated text; numbers must match the English (data test) |
+| QuestionTranslation | markingGuide / commonMistakes | Json | yes | — | translated point texts / mistake notes, same order and count as English |
+| OptionTranslation | optionId + locale | String + enum Locale | no | — | unique (optionId, locale); FK option, cascade; `text`, `note` |
+| CaseTranslation | caseId + locale | String + enum Locale | no | — | unique (caseId, locale); FK case, cascade; `title`, `scenario` |
+| Course / Module / MockExam | titleI18n | Json | yes | — | `{ ru, uz }` titles for seeded rows; read with `localTitle` — FEAT-11 |
 
 ### Integrity rules (HARD)
 
@@ -204,6 +210,7 @@ Better Auth tables (`user`, `session`, `account`, `verification`) — generated 
 
 Dated, newest first: what changed and which feature asked for it.
 
+- 2026-12-09 `20261209151154_content_translations` — `question_translations`, `option_translations`, `case_translations` (unique per row + locale, cascade); `title_i18n` (Json) on courses, modules, mock_exams — FEAT-11
 - 2026-12-09 `20261209145757_common_mistakes` — `questions.common_mistakes` (Json) — FEAT-10
 - 2026-12-09 `20261209145746_mistake_notes` — `question_options.note` (Text) — FEAT-10
 - 2026-12-09 `20261209144629_exam_kind` — enum `ExamKind`, `mock_exams.kind` (default MOCK) — FEAT-09

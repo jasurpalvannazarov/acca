@@ -405,6 +405,12 @@ Updated by the build after every new shared or feature component; checked before
 - Purpose: rows of exams (title, course, size, best score, edit/delete)
 - Used by: MockExamList (grouped: section tests / full mocks)
 
+### EN original toggle (pattern, FEAT-11)
+- Path: `src/features/practice/components/PracticeSession.tsx`, `src/features/mock-exams/components/ExamQuestionView.tsx`; results use a `<details>` "English original" in `ResultQuestionItem`
+- Built on: shadcn/ui Button (variant ghost, size sm)
+- Purpose: show the English source of a translated seeded question; hidden when no translation exists
+- Used by: PracticeSession, ExamQuestionView, ResultQuestionItem
+
 ### MistakeNotes
 - Path: `src/components/MistakeNotes.tsx`
 - Built on: lucide-react (LightbulbIcon)

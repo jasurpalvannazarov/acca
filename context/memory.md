@@ -88,3 +88,8 @@ Small implementation decisions — decision, why, date.
   so past results stay stable without copying questions into attempts; 2026-12-07.
 - Results page and attempt history read sections from `MockExamQuestion`, answers from `ExamAnswer`; an empty written
   answer scores 0 and needs no self-marking; 2026-12-07.
+- Content translations (FEAT-11) live in `prisma/data/<paper>/i18n/<ru|uz>/mock-NN.json` keyed by question/case id; the
+  data test rejects a file whose numbers differ from the English per field, so keep "$36,000" style and decimal dots
+  ("0.75", not "0,75") in ru/uz text. A missing file means English fallback; 2026-12-09.
+- Seeded titles keep English `title` (seed idempotency, edit forms) and add `title_i18n`; read with `localTitle`;
+  e2e selectors for translated titles must be role-scoped (breadcrumb + h1 both show them); 2026-12-09.
