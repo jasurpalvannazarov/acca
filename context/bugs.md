@@ -5,6 +5,7 @@ Every bug for this app. `/review` adds bugs, `/solve` fixes them, the developer 
 
 | Bug | Feature | Severity | Status |
 | --- | --- | --- | --- |
+| BUG-06-a | FEAT-06 | critical | solved |
 | BUG-04-f | FEAT-04 | minor | solved |
 | BUG-04-e | FEAT-04 | important | solved |
 | BUG-04-d | FEAT-04 | important | solved |
@@ -22,6 +23,18 @@ Every bug for this app. `/review` adds bugs, `/solve` fixes them, the developer 
 | BUG-01-a | FEAT-01 | minor | wont-fix |
 
 <!-- Bug blocks go below this line, newest first. -->
+
+### BUG-06-a — Production seed fails: batch transaction exceeds Prisma's 5 s timeout on Neon
+
+- Feature: FEAT-06 · Capability: Seed (`npm run seed`)
+- Severity: critical
+- Status: solved
+- Found: 2026-12-09 by deploy (Vercel production build of `main` 35b01b9)
+- Where: `src/features/question-bank/service.ts` (`runInBatches`, `upsertMocks`)
+- Expected: `vercel-build` seeds the bank for the existing account and the build succeeds
+- Actual: "Transaction API error … timeout for this transaction was 5000 ms, however 5180 ms passed" — 200 upserts per transaction over the network to Neon; the build exited 1 (locally the same batch takes milliseconds).
+- Decision:
+- Fix: batches of 100 with `{ timeout: 120_000, maxWait: 20_000 }` on every seed transaction; regression: service spec "gives every batch a timeout long enough for a remote database" (2026-12-09)
 
 ### BUG-04-f — Mock exam service functions are longer than 50 lines
 

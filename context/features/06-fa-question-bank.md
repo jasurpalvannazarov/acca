@@ -58,6 +58,10 @@ Data file format (one file per mock):
 
 <!-- Written by /review. Leave empty. -->
 
+### 2026-12-09 — /solve: BUG-06-a solved
+- Production seed on Neon timed out (5 s per transaction); batches of 100 with a 120 s timeout
+- Gates: lint ✓ typecheck ✓ build ✓ question-bank unit 14/14 ✓ e2e 4/4 ✓
+
 ### 2026-12-07 — /review: 5/5 available, 0 bugs
 - [x] Data files, Zod schema + test, seed, idempotent re-seed, 100% mock — `test/features/question-bank/*` (all 10 files valid; every answer marks correct) and e2e `question-bank.e2e-spec.ts` (seed twice → 880 questions, FA mock 1 → 100%) pass; seed checked by hand on the local database (2 s, no duplicates)
 - Gates: lint ✓ typecheck ✓ build ✓ test ✓ (vitest 134/134, playwright 31/31) · design lint 0 errors (9 warnings, generated shadcn files only)

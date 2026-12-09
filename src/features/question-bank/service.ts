@@ -38,7 +38,9 @@ export type SeedSummary = {
   lockedMocks: number;
 };
 
-const BATCH = 200;
+const BATCH = 100;
+// A remote database (Neon on Vercel) needs far longer than Prisma's 5 s default for a batch of upserts.
+const TRANSACTION_OPTIONS = { timeout: 120_000, maxWait: 20_000 } as const;
 
 /** Reads and validates every mock file of a paper (prisma/data/<paper>/mock-NN.json). */
 export function loadPaper(paper: Paper, root: string = process.cwd()): MockFile[] {
@@ -56,7 +58,8 @@ export function loadPaper(paper: Paper, root: string = process.cwd()): MockFile[
 }
 
 async function runInBatches(operations: Prisma.PrismaPromise<unknown>[]): Promise<void> {
-  for (let i = 0; i < operations.length; i += BATCH) await db.$transaction(operations.slice(i, i + BATCH));
+  for (let i = 0; i < operations.length; i += BATCH)
+    await db.$transaction(operations.slice(i, i + BATCH), TRANSACTION_OPTIONS);
 }
 
 async function ensureCourse(
@@ -220,17 +223,20 @@ async function upsertMocks(
       ...mock.sectionB.flatMap((c) => c.parts.map((p) => ({ externalId: p.id, section: "B" as const }))),
       ...(mock.sectionC ?? []).flatMap((c) => c.parts.map((p) => ({ externalId: p.id, section: "C" as const }))),
     ];
-    await db.$transaction([
-      db.mockExamQuestion.deleteMany({ where: { mockExamId: exam.id } }),
-      db.mockExamQuestion.createMany({
-        data: slots.map((slot, index) => ({
-          mockExamId: exam.id,
-          questionId: questionIds.get(slot.externalId) ?? "",
-          section: slot.section,
-          position: index + 1,
-        })),
-      }),
-    ]);
+    await db.$transaction(
+      [
+        db.mockExamQuestion.deleteMany({ where: { mockExamId: exam.id } }),
+        db.mockExamQuestion.createMany({
+          data: slots.map((slot, index) => ({
+            mockExamId: exam.id,
+            questionId: questionIds.get(slot.externalId) ?? "",
+            section: slot.section,
+            position: index + 1,
+          })),
+        }),
+      ],
+      TRANSACTION_OPTIONS,
+    );
   }
   return locked;
 }

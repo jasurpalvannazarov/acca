@@ -103,4 +103,15 @@ describe("question bank seed", () => {
     expect(() => loadPaper("FA", "/nonexistent-root")).toThrow();
     expect(new BankInvalidError(["fa/mock-01.json: x"]).message).toContain("1 problem");
   });
+
+  it("gives every batch a timeout long enough for a remote database (BUG-06-a)", async () => {
+    db.question.findMany.mockResolvedValueOnce([]).mockResolvedValueOnce(ids("q-", allQuestionIds));
+    await seedPaper("u1", "FA", MOCKS);
+    const calls = db.$transaction.mock.calls;
+    expect(calls.length).toBeGreaterThan(0);
+    for (const [operations, options] of calls) {
+      expect((operations as unknown[]).length).toBeLessThanOrEqual(100);
+      expect(options).toMatchObject({ timeout: 120_000 });
+    }
+  });
 });

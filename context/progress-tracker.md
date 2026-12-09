@@ -35,6 +35,8 @@ Statuses: `todo` · `in-progress` · `done` (derived from the capability checkbo
 Append-only, newest first. One dated line per significant event (build, review, solve,
 scope change), with the gates that ran.
 
+- 2026-12-09: release `main` 35b01b9 failed on Vercel (seed transaction timeout on Neon) → BUG-06-a solved (100 per batch, 120 s
+  timeout); re-released.
 - 2026-12-09: design decisions applied (all recommendations): BUG-01-c, 02-a, 02-b, 04-a, 04-b, 04-c solved; BUG-01-a, 01-b,
   03-a, 03-b wont-fix (kept). FEAT-01…04 and 06…07 done. Gates: lint ✓ typecheck ✓ build ✓ vitest 141 ✓ playwright 32 ✓.
 - 2026-12-09: /solve BUG-03-c — questions list paginated (50 per page, recommended A applied on the developer's request).

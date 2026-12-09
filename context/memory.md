@@ -47,6 +47,8 @@ entry instead of duplicating it.
   survive a re-seed; mocks with attempts keep their question set.
 - Pass/fail is always `isPassed` (exact score ÷ total vs passPercent) — never compare the rounded percentage.
 - Shared UI text helpers that both practice and mock exams need live in `src/lib/` (e.g. `optionLabel`).
+- Prisma transactions default to 5 s; against Neon from a Vercel build, give batch transactions an explicit timeout
+  (the seed uses 100 operations per batch, 120 s).
 
 ## Decisions
 
