@@ -6,13 +6,15 @@ import { Button } from "@/components/ui/button";
 import { DeleteQuestionButton } from "@/features/practice/components/DeleteQuestionButton";
 import { DB_TO_TYPE, type QuestionRow } from "@/features/practice/schema";
 
-type Props = { base: string; questions: QuestionRow[] };
+/** `offset` = rows on earlier pages, so numbers continue across pages. */
+type Props = { base: string; questions: QuestionRow[]; offset?: number };
 
-export async function QuestionList({ base, questions }: Props): Promise<React.JSX.Element> {
+export async function QuestionList({ base, questions, offset = 0 }: Props): Promise<React.JSX.Element> {
   const t = await getTranslations("practice");
   return (
     <ol className="divide-y divide-border overflow-hidden rounded-lg border border-border bg-card">
-      {questions.map((question, index) => {
+      {questions.map((question, i) => {
+        const index = offset + i;
         const editable = DB_TO_TYPE[question.type] !== undefined && question.caseTitle === null;
         const typeKey = DB_TO_TYPE[question.type] ?? "written";
         return (

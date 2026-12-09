@@ -234,7 +234,13 @@
       "correctOne": "Отметьте ровно один правильный вариант.",
       "correctTwo": "Отметьте не меньше двух правильных вариантов.",
       "explanationTooLong": "Объяснение слишком длинное."
-    }
+    },
+    "pagesLabel": "Страницы вопросов",
+    "pageOf": "Страница {page} из {pages}",
+    "previousPage": "Назад",
+    "nextPage": "Вперёд",
+    "previousPageLabel": "Предыдущая страница",
+    "nextPageLabel": "Следующая страница"
   },
   "common": {
     "cancel": "Отмена",

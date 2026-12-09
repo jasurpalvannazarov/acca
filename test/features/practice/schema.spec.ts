@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { parseImportRows, questionInputSchema, toStoredQuestion, type QuestionInput } from "@/features/practice/schema";
+import {
+  pageWindow,
+  parseImportRows,
+  questionInputSchema,
+  toStoredQuestion,
+  type QuestionInput,
+} from "@/features/practice/schema";
 
 const base: QuestionInput = {
   type: "single",
@@ -111,5 +117,21 @@ describe("parseImportRows", () => {
     expect(parseImportRows([header, ["", ""]]).fileError).toBe("noRows");
     const many = Array.from({ length: 501 }, () => ["truefalse", "Q", "", "", "", "", "", "", "true", ""]);
     expect(parseImportRows([header, ...many]).fileError).toBe("tooManyRows");
+  });
+});
+
+describe("pageWindow (questions list, BUG-03-c)", () => {
+  it("splits 213 questions into 5 pages of 50", () => {
+    expect(pageWindow("2", 213)).toEqual({ page: 2, pageCount: 5, offset: 50 });
+    expect(pageWindow("5", 213)).toEqual({ page: 5, pageCount: 5, offset: 200 });
+  });
+
+  it("falls back to a valid page for missing, invalid or out-of-range input", () => {
+    expect(pageWindow(undefined, 213)).toMatchObject({ page: 1, offset: 0 });
+    expect(pageWindow("abc", 213)).toMatchObject({ page: 1 });
+    expect(pageWindow("99", 213)).toMatchObject({ page: 5 });
+    expect(pageWindow("-3", 213)).toMatchObject({ page: 1 });
+    expect(pageWindow(["3", "4"], 213)).toMatchObject({ page: 3 });
+    expect(pageWindow("2", 0)).toEqual({ page: 1, pageCount: 1, offset: 0 });
   });
 });

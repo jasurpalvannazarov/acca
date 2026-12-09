@@ -125,3 +125,19 @@ test("an FR mock scores its objective parts, then the written parts are self-mar
   await expect(page.getByText("100 / 100 marks · 100%")).toBeVisible();
   await expect(page.getByText("Pass", { exact: true })).toBeVisible();
 });
+
+test("a large seeded module lists its questions 50 per page (BUG-03-c)", async () => {
+  await page.goto("/courses");
+  await page.getByRole("link", { name: "FR — Financial Reporting" }).click();
+  await page.getByRole("link", { name: "B. Accounting for transactions in financial statements", exact: true }).click();
+  await page.getByRole("link", { name: "Questions" }).click();
+  await expect(page.getByText("Page 1 of 5")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Delete question 50" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Delete question 51" })).toHaveCount(0);
+  await page.getByRole("link", { name: "Next page" }).click();
+  await expect(page.getByText("Page 2 of 5")).toBeVisible();
+  await expect(page).toHaveURL(/\?page=2$/);
+  await expect(page.getByRole("button", { name: "Delete question 51" })).toBeVisible();
+  await page.getByRole("link", { name: "Previous page" }).click();
+  await expect(page.getByText("Page 1 of 5")).toBeVisible();
+});

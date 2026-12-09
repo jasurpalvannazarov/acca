@@ -13,7 +13,9 @@ import {
   type ImportPreview,
   type PracticeQuestion,
   type QuestionInput,
-  type QuestionRow,
+  pageWindow,
+  QUESTIONS_PAGE_SIZE,
+  type QuestionPage,
 } from "@/features/practice/schema";
 
 /** A module or question that does not exist or belongs to someone else (shown as 404). */
@@ -46,11 +48,20 @@ async function ownedQuestion(userId: string, questionId: string): Promise<{ id: 
   return question;
 }
 
-export async function listQuestions(userId: string, moduleId: string): Promise<QuestionRow[]> {
+/** One page (50) of the module's questions, in order. */
+export async function listQuestions(
+  userId: string,
+  moduleId: string,
+  rawPage?: string | string[],
+): Promise<QuestionPage> {
   await assertModuleOwner(userId, moduleId);
+  const total = await db.question.count({ where: { moduleId } });
+  const { page, pageCount, offset } = pageWindow(rawPage, total);
   const questions = await db.question.findMany({
     where: { moduleId },
-    orderBy: { position: "asc" },
+    orderBy: [{ position: "asc" }, { id: "asc" }],
+    skip: offset,
+    take: QUESTIONS_PAGE_SIZE,
     select: {
       id: true,
       type: true,
@@ -59,13 +70,14 @@ export async function listQuestions(userId: string, moduleId: string): Promise<Q
       case: { select: { title: true } },
     },
   });
-  return questions.map((q) => ({
+  const rows = questions.map((q) => ({
     id: q.id,
     type: q.type,
     prompt: q.prompt,
     optionCount: q._count.options,
     caseTitle: q.case?.title ?? null,
   }));
+  return { rows, total, page, pageCount, offset };
 }
 
 /** Form values for editing; null for question types the form cannot edit (WRITTEN, case parts). */

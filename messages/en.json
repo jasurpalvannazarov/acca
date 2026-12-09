@@ -234,7 +234,13 @@
       "correctOne": "Mark exactly one correct option.",
       "correctTwo": "Mark at least two correct options.",
       "explanationTooLong": "The explanation is too long."
-    }
+    },
+    "pagesLabel": "Question pages",
+    "pageOf": "Page {page} of {pages}",
+    "previousPage": "Previous",
+    "nextPage": "Next",
+    "previousPageLabel": "Previous page",
+    "nextPageLabel": "Next page"
   },
   "common": {
     "cancel": "Cancel",

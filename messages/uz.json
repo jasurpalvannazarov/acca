@@ -234,7 +234,13 @@
       "correctOne": "Faqat bitta toʻgʻri variantni belgilang.",
       "correctTwo": "Kamida ikkita toʻgʻri variantni belgilang.",
       "explanationTooLong": "Izoh juda uzun."
-    }
+    },
+    "pagesLabel": "Savollar sahifalari",
+    "pageOf": "{pages} tadan {page}-sahifa",
+    "previousPage": "Oldingi",
+    "nextPage": "Keyingi",
+    "previousPageLabel": "Oldingi sahifa",
+    "nextPageLabel": "Keyingi sahifa"
   },
   "common": {
     "cancel": "Bekor qilish",

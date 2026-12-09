@@ -113,6 +113,23 @@ export type QuestionRow = {
   caseTitle: string | null;
 };
 
+export const QUESTIONS_PAGE_SIZE = 50;
+
+/** One page of the questions list; `offset` keeps the numbering continuous across pages. */
+export type QuestionPage = { rows: QuestionRow[]; total: number; page: number; pageCount: number; offset: number };
+
+/** Reads `?page=` (1-based); anything missing, invalid or out of range falls back to the nearest valid page. */
+export function pageWindow(
+  raw: string | string[] | undefined,
+  total: number,
+  size: number = QUESTIONS_PAGE_SIZE,
+): { page: number; pageCount: number; offset: number } {
+  const pageCount = Math.max(1, Math.ceil(total / size));
+  const requested = Number.parseInt(Array.isArray(raw) ? (raw[0] ?? "") : (raw ?? ""), 10);
+  const page = Number.isFinite(requested) ? Math.min(Math.max(requested, 1), pageCount) : 1;
+  return { page, pageCount, offset: (page - 1) * size };
+}
+
 /** A question for practice: never contains the correct answer. */
 export type PracticeQuestion = {
   id: string;

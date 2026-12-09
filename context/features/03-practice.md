@@ -14,7 +14,7 @@ every answer is saved.
 
 ## Capabilities
 
-- [ ] Questions list on a module (edit mode) — prompt, type, option count, empty state with "Add question" and "Import" — evidence: `questions/page.tsx`, `QuestionList.tsx`, `listQuestions`; e2e "an empty module offers to add or import questions"
+- [x] Questions list on a module (edit mode) — prompt, type, option count, empty state with "Add question" and "Import" — evidence: `questions/page.tsx`, `QuestionList.tsx`, `listQuestions`; e2e "an empty module offers to add or import questions"
 - [x] Create and edit a question — type (single choice, multiple response, number entry, true/false), prompt, the inputs that type needs (`backend.md` integrity rules), optional explanation; invalid input shows inline errors — evidence: `QuestionForm.tsx`, `questionInputSchema`; `test/features/practice/schema.spec.ts`, e2e "questions of all four types are created, with inline validation", "a question can be edited"
 - [x] Delete a question with confirmation — evidence: `DeleteQuestionButton.tsx` + shared `ConfirmDeleteButton`; e2e "a question is deleted after confirmation"
 - [x] Import questions — download the template (.xlsx), upload a .xlsx or .csv file (max 2 MB, 500 rows) into the module, see a preview with every row's errors, then save all rows in one transaction (nothing saved if any row is invalid) — evidence: `ImportForm.tsx`, `previewImport`/`confirmImport`, `parseImportRows`, `GET /api/questions/import-template`; service spec (real exceljs: template .xlsx, CSV, all-or-nothing), actions spec (type/size), route spec (401), e2e import test
@@ -51,6 +51,11 @@ every answer is saved.
 ## Check log
 
 <!-- Written by /review. Leave empty. -->
+
+### 2026-12-09 — /solve: BUG-03-c solved
+- Questions list paginated, 50 per page (decision: recommended A) — Questions list re-ticked
+- Practice mode and Practice summary still wait on BUG-03-a/b (needs-decision)
+- Gates: lint ✓ typecheck ✓ build ✓ vitest 141/141 ✓ playwright 32/32 ✓ design lint 0
 
 ### 2026-12-07 — /review: 5/8 available, 3 open (needs-decision)
 - [ ] Questions list — works, but BUG-03-c (minor, needs-decision): no pagination; seeded modules now hold 60–213 questions (ui.md §7 allows a plain list only up to 50)

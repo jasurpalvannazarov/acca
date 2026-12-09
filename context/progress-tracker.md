@@ -9,7 +9,7 @@ before finishing. Sessions resume from this file, not from chat history.
 
 > The single next action. Every stage updates this line as its last step.
 
-- Answer the needs-decision bugs BUG-01-a/b/c, BUG-02-a/b, BUG-03-a/b/c, BUG-04-a/b/c, then run `/review 01`…`/review 04` to confirm.
+- Answer the needs-decision bugs BUG-01-a/b/c, BUG-02-a/b, BUG-03-a/b, BUG-04-a/b/c, then run `/review 01`…`/review 04` to confirm.
 
 ---
 
@@ -21,7 +21,7 @@ Statuses: `todo` · `in-progress` · `done` (derived from the capability checkbo
 | ------- | ----- | ------ | ------------------------ | --------- | ------- |
 | FEAT-01 | Auth | in-progress | 7/9 | 3 | 2026-12-09 |
 | FEAT-02 | Courses & modules | in-progress | 5/7 | 2 | 2026-12-07 |
-| FEAT-03 | Practice questions | in-progress | 5/8 | 3 | 2026-12-07 |
+| FEAT-03 | Practice questions | in-progress | 6/8 | 2 | 2026-12-09 |
 | FEAT-04 | Mock exams | in-progress | 7/9 | 3 | 2026-12-09 |
 | FEAT-05 | Dashboard | todo | 0/6 | 0 | 2026-12-07 |
 | FEAT-06 | FA question bank | done | 5/5 | 0 | 2026-12-07 |
@@ -35,6 +35,8 @@ Statuses: `todo` · `in-progress` · `done` (derived from the capability checkbo
 Append-only, newest first. One dated line per significant event (build, review, solve,
 scope change), with the gates that ran.
 
+- 2026-12-09: /solve BUG-03-c — questions list paginated (50 per page, recommended A applied on the developer's request).
+  Gates: lint ✓ typecheck ✓ build ✓ vitest 141/141 ✓ playwright 32/32 ✓. 11 needs-decision bugs remain.
 - 2026-12-09: /solve 01–04 — BUG-04-d, BUG-04-e (important), BUG-04-f, BUG-01-d (minor) solved; Prettier config + format.
   Gates: lint ✓ typecheck ✓ build ✓ vitest 138/138 ✓ playwright 31/31 ✓ design lint 0. 12 needs-decision bugs remain.
 - 2026-12-07: /review 01–07 — gates green (lint, typecheck, build, vitest 134, playwright 31). Available: 01 6/9 · 02 5/7 ·

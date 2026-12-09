@@ -8,7 +8,7 @@ Every bug for this app. `/review` adds bugs, `/solve` fixes them, the developer 
 | BUG-04-f | FEAT-04 | minor | solved |
 | BUG-04-e | FEAT-04 | important | solved |
 | BUG-04-d | FEAT-04 | important | solved |
-| BUG-03-c | FEAT-03 | minor | needs-decision |
+| BUG-03-c | FEAT-03 | minor | solved |
 | BUG-01-d | FEAT-01 | minor | solved |
 | BUG-04-c | FEAT-04 | minor | needs-decision |
 | BUG-04-b | FEAT-04 | minor | needs-decision |
@@ -63,13 +63,13 @@ Every bug for this app. `/review` adds bugs, `/solve` fixes them, the developer 
 
 - Feature: FEAT-03 · Capability: Questions list on a module (edit mode)
 - Severity: minor
-- Status: needs-decision
+- Status: solved
 - Found: 2026-12-07 by /review
 - Where: `src/features/practice/components/QuestionList.tsx`; e.g. FR module B has 213 questions after the seed
 - Expected: ui.md §7 List page: "No pagination until a list can exceed 50 items" — now it can
 - Actual: all questions render in one list. A) paginate (e.g. 50 per page) · B) filter by type / case with a search box · C) keep one long list. Needs a decision before solving.
-- Decision:
-- Fix:
+- Decision: A / B / C? → the developer asked to solve BUG-03-c without choosing; the recommended A (50 per page) was applied — say if B or C is wanted (2026-12-09)
+- Fix: `listQuestions` returns one page (`pageWindow`, 50 per page, `?page=` in the URL, invalid pages fall back); `QuestionPagination` (shadcn pagination) shows Previous / "Page x of y" / Next; numbering continues across pages. Tests: practice schema spec `pageWindow`, service spec "lists one page of 50", e2e "a large seeded module lists its questions 50 per page" (2026-12-09)
 
 ### BUG-01-d — No Prettier config: the 120-character line width is not enforced
 

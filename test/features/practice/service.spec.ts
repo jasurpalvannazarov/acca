@@ -108,4 +108,15 @@ describe("practice service", () => {
       key: "unreadable",
     });
   });
+
+  it("lists one page of 50 questions with the total (BUG-03-c)", async () => {
+    db.question.count.mockResolvedValue(213);
+    db.question.findMany.mockResolvedValue([
+      { id: "q51", type: "SINGLE", prompt: "P", _count: { options: 4 }, case: { title: "Case" } },
+    ]);
+    const page = await service.listQuestions("u1", "m1", "2");
+    expect(page).toMatchObject({ total: 213, page: 2, pageCount: 5, offset: 50 });
+    expect(page.rows[0]).toEqual({ id: "q51", type: "SINGLE", prompt: "P", optionCount: 4, caseTitle: "Case" });
+    expect(db.question.findMany.mock.calls[0]?.[0]).toMatchObject({ where: { moduleId: "m1" }, skip: 50, take: 50 });
+  });
 });

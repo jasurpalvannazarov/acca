@@ -343,6 +343,12 @@ Updated by the build after every new shared or feature component; checked before
 - Purpose: tick the marking-guide points earned; saves and rescores on the server
 - Used by: ResultQuestionItem
 
+### QuestionPagination
+- Path: `src/features/practice/components/QuestionPagination.tsx`
+- Built on: shadcn pagination
+- Purpose: Previous / "Page x of y" / Next for the questions list (`?page=`, 50 per page); hidden for one page
+- Used by: modules/[moduleId]/questions
+
 ## 6. Banned patterns (the generic "AI-made" look)
 
 Findings for `design-check` and `/review` unless §1 allows them:
