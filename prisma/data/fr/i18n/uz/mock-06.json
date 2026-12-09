@@ -1,0 +1,347 @@
+{
+  "questions": {
+    "FR-M06-A01": {
+      "prompt": "IASB Konseptual asoslaridagi o‘lchov asoslari haqidagi qaysi fikr to‘g‘ri?",
+      "options": [
+        "Foydalanish qiymati korxonaga xos joriy qiymat, haqqoniy qiymat esa bozorga asoslangan o‘lchov",
+        "Haqqoniy qiymat korxonaning aktivdan foydalanish haqidagi o‘z kutishlarini aks ettiradi",
+        "Tarixiy tannarx bozor narxlari o‘zgarishiga qarab yangilanadi",
+        "Joriy xarajat — aktivni sotishda olinadigan narx"
+      ],
+      "explanation": "Foydalanish qiymati korxonaning aktivdan foydalanishdan kutayotgan o‘z pul oqimlarini aks ettiradi; haqqoniy qiymat — bozor ishtirokchilari to‘laydigan narx. Tarixiy tannarx narx o‘zgarishlari bilan yangilanmaydi, joriy xarajat esa kirish qiymati.",
+      "optionNotes": [
+        null,
+        "Haqqoniy qiymat bozorga asoslangan; korxonaning o‘z kutishlari — foydalanish qiymati.",
+        "Tarixiy tannarx bozor narxi o‘zgarishlari bilan yangilanmaydi.",
+        "Joriy xarajat — kirish qiymati (hozir sotib olish qiymati), sotish narxi emas."
+      ]
+    },
+    "FR-M06-A02": {
+      "prompt": "Iona Farm Co qo‘ylar podasining yil boshidagi sotish xarajatlari ayirilgan haqqoniy qiymati $500,000 edi. Yil oxirida haqqoniy qiymati $600,000, sotish xarajatlari $20,000. IAS 41 bo‘yicha foyda yoki zararda qancha foyda, $ da, tan olinadi?",
+      "explanation": "Biologik aktivlar sotish xarajatlari ayirilgan haqqoniy qiymatda o‘lchanadi: $600,000 - $20,000 = $580,000. Foyda = $580,000 - $500,000 = $80,000."
+    },
+    "FR-M06-A03": {
+      "prompt": "Jura Co alohida komponent sifatida hisobga olinadigan pech futerovkasini $200,000 ga almashtirdi. Eski futerovkaning balans qiymati $40,000 edi. Eski futerovkani tan olishni to‘xtatishda foyda yoki zararga qancha summa, $ da, olinadi?",
+      "explanation": "Yangi futerovka kapitallashtiriladi, eskisini tan olish to‘xtatiladi, shuning uchun uning $40,000 lik balans qiymati zarar sifatida olinadi."
+    },
+    "FR-M06-A04": {
+      "prompt": "Kaya Co omborni besh yilga ijaraga oladi va yana uch yilga uzaytirish opsioni bor. Uzaytirish davri qachon ijara muddatiga kiritiladi?",
+      "options": [
+        "Kaya Co opsionni bajarishiga yetarlicha ishonchi bo‘lganda",
+        "Doim",
+        "Hech qachon",
+        "Faqat ijaraga beruvchi to‘lovlarni kamaytirishga rozi bo‘lsa"
+      ],
+      "explanation": "IFRS 16 bo‘yicha ijara muddati ijarachi foydalanishiga yetarlicha ishonchi bo‘lgan opsion davrlarini o‘z ichiga oladi.",
+      "optionNotes": [
+        null,
+        "Uzaytirish faqat bajarilishi yetarlicha aniq bo‘lsa kiritiladi.",
+        "Bajarilish yetarlicha aniq bo‘lganda u kiritiladi.",
+        "Ijaraga beruvchining to‘lovlarni kamaytirishga roziligi mezon emas."
+      ]
+    },
+    "FR-M06-A05": {
+      "prompt": "Quyidagilardan qaysi biri IFRS 15 bo‘yicha tushumni tan olishning besh bosqichidan biri EMAS?",
+      "options": [
+        "Har bir hisobot sanasida xaridorning kredit reytingini baholash",
+        "Shartnomadagi bajarish majburiyatlarini aniqlash",
+        "Bitim narxini aniqlash",
+        "Bitim narxini bajarish majburiyatlariga taqsimlash"
+      ],
+      "explanation": "Besh bosqich: shartnomani aniqlash, bajarish majburiyatlarini aniqlash, narxni aniqlash, narxni taqsimlash va majburiyatlar bajarilganda tushumni tan olish.",
+      "optionNotes": [
+        null,
+        "Bajarish majburiyatlarini aniqlash besh bosqichdan biri HISOBLANADI.",
+        "Bitim narxini aniqlash besh bosqichdan biri HISOBLANADI.",
+        "Bitim narxini taqsimlash besh bosqichdan biri HISOBLANADI."
+      ]
+    },
+    "FR-M06-A06": {
+      "prompt": "Lumi Co xaridorga $500,000 kompensatsiya to‘lashi kerak. Sug‘urtachi bundan $200,000 ni deyarli aniq qoplaydi. Moliyaviy holat hisobotida rezerv qancha summada, $ da, ko‘rsatiladi?",
+      "explanation": "Rezerv — majburiyatning to‘liq summasi $500,000. Deyarli aniq qoplama — $200,000 lik alohida aktiv (foyda yoki zararda xarajat sof holda ko‘rsatilishi mumkin)."
+    },
+    "FR-M06-A07": {
+      "prompt": "Yil oxirida Mako Co da $400,000 soliqqa tortiladigan vaqtinchalik farqlar bor. Yil davomida soliq stavkasi 25% dan 20% ga tushirildi va yangi stavka farqlar qaytganda qo‘llaniladi. Qancha kechiktirilgan soliq majburiyati, $ da, tan olinadi?",
+      "explanation": "Kechiktirilgan soliq farqlar qaytganda kutilgan stavkada hisoblanadi: $400,000 x 20% = $80,000."
+    },
+    "FR-M06-A08": {
+      "prompt": "IFRS 9 bo‘yicha savdo qarzi bo‘yicha kredit xavfi tan olingandan beri sezilarli oshmagan bo‘lsa, qanday zarar rezervi tan olinadi?",
+      "options": [
+        "12 oylik kutilgan kredit zararlari",
+        "Butun muddatli kutilgan kredit zararlari",
+        "Faqat yuzaga kelgan zararlar",
+        "Qarz oluvchi defoltga tushmaguncha rezerv yo‘q"
+      ],
+      "explanation": "1-bosqichda (kredit xavfi sezilarli oshmagan) rezerv 12 oylik kutilgan kredit zararlariga teng.",
+      "optionNotes": [
+        null,
+        "Butun muddatli zararlar kredit xavfi sezilarli oshgan 2 va 3-bosqichlar uchun.",
+        "IFRS 9 yuzaga kelgan emas, kutilgan zararlar modelidan foydalanadi.",
+        "Rezerv faqat defoltdan keyin emas, dastlabki tan olishdan boshlab kerak."
+      ]
+    },
+    "FR-M06-A09": {
+      "prompt": "Noor Co ning yillik foydasi $4,100,000, butun yil muomalada 10 mln aksiya bor. Xodimlarda bajarish narxi $3.00 bo‘lgan 1 mln aksiyaga opsionlar bor; yil davomida o‘rtacha bozor narxi $4.00 edi. Aksiyaga suyultirilgan foyda, sentda, qancha?",
+      "explanation": "Bepul chiqarilgan deb hisoblanadigan aksiyalar = 1,000,000 x (4.00 - 3.00) / 4.00 = 250,000. Suyultirilgan EPS = $4,100,000 / 10,250,000 = 40 sent."
+    },
+    "FR-M06-A10": {
+      "prompt": "IFRS 5 bo‘yicha to‘xtatilgan faoliyat foyda yoki zarar hisobotida qanday ko‘rsatiladi?",
+      "options": [
+        "Bitta summa sifatida: to‘xtatilgan faoliyatning soliqdan keyingi foydasi yoki zarari",
+        "Davom etayotgan faoliyat bilan qatorma-qator",
+        "Faqat izohlarda",
+        "Boshqa umumlashgan daromadda"
+      ],
+      "explanation": "IFRS 5 to‘xtatilgan faoliyat uchun hisobotning yuz qismida bitta summani, tahlilini esa izohlarda yoki yuz qismida talab qiladi.",
+      "optionNotes": [
+        null,
+        "To‘xtatilgan faoliyat davom etayotgan faoliyat bilan qatorma-qator aralashtirilmaydi, alohida ko‘rsatiladi.",
+        "Bitta summa faqat izohlarda emas, hisobot yuz qismida bo‘lishi kerak.",
+        "To‘xtatilgan faoliyat natijalari boshqa umumlashgan daromadda emas, foyda yoki zararda."
+      ]
+    },
+    "FR-M06-A11": {
+      "prompt": "IAS 21 bo‘yicha korxonaning funksional valyutasi nima?",
+      "options": [
+        "U faoliyat yuritadigan asosiy iqtisodiy muhit valyutasi",
+        "Moliyaviy hisoboti taqdim etiladigan valyuta",
+        "Aksiyalari kotirovka qilinadigan mamlakat valyutasi",
+        "Doim bosh kompaniyasining valyutasi"
+      ],
+      "explanation": "Funksional valyuta — asosiy iqtisodiy muhit valyutasi, odatda narx va xarajatlarga asosan ta’sir qiladigani. Taqdimot valyutasi farq qilishi mumkin.",
+      "optionNotes": [
+        null,
+        "Bu taqdimot valyutasi, u funksional valyutadan farq qilishi mumkin.",
+        "Listing joyi funksional valyutani belgilamaydi.",
+        "Sho‘ba korxona funksional valyutasi bosh kompaniyaniki emas, o‘z iqtisodiy muhitiga ergashadi."
+      ]
+    },
+    "FR-M06-A12": {
+      "prompt": "Foydali xizmat muddati noaniq bo‘lgan nomoddiy aktiv tan olingandan keyin qanday hisobga olinadi?",
+      "options": [
+        "Amortizatsiya qilinmaydi, lekin kamida yiliga bir marta qadrsizlanishga tekshiriladi",
+        "20 yil davomida amortizatsiya qilinadi",
+        "5 yil davomida amortizatsiya qilinadi",
+        "Darhol hisobdan chiqariladi"
+      ],
+      "explanation": "IAS 38: muddati noaniq nomoddiy aktivlar amortizatsiya qilinmaydi, har yili va belgi bo‘lganda qadrsizlanishga tekshiriladi.",
+      "optionNotes": [
+        null,
+        "Muddati noaniq nomoddiy aktivlar umuman amortizatsiya qilinmaydi.",
+        "Muddati noaniq nomoddiy aktivlar umuman amortizatsiya qilinmaydi.",
+        "Tan olingan nomoddiy aktiv hisobdan chiqarilmaydi; u qadrsizlanishga tekshiriladi."
+      ]
+    },
+    "FR-M06-A13": {
+      "prompt": "Sho‘ba korxona bosh kompaniyaga tannarxga 20% ustama bilan $240,000 lik tovar sotdi. Yil oxirida tovarlarning yarmi hali bosh kompaniya zaxirasida. Amalga oshmagan foyda bo‘yicha rezerv, $ da, qancha?",
+      "explanation": "Foyda = $240,000 x 20/120 = $40,000. Yarmi sotilmagan: $20,000 (sho‘ba korxona foydasiga olinadi, shuning uchun nazorat qilmaydigan ulush bilan bo‘linadi)."
+    },
+    "FR-M06-A14": {
+      "prompt": "Opal Co assotsiatsiyalangan korxonaning 30% iga egalik qiladi. U unga $60,000 foyda bilan tovar sotdi, yil oxirida ularning yarmi hali assotsiatsiyalangan korxona zaxirasida. Konsolidatsiyalangan hisobotda qancha amalga oshmagan foyda, $ da, chiqariladi?",
+      "explanation": "Faqat guruhning amalga oshmagan foydadagi ulushi chiqariladi: $60,000 x 50% x 30% = $9,000."
+    },
+    "FR-M06-A15": {
+      "prompt": "Pria Co ning aksiyaga foydasi 60 sent, aksiyaga dividendi 20 sent. Uning dividendlarni qoplash koeffitsiyenti (marta) qancha?",
+      "explanation": "Dividendlarni qoplash = EPS / DPS = 60 / 20 = 3 marta."
+    },
+    "FR-M06-B1-1": {
+      "prompt": "20X6 yil 1 yanvar holatiga podaning sotish xarajatlari ayirilgan haqqoniy qiymati, $ da, qancha?",
+      "explanation": "200 x $1,000 = $200,000 x 98% = $196,000."
+    },
+    "FR-M06-B1-2": {
+      "prompt": "20X6 yil 31 dekabr holatiga podaning sotish xarajatlari ayirilgan haqqoniy qiymati, $ da, qancha?",
+      "explanation": "Sigirlar 200 x $1,100 = $220,000 + buzoqlar 20 x $400 = $8,000 = $228,000 x 98% = $223,440."
+    },
+    "FR-M06-B1-3": {
+      "prompt": "20X6 uchun poda bo‘yicha qancha foyda, $ da, tan olinadi?",
+      "explanation": "$223,440 - $196,000 = $27,440."
+    },
+    "FR-M06-B1-4": {
+      "prompt": "Sut qanday hisobga olinadi?",
+      "options": [
+        "Yig‘ib olish paytidagi sotish xarajatlari ayirilgan haqqoniy qiymatda, bu keyin IAS 2 bo‘yicha uning tannarxi bo‘ladi",
+        "Podani boqish xarajatida",
+        "Biologik aktivning bir qismi sifatida",
+        "Sotilmaguncha tan olinmaydi"
+      ],
+      "explanation": "Qishloq xo‘jaligi mahsuloti yig‘ib olish paytida sotish xarajatlari ayirilgan haqqoniy qiymatda o‘lchanadi; bu summa keyin IAS 2 qo‘llanilganda uning tannarxi bo‘ladi.",
+      "optionNotes": [
+        null,
+        "Qishloq xo‘jaligi mahsuloti boqish xarajatida emas, sotish xarajatlari ayirilgan haqqoniy qiymatda o‘lchanadi.",
+        "Yig‘ib olingandan keyin sut biologik aktivdan (podadan) alohida mahsulot.",
+        "Mahsulot faqat sotilganda emas, yig‘ib olinganda tan olinadi."
+      ]
+    },
+    "FR-M06-B1-5": {
+      "prompt": "Poda bo‘yicha foyda qayerda ko‘rsatiladi?",
+      "options": [
+        "Davr foydasi yoki zararida",
+        "Boshqa umumlashgan daromadda",
+        "To‘g‘ridan-to‘g‘ri taqsimlanmagan foydada",
+        "Kelgusi davr daromadi sifatida"
+      ],
+      "explanation": "IAS 41 sotish xarajatlari ayirilgan haqqoniy qiymat o‘zgarishidan foyda va zararlarni foyda yoki zararga kiritishni talab qiladi.",
+      "optionNotes": [
+        null,
+        "IAS 41 foydalari boshqa umumlashgan daromadga emas, foyda yoki zararga o‘tadi.",
+        "Foyda taqsimlanmagan foydaga yetishdan oldin foyda yoki zarar orqali o‘tadi.",
+        "Biologik aktivlar bo‘yicha haqqoniy qiymat foydalari kechiktirilmaydi."
+      ]
+    },
+    "FR-M06-B2-1": {
+      "prompt": "Qancha qarz xarajatlari, $ da, kapitallashtirilishi kerak?",
+      "explanation": "Kapitallashtirish qurilish davomida (1 martdan 31 oktyabrgacha, 8 oy) bo‘ladi: $4,000,000 x 6% x 8/12 = $160,000."
+    },
+    "FR-M06-B2-2": {
+      "prompt": "Ombor qancha jami qiymatda, $ da, kapitallashtiriladi?",
+      "explanation": "Materiallar $2,040,000 + mehnat $800,000 + tegishli ustama xarajatlar $300,000 + qarz xarajatlari $160,000 = $3,300,000."
+    },
+    "FR-M06-B2-3": {
+      "prompt": "Sanab o‘tilgan xarajatlardan qancha summa, $ da, kapitallashtirilmasdan xarajatga olinishi kerak?",
+      "explanation": "Umumiy ma’muriy $100,000 va me’yordan ortiq yo‘qotish $50,000 bevosita tegishli emas: $150,000. (Qurilish boshlanishidan oldingi ikki oylik kredit foizi ham xarajatga olinadi.)"
+    },
+    "FR-M06-B2-4": {
+      "prompt": "20X6 uchun amortizatsiya, $ da, qancha?",
+      "explanation": "$3,300,000 / 20 x 2/12 = $27,500 (1 noyabrdan)."
+    },
+    "FR-M06-B2-5": {
+      "prompt": "Qarz xarajatlarini kapitallashtirish qachon to‘xtatilishi kerak?",
+      "options": [
+        "Aktivni foydalanishga tayyorlash uchun zarur deyarli barcha ishlar tugaganda",
+        "Kredit qaytarilganda",
+        "Moliyaviy yil oxirida",
+        "Aktiv birinchi marta foyda olish uchun ishlatilganda"
+      ],
+      "explanation": "IAS 23 aktivni mo‘ljallangan foydalanishga tayyorlash uchun deyarli barcha ishlar tugaganda kapitallashtirishni to‘xtatadi.",
+      "optionNotes": [
+        null,
+        "Kapitallashtirish kredit qaytarilganda emas, aktiv tayyor bo‘lganda to‘xtaydi.",
+        "Moliyaviy yil oxiri IAS 23 mezoni uchun ahamiyatsiz.",
+        "Mezon — birinchi foydali foydalanish emas, mo‘ljallangan foydalanishga tayyorlik."
+      ]
+    },
+    "FR-M06-B3-1": {
+      "prompt": "Asosiy EPS uchun aksiyalarning o‘rtacha tortilgan soni qancha?",
+      "explanation": "Bonusdan oldin: 20m x 6/12 + 24m x 6/12 = 22m. Bonus emissiya boshidan bo‘lgandek qo‘llaniladi: 22m x 5/4 = 27,500,000."
+    },
+    "FR-M06-B3-2": {
+      "prompt": "Aksiyaga asosiy foyda, sentda, qancha?",
+      "explanation": "$8,250,000 / 27,500,000 = $0.30, ya’ni 30 sent."
+    },
+    "FR-M06-B3-3": {
+      "prompt": "Obligatsiyalar konvertatsiya qilinganda qancha qo‘shimcha aksiya chiqariladi?",
+      "explanation": "$4,000,000 / 100 x 62.5 = 2,500,000 aksiya."
+    },
+    "FR-M06-B3-4": {
+      "prompt": "Aksiyaga suyultirilgan foyda, sentda, qancha?",
+      "explanation": "Soliqdan keyin tejalgan foiz = $4,000,000 x 5% x 75% = $150,000. Suyultirilgan EPS = ($8,250,000 + $150,000) / (27,500,000 + 2,500,000) = $8,400,000 / 30,000,000 = 28 sent."
+    },
+    "FR-M06-B3-5": {
+      "prompt": "Bonus emissiya 20X5 uchun taqqoslama EPS ga qanday ta’sir qiladi?",
+      "options": [
+        "Taqqoslama EPS bonus emissiya 20X5 boshida bo‘lgandek qayta hisoblanadi",
+        "Taqqoslama o‘zgarmaydi",
+        "Taqqoslama faqat bonus emissiya daromadidan to‘langan bo‘lsa qayta hisoblanadi",
+        "Bonus emissiya EPS uchun e’tiborsiz qoldiriladi"
+      ],
+      "explanation": "Bonus emissiya resurs qo‘shmaydi, shuning uchun taqqoslanuvchanlik uchun o‘tgan davr EPS i bonus kasri bilan qayta hisoblanadi.",
+      "optionNotes": [
+        null,
+        "Bonus emissiyada taqqoslama EPS qayta hisoblanishi kerak.",
+        "Bonus zaxirasining manbai ahamiyatsiz.",
+        "Bonus emissiya aksiyalar sonini o‘zgartiradi, shuning uchun EPS ga ta’sir qiladi."
+      ]
+    },
+    "FR-M06-C1-1": {
+      "prompt": "20X8 yil 31 mart holatiga ustav kapitali, $000 da, qancha?",
+      "explanation": "1 apreldagi aksiyalar = 10,000 / 0.50 = 20 mln. 1 ga 4 huquqlar emissiyasi = 5 mln aksiya x $0.50 = 2,500. Ustav kapitali = 12,500."
+    },
+    "FR-M06-C1-2": {
+      "prompt": "20X8 yil 31 mart holatiga emissiya daromadi, $000 da, qancha?",
+      "explanation": "Emissiya daromadi = 5 mln x ($1.60 - $0.50) = 5,500. Emissiya daromadi = 2,000 + 5,500 = 7,500."
+    },
+    "FR-M06-C1-3": {
+      "prompt": "Heron Co ning yillik foydasi, $000 da, qancha?",
+      "explanation": "Qayta baholangan bino amortizatsiyasi = 12,000 / 30 = 400. Foyda = 6,400 - 400 - foyda solig‘i 1,500 - uskunalar bo‘yicha kechiktirilgan soliq 100 = 4,400."
+    },
+    "FR-M06-C1-4": {
+      "prompt": "20X8 yil 31 mart holatiga qayta baholash zaxirasi, $000 da, qancha?",
+      "explanation": "3,000 + foyda (12,000 - 9,000) 3,000 - kechiktirilgan soliq (3,000 x 20%) 600 - o‘tkazilgan ortiqcha amortizatsiya (400 - 9,000 / 30 = 100) = 5,300."
+    },
+    "FR-M06-C1-5": {
+      "prompt": "20X8 yil 31 mart holatiga taqsimlanmagan foyda, $000 da, qancha?",
+      "explanation": "Dividend = 25 mln aksiya x $0.10 = 2,500. Taqsimlanmagan foyda = 18,000 + 4,400 - 2,500 + o‘tkazma 100 = 20,000."
+    },
+    "FR-M06-C1-6": {
+      "prompt": "Yil uchun jami umumlashgan daromad, $000 da, qancha?",
+      "explanation": "Foyda 4,400 + qayta baholash foydasi 3,000 - unga kechiktirilgan soliq 600 = 6,800."
+    },
+    "FR-M06-C1-7": {
+      "prompt": "Ortiqcha amortizatsiyaning qayta baholash zaxirasidan taqsimlanmagan foydaga o‘tkazilishini va nima uchun qayta baholash foydasiga kechiktirilgan soliq tan olinishini tushuntiring.",
+      "modelAnswer": "Qayta baholashdan keyin amortizatsiya yuqoriroq qiymatdan hisoblanadi (eski balans qiymati bo‘yicha $300,000 o‘rniga yiliga $400,000). Qo‘shimcha $100,000 foyda yoki zararga olinadi va taqsimlanmagan foydani kamaytiradi. Zaxiraning bir qismi amalda aktivdan foydalanish orqali amalga oshadi, shuning uchun IAS 16 har yili kapital ichida, qayta baholash zaxirasidan taqsimlanmagan foydaga ortiqcha amortizatsiyaga teng o‘tkazmaga ruxsat beradi. O‘tkazma foyda yoki zarar yoki boshqa umumlashgan daromad orqali o‘tmaydi. Qayta baholash binoning balans qiymatini soliq bazasidan oshirib, $3 mln soliqqa tortiladigan vaqtinchalik farq yaratadi. IAS 12 unga kechiktirilgan soliqni ($600,000) talab qiladi. Foyda boshqa umumlashgan daromadda bo‘lgani uchun kechiktirilgan soliq ham boshqa umumlashgan daromadga olinadi va zaxirani kamaytiradi.",
+      "markingGuide": [
+        "Qayta baholashdan keyingi amortizatsiya qayta baholangan summadan: $400,000 v $300,000",
+        "$100,000 ortig‘i aktivdan foydalanish orqali amalga oshgan zaxira qismi",
+        "O‘tkazma foyda yoki zarar yoki boshqa umumlashgan daromad orqali emas, kapital ichida (zaxiradan taqsimlanmagan foydaga)",
+        "Qayta baholash soliqqa tortiladigan vaqtinchalik farq yaratadi: balans qiymati soliq bazasidan yuqori",
+        "$600,000 kechiktirilgan soliq foydaga ergashib boshqa umumlashgan daromadga olinadi"
+      ]
+    },
+    "FR-M06-C2-1": {
+      "prompt": "20X9 uchun yalpi foyda marjasi, foizda, qancha?",
+      "explanation": "15,000 / 50,000 x 100 = 30% (20X8: 33%)."
+    },
+    "FR-M06-C2-2": {
+      "prompt": "20X9 uchun operatsion foyda marjasi, foizda, qancha?",
+      "explanation": "6,000 / 50,000 x 100 = 12% (20X8: 16%)."
+    },
+    "FR-M06-C2-3": {
+      "prompt": "20X9 uchun jalb qilingan kapital rentabelligi, foizda, qancha?",
+      "explanation": "6,000 / 40,000 x 100 = 15% (20X8: 20%)."
+    },
+    "FR-M06-C2-4": {
+      "prompt": "20X9 uchun foizlarni qoplash koeffitsiyenti (marta) qancha?",
+      "explanation": "6,000 / 1,200 = 5 marta (20X8: 16 marta)."
+    },
+    "FR-M06-C2-5": {
+      "prompt": "Sotib olishning 20X8 bilan taqqoslashga ta’sirini hisobga olib, Puffin Co ning 20X9 yildagi natijalari va holatini izohlang.",
+      "modelAnswer": "**Asosiy ko‘rsatkichlar.** Tushum 25% ga oshdi, lekin barcha rentabellik koeffitsiyentlari pasaydi. Yalpi marja 33% dan 30% ga, operatsion marja 16% dan 12% ga, ROCE 20% dan 15% ga tushdi. Operatsion foyda $400,000 ga kamaydi.\n\n**Sotib olish ta’siri.** Sho‘ba korxona guruhda atigi uch oy bo‘ldi, lekin 7.5% ($600,000) lik past operatsion marja bilan $8 mln tushum berdi. Uning $10 mln jalb qilingan kapitali yil oxirida to‘liq kiritilgan, holbuki u faqat yilning choragida foyda keltirgan. Bu ROCE ni pasaytiradi. Sho‘ba korxonasiz Puffin Co ning o‘z tushumi atigi 5% ga ($42 mln gacha) oshdi. Uning o‘z operatsion foydasi $6.4 mln dan $5.4 mln ga tushdi, operatsion marja taxminan 12.9%. Dastlabki jalb qilingan kapitalga ROCE taxminan 18% bo‘lardi.\n\n**Asosiy natijalar.** Demak, pasayish faqat sotib olishdan emas: mavjud biznesning marjalari va foydasi ham tushdi, bu tushuntirishni talab qiladi (narxlar, xarajatlar, bir martalik sotib olish xarajatlari). To‘liq yil hisobida sho‘ba korxona taxminan $2.4 mln topishi mumkin.\n\n**Holat.** $10 mln yangi qarzdan keyin moliyaviy xarajatlar uch barobar oshdi, foizlarni qoplash 16 dan 5 martaga tushdi. Moliyaviy dastak va moliyaviy xavf oshdi. Qoplash hali yetarli, lekin to‘liq yillik foiz hisoblanganda yanada pasayadi.\n\n**Cheklovlar.** Yil oxiridagi jalb qilingan kapital va yilning bir qismi natijalari taqqoslashni buzadi. To‘liq yil uchun pro forma ko‘rsatkichlar, sotib olish narxi va gudvill, sho‘ba korxonaning o‘z marjalari va istiqbollari baholashga yordam beradi.",
+      "markingGuide": [
+        "Tushum +25%, lekin yalpi marja 33% dan 30% ga, operatsion marja 16% dan 12% ga",
+        "ROCE 20% dan 15% ga; operatsion foyda $400,000 ga kamaydi",
+        "Sho‘ba korxona faqat 3 oy kiritilgan, lekin uning kapitali to‘liq",
+        "Sho‘ba korxona marjasi past: 7.5% ($8m ga $600k)",
+        "Sho‘ba korxonasiz tushum atigi 5% ga oshdi ($42m gacha)",
+        "Sho‘ba korxonasiz operatsion foyda $5.4m ga tushdi; marja taxminan 12.9%",
+        "Sho‘ba korxonasiz ROCE taxminan 18% (5,400 / 30,000)",
+        "Asosiy biznes ham yomonlashdi: tushuntirish kerak (narxlar, xarajatlar, sotib olish xarajatlari)",
+        "Sho‘ba korxonaning to‘liq yillik ta’siri, ehtimol, yuqoriroq (taxminan $2.4m foyda)",
+        "Moliyaviy xarajatlar uch barobar; foizlarni qoplash 16 dan 5 martaga; yuqoriroq dastak va moliyaviy xavf",
+        "To‘liq yillik foiz bilan foizlarni qoplash yanada pasayadi",
+        "Cheklovlar / qo‘shimcha ma’lumot: pro forma ko‘rsatkichlar, sotib olish narxi, gudvill"
+      ]
+    }
+  },
+  "cases": {
+    "FR-M06-B1": {
+      "title": "Cedar Farm Co",
+      "scenario": "Cedar Farm Co sut podasini saqlaydi. Sotish xarajatlari haqqoniy qiymatning 2% i.\n\n| | Hayvonlar soni | Bir bosh uchun haqqoniy qiymat $ |\n| --- | ---: | ---: |\n| 20X6 yil 1 yanvar holatiga sigirlar | 200 | 1,000 |\n| 20X6 yil 31 dekabr holatiga sigirlar | 200 | 1,100 |\n| 20X6 da tug‘ilgan buzoqlar, 20X6 yil 31 dekabr holatiga | 20 | 400 |\n\n20X6 yilda poda sog‘ish paytida sotish xarajatlari ayirilgan haqqoniy qiymati $600,000 bo‘lgan sut berdi."
+    },
+    "FR-M06-B2": {
+      "title": "Dove Co",
+      "scenario": "Dove Co o‘z ehtiyoji uchun yangi ombor qurdi. Qurilish 20X6 yil 1 martdan 31 oktyabrgacha davom etdi, ombor 20X6 yil 1 noyabrda foydalanishga topshirildi. Xarajatlar:\n\n| | $000 |\n| --- | ---: |\n| Materiallar | 2,040 |\n| To‘g‘ridan-to‘g‘ri mehnat | 800 |\n| Bevosita tegishli ustama xarajatlar | 300 |\n| Loyihaga taqsimlangan umumiy ma’muriy xarajatlar | 100 |\n| G‘ayrioddiy suv toshqinida yaroqsiz bo‘lgan materiallar qiymati | 50 |\n\n20X6 yil 1 yanvarda Dove Co qurilishni moliyalash uchun yillik 6% foizli $4,000,000 maqsadli kredit oldi. Omborning foydali xizmat muddati 20 yil. Dove Co ning hisobot yili 31 dekabrda tugaydi."
+    },
+    "FR-M06-B3": {
+      "title": "Egret Co",
+      "scenario": "Egret Co ning 20X6 yil 31 dekabrda tugagan yil uchun oddiy aksiyadorlarga tegishli foydasi $8,250,000. Aksiyalar harakati:\n\n1. 20X6 yil 1 yanvar: muomalada 20 mln oddiy aksiya.\n2. 20X6 yil 1 iyul: to‘liq bozor narxida pulga 4 mln aksiya chiqarildi.\n3. 20X6 yil 1 oktyabr: 1 ga 4 nisbatda bonus emissiya.\n\nEgret Co da butun yil muomalada bo‘lgan, har $100 obligatsiyaga 62.5 oddiy aksiyaga konvertatsiya qilinadigan $4,000,000 lik 5% konvertatsiya qilinadigan obligatsiyalar ham bor. Soliq stavkasi 25%."
+    },
+    "FR-M06-C1": {
+      "title": "Heron Co",
+      "scenario": "Heron Co ning 20X7 yil 1 aprel holatidagi kapitali:\n\n| | $000 |\n| --- | ---: |\n| Har biri $0.50 lik oddiy aksiyalar | 10,000 |\n| Emissiya daromadi | 2,000 |\n| Qayta baholash zaxirasi | 3,000 |\n| Taqsimlanmagan foyda | 18,000 |\n\nHeron Co ning 20X8 yil 31 martda tugagan yil uchun dastlabki foydasi quyidagi tuzatishlardan oldin $6,400,000.\n\n1. 20X7 yil 1 iyulda Heron Co aksiyasi $1.60 dan 1 ga 4 nisbatda to‘liq obuna qilingan huquqlar emissiyasini o‘tkazdi. Pul to‘g‘ri olingan, lekin emissiya kapitalda qayd etilmagan.\n2. 20X7 yil 1 aprelda balans qiymati $9,000,000 va qolgan muddati 30 yil bo‘lgan bosh ofis binosi $12,000,000 ga qayta baholandi. Qayta baholash va yillik amortizatsiya qayd etilmagan. Heron Co har yili ortiqcha amortizatsiyani taqsimlanmagan foydaga o‘tkazadi.\n3. Qayta baholash foydasiga 20% stavkada kechiktirilgan soliq yaratilishi kerak. Bundan tashqari, uskunalar bo‘yicha kechiktirilgan soliq majburiyati $100,000 ga oshishi kerak (foyda yoki zarar).\n4. Yil uchun foyda solig‘i $1,500,000 deb baholanadi va hisoblanmagan.\n5. 20X8 yil 31 yanvarda Heron Co o‘sha paytda muomalada bo‘lgan barcha aksiyalarga aksiyasiga 10 sent dividend to‘ladi. U taqsimlanmagan foydaga olingan."
+    },
+    "FR-M06-C2": {
+      "title": "Puffin Co",
+      "scenario": "20X9 yil 1 oktyabrda Puffin Co $10,000,000 lik yangi uzoq muddatli kreditlar hisobidan sho‘ba korxona sotib oldi. 31 dekabrda tugagan yillar uchun konsolidatsiyalangan moliyaviy hisobotdan ko‘chirmalar (20X8 — faqat Puffin Co):\n\n| | 20X9 $000 | 20X8 $000 |\n| --- | ---: | ---: |\n| Tushum | 50,000 | 40,000 |\n| Yalpi foyda | 15,000 | 13,200 |\n| Operatsion faoliyatdan foyda | 6,000 | 6,400 |\n| Moliyaviy xarajatlar | (1,200) | (400) |\n| Jalb qilingan kapital | 40,000 | 32,000 |\n\nSotib olishdan keyingi uch oy davomida sho‘ba korxona $8,000,000 tushum va $600,000 operatsion foyda berdi. 20X9 yil 31 dekabr holatiga jalb qilingan kapital sotib olish bilan bog‘liq $10,000,000 ni o‘z ichiga oladi."
+    }
+  }
+}
