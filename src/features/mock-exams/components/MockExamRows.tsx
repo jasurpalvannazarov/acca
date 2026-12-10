@@ -4,6 +4,7 @@ import { getTranslations } from "next-intl/server";
 import { Button } from "@/components/ui/button";
 import { DeleteMockExamButton } from "@/features/mock-exams/components/DeleteMockExamButton";
 import type { MockExamSummary } from "@/features/mock-exams/schema";
+import { Translation } from "@/components/Translation";
 
 /** Rows of mock exams or section tests: title, course, size, best score, edit and delete. */
 export async function MockExamRows({ exams }: { exams: MockExamSummary[] }): Promise<React.JSX.Element> {
@@ -16,6 +17,7 @@ export async function MockExamRows({ exams }: { exams: MockExamSummary[] }): Pro
             <Link href={`/mock-exams/${exam.id}`} className="font-semibold hover:underline">
               {exam.title}
             </Link>
+            <Translation text={exam.titleTr} />
             <p className="text-sm text-muted-foreground">
               {exam.courseTitle} · {t("questionCount", { count: exam.questionCount })} ·{" "}
               {t("minutes", { count: exam.durationMinutes })}

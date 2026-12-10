@@ -405,11 +405,12 @@ Updated by the build after every new shared or feature component; checked before
 - Purpose: rows of exams (title, course, size, best score, edit/delete)
 - Used by: MockExamList (grouped: section tests / full mocks)
 
-### EN original toggle (pattern, FEAT-11)
-- Path: `src/features/practice/components/PracticeSession.tsx`, `src/features/mock-exams/components/ExamQuestionView.tsx`; results use a `<details>` "English original" in `ResultQuestionItem`
-- Built on: shadcn/ui Button (variant ghost, size sm)
-- Purpose: show the English source of a translated seeded question; hidden when no translation exists
-- Used by: PracticeSession, ExamQuestionView, ResultQuestionItem
+### Translation under English (pattern, FEAT-11)
+- Path: `src/components/Translation.tsx` — `Translation` (inline text) and `MarkdownTranslation` (case scenarios, model answers)
+- Built on: plain elements with tokens (`text-sm text-muted-foreground`; markdown block set apart by a top border)
+- Purpose: seeded study content stays in English (the real exam's language); its uz/ru translation sits right under each
+  English line — titles, prompts, options, cases, notes, explanations, model answers, marking points. Renders nothing in
+  English or when there is no translation. Breadcrumbs stay English only.
 
 ### MistakeNotes
 - Path: `src/components/MistakeNotes.tsx`

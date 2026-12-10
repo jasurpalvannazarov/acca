@@ -1,7 +1,7 @@
 import "server-only";
 import { nextStepLink } from "@/features/courses/schema";
 import { getLearningPath } from "@/features/courses/service";
-import { localTitle } from "@/lib/content-locale";
+import { titleTranslation } from "@/lib/content-locale";
 import { db } from "@/lib/db";
 import { isPassed, percentOf } from "@/lib/percent";
 import {
@@ -32,7 +32,8 @@ async function courseProgress(userId: string, locale: string): Promise<CoursePro
     const completed = course.modules.filter((m) => m.completions.length > 0).length;
     return {
       id: course.id,
-      title: localTitle(course.title, course.titleI18n, locale),
+      title: course.title,
+      titleTr: titleTranslation(course.titleI18n, locale),
       completed,
       total: course.modules.length,
       percent: percentOf(completed, course.modules.length),
@@ -58,7 +59,8 @@ async function recentScores(userId: string, locale: string): Promise<RecentScore
   return attempts.map((a) => ({
     attemptId: a.id,
     examId: a.mockExam.id,
-    title: localTitle(a.mockExam.title, a.mockExam.titleI18n, locale),
+    title: a.mockExam.title,
+    titleTr: titleTranslation(a.mockExam.titleI18n, locale),
     submittedAt: (a.submittedAt ?? new Date(0)).toISOString(),
     percent: percentOf(a.score ?? 0, a.total),
     passed: isPassed(a.score ?? 0, a.total, a.mockExam.passPercent),
@@ -78,7 +80,7 @@ async function weakAreas(userId: string, locale: string): Promise<WeakArea[]> {
               id: true,
               title: true,
               titleI18n: true,
-              course: { select: { id: true, title: true, titleI18n: true } },
+              course: { select: { id: true, title: true } },
             },
           },
         },
@@ -89,9 +91,10 @@ async function weakAreas(userId: string, locale: string): Promise<WeakArea[]> {
     attempts.map(({ isCorrect, question }) => ({
       isCorrect,
       moduleId: question.module.id,
-      moduleTitle: localTitle(question.module.title, question.module.titleI18n, locale),
+      moduleTitle: question.module.title,
+      moduleTitleTr: titleTranslation(question.module.titleI18n, locale),
       courseId: question.module.course.id,
-      courseTitle: localTitle(question.module.course.title, question.module.course.titleI18n, locale),
+      courseTitle: question.module.course.title,
     })),
   );
 }

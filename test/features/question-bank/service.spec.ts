@@ -90,6 +90,11 @@ describe("question bank seed", () => {
       questionId_position: { questionId: "q-FA-M01-A01", position: 1 },
     });
     expect(db.mockExam.upsert.mock.calls[0]?.[0].where).toEqual({ externalId: "FA-M01" });
+    // FEAT-11: the mock title carries its translations (shown under the English title).
+    expect(db.mockExam.upsert.mock.calls[0]?.[0].create.titleI18n).toEqual({
+      ru: "FA пробный экзамен 1",
+      uz: "FA sinov imtihoni 1",
+    });
   });
 
   it("keeps the questions of a mock that already has attempts", async () => {

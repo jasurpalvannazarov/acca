@@ -8,6 +8,7 @@ import { useState, useTransition } from "react";
 import { toast } from "sonner";
 import { Markdown } from "@/components/Markdown";
 import { MistakeNotes } from "@/components/MistakeNotes";
+import { MarkdownTranslation, Translation } from "@/components/Translation";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Field, FieldLabel } from "@/components/ui/field";
@@ -16,6 +17,7 @@ import { Progress } from "@/components/ui/progress";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { answerQuestionAction } from "@/features/practice/actions";
 import type { AnswerFeedback, PracticeQuestion } from "@/features/practice/schema";
+import { optionTranslation, translationOf } from "@/lib/content-locale";
 import { optionLabel } from "@/lib/option-label";
 import { cn } from "@/lib/utils";
 
@@ -30,10 +32,7 @@ export function PracticeSession({ questions, backHref }: Props): React.JSX.Eleme
   const [score, setScore] = useState(0);
   const [done, setDone] = useState(false);
   const [pending, startTransition] = useTransition();
-  const [showOriginal, setShowOriginal] = useState(false);
-  const current = questions[index];
-  // FEAT-11: the EN toggle swaps the shown text for the English original; ids (and so answers) stay the same.
-  const question = current && showOriginal && current.original ? { ...current, ...current.original } : current;
+  const question = questions[index];
 
   if (questions.length === 0 || !question) {
     return <p className="text-muted-foreground">{t("noQuestions")}</p>;
@@ -42,6 +41,9 @@ export function PracticeSession({ questions, backHref }: Props): React.JSX.Eleme
   const label = (text: string): string => optionLabel(question.type, text, { true: t("true"), false: t("false") });
   const answered = question.type === "NUMBER" ? number.trim() !== "" : selected.length > 0;
   const last = index === questions.length - 1;
+  // FEAT-11: English is the main text; the translation in the interface language sits under it.
+  const tr = question.translation;
+  const optionTr = (id: string, text: string): string | null => optionTranslation(tr, id, text);
 
   function check(): void {
     startTransition(async () => {
@@ -67,7 +69,6 @@ export function PracticeSession({ questions, backHref }: Props): React.JSX.Eleme
     setSelected([]);
     setNumber("");
     setFeedback(null);
-    setShowOriginal(false);
   }
 
   function restart(): void {
@@ -75,7 +76,6 @@ export function PracticeSession({ questions, backHref }: Props): React.JSX.Eleme
     setSelected([]);
     setNumber("");
     setFeedback(null);
-    setShowOriginal(false);
     setScore(0);
     setDone(false);
   }
@@ -109,6 +109,12 @@ export function PracticeSession({ questions, backHref }: Props): React.JSX.Eleme
           .filter((option) => feedback?.correctOptionIds.includes(option.id))
           .map((option) => label(option.text))
           .join(", ");
+  // FEAT-11: the translation of the correct options, when every one of them has one.
+  const correctOptions = question.options.filter((option) => feedback?.correctOptionIds.includes(option.id));
+  const correctTr =
+    question.type !== "NUMBER" && correctOptions.length > 0 && correctOptions.every((o) => optionTr(o.id, o.text))
+      ? correctOptions.map((o) => optionTr(o.id, o.text)).join(", ")
+      : null;
 
   return (
     <section className="flex max-w-3xl flex-col gap-5">
@@ -122,28 +128,19 @@ export function PracticeSession({ questions, backHref }: Props): React.JSX.Eleme
         <details open className="rounded-lg border border-border bg-muted/40 p-4">
           <summary className="min-h-11 cursor-pointer font-semibold">
             {t("caseLabel", { title: question.case.title })}
+            <Translation text={translationOf(question.case.title, tr?.case?.title)} />
           </summary>
           <div className="mt-3">
             <Markdown source={question.case.scenario} />
+            <MarkdownTranslation source={translationOf(question.case.scenario, tr?.case?.scenario)} />
           </div>
         </details>
       ) : null}
       <div className="flex flex-col gap-4 rounded-lg border border-border bg-card p-5 md:p-6">
-        {current?.original ? (
-          <div className="flex justify-end">
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              className="h-11 min-w-11"
-              aria-pressed={showOriginal}
-              onClick={() => setShowOriginal(!showOriginal)}
-            >
-              {showOriginal ? t("showTranslation") : t("showOriginal")}
-            </Button>
-          </div>
-        ) : null}
-        <p className="whitespace-pre-line text-lg leading-relaxed">{question.prompt}</p>
+        <div>
+          <p className="whitespace-pre-line text-lg leading-relaxed">{question.prompt}</p>
+          <Translation text={translationOf(question.prompt, tr?.prompt)} className="mt-2 text-base" />
+        </div>
 
         {question.type === "NUMBER" ? (
           <Field className="max-w-xs">
@@ -170,7 +167,10 @@ export function PracticeSession({ questions, backHref }: Props): React.JSX.Eleme
                     setSelected(checked === true ? [...selected, option.id] : selected.filter((id) => id !== option.id))
                   }
                 />
-                <span>{option.text}</span>
+                <span>
+                  {option.text}
+                  <Translation text={optionTr(option.id, option.text)} />
+                </span>
               </label>
             ))}
           </fieldset>
@@ -185,7 +185,10 @@ export function PracticeSession({ questions, backHref }: Props): React.JSX.Eleme
             {question.options.map((option) => (
               <label key={option.id} className={optionClass(option.id, selected, feedback)}>
                 <RadioGroupItem value={option.id} />
-                <span>{label(option.text)}</span>
+                <span>
+                  {label(option.text)}
+                  <Translation text={optionTr(option.id, option.text)} />
+                </span>
               </label>
             ))}
           </RadioGroup>
@@ -208,11 +211,17 @@ export function PracticeSession({ questions, backHref }: Props): React.JSX.Eleme
               {feedback.isCorrect ? t("correct") : t("incorrect")}
             </p>
             {!feedback.isCorrect ? <MistakeNotes title={t("whyWrong")} notes={feedback.mistakes} /> : null}
-            {!feedback.isCorrect ? <p>{t("correctAnswer", { answer: correctText })}</p> : null}
+            {!feedback.isCorrect ? (
+              <p>
+                {t("correctAnswer", { answer: correctText })}
+                <Translation text={correctTr} />
+              </p>
+            ) : null}
             {feedback.explanation ? (
               <p className="text-muted-foreground">
                 <span className="font-medium text-foreground">{t("explanation")}: </span>
                 {feedback.explanation}
+                <Translation text={feedback.explanationTr} />
               </p>
             ) : null}
           </div>

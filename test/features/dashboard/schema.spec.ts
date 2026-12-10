@@ -35,7 +35,13 @@ describe("countdown", () => {
 });
 
 describe("pickWeakAreas", () => {
-  const ref = (moduleId: string) => ({ moduleId, moduleTitle: moduleId, courseId: "c1", courseTitle: "FA" });
+  const ref = (moduleId: string) => ({
+    moduleId,
+    moduleTitle: moduleId,
+    moduleTitleTr: null,
+    courseId: "c1",
+    courseTitle: "FA",
+  });
   const attempts = (moduleId: string, correct: number, wrong: number) => [
     ...Array.from({ length: correct }, () => ({ ...ref(moduleId), isCorrect: true })),
     ...Array.from({ length: wrong }, () => ({ ...ref(moduleId), isCorrect: false })),

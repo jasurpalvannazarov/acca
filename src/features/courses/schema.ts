@@ -30,8 +30,8 @@ export type CourseSummary = {
   id: string;
   /** Stored title (used by the edit form and the seed). */
   title: string;
-  /** FEAT-11: the title shown in the interface language (seeded courses), else `title`. */
-  displayTitle: string;
+  /** FEAT-11: translation of a seeded title in the interface language, shown under the English title. */
+  titleTr: string | null;
   description: string | null;
   moduleCount: number;
   completedCount: number;
@@ -41,7 +41,7 @@ export type CourseSummary = {
 export type ModuleSummary = {
   id: string;
   title: string;
-  displayTitle: string;
+  titleTr: string | null;
   position: number;
   completed: boolean;
 };
@@ -53,14 +53,14 @@ export type ModuleDetail = {
   courseId: string;
   courseTitle: string;
   title: string;
-  /** FEAT-11: shown in the interface language; `title` stays the stored one for the edit form. */
-  displayTitle: string;
+  /** FEAT-11: translation of the seeded title in the interface language (shown under the English title). */
+  titleTr: string | null;
   notes: string;
   /** The seeded lesson in the interface language (FEAT-08); null for the owner's own modules. */
   lesson: string | null;
   completed: boolean;
-  previous: { id: string; title: string } | null;
-  next: { id: string; title: string } | null;
+  previous: { id: string; title: string; titleTr: string | null } | null;
+  next: { id: string; title: string; titleTr: string | null } | null;
 };
 
 export { percentOf as completionPercent } from "@/lib/percent";
@@ -78,6 +78,7 @@ export type PathModuleStep = {
   kind: "module";
   id: string;
   title: string;
+  titleTr?: string | null;
   completed: boolean;
   /** Practice accuracy in %, null before the first practice answer. */
   accuracy: number | null;
@@ -86,6 +87,7 @@ export type PathModuleStep = {
 export type PathExam = {
   id: string;
   title: string;
+  titleTr?: string | null;
   bestPercent: number | null;
   passed: boolean;
 };
@@ -120,25 +122,38 @@ export function buildLearningPath({ modules, exams }: PathInput): LearningPath {
     { kind: "module", ...m },
     ...tests
       .filter((test) => placeOf(test.moduleIds) === index)
-      .map(({ id, title, bestPercent, passed }): PathTestStep => ({ kind: "test", id, title, bestPercent, passed })),
+      .map(
+        ({ id, title, titleTr, bestPercent, passed }): PathTestStep => ({
+          kind: "test",
+          id,
+          title,
+          titleTr,
+          bestPercent,
+          passed,
+        }),
+      ),
   ]);
   const mocks = exams
     .filter((e) => e.kind === "MOCK")
-    .map(({ id, title, bestPercent, passed }) => ({ id, title, bestPercent, passed }));
+    .map(({ id, title, titleTr, bestPercent, passed }) => ({ id, title, titleTr, bestPercent, passed }));
   const nextStep = steps.find((s) => (s.kind === "module" ? !s.completed : !s.passed));
   const nextMock = mocks.find((m) => m.bestPercent === null);
   return { steps, mocks, nextId: nextStep?.id ?? nextMock?.id ?? null };
 }
 
 /** The recommended next step as a link: a module's lesson, or a section test / mock exam page. */
-export function nextStepLink(courseId: string, path: LearningPath): { title: string; href: string } | null {
+export function nextStepLink(
+  courseId: string,
+  path: LearningPath,
+): { title: string; titleTr: string | null; href: string } | null {
   const step = path.steps.find((s) => s.id === path.nextId);
   if (step) {
     return {
       title: step.title,
+      titleTr: step.titleTr ?? null,
       href: step.kind === "module" ? `/courses/${courseId}/modules/${step.id}` : `/mock-exams/${step.id}`,
     };
   }
   const mock = path.mocks.find((m) => m.id === path.nextId);
-  return mock ? { title: mock.title, href: `/mock-exams/${mock.id}` } : null;
+  return mock ? { title: mock.title, titleTr: mock.titleTr ?? null, href: `/mock-exams/${mock.id}` } : null;
 }

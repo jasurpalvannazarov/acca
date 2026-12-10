@@ -212,6 +212,9 @@ async function upsertQuestions(
   return new Map(stored.map((q) => [q.externalId ?? "", q.id]));
 }
 
+/** "FA mock 7" → 7 (the number the translated title carries). */
+const mockNumber = (title: string): number => Number(/(\d+)\s*$/.exec(title)?.[1] ?? 0);
+
 /** Upserts the mock exams; an exam that already has attempts keeps its question set (past results stay stable). */
 async function upsertMocks(
   userId: string,
@@ -226,6 +229,7 @@ async function upsertMocks(
       userId,
       courseId,
       title: mock.title,
+      titleI18n: examTitleI18n(paper, "MOCK", mockNumber(mock.title)),
       durationMinutes: mock.durationMinutes,
       passPercent: mock.passPercent,
     };

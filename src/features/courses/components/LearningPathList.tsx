@@ -5,6 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { ModuleRowActions } from "@/features/courses/components/ModuleRowActions";
 import type { LearningPath, PathExam } from "@/features/courses/schema";
 import { cn } from "@/lib/utils";
+import { Translation } from "@/components/Translation";
 
 type Props = { courseId: string; path: LearningPath };
 
@@ -45,6 +46,7 @@ export async function LearningPathList({ courseId, path }: Props): Promise<React
                     >
                       {step.title}
                     </Link>
+                    <Translation text={step.titleTr} className="mt-0" />
                   </div>
                   {isNext ? nextBadge : null}
                   <span className={cn("text-sm tabular-nums", step.passed ? "text-success" : "text-muted-foreground")}>
@@ -80,6 +82,7 @@ export async function LearningPathList({ courseId, path }: Props): Promise<React
                     >
                       {step.title}
                     </Link>
+                    <Translation text={step.titleTr} className="mt-0" />
                     <span className="text-sm text-muted-foreground">
                       {step.accuracy === null
                         ? t("path.practiceNotStarted")
@@ -114,12 +117,15 @@ export async function LearningPathList({ courseId, path }: Props): Promise<React
                   nextRow(mock.id === path.nextId),
                 )}
               >
-                <Link
-                  href={`/mock-exams/${mock.id}`}
-                  className="inline-flex min-h-11 flex-1 items-center font-medium hover:underline"
-                >
-                  {mock.title}
-                </Link>
+                <div className="flex min-w-0 flex-1 flex-col">
+                  <Link
+                    href={`/mock-exams/${mock.id}`}
+                    className="inline-flex min-h-11 items-center font-medium hover:underline"
+                  >
+                    {mock.title}
+                  </Link>
+                  <Translation text={mock.titleTr} className="mt-0" />
+                </div>
                 {mock.id === path.nextId ? nextBadge : null}
                 <span className="text-sm tabular-nums text-muted-foreground">{examResult(mock)}</span>
               </li>

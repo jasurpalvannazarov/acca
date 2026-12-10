@@ -3,6 +3,7 @@ import { getLocale } from "next-intl/server";
 import { ExamSession } from "@/features/mock-exams/components/ExamSession";
 import { getAttemptSession, NotFoundError } from "@/features/mock-exams/service";
 import { requirePageUser } from "@/lib/auth";
+import { Translation } from "@/components/Translation";
 
 type Params = Promise<{ examId: string; attemptId: string }>;
 
@@ -18,7 +19,10 @@ export default async function AttemptPage({ params }: { params: Params }): Promi
   if (session.examId !== examId) notFound();
   return (
     <div className="flex flex-col gap-2">
-      <h1 className="font-heading text-2xl font-semibold tracking-tight">{session.examTitle}</h1>
+      <h1 className="font-heading text-2xl font-semibold tracking-tight">
+        {session.examTitle}
+        <Translation text={session.examTitleTr} className="text-base" />
+      </h1>
       <ExamSession session={session} />
     </div>
   );

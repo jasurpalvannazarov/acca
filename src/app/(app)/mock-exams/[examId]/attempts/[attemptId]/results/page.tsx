@@ -8,6 +8,7 @@ import { ResultsSummary } from "@/features/mock-exams/components/ResultsSummary"
 import { StartAttemptButton } from "@/features/mock-exams/components/StartAttemptButton";
 import { getAttemptResult, NotFoundError } from "@/features/mock-exams/service";
 import { requirePageUser } from "@/lib/auth";
+import { Translation } from "@/components/Translation";
 
 type Params = Promise<{ examId: string; attemptId: string }>;
 
@@ -36,6 +37,7 @@ export default async function ResultsPage({ params }: { params: Params }): Promi
       <div className="flex flex-wrap items-start justify-between gap-4">
         <h1 className="font-heading text-3xl font-semibold tracking-tight">
           {t("results.title", { title: result.examTitle })}
+          <Translation text={result.examTitleTr} className="text-base" />
         </h1>
         <div className="flex flex-wrap gap-2">
           <StartAttemptButton examId={examId} resume={false} />

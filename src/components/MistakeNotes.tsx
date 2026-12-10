@@ -1,6 +1,8 @@
 import { LightbulbIcon } from "lucide-react";
+import { Translation } from "@/components/Translation";
+import type { Bilingual } from "@/lib/content-locale";
 
-type Props = { title: string; notes: string[] };
+type Props = { title: string; notes: Bilingual[] };
 
 /** "Why your answer is wrong" — the notes for the chosen wrong options or a typical wrong number (FEAT-10). */
 export function MistakeNotes({ title, notes }: Props): React.JSX.Element | null {
@@ -12,7 +14,10 @@ export function MistakeNotes({ title, notes }: Props): React.JSX.Element | null 
         <p className="font-medium">{title}</p>
         <ul className="list-disc space-y-1 pl-5">
           {notes.map((note) => (
-            <li key={note}>{note}</li>
+            <li key={note.text}>
+              {note.text}
+              <Translation text={note.translation} />
+            </li>
           ))}
         </ul>
       </div>

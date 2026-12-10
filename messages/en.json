@@ -300,9 +300,7 @@
     "nextPage": "Next",
     "previousPageLabel": "Previous page",
     "nextPageLabel": "Next page",
-    "whyWrong": "Why your answer is wrong",
-    "showOriginal": "Original (EN)",
-    "showTranslation": "Translation"
+    "whyWrong": "Why your answer is wrong"
   },
   "common": {
     "cancel": "Cancel",
@@ -399,9 +397,7 @@
       "timeUp": "Time is up. Your answers are being submitted.",
       "true": "True",
       "false": "False",
-      "timeLow": "Five minutes left.",
-      "showOriginal": "Original (EN)",
-      "showTranslation": "Translation"
+      "timeLow": "Five minutes left."
     },
     "results": {
       "title": "Results: {title}",
@@ -430,8 +426,7 @@
       "notMarked": "Not marked",
       "backToExam": "Back to the mock exam",
       "again": "Take it again",
-      "whyWrong": "Why your answer is wrong",
-      "englishOriginal": "English original"
+      "whyWrong": "Why your answer is wrong"
     },
     "errors": {
       "validation": "Check the highlighted fields.",

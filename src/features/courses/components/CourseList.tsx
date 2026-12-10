@@ -4,6 +4,7 @@ import { Progress } from "@/components/ui/progress";
 import { CourseFormDialog } from "@/features/courses/components/CourseFormDialog";
 import { DeleteCourseButton } from "@/features/courses/components/DeleteCourseButton";
 import type { CourseSummary } from "@/features/courses/schema";
+import { Translation } from "@/components/Translation";
 
 export async function CourseList({ courses }: { courses: CourseSummary[] }): Promise<React.JSX.Element> {
   const t = await getTranslations("courses");
@@ -23,8 +24,9 @@ export async function CourseList({ courses }: { courses: CourseSummary[] }): Pro
         <li key={course.id} className="flex flex-wrap items-center gap-x-6 gap-y-3 px-4 py-4 md:px-6">
           <div className="min-w-0 flex-1 basis-64">
             <Link href={`/courses/${course.id}`} className="font-semibold hover:underline">
-              {course.displayTitle}
+              {course.title}
             </Link>
+            <Translation text={course.titleTr} />
             {course.description ? <p className="text-sm text-muted-foreground">{course.description}</p> : null}
           </div>
           <div className="flex w-56 flex-col gap-1.5">

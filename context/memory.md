@@ -91,5 +91,7 @@ Small implementation decisions — decision, why, date.
 - Content translations (FEAT-11) live in `prisma/data/<paper>/i18n/<ru|uz>/mock-NN.json` keyed by question/case id; the
   data test rejects a file whose numbers differ from the English per field, so keep "$36,000" style and decimal dots
   ("0.75", not "0,75") in ru/uz text. A missing file means English fallback; 2026-12-09.
-- Seeded titles keep English `title` (seed idempotency, edit forms) and add `title_i18n`; read with `localTitle`;
-  e2e selectors for translated titles must be role-scoped (breadcrumb + h1 both show them); 2026-12-09.
+- Seeded titles keep English `title` (seed idempotency, edit forms) and add `title_i18n`; read with `titleTranslation`
+  and render `{title}<Translation text={titleTr} />` (breadcrumbs English only); 2026-12-10.
+- Developer rule (2026-12-10): seeded study content is ALWAYS shown in English with the uz/ru translation underneath
+  (never replaced, no toggle). Services return English fields + `…Tr` / `translation`; notes are `Bilingual[]`.

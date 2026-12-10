@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { inLocale, localizeQuestion, localTitle } from "@/lib/content-locale";
+import {
+  inLocale,
+  localizeQuestion,
+  optionTranslation,
+  pairNotes,
+  titleTranslation,
+  translationOf,
+} from "@/lib/content-locale";
 
 const question = {
   prompt: "Which is an asset?",
@@ -12,21 +19,25 @@ const question = {
 };
 
 describe("localizeQuestion", () => {
-  it("uses the translation and keeps the English original for the EN toggle", () => {
+  it("keeps English as the main text and carries the translation alongside", () => {
     const q = localizeQuestion(question);
-    expect(q.prompt).toBe("Что из этого актив?");
+    expect(q.prompt).toBe("Which is an asset?");
     expect(q.options).toEqual([
-      { id: "a", text: "Запасы" },
+      { id: "a", text: "Inventory" },
       { id: "b", text: "Trade payables" },
     ]);
-    expect(q.case?.scenario).toBe("Компания Oak Co…");
-    expect(q.original?.prompt).toBe("Which is an asset?");
+    expect(q.case?.scenario).toBe("Oak Co…");
+    expect(q.translation?.prompt).toBe("Что из этого актив?");
+    expect(q.translation?.case?.scenario).toBe("Компания Oak Co…");
+    expect(optionTranslation(q.translation, "a", "Inventory")).toBe("Запасы");
+    // An option without a translation row shows no translation (not the English twice).
+    expect(optionTranslation(q.translation, "b", "Trade payables")).toBeNull();
   });
 
-  it("falls back to English with no original when nothing is translated", () => {
+  it("has no translation when nothing is translated (English interface)", () => {
     const q = localizeQuestion({ ...question, translations: [], case: null });
     expect(q.prompt).toBe("Which is an asset?");
-    expect(q.original).toBeNull();
+    expect(q.translation).toBeNull();
   });
 });
 
@@ -36,11 +47,23 @@ describe("helpers", () => {
     expect(inLocale("en")).toEqual({ where: { id: "__none__" } });
   });
 
-  it("picks a seeded title in the interface language", () => {
-    expect(localTitle("FA mock 1", { ru: "FA пробный экзамен 1", uz: "FA sinov imtihoni 1" }, "uz")).toBe(
+  it("gives the translation of a seeded title, none for English or blank", () => {
+    expect(titleTranslation({ ru: "FA пробный экзамен 1", uz: "FA sinov imtihoni 1" }, "uz")).toBe(
       "FA sinov imtihoni 1",
     );
-    expect(localTitle("FA mock 1", null, "ru")).toBe("FA mock 1");
-    expect(localTitle("My course", { ru: "" }, "ru")).toBe("My course");
+    expect(titleTranslation(null, "ru")).toBeNull();
+    expect(titleTranslation({ ru: "" }, "ru")).toBeNull();
+    expect(titleTranslation({ ru: "FA" }, "en")).toBeNull();
+  });
+
+  it("pairs notes with translations and drops a translation equal to the English", () => {
+    expect(pairNotes(["A", "B"], ["А", "B"])).toEqual([
+      { text: "A", translation: "А" },
+      { text: "B", translation: null },
+    ]);
+    expect(pairNotes(["A"], null)).toEqual([{ text: "A", translation: null }]);
+    expect(translationOf("x", undefined)).toBeNull();
+    expect(translationOf("x", "x")).toBeNull();
+    expect(translationOf("x", "икс")).toBe("икс");
   });
 });

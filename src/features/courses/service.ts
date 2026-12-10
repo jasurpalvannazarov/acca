@@ -1,6 +1,6 @@
 import "server-only";
 import { db } from "@/lib/db";
-import { localTitle } from "@/lib/content-locale";
+import { titleTranslation } from "@/lib/content-locale";
 import { isPassed, percentOf } from "@/lib/percent";
 import type { Locale } from "@/i18n/locales";
 import {
@@ -35,7 +35,7 @@ function toDetail(course: CourseRow, locale: string): CourseDetail {
   const modules = course.modules.map((courseModule) => ({
     id: courseModule.id,
     title: courseModule.title,
-    displayTitle: localTitle(courseModule.title, courseModule.titleI18n, locale),
+    titleTr: titleTranslation(courseModule.titleI18n, locale),
     position: courseModule.position,
     completed: courseModule.completions.length > 0,
   }));
@@ -43,7 +43,7 @@ function toDetail(course: CourseRow, locale: string): CourseDetail {
   return {
     id: course.id,
     title: course.title,
-    displayTitle: localTitle(course.title, course.titleI18n, locale),
+    titleTr: titleTranslation(course.titleI18n, locale),
     description: course.description,
     moduleCount: modules.length,
     completedCount,
@@ -82,7 +82,7 @@ export async function listCourses(userId: string, locale: string = "en"): Promis
     return {
       id: detail.id,
       title: detail.title,
-      displayTitle: detail.displayTitle,
+      titleTr: detail.titleTr,
       description: detail.description,
       moduleCount: detail.moduleCount,
       completedCount: detail.completedCount,
@@ -234,13 +234,13 @@ export async function getModule(
   ]);
   const shown = locale ?? "en";
   const link = (m: { id: string; title: string; titleI18n: unknown } | null) =>
-    m ? { id: m.id, title: localTitle(m.title, m.titleI18n, shown) } : null;
+    m ? { id: m.id, title: m.title, titleTr: titleTranslation(m.titleI18n, shown) } : null;
   return {
     id: courseModule.id,
     courseId: courseModule.courseId,
-    courseTitle: localTitle(courseModule.course.title, courseModule.course.titleI18n, shown),
+    courseTitle: courseModule.course.title,
     title: courseModule.title,
-    displayTitle: localTitle(courseModule.title, courseModule.titleI18n, shown),
+    titleTr: titleTranslation(courseModule.titleI18n, shown),
     notes: courseModule.notes,
     lesson,
     completed: courseModule.completions.length > 0,
@@ -286,7 +286,8 @@ export async function getLearningPath(userId: string, courseId: string, locale: 
       const t = tally.get(m.id);
       return {
         id: m.id,
-        title: localTitle(m.title, m.titleI18n, locale),
+        title: m.title,
+        titleTr: titleTranslation(m.titleI18n, locale),
         completed: m.completions.length > 0,
         accuracy: t ? percentOf(t.correct, t.total) : null,
       };
@@ -295,7 +296,8 @@ export async function getLearningPath(userId: string, courseId: string, locale: 
       const scored = e.attempts.filter((a) => a.score !== null);
       return {
         id: e.id,
-        title: localTitle(e.title, e.titleI18n, locale),
+        title: e.title,
+        titleTr: titleTranslation(e.titleI18n, locale),
         kind: e.kind,
         bestPercent: scored.length > 0 ? Math.max(...scored.map((a) => percentOf(a.score ?? 0, a.total))) : null,
         passed: scored.some((a) => isPassed(a.score ?? 0, a.total, e.passPercent)),

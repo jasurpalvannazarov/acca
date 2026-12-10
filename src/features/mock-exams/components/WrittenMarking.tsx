@@ -5,14 +5,23 @@ import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useState, useTransition } from "react";
 import { toast } from "sonner";
+import { Translation } from "@/components/Translation";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { markWrittenAnswerAction } from "@/features/mock-exams/actions";
 import { writtenPoints, type GuidePoint } from "@/features/mock-exams/schema";
 
-type Props = { attemptId: string; questionId: string; guide: GuidePoint[]; awarded: number[]; marks: number };
+type Props = {
+  attemptId: string;
+  questionId: string;
+  guide: GuidePoint[];
+  /** FEAT-11: translations of the points, by position. */
+  guideTr?: (string | null)[];
+  awarded: number[];
+  marks: number;
+};
 
-export function WrittenMarking({ attemptId, questionId, guide, awarded, marks }: Props): React.JSX.Element {
+export function WrittenMarking({ attemptId, questionId, guide, guideTr, awarded, marks }: Props): React.JSX.Element {
   const t = useTranslations("mockExams");
   const router = useRouter();
   const [ticked, setTicked] = useState<number[]>(awarded);
@@ -42,7 +51,10 @@ export function WrittenMarking({ attemptId, questionId, guide, awarded, marks }:
               setTicked(checked === true ? [...ticked, index] : ticked.filter((i) => i !== index))
             }
           />
-          <span>{t("results.guidePoint", { point: item.point, marks: item.marks })}</span>
+          <span>
+            {t("results.guidePoint", { point: item.point, marks: item.marks })}
+            <Translation text={guideTr?.[index]} />
+          </span>
         </label>
       ))}
       <div className="flex flex-wrap items-center gap-4 pt-2">

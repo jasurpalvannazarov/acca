@@ -3,6 +3,7 @@ import { getFormatter, getTranslations } from "next-intl/server";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import type { RecentScore } from "@/features/dashboard/schema";
 import { cn } from "@/lib/utils";
+import { Translation } from "@/components/Translation";
 
 export async function RecentScores({ scores }: { scores: RecentScore[] }): Promise<React.JSX.Element> {
   const [t, format] = await Promise.all([getTranslations("dashboard.scores"), getFormatter()]);
@@ -41,6 +42,7 @@ export async function RecentScores({ scores }: { scores: RecentScore[] }): Promi
                     >
                       {s.title}
                     </Link>
+                    <Translation text={s.titleTr} className="mt-0" />
                   </TableCell>
                   <TableCell>{format.dateTime(new Date(s.submittedAt), { dateStyle: "medium" })}</TableCell>
                   <TableCell

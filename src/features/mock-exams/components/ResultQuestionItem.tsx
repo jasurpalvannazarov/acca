@@ -2,8 +2,10 @@ import { CheckCircle2Icon, CircleDashedIcon, XCircleIcon } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { Markdown } from "@/components/Markdown";
 import { MistakeNotes } from "@/components/MistakeNotes";
+import { MarkdownTranslation, Translation } from "@/components/Translation";
 import { WrittenMarking } from "@/features/mock-exams/components/WrittenMarking";
 import type { ResultQuestion } from "@/features/mock-exams/schema";
+import { translationOf } from "@/lib/content-locale";
 import { optionLabel } from "@/lib/option-label";
 import { cn } from "@/lib/utils";
 
@@ -27,15 +29,25 @@ export async function ResultQuestionItem({ attemptId, question: q, showCase }: P
           .filter((o) => o.isCorrect)
           .map((o) => label(o.text))
           .join(", ");
+  // FEAT-11: the translation of the chosen / correct options, when every one of them has one.
+  const translated = (options: ResultQuestion["options"]): string | null =>
+    options.length > 0 && options.every((o) => o.textTr) ? options.map((o) => o.textTr).join(", ") : null;
+  const givenTr = q.type === "NUMBER" ? null : translated(q.options.filter((o) => o.selected));
+  const correctTr = q.type === "NUMBER" ? null : translated(q.options.filter((o) => o.isCorrect));
+  const tr = q.translation;
   const status = written ? (q.marked ? "marked" : "pending") : q.isCorrect ? "correct" : "wrong";
 
   return (
     <li className="flex flex-col gap-4 border-b border-border px-4 py-5 last:border-b-0 md:px-6">
       {showCase && q.case ? (
         <details className="rounded-lg border border-border bg-muted/40 p-4">
-          <summary className="min-h-11 cursor-pointer font-semibold">{t("exam.case", { title: q.case.title })}</summary>
+          <summary className="min-h-11 cursor-pointer font-semibold">
+            {t("exam.case", { title: q.case.title })}
+            <Translation text={translationOf(q.case.title, tr?.case?.title)} />
+          </summary>
           <div className="mt-3">
             <Markdown source={q.case.scenario} />
+            <MarkdownTranslation source={translationOf(q.case.scenario, tr?.case?.scenario)} />
           </div>
         </details>
       ) : null}
@@ -59,22 +71,10 @@ export async function ResultQuestionItem({ attemptId, question: q, showCase }: P
           {t("results.points", { points: q.points, marks: q.marks })}
         </span>
       </div>
-      <p className="whitespace-pre-line leading-relaxed">{q.prompt}</p>
-      {q.original ? (
-        <details className="text-sm text-muted-foreground">
-          <summary className="min-h-11 cursor-pointer py-2">{t("results.englishOriginal")}</summary>
-          <p className="whitespace-pre-line" lang="en">
-            {q.original.prompt}
-          </p>
-          {q.original.options.length > 0 ? (
-            <ul className="mt-2 list-disc pl-5" lang="en">
-              {q.original.options.map((o) => (
-                <li key={o.id}>{o.text}</li>
-              ))}
-            </ul>
-          ) : null}
-        </details>
-      ) : null}
+      <div>
+        <p className="whitespace-pre-line leading-relaxed">{q.prompt}</p>
+        <Translation text={translationOf(q.prompt, tr?.prompt)} className="mt-1" />
+      </div>
 
       {written ? (
         <>
@@ -87,6 +87,7 @@ export async function ResultQuestionItem({ attemptId, question: q, showCase }: P
             <div className="border-l-2 border-border pl-4">
               <p className="mb-2 text-sm font-medium text-muted-foreground">{t("results.modelAnswer")}</p>
               <Markdown source={q.modelAnswer} />
+              <MarkdownTranslation source={q.modelAnswerTr} />
             </div>
           ) : null}
           {q.text?.trim() && q.guide.length > 0 ? (
@@ -94,6 +95,7 @@ export async function ResultQuestionItem({ attemptId, question: q, showCase }: P
               attemptId={attemptId}
               questionId={q.id}
               guide={q.guide}
+              guideTr={q.guideTr}
               awarded={q.awarded}
               marks={q.marks}
             />
@@ -106,13 +108,22 @@ export async function ResultQuestionItem({ attemptId, question: q, showCase }: P
             q.isCorrect ? "border-success/40 bg-success/10" : "border-destructive/40 bg-destructive/10",
           )}
         >
-          <p>{t("results.yourAnswer", { answer: given ?? t("results.noAnswer") })}</p>
+          <p>
+            {t("results.yourAnswer", { answer: given ?? t("results.noAnswer") })}
+            <Translation text={givenTr} />
+          </p>
           {!q.isCorrect ? <MistakeNotes title={t("results.whyWrong")} notes={q.mistakes} /> : null}
-          {!q.isCorrect ? <p>{t("results.correctAnswer", { answer: correct ?? "" })}</p> : null}
+          {!q.isCorrect ? (
+            <p>
+              {t("results.correctAnswer", { answer: correct ?? "" })}
+              <Translation text={correctTr} />
+            </p>
+          ) : null}
           {q.explanation ? (
             <p className="text-muted-foreground">
               <span className="font-medium text-foreground">{t("results.explanation")}: </span>
               {q.explanation}
+              <Translation text={q.explanationTr} />
             </p>
           ) : null}
         </div>

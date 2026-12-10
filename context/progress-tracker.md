@@ -9,7 +9,7 @@ before finishing. Sessions resume from this file, not from chat history.
 
 > The single next action. Every stage updates this line as its last step.
 
-- `/review 11`, then release FEAT-08…11 to production when the developer says "push to main".
+- `/review 11` (bilingual content change of 2026-12-10), then release to production when the developer says "push to main".
 
 ---
 
@@ -39,6 +39,9 @@ Statuses: `todo` · `in-progress` · `done` (derived from the capability checkbo
 Append-only, newest first. One dated line per significant event (build, review, solve,
 scope change), with the gates that ran.
 
+- 2026-12-10: FEAT-11 change requested by the developer — study content stays English with the uz/ru translation
+  underneath everywhere (titles, prompts, options, cases, notes, explanations, model answers, marking points); EN toggle
+  removed; mock titles now seeded with `title_i18n`. Gates: lint ✓ typecheck ✓ vitest 198 ✓ playwright 39 ✓ design lint 0.
 - 2026-12-09: build FEAT-11 — uz/ru for all 880 seeded questions (40 translation files, numbers checked by the data test),
   translation tables + `title_i18n`, localized practice/exam/results/titles, EN toggle; 6/6. Gates: lint ✓ typecheck ✓
   vitest 195 ✓ playwright 39 ✓ (FEAT-08 e2e selector tightened: module title now also translated in h1); design lint 0.

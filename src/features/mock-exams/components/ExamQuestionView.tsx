@@ -2,15 +2,15 @@
 
 // Client component: one exam question with the input its type needs (no marking here — the server marks on submit).
 import { useTranslations } from "next-intl";
-import { useState } from "react";
 import { Markdown } from "@/components/Markdown";
-import { Button } from "@/components/ui/button";
+import { MarkdownTranslation, Translation } from "@/components/Translation";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Field, FieldDescription, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Textarea } from "@/components/ui/textarea";
 import type { ExamQuestion, SavedAnswer } from "@/features/mock-exams/schema";
+import { optionTranslation, translationOf } from "@/lib/content-locale";
 import { optionLabel } from "@/lib/option-label";
 import { cn } from "@/lib/utils";
 
@@ -27,18 +27,11 @@ const optionClass = (selected: boolean): string =>
     selected ? "border-foreground/40 bg-muted" : "border-border",
   );
 
-export function ExamQuestionView({ question: shown, answer, total, onChange }: Props): React.JSX.Element {
+export function ExamQuestionView({ question, answer, total, onChange }: Props): React.JSX.Element {
   const t = useTranslations("mockExams.exam");
-  // FEAT-11: the EN toggle shows the English original; option ids (and so the answer) are the same.
-  const [showOriginal, setShowOriginal] = useState(false);
-  const question =
-    showOriginal && shown.original
-      ? {
-          ...shown,
-          ...shown.original,
-          case: shown.case && shown.original.case ? { ...shown.case, ...shown.original.case } : shown.case,
-        }
-      : shown;
+  // FEAT-11: English is the main text; the translation in the interface language sits under it.
+  const tr = question.translation;
+  const optionTr = (id: string, text: string): string | null => optionTranslation(tr, id, text);
   const label = (text: string): string => optionLabel(question.type, text, { true: t("true"), false: t("false") });
   const inputId = `answer-${question.id}`;
 
@@ -89,7 +82,10 @@ export function ExamQuestionView({ question: shown, answer, total, onChange }: P
                   )
                 }
               />
-              <span>{option.text}</span>
+              <span>
+                {option.text}
+                <Translation text={optionTr(option.id, option.text)} />
+              </span>
             </label>
           );
         })}
@@ -104,7 +100,10 @@ export function ExamQuestionView({ question: shown, answer, total, onChange }: P
         {question.options.map((option) => (
           <label key={option.id} className={optionClass(answer.optionIds[0] === option.id)}>
             <RadioGroupItem value={option.id} />
-            <span>{label(option.text)}</span>
+            <span>
+              {label(option.text)}
+              <Translation text={optionTr(option.id, option.text)} />
+            </span>
           </label>
         ))}
       </RadioGroup>
@@ -114,8 +113,12 @@ export function ExamQuestionView({ question: shown, answer, total, onChange }: P
     <div className={cn("grid gap-5", question.case ? "lg:grid-cols-2" : null)}>
       {question.case ? (
         <section className="rounded-lg border border-border bg-muted/40 p-4 lg:max-h-screen lg:overflow-y-auto">
-          <h2 className="mb-3 font-semibold">{t("case", { title: question.case.title })}</h2>
+          <h2 className="mb-3 font-semibold">
+            {t("case", { title: question.case.title })}
+            <Translation text={translationOf(question.case.title, tr?.case?.title)} />
+          </h2>
           <Markdown source={question.case.scenario} />
+          <MarkdownTranslation source={translationOf(question.case.scenario, tr?.case?.scenario)} />
         </section>
       ) : null}
       <section className="flex flex-col gap-4 rounded-lg border border-border bg-card p-5 md:p-6">
@@ -125,21 +128,10 @@ export function ExamQuestionView({ question: shown, answer, total, onChange }: P
           </span>
           <span className="font-medium text-foreground">{t("marks", { count: question.marks })}</span>
         </div>
-        {shown.original ? (
-          <div className="flex justify-end">
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              className="h-11 min-w-11"
-              aria-pressed={showOriginal}
-              onClick={() => setShowOriginal(!showOriginal)}
-            >
-              {showOriginal ? t("showTranslation") : t("showOriginal")}
-            </Button>
-          </div>
-        ) : null}
-        <p className="whitespace-pre-line text-lg leading-relaxed">{question.prompt}</p>
+        <div>
+          <p className="whitespace-pre-line text-lg leading-relaxed">{question.prompt}</p>
+          <Translation text={translationOf(question.prompt, tr?.prompt)} className="mt-2 text-base" />
+        </div>
         {input}
       </section>
     </div>

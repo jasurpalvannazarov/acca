@@ -86,7 +86,7 @@ describe("learning path (FEAT-09)", () => {
       exams: [exam("T1", "SECTION_TEST", ["A"], 40)],
     });
     expect(path.nextId).toBe("T1");
-    expect(nextStepLink("c1", path)).toEqual({ title: "T1", href: "/mock-exams/T1" });
+    expect(nextStepLink("c1", path)).toEqual({ title: "T1", titleTr: null, href: "/mock-exams/T1" });
   });
 
   it("moves on to an untaken mock, then to nothing when all is done", () => {
@@ -94,7 +94,7 @@ describe("learning path (FEAT-09)", () => {
       modules: [mod("A", true)],
       exams: [exam("T1", "SECTION_TEST", ["A"], 80, true), exam("M1", "MOCK", [], null)],
     });
-    expect(nextStepLink("c1", done)).toEqual({ title: "M1", href: "/mock-exams/M1" });
+    expect(nextStepLink("c1", done)).toEqual({ title: "M1", titleTr: null, href: "/mock-exams/M1" });
     const all = buildLearningPath({ modules: [mod("A", true)], exams: [exam("M1", "MOCK", [], 60, true)] });
     expect(all.nextId).toBeNull();
     expect(nextStepLink("c1", all)).toBeNull();
@@ -102,6 +102,6 @@ describe("learning path (FEAT-09)", () => {
 
   it("links a module step to its lesson", () => {
     const path = buildLearningPath({ modules: [mod("A", false)], exams: [] });
-    expect(nextStepLink("c1", path)).toEqual({ title: "A", href: "/courses/c1/modules/A" });
+    expect(nextStepLink("c1", path)).toEqual({ title: "A", titleTr: null, href: "/courses/c1/modules/A" });
   });
 });

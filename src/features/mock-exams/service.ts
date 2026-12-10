@@ -2,8 +2,8 @@ import "server-only";
 import type { Prisma } from "@/generated/prisma/client";
 import { db } from "@/lib/db";
 import { markAnswer, parseNumberAnswer, type MarkableType } from "@/lib/marking";
-import { inLocale, localizeQuestion, localTitle } from "@/lib/content-locale";
-import { mistakeNotes, readCommonMistakes } from "@/lib/mistakes";
+import { inLocale, localizeQuestion, pairNotes, titleTranslation, translationOf } from "@/lib/content-locale";
+import { bilingualMistakes } from "@/lib/mistakes";
 import {
   orderExamQuestions,
   isPassed,
@@ -78,8 +78,9 @@ export async function listMockExams(userId: string, locale: string = "en"): Prom
   return exams.map((exam) => ({
     id: exam.id,
     kind: exam.kind,
-    title: localTitle(exam.title, exam.titleI18n, locale),
-    courseTitle: localTitle(exam.course.title, exam.course.titleI18n, locale),
+    title: exam.title,
+    titleTr: titleTranslation(exam.titleI18n, locale),
+    courseTitle: exam.course.title,
     questionCount: exam._count.questions,
     durationMinutes: exam.durationMinutes,
     bestPercent: bestPercent(exam.attempts),
@@ -361,9 +362,10 @@ export async function getMockExam(userId: string, examId: string, locale: string
   const attempts = exam.attempts.map((a) => toAttemptRow(a, exam.passPercent, now));
   return {
     id: exam.id,
-    title: localTitle(exam.title, exam.titleI18n, locale),
+    title: exam.title,
+    titleTr: titleTranslation(exam.titleI18n, locale),
     courseId: exam.course.id,
-    courseTitle: localTitle(exam.course.title, exam.course.titleI18n, locale),
+    courseTitle: exam.course.title,
     durationMinutes: exam.durationMinutes,
     passPercent: exam.passPercent,
     questionCount: exam.questions.length,
@@ -471,7 +473,7 @@ function toExamQuestion({ section, question: q }: SessionSlot, index: number, sa
     marks: q.marks,
     options: text.options,
     case: q.case && text.case ? { id: q.case.id, ...text.case } : null,
-    original: text.original,
+    translation: text.translation,
     answer: {
       optionIds: saved?.selectedOptionIds ?? [],
       number: saved?.numberAnswer?.toString() ?? null,
@@ -509,7 +511,8 @@ export async function getAttemptSession(
   return {
     attemptId,
     examId: exam.id,
-    examTitle: localTitle(exam.title, exam.titleI18n, locale),
+    examTitle: exam.title,
+    examTitleTr: titleTranslation(exam.titleI18n, locale),
     endsAt: attempt.endsAt.toISOString(),
     serverNow: now.toISOString(),
     questions: slots.map((slot, index) => toExamQuestion(slot, index, byQuestion.get(slot.question.id))),
@@ -729,8 +732,8 @@ type ResultAnswer = Prisma.ExamAnswerGetPayload<{ select: typeof RESULT_ANSWER_S
 function toResultQuestion({ section, question: q }: ResultSlot, index: number, answer?: ResultAnswer): ResultQuestion {
   const t = q.translations[0];
   const text = localizeQuestion(q);
-  const notes = q.options.map((o) => ({ ...o, note: o.translations[0]?.note ?? o.note }));
-  const guide = readGuide(t?.markingGuide ?? q.markingGuide);
+  const guide = readGuide(q.markingGuide);
+  const guideTr = t ? readGuide(t.markingGuide) : [];
   const awarded = answer?.awardedPoints ?? [];
   const isCorrect = answer?.isCorrect ?? false;
   const marked = answer?.marked ?? true;
@@ -746,25 +749,29 @@ function toResultQuestion({ section, question: q }: ResultSlot, index: number, a
     isCorrect,
     options: q.options.map((o) => ({
       id: o.id,
-      text: o.translations[0]?.text ?? o.text,
+      text: o.text,
+      textTr: translationOf(o.text, o.translations[0]?.text),
       isCorrect: o.isCorrect,
       selected: answer?.selectedOptionIds.includes(o.id) ?? false,
     })),
     mistakes:
       answer && !isCorrect && q.type !== "WRITTEN"
-        ? mistakeNotes(
-            { type: q.type, options: notes, commonMistakes: readCommonMistakes(t?.commonMistakes ?? q.commonMistakes) },
-            { optionIds: answer.selectedOptionIds, number: answer.numberAnswer?.toString() ?? null },
-          )
+        ? bilingualMistakes(q, {
+            optionIds: answer.selectedOptionIds,
+            number: answer.numberAnswer?.toString() ?? null,
+          })
         : [],
     givenNumber: answer?.numberAnswer?.toString() ?? null,
     correctNumber: q.numberAnswer?.toString() ?? null,
     text: answer?.textAnswer ?? null,
-    explanation: t?.explanation ?? q.explanation,
+    explanation: q.explanation,
+    explanationTr: translationOf(q.explanation, t?.explanation),
     case: q.case && text.case ? { id: q.case.id, ...text.case } : null,
-    modelAnswer: t?.modelAnswer ?? q.modelAnswer,
-    original: text.original,
+    modelAnswer: q.modelAnswer,
+    modelAnswerTr: translationOf(q.modelAnswer, t?.modelAnswer),
+    translation: text.translation ? { prompt: text.translation.prompt, case: text.translation.case } : null,
     guide,
+    guideTr: guide.map((g, i) => translationOf(g.point, guideTr[i]?.point)),
     awarded,
     marked,
   };
@@ -805,7 +812,8 @@ export async function getAttemptResult(
   return {
     attemptId,
     examId: attempt.mockExam.id,
-    examTitle: localTitle(attempt.mockExam.title, attempt.mockExam.titleI18n, locale),
+    examTitle: attempt.mockExam.title,
+    examTitleTr: titleTranslation(attempt.mockExam.titleI18n, locale),
     passPercent: attempt.mockExam.passPercent,
     startedAt: attempt.startedAt.toISOString(),
     durationSeconds: Math.round((submittedAt.getTime() - attempt.startedAt.getTime()) / 1000),

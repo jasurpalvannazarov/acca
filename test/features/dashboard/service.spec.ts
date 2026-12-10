@@ -54,12 +54,13 @@ describe("dashboard service", () => {
       {
         id: "c1",
         title: "FA",
+        titleTr: null,
         completed: 1,
         total: 3,
         percent: 33,
-        next: { title: "FA section test 1", href: "/mock-exams/t1" },
+        next: { title: "FA section test 1", titleTr: null, href: "/mock-exams/t1" },
       },
-      { id: "c2", title: "FR", completed: 1, total: 1, percent: 100, next: null },
+      { id: "c2", title: "FR", titleTr: null, completed: 1, total: 1, percent: 100, next: null },
     ]);
     expect(db.course.findMany.mock.calls[0]?.[0].where).toEqual({ userId: "u1" });
   });
@@ -101,6 +102,7 @@ describe("dashboard service", () => {
       {
         moduleId: "m1",
         moduleTitle: "Depreciation",
+        moduleTitleTr: null,
         courseId: "c1",
         courseTitle: "FA",
         correct: 1,

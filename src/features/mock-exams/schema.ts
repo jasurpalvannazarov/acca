@@ -1,5 +1,5 @@
 import { z } from "zod";
-import type { ContentText } from "@/lib/content-locale";
+import type { Bilingual, ContentText } from "@/lib/content-locale";
 import type { MarkableType } from "@/lib/marking";
 
 export const SECTIONS = ["A", "B", "C"] as const;
@@ -153,6 +153,8 @@ export type MockExamSummary = {
   id: string;
   kind: ExamKind;
   title: string;
+  /** FEAT-11: translation shown under the English title. */
+  titleTr: string | null;
   courseTitle: string;
   questionCount: number;
   durationMinutes: number;
@@ -196,6 +198,7 @@ export type AttemptRow = {
 export type MockExamDetail = {
   id: string;
   title: string;
+  titleTr: string | null;
   courseId: string;
   courseTitle: string;
   durationMinutes: number;
@@ -221,8 +224,8 @@ export type ExamQuestion = {
   marks: number;
   options: { id: string; text: string }[];
   case: { id: string; title: string; scenario: string } | null;
-  /** FEAT-11: the English original when shown translated (EN toggle). */
-  original: ContentText | null;
+  /** FEAT-11: the translation in the interface language, shown under the English text. */
+  translation: ContentText | null;
   answer: SavedAnswer;
 };
 
@@ -230,6 +233,7 @@ export type AttemptSession = {
   attemptId: string;
   examId: string;
   examTitle: string;
+  examTitleTr: string | null;
   endsAt: string;
   serverNow: string;
   questions: ExamQuestion[];
@@ -247,6 +251,7 @@ export type ResultQuestion = {
   options: {
     id: string;
     text: string;
+    textTr: string | null;
     isCorrect: boolean;
     selected: boolean;
   }[];
@@ -254,13 +259,17 @@ export type ResultQuestion = {
   correctNumber: string | null;
   text: string | null;
   explanation: string | null;
-  /** FEAT-10: why the given answer is wrong. */
-  mistakes: string[];
+  explanationTr: string | null;
+  /** FEAT-10: why the given answer is wrong (FEAT-11: with its translation). */
+  mistakes: Bilingual[];
   case: { id: string; title: string; scenario: string } | null;
   modelAnswer: string | null;
-  /** FEAT-11: the English original of the question when shown translated. */
-  original: ContentText | null;
+  modelAnswerTr: string | null;
+  /** FEAT-11: the translation of the prompt and case, shown under the English text. */
+  translation: { prompt: string; case: { title: string; scenario: string } | null } | null;
   guide: GuidePoint[];
+  /** Translations of the marking points, by position (null when none). */
+  guideTr: (string | null)[];
   awarded: number[];
   marked: boolean;
 };
@@ -269,6 +278,7 @@ export type AttemptResult = {
   attemptId: string;
   examId: string;
   examTitle: string;
+  examTitleTr: string | null;
   passPercent: number;
   startedAt: string;
   durationSeconds: number;

@@ -2,9 +2,9 @@ import "server-only";
 import ExcelJS from "exceljs";
 import { Readable } from "node:stream";
 import { db } from "@/lib/db";
-import { inLocale, localizeQuestion } from "@/lib/content-locale";
+import { inLocale, localizeQuestion, translationOf } from "@/lib/content-locale";
 import { markAnswer } from "@/lib/marking";
-import { mistakeNotes, readCommonMistakes } from "@/lib/mistakes";
+import { bilingualMistakes } from "@/lib/mistakes";
 import {
   DB_TO_TYPE,
   IMPORT_COLUMNS,
@@ -228,16 +228,10 @@ export async function answerQuestion(
       isCorrect,
     },
   });
-  // FEAT-11: the explanation and mistake notes in the interface language, English when not translated.
-  const t = q.translations?.[0];
-  const options = q.options.map((o) => ({ ...o, note: o.translations?.[0]?.note ?? o.note }));
-  const mistakes = isCorrect
-    ? []
-    : mistakeNotes(
-        { type: q.type, options, commonMistakes: readCommonMistakes(t?.commonMistakes ?? q.commonMistakes) },
-        { optionIds, number: answer.number },
-      );
-  return { isCorrect, correctOptionIds, numberAnswer, explanation: t?.explanation ?? q.explanation, mistakes };
+  // FEAT-11: the explanation and mistake notes in English, each with its translation in the interface language.
+  const mistakes = isCorrect ? [] : bilingualMistakes(q, { optionIds, number: answer.number });
+  const explanationTr = translationOf(q.explanation, q.translations[0]?.explanation);
+  return { isCorrect, correctOptionIds, numberAnswer, explanation: q.explanation, explanationTr, mistakes };
 }
 
 function cellText(value: ExcelJS.CellValue): string {

@@ -27,17 +27,20 @@ export type ExamDateInput = z.infer<typeof examDateSchema>;
 export type CourseProgress = {
   id: string;
   title: string;
+  /** FEAT-11: translation shown under the English title. */
+  titleTr: string | null;
   completed: number;
   total: number;
   percent: number;
   /** The recommended next step of the learning path (lesson, section test or mock); null when all is done. */
-  next: { title: string; href: string } | null;
+  next: { title: string; titleTr: string | null; href: string } | null;
 };
 
 export type RecentScore = {
   attemptId: string;
   examId: string;
   title: string;
+  titleTr: string | null;
   submittedAt: string;
   percent: number;
   passed: boolean;
@@ -48,6 +51,7 @@ export type RecentScore = {
 export type WeakArea = {
   moduleId: string;
   moduleTitle: string;
+  moduleTitleTr: string | null;
   courseId: string;
   courseTitle: string;
   correct: number;
@@ -62,7 +66,13 @@ export type DashboardData = {
   examDate: string | null;
 };
 
-type ModuleRef = { moduleId: string; moduleTitle: string; courseId: string; courseTitle: string };
+type ModuleRef = {
+  moduleId: string;
+  moduleTitle: string;
+  moduleTitleTr: string | null;
+  courseId: string;
+  courseTitle: string;
+};
 
 /**
  * The modules with the lowest practice accuracy (correct ÷ total attempts); only modules with at least one attempt.
@@ -76,9 +86,10 @@ export function pickWeakAreas(attempts: (ModuleRef & { isCorrect: boolean })[], 
     byModule.set(a.moduleId, { ...next, accuracy: percentOf(next.correct, next.total) });
   }
   return [...byModule.values()]
-    .map(({ moduleId, moduleTitle, courseId, courseTitle, correct, total, accuracy }) => ({
+    .map(({ moduleId, moduleTitle, moduleTitleTr, courseId, courseTitle, correct, total, accuracy }) => ({
       moduleId,
       moduleTitle,
+      moduleTitleTr,
       courseId,
       courseTitle,
       correct,

@@ -300,9 +300,7 @@
     "nextPage": "Keyingi",
     "previousPageLabel": "Oldingi sahifa",
     "nextPageLabel": "Keyingi sahifa",
-    "whyWrong": "Javobingiz nega noto‘g‘ri",
-    "showOriginal": "Asl matn (EN)",
-    "showTranslation": "Tarjima"
+    "whyWrong": "Javobingiz nega noto‘g‘ri"
   },
   "common": {
     "cancel": "Bekor qilish",
@@ -399,9 +397,7 @@
       "timeUp": "Vaqt tugadi. Javoblar topshirilmoqda.",
       "true": "To‘g‘ri",
       "false": "Noto‘g‘ri",
-      "timeLow": "Besh daqiqa qoldi.",
-      "showOriginal": "Asl matn (EN)",
-      "showTranslation": "Tarjima"
+      "timeLow": "Besh daqiqa qoldi."
     },
     "results": {
       "title": "Natijalar: {title}",
@@ -430,8 +426,7 @@
       "notMarked": "Baholanmagan",
       "backToExam": "Sinov imtihoniga qaytish",
       "again": "Yana topshirish",
-      "whyWrong": "Javobingiz nega noto‘g‘ri",
-      "englishOriginal": "Inglizcha asl matn"
+      "whyWrong": "Javobingiz nega noto‘g‘ri"
     },
     "errors": {
       "validation": "Belgilangan maydonlarni tekshiring.",

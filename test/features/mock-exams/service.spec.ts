@@ -287,7 +287,13 @@ describe("attempts", () => {
       { section: "A", score: 2, total: 2 },
       { section: "B", score: 0, total: 2 },
     ]);
-    expect(result?.questions[0]?.options[0]).toEqual({ id: "o1", text: "A", isCorrect: true, selected: true });
+    expect(result?.questions[0]?.options[0]).toEqual({
+      id: "o1",
+      text: "A",
+      isCorrect: true,
+      selected: true,
+      textTr: null,
+    });
   });
 });
 

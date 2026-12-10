@@ -151,7 +151,9 @@ test("a seeded module shows its lesson in the interface language (FEAT-08)", asy
   await expect(page.getByRole("heading", { name: "Why financial reporting exists" })).toBeVisible();
   await page.getByRole("button", { name: "Русский" }).click();
   await expect(page.getByRole("heading", { name: "Зачем нужна финансовая отчётность" })).toBeVisible();
-  await expect(page.getByRole("heading", { level: 1, name: "A. Контекст и цель финансовой отчётности" })).toBeVisible();
+  await expect(
+    page.getByRole("heading", { level: 1, name: /A\. Контекст и цель финансовой отчётности/ }),
+  ).toBeVisible();
   await page.getByRole("button", { name: "Oʻzbekcha" }).click();
   await expect(page.getByRole("heading", { name: "Moliyaviy hisobot nima uchun kerak" })).toBeVisible();
   await page.getByRole("button", { name: "English" }).click();
@@ -201,20 +203,24 @@ test("a wrong practice answer explains why it is wrong (FEAT-10)", async () => {
   await expect(page.getByText("use 20/120", { exact: false })).toBeVisible();
 });
 
-test("a translated question follows the interface language, with an English original toggle (FEAT-11)", async () => {
+test("study content stays in English with the translation underneath (FEAT-11)", async () => {
   await page.goto("/courses");
   await page.getByRole("link", { name: "FA — Financial Accounting" }).click();
   await page.getByRole("link", { name: "A. The context and purpose of financial reporting", exact: true }).click();
   await page.getByRole("button", { name: "Русский" }).click();
+  // The module title: English first, its translation under it.
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "A. The context and purpose of financial reportingA. Контекст и цель финансовой отчётности",
+  );
   await page.getByRole("link", { name: /^Практика/ }).click();
-  await expect(page.getByText("Какой орган отвечает за разработку и выпуск стандартов МСФО (IFRS)?")).toBeVisible();
-  await page.getByRole("button", { name: "Оригинал (EN)" }).click();
   await expect(page.getByText("Which body is responsible for developing and issuing IFRS Standards?")).toBeVisible();
-  await page.getByRole("button", { name: "Перевод" }).click();
-  await page.getByRole("radio", { name: "Фонд МСФО (IFRS Foundation)", exact: true }).click();
+  await expect(page.getByText("Какой орган отвечает за разработку и выпуск стандартов МСФО (IFRS)?")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Оригинал (EN)" })).toHaveCount(0);
+  await page.getByRole("radio", { name: /Фонд МСФО \(IFRS Foundation\)/ }).click();
   await page.getByRole("button", { name: "Проверить" }).click();
   await expect(page.getByText("Почему ваш ответ неверен")).toBeVisible();
   await expect(page.getByText("но сам их не пишет", { exact: false })).toBeVisible();
   await page.getByRole("button", { name: "English" }).click();
   await expect(page.getByText("Which body is responsible for developing and issuing IFRS Standards?")).toBeVisible();
+  await expect(page.getByText("Какой орган отвечает за разработку и выпуск стандартов МСФО (IFRS)?")).toHaveCount(0);
 });

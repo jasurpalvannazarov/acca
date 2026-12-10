@@ -41,7 +41,7 @@ describe("practice service", () => {
     ]);
     const questions = await service.getPracticeQuestions("u1", "m1");
     expect(questions[0]?.options[0]).toEqual({ id: "o1", text: "A" });
-    expect(questions[0]?.original).toBeNull();
+    expect(questions[0]?.translation).toBeNull();
     expect(db.question.findMany.mock.calls[0]?.[0].where).toEqual({ moduleId: "m1", type: { not: "WRITTEN" } });
     expect(JSON.stringify(db.question.findMany.mock.calls[0]?.[0].select)).not.toContain("isCorrect");
   });
@@ -57,6 +57,8 @@ describe("practice service", () => {
       type: "MULTIPLE",
       numberAnswer: null,
       explanation: "Because",
+      commonMistakes: null,
+      translations: [],
       options: [
         { id: "a", isCorrect: true },
         { id: "b", isCorrect: false },
@@ -69,6 +71,7 @@ describe("practice service", () => {
       correctOptionIds: ["a", "c"],
       numberAnswer: null,
       explanation: "Because",
+      explanationTr: null,
       mistakes: [],
     });
     expect(db.practiceAttempt.create).toHaveBeenCalledWith({
@@ -83,14 +86,15 @@ describe("practice service", () => {
       numberAnswer: null,
       explanation: "Inventory is an asset.",
       commonMistakes: null,
+      translations: [],
       options: [
-        { id: "a", isCorrect: true, note: null },
-        { id: "b", isCorrect: false, note: "Trade payables are amounts owed — a liability." },
+        { id: "a", isCorrect: true, note: null, translations: [] },
+        { id: "b", isCorrect: false, note: "Trade payables are amounts owed — a liability.", translations: [] },
       ],
     });
     const feedback = await service.answerQuestion("u1", "q1", { optionIds: ["b"], number: null });
     expect(feedback.isCorrect).toBe(false);
-    expect(feedback.mistakes).toEqual(["Trade payables are amounts owed — a liability."]);
+    expect(feedback.mistakes).toEqual([{ text: "Trade payables are amounts owed — a liability.", translation: null }]);
   });
 
   it("stores a typed number without formatting and marks it", async () => {
@@ -99,6 +103,8 @@ describe("practice service", () => {
       type: "NUMBER",
       numberAnswer: { toString: () => "4500" },
       explanation: null,
+      commonMistakes: null,
+      translations: [],
       options: [],
     });
     const feedback = await service.answerQuestion("u1", "q2", { optionIds: [], number: "$4,600" });
@@ -146,7 +152,7 @@ describe("practice service", () => {
     expect(db.question.findMany.mock.calls[0]?.[0]).toMatchObject({ where: { moduleId: "m1" }, skip: 50, take: 50 });
   });
 
-  it("serves a translated question with its English original and localised feedback (FEAT-11)", async () => {
+  it("serves the English question with its translation and bilingual feedback (FEAT-11)", async () => {
     db.question.findMany.mockResolvedValue([
       {
         id: "q1",
@@ -158,9 +164,10 @@ describe("practice service", () => {
       },
     ]);
     const [q] = await service.getPracticeQuestions("u1", "m1", "ru");
-    expect(q?.prompt).toBe("Что из этого актив?");
-    expect(q?.options[0]?.text).toBe("Запасы");
-    expect(q?.original?.prompt).toBe("Which is an asset?");
+    expect(q?.prompt).toBe("Which is an asset?");
+    expect(q?.options[0]?.text).toBe("Inventory");
+    expect(q?.translation?.prompt).toBe("Что из этого актив?");
+    expect(q?.translation?.options[0]?.text).toBe("Запасы");
     expect(db.question.findMany.mock.calls[0]?.[0].select.translations).toEqual({
       where: { locale: "ru" },
       select: { prompt: true },
@@ -184,7 +191,10 @@ describe("practice service", () => {
       ],
     });
     const feedback = await service.answerQuestion("u1", "q1", { optionIds: ["b"], number: null }, "ru");
-    expect(feedback.explanation).toBe("Запасы — актив.");
-    expect(feedback.mistakes).toEqual(["Кредиторы — обязательство."]);
+    expect(feedback.explanation).toBe("Inventory is an asset.");
+    expect(feedback.explanationTr).toBe("Запасы — актив.");
+    expect(feedback.mistakes).toEqual([
+      { text: "Payables are a liability.", translation: "Кредиторы — обязательство." },
+    ]);
   });
 });

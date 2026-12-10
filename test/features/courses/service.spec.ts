@@ -53,7 +53,7 @@ describe("courses service", () => {
       {
         id: "c1",
         title: "FA",
-        displayTitle: "FA",
+        titleTr: null,
         description: null,
         moduleCount: 3,
         completedCount: 1,
@@ -150,11 +150,11 @@ describe("courses service", () => {
       courseId: "c1",
       courseTitle: "FA",
       title: "Two",
-      displayTitle: "Two",
+      titleTr: null,
       notes: "# Hi",
       lesson: null,
       completed: false,
-      previous: { id: "m1", title: "One" },
+      previous: { id: "m1", title: "One", titleTr: null },
       next: null,
     });
   });
@@ -216,9 +216,9 @@ describe("courses service", () => {
     ]);
     const path = await service.getLearningPath("u1", "c1");
     expect(path.steps).toEqual([
-      { kind: "module", id: "m1", title: "A", completed: true, accuracy: 67 },
-      { kind: "test", id: "t1", title: "FA section test 1", bestPercent: 50, passed: false },
-      { kind: "module", id: "m2", title: "B", completed: false, accuracy: null },
+      { kind: "module", id: "m1", title: "A", titleTr: null, completed: true, accuracy: 67 },
+      { kind: "test", id: "t1", title: "FA section test 1", titleTr: null, bestPercent: 50, passed: false },
+      { kind: "module", id: "m2", title: "B", titleTr: null, completed: false, accuracy: null },
     ]);
     expect(path.nextId).toBe("t1");
     expect(db.practiceAttempt.findMany.mock.calls[0]?.[0].where).toEqual({
@@ -232,7 +232,7 @@ describe("courses service", () => {
     await expect(service.getLearningPath("u2", "c1")).rejects.toBeInstanceOf(service.NotFoundError);
   });
 
-  it("shows seeded course titles in the interface language but keeps the stored title (FEAT-11)", async () => {
+  it("keeps the English title and gives its translation in the interface language (FEAT-11)", async () => {
     db.course.findMany.mockResolvedValue([
       {
         ...courseRow,
@@ -242,6 +242,6 @@ describe("courses service", () => {
     ]);
     const [course] = await service.listCourses("u1", "ru");
     expect(course?.title).toBe("FA — Financial Accounting");
-    expect(course?.displayTitle).toBe("FA — Финансовый учёт");
+    expect(course?.titleTr).toBe("FA — Финансовый учёт");
   });
 });

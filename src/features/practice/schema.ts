@@ -1,5 +1,5 @@
 import { z } from "zod";
-import type { ContentText } from "@/lib/content-locale";
+import type { Bilingual, ContentText } from "@/lib/content-locale";
 import { parseNumberAnswer, type MarkableType } from "@/lib/marking";
 
 /** Question types the owner can create (WRITTEN parts only come from the FR data files). */
@@ -138,8 +138,8 @@ export type PracticeQuestion = {
   prompt: string;
   options: { id: string; text: string }[];
   case: { title: string; scenario: string } | null;
-  /** FEAT-11: the English original when the question is shown translated (for the EN toggle). */
-  original: ContentText | null;
+  /** FEAT-11: the translation in the interface language, shown under the English text. */
+  translation: ContentText | null;
 };
 
 export type AnswerFeedback = {
@@ -147,8 +147,9 @@ export type AnswerFeedback = {
   correctOptionIds: string[];
   numberAnswer: string | null;
   explanation: string | null;
-  /** FEAT-10: why the chosen answer is wrong (empty when right or when no note exists). */
-  mistakes: string[];
+  explanationTr: string | null;
+  /** FEAT-10: why the chosen answer is wrong (empty when right or when no note exists), with translations. */
+  mistakes: Bilingual[];
 };
 
 export const IMPORT_MAX_BYTES = 2 * 1024 * 1024;
