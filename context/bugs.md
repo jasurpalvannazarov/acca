@@ -5,6 +5,7 @@ Every bug for this app. `/review` adds bugs, `/solve` fixes them, the developer 
 
 | Bug | Feature | Severity | Status |
 | --- | --- | --- | --- |
+| BUG-11-a | FEAT-11 | minor | open |
 | BUG-10-a | FEAT-10 | minor | wont-fix |
 | BUG-09-b | FEAT-09 | minor | solved |
 | BUG-09-a | FEAT-09 | minor | solved |
@@ -30,6 +31,16 @@ Every bug for this app. `/review` adds bugs, `/solve` fixes them, the developer 
 | BUG-01-a | FEAT-01 | minor | wont-fix |
 
 <!-- Bug blocks go below this line, newest first. -->
+
+### BUG-11-a — English study text is not marked as English for screen readers
+
+- Feature: FEAT-11 · Capability: Practice, exam screen and results show the English text with its translation in the current language underneath (no toggle); in English only the original shows
+- Severity: minor
+- Status: open
+- Found: 2026-12-10 by /review
+- Where: `src/components/Translation.tsx` and the English text it sits under (`PracticeSession.tsx`, `ExamQuestionView.tsx`, `ResultQuestionItem.tsx`, `LearningPathList.tsx`, titles in course, module and exam pages)
+- Expected: in a uz/ru interface (`<html lang="uz|ru">`) the English prompt, options, case and titles carry `lang="en"`, so a screen reader reads them with an English voice (WCAG 3.1.2, Language of Parts); the title and its translation are read as two phrases
+- Actual: the English text has no `lang`, so it is read with the uz/ru voice. The heading's text joins the title and its translation without a space ("…financial reportingA. Контекст…"); the removed "English original" disclosure used to set `lang="en"`
 
 ### BUG-10-a — Order of "why wrong" and "correct answer" in the feedback panel
 

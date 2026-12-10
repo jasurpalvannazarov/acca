@@ -1,7 +1,7 @@
 # Feature 11 — Question bank in Uzbek and Russian
 
 - Feature ID: FEAT-11
-- Status: done
+- Status: in-progress
 - Depends on: FEAT-10
 - App: `acca`
 - Out of scope: translating the owner's own questions (they stay as typed)
@@ -17,7 +17,7 @@ so the student learns the English terms and still understands every line.
 - [x] Data: every seeded question, option, case, explanation, mistake note, model answer and marking-guide point has uz and ru text next to the English (ACCA terms kept in English in brackets)
 - [x] The data-file test checks every translation exists and keeps the same numbers (all numerals in a translation match the English)
 - [x] Translations are stored per language and loaded by the seed, idempotent
-- [x] Practice, exam screen and results show the English text with its translation in the current language underneath (no toggle); in English only the original shows
+- [ ] Practice, exam screen and results show the English text with its translation in the current language underneath (no toggle); in English only the original shows
 - [x] Seeded course, module and exam titles (e.g. "FA section test 1", "FA mock 1") show the English title with its translation underneath
 - [x] Marking is unchanged: answers are stored by option id / number, never by text
 
@@ -40,3 +40,12 @@ so the student learns the English terms and still understands every line.
 ## Check log
 
 <!-- Written by /review. Leave empty. -->
+
+### 2026-12-10 — /review: 5/6 available, 1 bug
+- [x] Data — 40 files `prisma/data/<fa|fr>/i18n/<ru|uz>/mock-NN.json`; data test in `test/features/question-bank/schema.spec.ts` passes; seed gives 880 rows each for uz and ru
+- [x] Number check — `translationErrors` (`src/features/question-bank/schema.ts`), covered by the same data test
+- [x] Stored per language, idempotent — `question_translations`, `option_translations`, `case_translations`; seed re-run on `acca_test` changes nothing; `test/features/question-bank/service.spec.ts` passes
+- [ ] English with translation underneath — works, but open BUG-11-a (minor a11y); `src/components/Translation.tsx`, `src/lib/content-locale.ts`, `bilingualMistakes` in `src/lib/mistakes.ts`; `test/lib/content-locale.spec.ts`, `test/lib/mistakes.spec.ts`, practice and mock-exams service specs and e2e "study content stays in English with the translation underneath" pass; minor a11y gap BUG-11-a
+- [x] Titles — `title_i18n` on courses, modules, section tests and (since 2026-12-10) mocks: 0 of 25 seeded exams without it after the seed; courses/dashboard specs pass
+- [x] Marking unchanged — answers stored by option id / number (`markAnswer`); practice and mock-exam specs and FA/FR mock e2e at 100% pass
+- Gates: lint ✓ typecheck ✓ vitest 173 (related) ✓ playwright 39 ✓ (run after the change today) design lint 0
