@@ -1,7 +1,7 @@
 # Feature 11 — Question bank in Uzbek and Russian
 
 - Feature ID: FEAT-11
-- Status: in-progress
+- Status: done
 - Depends on: FEAT-10
 - App: `acca`
 - Out of scope: translating the owner's own questions (they stay as typed)
@@ -17,7 +17,7 @@ so the student learns the English terms and still understands every line.
 - [x] Data: every seeded question, option, case, explanation, mistake note, model answer and marking-guide point has uz and ru text next to the English (ACCA terms kept in English in brackets)
 - [x] The data-file test checks every translation exists and keeps the same numbers (all numerals in a translation match the English)
 - [x] Translations are stored per language and loaded by the seed, idempotent
-- [ ] Practice, exam screen and results show the English text with its translation in the current language underneath (no toggle); in English only the original shows
+- [x] Practice, exam screen and results show the English text with its translation in the current language underneath (no toggle); in English only the original shows
 - [x] Seeded course, module and exam titles (e.g. "FA section test 1", "FA mock 1") show the English title with its translation underneath
 - [x] Marking is unchanged: answers are stored by option id / number, never by text
 
@@ -40,6 +40,9 @@ so the student learns the English terms and still understands every line.
 ## Check log
 
 <!-- Written by /review. Leave empty. -->
+
+### 2026-12-10 — /solve: BUG-11-a solved
+- English study text marked `lang="en"`, translations carry the interface language, title and translation read as two phrases; e2e FEAT-11 regression passes; gates: lint ✓ typecheck ✓ vitest 198 ✓ playwright 39 ✓ design lint 0
 
 ### 2026-12-10 — /review: 5/6 available, 1 bug
 - [x] Data — 40 files `prisma/data/<fa|fr>/i18n/<ru|uz>/mock-NN.json`; data test in `test/features/question-bank/schema.spec.ts` passes; seed gives 880 rows each for uz and ru

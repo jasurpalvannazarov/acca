@@ -2,7 +2,7 @@ import { CheckCircle2Icon, CircleDashedIcon, XCircleIcon } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { Markdown } from "@/components/Markdown";
 import { MistakeNotes } from "@/components/MistakeNotes";
-import { MarkdownTranslation, Translation } from "@/components/Translation";
+import { englishIf, MarkdownTranslation, Original, Translation } from "@/components/Translation";
 import { WrittenMarking } from "@/features/mock-exams/components/WrittenMarking";
 import type { ResultQuestion } from "@/features/mock-exams/schema";
 import { translationOf } from "@/lib/content-locale";
@@ -46,7 +46,9 @@ export async function ResultQuestionItem({ attemptId, question: q, showCase }: P
             <Translation text={translationOf(q.case.title, tr?.case?.title)} />
           </summary>
           <div className="mt-3">
-            <Markdown source={q.case.scenario} />
+            <div lang={englishIf(tr?.case)}>
+              <Markdown source={q.case.scenario} />
+            </div>
             <MarkdownTranslation source={translationOf(q.case.scenario, tr?.case?.scenario)} />
           </div>
         </details>
@@ -72,7 +74,9 @@ export async function ResultQuestionItem({ attemptId, question: q, showCase }: P
         </span>
       </div>
       <div>
-        <p className="whitespace-pre-line leading-relaxed">{q.prompt}</p>
+        <p lang={englishIf(tr)} className="whitespace-pre-line leading-relaxed">
+          {q.prompt}
+        </p>
         <Translation text={translationOf(q.prompt, tr?.prompt)} className="mt-1" />
       </div>
 
@@ -86,7 +90,9 @@ export async function ResultQuestionItem({ attemptId, question: q, showCase }: P
           {q.modelAnswer ? (
             <div className="border-l-2 border-border pl-4">
               <p className="mb-2 text-sm font-medium text-muted-foreground">{t("results.modelAnswer")}</p>
-              <Markdown source={q.modelAnswer} />
+              <div lang={englishIf(q.modelAnswerTr)}>
+                <Markdown source={q.modelAnswer} />
+              </div>
               <MarkdownTranslation source={q.modelAnswerTr} />
             </div>
           ) : null}
@@ -122,7 +128,7 @@ export async function ResultQuestionItem({ attemptId, question: q, showCase }: P
           {q.explanation ? (
             <p className="text-muted-foreground">
               <span className="font-medium text-foreground">{t("results.explanation")}: </span>
-              {q.explanation}
+              <Original text={q.explanation} translated={q.explanationTr} />
               <Translation text={q.explanationTr} />
             </p>
           ) : null}

@@ -95,3 +95,4 @@ Small implementation decisions — decision, why, date.
   and render `{title}<Translation text={titleTr} />` (breadcrumbs English only); 2026-12-10.
 - Developer rule (2026-12-10): seeded study content is ALWAYS shown in English with the uz/ru translation underneath
   (never replaced, no toggle). Services return English fields + `…Tr` / `translation`; notes are `Bilingual[]`.
+  Wrap the English in `<Original>` / `lang={englishIf(tr)}` so it is read as English (BUG-11-a).

@@ -5,7 +5,7 @@ Every bug for this app. `/review` adds bugs, `/solve` fixes them, the developer 
 
 | Bug | Feature | Severity | Status |
 | --- | --- | --- | --- |
-| BUG-11-a | FEAT-11 | minor | open |
+| BUG-11-a | FEAT-11 | minor | solved |
 | BUG-10-a | FEAT-10 | minor | wont-fix |
 | BUG-09-b | FEAT-09 | minor | solved |
 | BUG-09-a | FEAT-09 | minor | solved |
@@ -36,11 +36,12 @@ Every bug for this app. `/review` adds bugs, `/solve` fixes them, the developer 
 
 - Feature: FEAT-11 · Capability: Practice, exam screen and results show the English text with its translation in the current language underneath (no toggle); in English only the original shows
 - Severity: minor
-- Status: open
+- Status: solved
 - Found: 2026-12-10 by /review
 - Where: `src/components/Translation.tsx` and the English text it sits under (`PracticeSession.tsx`, `ExamQuestionView.tsx`, `ResultQuestionItem.tsx`, `LearningPathList.tsx`, titles in course, module and exam pages)
 - Expected: in a uz/ru interface (`<html lang="uz|ru">`) the English prompt, options, case and titles carry `lang="en"`, so a screen reader reads them with an English voice (WCAG 3.1.2, Language of Parts); the title and its translation are read as two phrases
 - Actual: the English text has no `lang`, so it is read with the uz/ru voice. The heading's text joins the title and its translation without a space ("…financial reportingA. Контекст…"); the removed "English original" disclosure used to set `lang="en"`
+- Fix: `src/components/Translation.tsx` — `Translation`/`MarkdownTranslation` carry the interface `lang` and start with a space; new `Original` and `englishIf` mark seeded English text that has a translation `lang="en"` (titles, prompts, options, case scenarios, mistake notes, explanations, model answers; previous/next module links also got their translation). Text without a translation (the owner's own) keeps the page language. Regression: e2e "study content stays in English with the translation underneath (FEAT-11)" checks the h1 reads "… reporting A. Контекст …" and the `lang` of both parts; failed before the fix, passes after; playwright 39/39 (2026-12-10)
 
 ### BUG-10-a — Order of "why wrong" and "correct answer" in the feedback panel
 

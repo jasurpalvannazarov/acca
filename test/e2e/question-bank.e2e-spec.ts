@@ -209,12 +209,24 @@ test("study content stays in English with the translation underneath (FEAT-11)",
   await page.getByRole("link", { name: "A. The context and purpose of financial reporting", exact: true }).click();
   await page.getByRole("button", { name: "Русский" }).click();
   // The module title: English first, its translation under it.
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-    "A. The context and purpose of financial reportingA. Контекст и цель финансовой отчётности",
+  // Read as two phrases, each in its own language (BUG-11-a).
+  const h1 = page.getByRole("heading", { level: 1 });
+  await expect(h1).toHaveText(
+    "A. The context and purpose of financial reporting A. Контекст и цель финансовой отчётности",
   );
+  await expect(h1.locator('[lang="en"]')).toHaveText("A. The context and purpose of financial reporting");
+  await expect(h1.locator('[lang="ru"]')).toHaveText("A. Контекст и цель финансовой отчётности");
   await page.getByRole("link", { name: /^Практика/ }).click();
   await expect(page.getByText("Which body is responsible for developing and issuing IFRS Standards?")).toBeVisible();
   await expect(page.getByText("Какой орган отвечает за разработку и выпуск стандартов МСФО (IFRS)?")).toBeVisible();
+  await expect(page.getByText("Which body is responsible for developing and issuing IFRS Standards?")).toHaveAttribute(
+    "lang",
+    "en",
+  );
+  await expect(page.getByText("Какой орган отвечает за разработку и выпуск стандартов МСФО (IFRS)?")).toHaveAttribute(
+    "lang",
+    "ru",
+  );
   await expect(page.getByRole("button", { name: "Оригинал (EN)" })).toHaveCount(0);
   await page.getByRole("radio", { name: /Фонд МСФО \(IFRS Foundation\)/ }).click();
   await page.getByRole("button", { name: "Проверить" }).click();

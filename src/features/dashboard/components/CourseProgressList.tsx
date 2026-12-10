@@ -3,7 +3,7 @@ import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { Progress } from "@/components/ui/progress";
 import type { CourseProgress } from "@/features/dashboard/schema";
-import { Translation } from "@/components/Translation";
+import { Original, Translation } from "@/components/Translation";
 
 export async function CourseProgressList({ courses }: { courses: CourseProgress[] }): Promise<React.JSX.Element> {
   const t = await getTranslations("dashboard.progress");
@@ -20,7 +20,7 @@ export async function CourseProgressList({ courses }: { courses: CourseProgress[
                 href={`/courses/${course.id}`}
                 className="inline-flex min-h-11 items-center font-semibold hover:underline"
               >
-                {course.title}
+                <Original text={course.title} translated={course.titleTr} />
               </Link>
               <Translation text={course.titleTr} className="-mt-1.5" />
               {course.total > 0 ? (

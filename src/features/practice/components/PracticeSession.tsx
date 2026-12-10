@@ -8,7 +8,7 @@ import { useState, useTransition } from "react";
 import { toast } from "sonner";
 import { Markdown } from "@/components/Markdown";
 import { MistakeNotes } from "@/components/MistakeNotes";
-import { MarkdownTranslation, Translation } from "@/components/Translation";
+import { englishIf, MarkdownTranslation, Original, Translation } from "@/components/Translation";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Field, FieldLabel } from "@/components/ui/field";
@@ -131,14 +131,18 @@ export function PracticeSession({ questions, backHref }: Props): React.JSX.Eleme
             <Translation text={translationOf(question.case.title, tr?.case?.title)} />
           </summary>
           <div className="mt-3">
-            <Markdown source={question.case.scenario} />
+            <div lang={englishIf(tr?.case)}>
+              <Markdown source={question.case.scenario} />
+            </div>
             <MarkdownTranslation source={translationOf(question.case.scenario, tr?.case?.scenario)} />
           </div>
         </details>
       ) : null}
       <div className="flex flex-col gap-4 rounded-lg border border-border bg-card p-5 md:p-6">
         <div>
-          <p className="whitespace-pre-line text-lg leading-relaxed">{question.prompt}</p>
+          <p lang={englishIf(tr)} className="whitespace-pre-line text-lg leading-relaxed">
+            {question.prompt}
+          </p>
           <Translation text={translationOf(question.prompt, tr?.prompt)} className="mt-2 text-base" />
         </div>
 
@@ -168,7 +172,7 @@ export function PracticeSession({ questions, backHref }: Props): React.JSX.Eleme
                   }
                 />
                 <span>
-                  {option.text}
+                  <Original text={option.text} translated={optionTr(option.id, option.text)} />
                   <Translation text={optionTr(option.id, option.text)} />
                 </span>
               </label>
@@ -220,7 +224,7 @@ export function PracticeSession({ questions, backHref }: Props): React.JSX.Eleme
             {feedback.explanation ? (
               <p className="text-muted-foreground">
                 <span className="font-medium text-foreground">{t("explanation")}: </span>
-                {feedback.explanation}
+                <Original text={feedback.explanation} translated={feedback.explanationTr} />
                 <Translation text={feedback.explanationTr} />
               </p>
             ) : null}

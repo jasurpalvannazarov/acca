@@ -6,7 +6,7 @@ import { requirePageUser } from "@/lib/auth";
 import { ModuleCrumbs } from "@/features/practice/components/ModuleCrumbs";
 import { PracticeSession } from "@/features/practice/components/PracticeSession";
 import { getPracticeQuestions } from "@/features/practice/service";
-import { Translation } from "@/components/Translation";
+import { Original, Translation } from "@/components/Translation";
 
 type Params = Promise<{ courseId: string; moduleId: string }>;
 
@@ -27,7 +27,7 @@ export default async function PracticePage({ params }: { params: Params }): Prom
     <div className="flex flex-col gap-6">
       <ModuleCrumbs {...crumbs} extra={[{ label: t("title") }]} />
       <h1 className="font-heading text-3xl font-semibold tracking-tight">
-        {t("title")}: {courseModule.title}
+        {t("title")}: <Original text={courseModule.title} translated={courseModule.titleTr} />
         <Translation text={courseModule.titleTr} className="text-base" />
       </h1>
       <PracticeSession questions={questions} backHref={`/courses/${courseId}/modules/${moduleId}`} />

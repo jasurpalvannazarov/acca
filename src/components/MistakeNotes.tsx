@@ -1,5 +1,5 @@
 import { LightbulbIcon } from "lucide-react";
-import { Translation } from "@/components/Translation";
+import { Original, Translation } from "@/components/Translation";
 import type { Bilingual } from "@/lib/content-locale";
 
 type Props = { title: string; notes: Bilingual[] };
@@ -15,7 +15,7 @@ export function MistakeNotes({ title, notes }: Props): React.JSX.Element | null 
         <ul className="list-disc space-y-1 pl-5">
           {notes.map((note) => (
             <li key={note.text}>
-              {note.text}
+              <Original text={note.text} translated={note.translation} />
               <Translation text={note.translation} />
             </li>
           ))}

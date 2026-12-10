@@ -3,7 +3,7 @@
 // Client component: one exam question with the input its type needs (no marking here — the server marks on submit).
 import { useTranslations } from "next-intl";
 import { Markdown } from "@/components/Markdown";
-import { MarkdownTranslation, Translation } from "@/components/Translation";
+import { englishIf, MarkdownTranslation, Original, Translation } from "@/components/Translation";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Field, FieldDescription, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
@@ -83,7 +83,7 @@ export function ExamQuestionView({ question, answer, total, onChange }: Props): 
                 }
               />
               <span>
-                {option.text}
+                <Original text={option.text} translated={optionTr(option.id, option.text)} />
                 <Translation text={optionTr(option.id, option.text)} />
               </span>
             </label>
@@ -117,7 +117,9 @@ export function ExamQuestionView({ question, answer, total, onChange }: Props): 
             {t("case", { title: question.case.title })}
             <Translation text={translationOf(question.case.title, tr?.case?.title)} />
           </h2>
-          <Markdown source={question.case.scenario} />
+          <div lang={englishIf(tr?.case)}>
+            <Markdown source={question.case.scenario} />
+          </div>
           <MarkdownTranslation source={translationOf(question.case.scenario, tr?.case?.scenario)} />
         </section>
       ) : null}
@@ -129,7 +131,9 @@ export function ExamQuestionView({ question, answer, total, onChange }: Props): 
           <span className="font-medium text-foreground">{t("marks", { count: question.marks })}</span>
         </div>
         <div>
-          <p className="whitespace-pre-line text-lg leading-relaxed">{question.prompt}</p>
+          <p lang={englishIf(tr)} className="whitespace-pre-line text-lg leading-relaxed">
+            {question.prompt}
+          </p>
           <Translation text={translationOf(question.prompt, tr?.prompt)} className="mt-2 text-base" />
         </div>
         {input}

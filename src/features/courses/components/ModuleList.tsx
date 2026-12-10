@@ -4,7 +4,7 @@ import { getTranslations } from "next-intl/server";
 import { Button } from "@/components/ui/button";
 import { ModuleRowActions } from "@/features/courses/components/ModuleRowActions";
 import type { ModuleSummary } from "@/features/courses/schema";
-import { Translation } from "@/components/Translation";
+import { Original, Translation } from "@/components/Translation";
 
 export async function ModuleList({
   courseId,
@@ -42,7 +42,7 @@ export async function ModuleList({
               <CircleIcon className="size-5 shrink-0 text-muted-foreground" aria-hidden="true" />
             )}
             <Link href={`/courses/${courseId}/modules/${courseModule.id}`} className="font-medium hover:underline">
-              {courseModule.title}
+              <Original text={courseModule.title} translated={courseModule.titleTr} />
               <Translation text={courseModule.titleTr} />
             </Link>
           </div>

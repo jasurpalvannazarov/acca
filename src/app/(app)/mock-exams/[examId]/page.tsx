@@ -9,7 +9,7 @@ import { DeleteMockExamButton } from "@/features/mock-exams/components/DeleteMoc
 import { StartAttemptButton } from "@/features/mock-exams/components/StartAttemptButton";
 import { getMockExam, NotFoundError } from "@/features/mock-exams/service";
 import { requirePageUser } from "@/lib/auth";
-import { Translation } from "@/components/Translation";
+import { Original, Translation } from "@/components/Translation";
 
 type Params = Promise<{ examId: string }>;
 
@@ -33,7 +33,7 @@ export default async function MockExamPage({ params }: { params: Params }): Prom
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="min-w-0 flex-1 basis-80">
           <h1 className="font-heading text-3xl font-semibold tracking-tight">
-            {exam.title}
+            <Original text={exam.title} translated={exam.titleTr} />
             <Translation text={exam.titleTr} className="text-base" />
           </h1>
           <p className="text-muted-foreground">

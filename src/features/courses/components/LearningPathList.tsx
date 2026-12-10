@@ -5,7 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { ModuleRowActions } from "@/features/courses/components/ModuleRowActions";
 import type { LearningPath, PathExam } from "@/features/courses/schema";
 import { cn } from "@/lib/utils";
-import { Translation } from "@/components/Translation";
+import { Original, Translation } from "@/components/Translation";
 
 type Props = { courseId: string; path: LearningPath };
 
@@ -44,7 +44,7 @@ export async function LearningPathList({ courseId, path }: Props): Promise<React
                       href={`/mock-exams/${step.id}`}
                       className="inline-flex min-h-11 items-center font-medium hover:underline"
                     >
-                      {step.title}
+                      <Original text={step.title} translated={step.titleTr} />
                     </Link>
                     <Translation text={step.titleTr} className="mt-0" />
                   </div>
@@ -80,7 +80,7 @@ export async function LearningPathList({ courseId, path }: Props): Promise<React
                       href={`/courses/${courseId}/modules/${step.id}`}
                       className="inline-flex min-h-11 items-center font-medium hover:underline"
                     >
-                      {step.title}
+                      <Original text={step.title} translated={step.titleTr} />
                     </Link>
                     <Translation text={step.titleTr} className="mt-0" />
                     <span className="text-sm text-muted-foreground">
@@ -122,7 +122,7 @@ export async function LearningPathList({ courseId, path }: Props): Promise<React
                     href={`/mock-exams/${mock.id}`}
                     className="inline-flex min-h-11 items-center font-medium hover:underline"
                   >
-                    {mock.title}
+                    <Original text={mock.title} translated={mock.titleTr} />
                   </Link>
                   <Translation text={mock.titleTr} className="mt-0" />
                 </div>
