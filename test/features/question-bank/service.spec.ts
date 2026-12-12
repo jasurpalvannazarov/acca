@@ -152,7 +152,11 @@ describe("question bank seed", () => {
   });
 
   it("loads the real lesson files of both papers", () => {
-    expect(loadLessons("FA")).toHaveLength(24);
+    const fa = loadLessons("FA");
+    // 8 area lessons + FEAT-12 topic lessons, each in uz, ru and en.
+    expect(fa.filter((l) => !l.area.includes("-"))).toHaveLength(24);
+    expect(fa.filter((l) => l.area.includes("-")).length % 3).toBe(0);
+    expect(fa.some((l) => l.area === "FA-CH04" && l.locale === "uz")).toBe(true);
     expect(loadLessons("FR")).toHaveLength(12);
   });
 

@@ -278,11 +278,14 @@ export function headingOutline(markdown: string): string[] {
  * structure (so they stay translations of each other); lessons are Markdown without raw HTML.
  */
 export function lessonErrors(paper: Paper, lessons: LessonFile[]): string[] {
+  // FEAT-12: topic lessons (key "FA-CH04") are optional, but each one present needs all languages.
+  const topicKeys = [...new Set(lessons.map((l) => l.area).filter((key) => key.includes("-")))];
   const errors: string[] = [];
-  for (const area of Object.keys(PAPERS[paper].areas)) {
+  for (const area of [...Object.keys(PAPERS[paper].areas), ...topicKeys]) {
     const outlines = new Map<string, string>();
     for (const locale of LESSON_LOCALES) {
-      const where = `${PAPERS[paper].folder}/lessons/${area}.${locale}.md`;
+      const file = area.includes("-") ? `topics/${area}` : area;
+      const where = `${PAPERS[paper].folder}/lessons/${file}.${locale}.md`;
       const lesson = lessons.find((l) => l.area === area && l.locale === locale);
       if (!lesson) {
         errors.push(`${where}: missing`);

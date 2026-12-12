@@ -93,8 +93,8 @@ type CourseLayout = {
   courseId: string;
   /** Module id by area letter, or by topic id when the paper has a topic plan (FEAT-12). */
   moduleIds: Map<string, string>;
-  /** The area lessons each module shows, in order (a topic may join two areas' lessons, e.g. "AB"). */
-  lessonTargets: Map<string, string>;
+  /** The lessons each module shows, in order: its own topic lesson, else its area lessons (e.g. ["A", "B"]). */
+  lessonTargets: Map<string, { topic: string | null; areas: string }>;
 };
 
 async function ensureCourse(userId: string, paper: Paper, topics: TopicPlan | null): Promise<CourseLayout> {
@@ -110,7 +110,7 @@ async function ensureCourse(userId: string, paper: Paper, topics: TopicPlan | nu
   const moduleIds = new Map<string, string>();
   let last = existing.reduce((max, m) => Math.max(max, m.position), 0);
   if (topics) {
-    const lessonTargets = new Map<string, string>();
+    const lessonTargets: CourseLayout["lessonTargets"] = new Map();
     for (const topic of topicsOf(topics)) {
       const found = existing.find((m) => m.title === topic.title);
       const data = { titleI18n: topic.titleI18n, part: topic.part };
@@ -126,7 +126,7 @@ async function ensureCourse(userId: string, paper: Paper, topics: TopicPlan | nu
         ).id;
       }
       moduleIds.set(topic.id, id);
-      lessonTargets.set(id, topic.lesson);
+      lessonTargets.set(id, { topic: topic.id, areas: topic.lesson });
     }
     return { courseId: course.id, moduleIds, lessonTargets };
   }
@@ -148,7 +148,7 @@ async function ensureCourse(userId: string, paper: Paper, topics: TopicPlan | nu
   return {
     courseId: course.id,
     moduleIds,
-    lessonTargets: new Map([...moduleIds].map(([area, id]) => [id, area])),
+    lessonTargets: new Map([...moduleIds].map(([area, id]) => [id, { topic: null, areas: area }])),
   };
 }
 
@@ -357,23 +357,32 @@ export function loadTopics(paper: Paper, mocks: MockFile[], root: string = proce
 /** Reads and validates the paper's lessons (prisma/data/<paper>/lessons/<area>.<locale>.md). */
 export function loadLessons(paper: Paper, root: string = process.cwd()): LessonFile[] {
   const dir = join(root, "prisma", "data", PAPERS[paper].folder, "lessons");
-  const lessons = readdirSync(dir).flatMap((name): LessonFile[] => {
-    const match = /^([A-Z])\.(uz|ru|en)\.md$/.exec(name);
-    const locale = LESSON_LOCALES.find((l) => l === match?.[2]);
-    if (!match?.[1] || !locale) return [];
-    return [{ area: match[1], locale, body: readFileSync(join(dir, name), "utf8") }];
-  });
+  const read = (folder: string, pattern: RegExp): LessonFile[] =>
+    existsSync(folder)
+      ? readdirSync(folder).flatMap((name): LessonFile[] => {
+          const match = pattern.exec(name);
+          const locale = LESSON_LOCALES.find((l) => l === match?.[2]);
+          if (!match?.[1] || !locale) return [];
+          return [{ area: match[1], locale, body: readFileSync(join(folder, name), "utf8") }];
+        })
+      : [];
+  // Area lessons (A.en.md) and, FEAT-12, topic lessons (topics/FA-CH04.en.md) that replace them in their topic.
+  const lessons = [
+    ...read(dir, /^([A-Z])\.(uz|ru|en)\.md$/),
+    ...read(join(dir, "topics"), /^([A-Z]{2}-CH\d{2})\.(uz|ru|en)\.md$/),
+  ];
   const errors = lessonErrors(paper, lessons);
   if (errors.length > 0) throw new BankInvalidError(errors);
   return lessons;
 }
 
-async function upsertLessons(lessons: LessonFile[], targets: Map<string, string>): Promise<void> {
-  const operations = [...targets].flatMap(([moduleId, areas]) =>
+async function upsertLessons(lessons: LessonFile[], targets: CourseLayout["lessonTargets"]): Promise<void> {
+  const operations = [...targets].flatMap(([moduleId, { topic, areas }]) =>
     LESSON_LOCALES.flatMap((locale) => {
-      const parts = [...areas].flatMap(
-        (area) => lessons.find((l) => l.area === area && l.locale === locale)?.body.trim() ?? [],
-      );
+      const find = (key: string): string | undefined =>
+        lessons.find((l) => l.area === key && l.locale === locale)?.body.trim();
+      const own = topic ? find(topic) : undefined;
+      const parts = own ? [own] : [...areas].flatMap((area) => find(area) ?? []);
       if (parts.length === 0) return [];
       const body = parts.join("\n\n");
       return [
