@@ -396,14 +396,14 @@ Updated by the build after every new shared or feature component; checked before
 ### LearningPathList
 - Path: `src/features/courses/components/LearningPathList.tsx`
 - Built on: shadcn badge; ModuleRowActions
-- Purpose: course path — modules (lesson tick, practice accuracy, row actions), section tests after their group, course mocks; next step = badge + accent rule
+- Purpose: course path — modules (lesson tick, practice accuracy, row actions), section tests after their group, course mocks; next step = badge + accent rule. FEAT-12: grouped by part (h3 "Part N" + "x / y topics studied"), topic test after each topic, part test closing each part
 - Used by: /courses/[courseId]
 
 ### MockExamRows
 - Path: `src/features/mock-exams/components/MockExamRows.tsx`
 - Built on: shadcn button; DeleteMockExamButton
 - Purpose: rows of exams (title, course, size, best score, edit/delete)
-- Used by: MockExamList (grouped: section tests / full mocks)
+- Used by: MockExamList (grouped: section tests / full mocks / topic tests; topic tests show "No time limit")
 
 ### Translation under English (pattern, FEAT-11)
 - Path: `src/components/Translation.tsx` — `Translation` (inline text) and `MarkdownTranslation` (case scenarios, model answers)

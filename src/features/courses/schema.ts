@@ -82,6 +82,8 @@ export type PathModuleStep = {
   completed: boolean;
   /** Practice accuracy in %, null before the first practice answer. */
   accuracy: number | null;
+  /** FEAT-12: the course part (seeded FA topics); null for modules outside the schedule. */
+  part?: number | null;
 };
 
 export type PathExam = {
@@ -92,7 +94,8 @@ export type PathExam = {
   passed: boolean;
 };
 
-export type PathTestStep = PathExam & { kind: "test" };
+/** FEAT-12: `topic` = the short test after one topic, `section` = a section / part test after a group. */
+export type PathTestStep = PathExam & { kind: "test"; testKind: "topic" | "section" };
 export type PathStep = PathModuleStep | PathTestStep;
 
 export type LearningPath = {
@@ -104,7 +107,7 @@ export type LearningPath = {
 
 type PathInput = {
   modules: Omit<PathModuleStep, "kind">[];
-  exams: (PathExam & { kind: "MOCK" | "SECTION_TEST"; moduleIds: string[] })[];
+  exams: (PathExam & { kind: "MOCK" | "SECTION_TEST" | "TOPIC_TEST"; moduleIds: string[] })[];
 };
 
 /**
@@ -113,7 +116,11 @@ type PathInput = {
  */
 export function buildLearningPath({ modules, exams }: PathInput): LearningPath {
   const order = new Map(modules.map((m, index) => [m.id, index]));
-  const tests = exams.filter((e) => e.kind === "SECTION_TEST");
+  // Topic tests come right after their topic, before a part test placed after the same module.
+  const tests = [
+    ...exams.filter((e) => e.kind === "TOPIC_TEST"),
+    ...exams.filter((e) => e.kind === "SECTION_TEST"),
+  ];
   const placeOf = (moduleIds: string[]): number =>
     Math.max(-1, ...moduleIds.map((id) => order.get(id) ?? -1)) === -1
       ? modules.length - 1
@@ -123,8 +130,9 @@ export function buildLearningPath({ modules, exams }: PathInput): LearningPath {
     ...tests
       .filter((test) => placeOf(test.moduleIds) === index)
       .map(
-        ({ id, title, titleTr, bestPercent, passed }): PathTestStep => ({
+        ({ id, title, titleTr, bestPercent, passed, kind }): PathTestStep => ({
           kind: "test",
+          testKind: kind === "TOPIC_TEST" ? "topic" : "section",
           id,
           title,
           titleTr,

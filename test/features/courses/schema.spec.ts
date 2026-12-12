@@ -54,7 +54,7 @@ describe("learning path (FEAT-09)", () => {
   const mod = (id: string, completed: boolean) => ({ id, title: id, completed, accuracy: null });
   const exam = (
     id: string,
-    kind: "MOCK" | "SECTION_TEST",
+    kind: "MOCK" | "SECTION_TEST" | "TOPIC_TEST",
     moduleIds: string[],
     best: number | null,
     passed = false,
@@ -78,6 +78,24 @@ describe("learning path (FEAT-09)", () => {
     });
     expect(path.steps.map((s) => s.id)).toEqual(["A", "B", "T1", "C", "T2"]);
     expect(path.mocks.map((m) => m.id)).toEqual(["M1"]);
+  });
+
+  it("puts a topic test right after its topic, before a part test after the same module (FEAT-12)", () => {
+    const path = buildLearningPath({
+      modules: [
+        { ...mod("A", true), part: 1 },
+        { ...mod("B", false), part: 1 },
+      ],
+      exams: [
+        exam("P1", "SECTION_TEST", ["A", "B"], null),
+        exam("TB", "TOPIC_TEST", ["B"], null),
+        exam("TA", "TOPIC_TEST", ["A"], 80, true),
+      ],
+    });
+    expect(path.steps.map((s) => s.id)).toEqual(["A", "TA", "B", "TB", "P1"]);
+    expect(path.steps.flatMap((s) => (s.kind === "test" ? [s.testKind] : []))).toEqual(["topic", "topic", "section"]);
+    expect(path.steps[0]).toMatchObject({ kind: "module", part: 1 });
+    expect(path.nextId).toBe("B");
   });
 
   it("recommends the first unfinished step: an unpassed test before the next lesson", () => {

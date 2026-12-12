@@ -37,7 +37,7 @@ export default async function MockExamPage({ params }: { params: Params }): Prom
             <Translation text={exam.titleTr} className="text-base" />
           </h1>
           <p className="text-muted-foreground">
-            {t("detail.info", {
+            {t(exam.untimed ? "detail.infoUntimed" : "detail.info", {
               course: exam.courseTitle,
               count: exam.questionCount,
               marks: exam.totalMarks,

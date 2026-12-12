@@ -112,6 +112,8 @@ model Module {
   titleI18n   Json?              @map("title_i18n")
   notes       String             @default("") @db.Text
   position    Int
+  /// FEAT-12: the course part this topic belongs to (seeded FA topics); null for the owner's own modules
+  part        Int?
   completions ModuleCompletion[]
   lessons     ModuleLesson[]
   questions   Question[]
@@ -303,6 +305,8 @@ model PracticeAttempt {
 enum ExamKind {
   MOCK
   SECTION_TEST
+  /// FEAT-12: a short untimed test after one topic
+  TOPIC_TEST
 }
 
 enum ExamSection {

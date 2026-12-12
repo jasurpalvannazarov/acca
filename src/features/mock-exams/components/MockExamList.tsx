@@ -25,6 +25,7 @@ export async function MockExamList({ exams }: { exams: MockExamSummary[] }): Pro
       exams: exams.filter((e) => e.kind === "SECTION_TEST"),
     },
     { kind: "MOCK" as const, heading: t("fullMocks"), exams: exams.filter((e) => e.kind === "MOCK") },
+    { kind: "TOPIC_TEST" as const, heading: t("topicTests"), exams: exams.filter((e) => e.kind === "TOPIC_TEST") },
   ].filter((group) => group.exams.length > 0);
 
   return (

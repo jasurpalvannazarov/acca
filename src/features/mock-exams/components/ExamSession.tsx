@@ -91,6 +91,8 @@ export function ExamSession({ session }: { session: AttemptSession }): React.JSX
   }, [attemptId, examId, flush, router, t]);
 
   useEffect(() => {
+    // FEAT-12: topic tests run without a countdown; the server still closes them at the safety cap.
+    if (session.untimed) return undefined;
     const tick = setInterval(() => {
       const left = Math.max(0, endsAt - (Date.now() + offset));
       setRemaining(left);
@@ -101,7 +103,7 @@ export function ExamSession({ session }: { session: AttemptSession }): React.JSX
       }
     }, 1000);
     return () => clearInterval(tick);
-  }, [endsAt, offset, submit, t]);
+  }, [endsAt, offset, submit, t, session.untimed]);
 
   function change(questionId: string, next: SavedAnswer, immediate: boolean): void {
     setAnswers((current) => ({ ...current, [questionId]: next }));
@@ -134,20 +136,24 @@ export function ExamSession({ session }: { session: AttemptSession }): React.JSX
   return (
     <div className="flex flex-col gap-5">
       <div className="sticky top-0 z-10 flex flex-wrap items-center justify-between gap-3 border-b border-border bg-background py-3">
-        <div className="flex items-baseline gap-2">
-          <span className="text-sm text-muted-foreground">{t("exam.timeLeft")}</span>
-          <span
-            role="timer"
-            aria-live="off"
-            className={cn("font-heading text-2xl font-semibold tabular-nums", lowTime ? "text-destructive" : null)}
-          >
-            {formatClock(remaining / 1000)}
-          </span>
-          {/* Announced once when the last five minutes start; the timer itself stays silent. */}
-          <span className="sr-only" aria-live="polite">
-            {lowTime && remaining > 0 ? t("exam.timeLow") : ""}
-          </span>
-        </div>
+        {session.untimed ? (
+          <span className="text-sm text-muted-foreground">{t("noTimeLimit")}</span>
+        ) : (
+          <div className="flex items-baseline gap-2">
+            <span className="text-sm text-muted-foreground">{t("exam.timeLeft")}</span>
+            <span
+              role="timer"
+              aria-live="off"
+              className={cn("font-heading text-2xl font-semibold tabular-nums", lowTime ? "text-destructive" : null)}
+            >
+              {formatClock(remaining / 1000)}
+            </span>
+            {/* Announced once when the last five minutes start; the timer itself stays silent. */}
+            <span className="sr-only" aria-live="polite">
+              {lowTime && remaining > 0 ? t("exam.timeLow") : ""}
+            </span>
+          </div>
+        )}
         <span
           className={cn("text-sm", saveState === "failed" ? "text-destructive" : "text-muted-foreground")}
           aria-live="polite"

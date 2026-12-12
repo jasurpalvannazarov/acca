@@ -338,6 +338,7 @@ export async function getMockExam(userId: string, examId: string, locale: string
       id: true,
       title: true,
       titleI18n: true,
+      kind: true,
       durationMinutes: true,
       passPercent: true,
       course: { select: { id: true, title: true, titleI18n: true } },
@@ -367,6 +368,7 @@ export async function getMockExam(userId: string, examId: string, locale: string
     courseId: exam.course.id,
     courseTitle: exam.course.title,
     durationMinutes: exam.durationMinutes,
+    untimed: exam.kind === "TOPIC_TEST",
     passPercent: exam.passPercent,
     questionCount: exam.questions.length,
     totalMarks: exam.questions.reduce((sum, q) => sum + q.question.marks, 0),
@@ -498,7 +500,7 @@ export async function getAttemptSession(
   const [exam, slots, answers] = await Promise.all([
     db.mockExam.findUniqueOrThrow({
       where: { id: attempt.mockExamId },
-      select: { id: true, title: true, titleI18n: true },
+      select: { id: true, title: true, titleI18n: true, kind: true },
     }),
     db.mockExamQuestion.findMany({
       where: { mockExamId: attempt.mockExamId },
@@ -513,6 +515,7 @@ export async function getAttemptSession(
     examId: exam.id,
     examTitle: exam.title,
     examTitleTr: titleTranslation(exam.titleI18n, locale),
+    untimed: exam.kind === "TOPIC_TEST",
     endsAt: attempt.endsAt.toISOString(),
     serverNow: now.toISOString(),
     questions: slots.map((slot, index) => toExamQuestion(slot, index, byQuestion.get(slot.question.id))),

@@ -1,0 +1,77 @@
+{
+  "questions": {
+    "FA-M00-A01": {
+      "prompt": "Yil davomida Pax Co o‘zining sho‘ba kompaniyasi Sol Co ga tannarxga 20% ustama bilan $60,000 lik tovar sotdi. Yil oxirida bu tovarlarning yarmi Sol Co zaxirasida qolgan edi. Konsolidatsiyada qancha amalga oshmagan foyda, $ da, chiqarib tashlanadi?",
+      "explanation": "Tovarlardagi foyda = $60,000 x 20/120 = $10,000. Yarmi hali zaxirada, shuning uchun amalga oshmagan foyda = $10,000 x 1/2 = $5,000.",
+      "commonMistakes": [
+        "Siz 20% ni sotish narxidan marja deb oldingiz. Ustama tannarxdan hisoblanadi, shuning uchun foyda sotish narxining 20/120 qismi.",
+        "Bu barcha sotilgan tovarlardagi foyda; faqat yil oxirida zaxirada qolgan yarmi amalga oshmagan hisoblanadi."
+      ]
+    },
+    "FA-M00-A02": {
+      "prompt": "Pax Co ning yillik tushumi $800,000, sho‘ba kompaniyasiniki esa $450,000 bo‘ldi. Yil davomida Pax Co sho‘ba kompaniyaga $70,000 lik tovar sotdi. Konsolidatsiyalangan tushum, $ da, qancha?",
+      "explanation": "Konsolidatsiyalangan tushum = $800,000 + $450,000 - $70,000 guruh ichidagi sotuv = $1,180,000.",
+      "commonMistakes": [
+        "Siz tushumlarni qo‘shdingiz, lekin $70,000 lik guruh ichidagi sotuvni chiqarib tashlamadingiz.",
+        "Siz guruh ichidagi sotuvni ikki marta chiqarib tashladingiz; u umumiy tushumdan bir marta ayiriladi."
+      ]
+    },
+    "FA-M00-A03": {
+      "prompt": "Pax Co ning sotish tannarxi $500,000, sho‘ba kompaniyasiniki $280,000 bo‘ldi. Yil davomida Pax Co sho‘ba kompaniyaga $70,000 lik tovar sotdi, yil oxirida qolgan tovarlardagi amalga oshmagan foyda $4,000. Konsolidatsiyalangan sotish tannarxi, $ da, qancha?",
+      "explanation": "Konsolidatsiyalangan tannarx = $500,000 + $280,000 - $70,000 guruh ichidagi xarid + $4,000 amalga oshmagan foyda = $714,000.",
+      "commonMistakes": [
+        "Siz amalga oshmagan foydani ayirdingiz. U tannarxga qo‘shiladi: yil oxiridagi zaxirani kamaytiradi va shu sababli tannarxni oshiradi.",
+        "Siz guruh ichidagi xaridni chiqarib tashladingiz, lekin amalga oshmagan foydani tannarxga qo‘shishni unutdingiz."
+      ]
+    },
+    "FA-M00-A04": {
+      "prompt": "Sol Co — 75% ulushli sho‘ba kompaniya — yil uchun soliqdan keyin $120,000 foyda oldi. Yil davomida u ona kompaniyaga tovar sotdi va yil oxirida ona kompaniyada qolgan tovarlardagi amalga oshmagan foyda $8,000. Yillik foydaning qancha qismi, $ da, nazorat qilmaydigan ulushga tegishli?",
+      "explanation": "Sho‘ba kompaniyaning tuzatilgan foydasi = $120,000 - $8,000 = $112,000. nazorat qilmaydigan ulush = $112,000 x 25% = $28,000.",
+      "commonMistakes": [
+        "Siz amalga oshmagan foydani hisobga olmadingiz. Sotuvchi sho‘ba kompaniya bo‘lgani uchun nazorat qilmaydigan ulushdan oldin uning foydasi $8,000 ga kamaytiriladi.",
+        "Bu ona kompaniyaning 75% ulushi; nazorat qilmaydigan ulushga qolgan 25% tegishli."
+      ]
+    },
+    "FA-M00-A05": {
+      "prompt": "Pax Co 20X6 yil 1 aprelda Sol Co ning 80% ini sotib oldi. Ikkala kompaniyaning yili 31 dekabrda tugaydi. Sol Co ning 20X6 yil 31 dekabrgacha bo‘lgan yillik tushumi $360,000 bo‘lib, bir tekis olingan. Sol Co tushumining qancha qismi, $ da, yillik konsolidatsiyalangan tushumga kiritiladi?",
+      "explanation": "Sol Co 1 apreldan sho‘ba kompaniya, shuning uchun 9 oy konsolidatsiya qilinadi: $360,000 x 9/12 = $270,000 (80% emas, to‘liq).",
+      "commonMistakes": [
+        "Faqat sotib olingan sanadan keyingi tushum konsolidatsiya qilinadi: 12 oydan 9 oyi.",
+        "Siz tushumning 80% ini oldingiz. Sho‘ba kompaniyaning daromad va xarajatlari to‘liq konsolidatsiya qilinadi; nazorat qilmaydigan ulush faqat foydani taqsimlashda ko‘rsatiladi."
+      ]
+    },
+    "FA-M00-A06": {
+      "prompt": "Nazorat qilmaydigan ulushning sho‘ba kompaniya foydasidagi qismi konsolidatsiyalangan foyda yoki zarar hisobotida qanday ko‘rsatiladi?",
+      "options": [
+        "Yillik foydadan oldin xarajat sifatida ayiriladi",
+        "Yillik foydadan keyin, foydaning nazorat qilmaydigan ulushga tegishli qismi sifatida ko‘rsatiladi",
+        "Faqat boshqa umumlashgan daromadga kiritiladi",
+        "Konsolidatsiyalangan tushumga qo‘shiladi"
+      ],
+      "explanation": "Sho‘ba kompaniya natijalari to‘liq konsolidatsiya qilinadi. So‘ngra yillik foyda ona kompaniya egalariga tegishli qism va nazorat qilmaydigan ulushga tegishli qismga bo‘linadi.",
+      "optionNotes": [
+        "Bu xarajat emas: avval sho‘ba kompaniyaning butun foydasi konsolidatsiya qilinadi, keyin taqsimlanadi.",
+        null,
+        "Nazorat qilmaydigan ulushning foydadagi ulushi boshqa umumlashgan daromad emas, yillik foydaning bir qismidir.",
+        "Tushum hech qachon nazorat qilmaydigan ulush uchun tuzatilmaydi; sho‘ba kompaniyaning butun tushumi kiritiladi."
+      ]
+    },
+    "FA-M00-A07": {
+      "prompt": "Ichki yaratilgan gudvil moliyaviy hisobotda qanday hisobga olinadi?",
+      "options": [
+        "Adolatli qiymatda nomoddiy aktiv sifatida tan olinadi",
+        "Aktiv sifatida tan olinmaydi",
+        "Kapitallashtiriladi va 10 yil davomida amortizatsiya qilinadi",
+        "Qayta baholash zaxirasiga kreditlanadi"
+      ],
+      "explanation": "IAS 38 ichki yaratilgan gudvilni tan olishni taqiqlaydi: u qiymatini ishonchli o‘lchab bo‘ladigan aniqlanadigan resurs emas. Faqat biznes birlashuvida yuzaga keladigan sotib olingan gudvil tan olinadi.",
+      "optionNotes": [
+        "Ichki yaratilgan gudvilni ishonchli baholab bo‘lmaydi, shuning uchun IAS 38 uni tan olishga ruxsat bermaydi.",
+        null,
+        "Kapitallashtiradigan narsa yo‘q: ichki yaratilgan gudvil hech qachon tan olinmaydi, shuning uchun amortizatsiya ham qilinmaydi.",
+        "Gudvil qayta baholanmaydi; ichki yaratilgan gudvil umuman tan olinmaydi."
+      ]
+    }
+  },
+  "cases": {}
+}

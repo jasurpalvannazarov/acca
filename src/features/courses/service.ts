@@ -256,7 +256,13 @@ export async function getLearningPath(userId: string, courseId: string, locale: 
     db.module.findMany({
       where: { courseId },
       orderBy: { position: "asc" },
-      select: { id: true, title: true, titleI18n: true, completions: { where: { userId }, select: { id: true } } },
+      select: {
+        id: true,
+        title: true,
+        titleI18n: true,
+        part: true,
+        completions: { where: { userId }, select: { id: true } },
+      },
     }),
     db.practiceAttempt.findMany({
       where: { userId, question: { module: { courseId } } },
@@ -290,6 +296,7 @@ export async function getLearningPath(userId: string, courseId: string, locale: 
         titleTr: titleTranslation(m.titleI18n, locale),
         completed: m.completions.length > 0,
         accuracy: t ? percentOf(t.correct, t.total) : null,
+        part: m.part,
       };
     }),
     exams: exams.map((e) => {

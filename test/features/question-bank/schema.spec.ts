@@ -13,8 +13,13 @@ import {
   type MockFile,
   objectiveQuestionSchema,
   PAPERS,
+  pickPartTestQuestions,
   pickSectionTestQuestions,
+  pickTopicTestQuestions,
   sectionTestTitle,
+  topicPlanErrors,
+  topicPlanSchema,
+  topicsOf,
   toStoredParts,
   validateBank,
   type LessonFile,
@@ -294,4 +299,56 @@ describe("content translations (FEAT-11)", () => {
       expect(errors).toEqual([]);
     },
   );
+});
+
+describe("FA topics, topic tests and part tests (FEAT-12)", () => {
+  const dir = join(process.cwd(), "prisma", "data", "fa");
+  const mocks = validateBank("FA", loadFiles("FA")).mocks;
+  const extras = [mockFileSchema.parse(JSON.parse(readFileSync(join(dir, "topic-questions.json"), "utf8")))];
+  const bank = [...mocks, ...extras];
+  const plan = topicPlanSchema.parse(JSON.parse(readFileSync(join(dir, "topics.json"), "utf8")));
+
+  it("assigns every question and case to one known topic, with at least 10 questions per topic", () => {
+    expect(topicPlanErrors(plan, bank)).toEqual([]);
+    expect(plan.parts.map((p) => p.topics.length)).toEqual([6, 5, 4, 4]);
+    expect(topicsOf(plan)[0]).toMatchObject({ id: "FA-CH03", part: 1, lesson: "C" });
+  });
+
+  it("the extra topic questions carry option notes and ru/uz translations", () => {
+    expect(missingOptionNotes(extras)).toEqual([]);
+    for (const locale of ["ru", "uz"] as const) {
+      const raw: unknown = JSON.parse(readFileSync(join(dir, "i18n", locale, "mock-00.json"), "utf8"));
+      expect(translationErrors(extras[0] as MockFile, raw, locale)).toEqual([]);
+    }
+  });
+
+  it("reports an unassigned question, an unknown topic and a thin topic", () => {
+    const broken = { ...plan, assign: { ...plan.assign, "FA-M01-A01": "FA-CH99" } };
+    delete (broken.assign as Record<string, string>)["FA-M01-A02"];
+    const errors = topicPlanErrors(broken, bank);
+    expect(errors).toContain("FA-M01-A01: unknown topic FA-CH99");
+    expect(errors).toContain("FA-M01-A02: no topic");
+    expect(errors.some((e) => e.startsWith("FA-CH20: only"))).toBe(false);
+    expect(topicPlanErrors(plan, mocks).some((e) => e.startsWith("FA-CH20: only 4"))).toBe(true);
+  });
+
+  it("a topic test takes the topic's first 10 questions, the same way each time", () => {
+    const picked = pickTopicTestQuestions(plan, bank, "FA-CH04");
+    expect(picked).toHaveLength(10);
+    expect(picked[0]).toBe("FA-M01-A06");
+    expect(picked.every((id) => plan.assign[id] === "FA-CH04")).toBe(true);
+    expect(pickTopicTestQuestions(plan, bank, "FA-CH04")).toEqual(picked);
+  });
+
+  it("a part test has 30 questions from its topics; parts 3 and 4 include one case", () => {
+    for (const part of [1, 2, 3, 4]) {
+      const { caseId, caseParts, sectionA } = pickPartTestQuestions(plan, bank, part);
+      const topics = new Set(plan.parts.find((p) => p.number === part)?.topics.map((t) => t.id));
+      expect(sectionA.length + caseParts.length).toBe(30);
+      expect(new Set(sectionA).size).toBe(sectionA.length);
+      expect(sectionA.every((id) => topics.has(plan.assign[id] ?? ""))).toBe(true);
+      expect(caseId !== null).toBe(part >= 3);
+      if (caseId) expect(topics.has(plan.assign[caseId] ?? "")).toBe(true);
+    }
+  });
 });

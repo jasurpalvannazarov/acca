@@ -149,6 +149,16 @@ describe("attempts", () => {
     expect(JSON.stringify(db.mockExamQuestion.findMany.mock.calls[0]?.[0].select)).not.toContain("isCorrect");
   });
 
+  it("runs a topic test without a countdown, a mock with one (FEAT-12)", async () => {
+    db.examAttempt.findFirst.mockResolvedValue(running);
+    db.mockExamQuestion.findMany.mockResolvedValue([]);
+    db.examAnswer.findMany.mockResolvedValue([]);
+    db.mockExam.findUniqueOrThrow.mockResolvedValue({ id: "e1", title: "Test: Inventory", kind: "TOPIC_TEST" });
+    expect((await service.getAttemptSession("u1", "a1", NOW))?.untimed).toBe(true);
+    db.mockExam.findUniqueOrThrow.mockResolvedValue({ id: "e1", title: "FA mock 1", kind: "MOCK" });
+    expect((await service.getAttemptSession("u1", "a1", NOW))?.untimed).toBe(false);
+  });
+
   it("submits an expired attempt when it is opened", async () => {
     db.examAttempt.findFirst.mockResolvedValue({ ...running, endsAt: NOW });
     db.mockExamQuestion.findMany.mockResolvedValue([]);

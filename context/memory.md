@@ -96,3 +96,6 @@ Small implementation decisions — decision, why, date.
 - Developer rule (2026-12-10): seeded study content is ALWAYS shown in English with the uz/ru translation underneath
   (never replaced, no toggle). Services return English fields + `…Tr` / `translation`; notes are `Bilingual[]`.
   Wrap the English in `<Original>` / `lang={englishIf(tr)}` so it is read as English (BUG-11-a).
+- FA is laid out by topic (FEAT-12): `prisma/data/fa/topics.json` maps every question/case id to a chapter topic; a new
+  FA question must be added there too or the seed refuses the bank. Extra questions live in `topic-questions.json`
+  (id `FA-M00-A..`, translations `i18n/<ru|uz>/mock-00.json`); FR has no topics.json and keeps areas; 2026-12-12.

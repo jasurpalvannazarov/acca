@@ -13,8 +13,18 @@ import {
   type ContentLocale,
   type MockTranslation,
   lessonErrors,
+  mockFileSchema,
   PAPERS,
+  PART_TEST,
+  partTestTitle,
+  pickPartTestQuestions,
   pickSectionTestQuestions,
+  pickTopicTestQuestions,
+  TOPIC_TEST,
+  topicPlanErrors,
+  topicPlanSchema,
+  topicsOf,
+  topicTestTitle,
   SECTION_TEST,
   sectionTestTitle,
   toStoredParts,
@@ -24,6 +34,7 @@ import {
   type LessonFile,
   type MockFile,
   type Paper,
+  type TopicPlan,
 } from "@/features/question-bank/schema";
 
 /** The seed attaches the bank to the single account, so one must exist first. */
@@ -78,10 +89,15 @@ async function runInBatches(operations: Prisma.PrismaPromise<unknown>[]): Promis
     await db.$transaction(operations.slice(i, i + BATCH), TRANSACTION_OPTIONS);
 }
 
-async function ensureCourse(
-  userId: string,
-  paper: Paper,
-): Promise<{ courseId: string; moduleIds: Map<string, string> }> {
+type CourseLayout = {
+  courseId: string;
+  /** Module id by area letter, or by topic id when the paper has a topic plan (FEAT-12). */
+  moduleIds: Map<string, string>;
+  /** The area lessons each module shows, in order (a topic may join two areas' lessons, e.g. "AB"). */
+  lessonTargets: Map<string, string>;
+};
+
+async function ensureCourse(userId: string, paper: Paper, topics: TopicPlan | null): Promise<CourseLayout> {
   const { courseTitle, areas } = PAPERS[paper];
   const course =
     (await db.course.findFirst({ where: { userId, title: courseTitle }, select: { id: true } })) ??
@@ -93,6 +109,27 @@ async function ensureCourse(
   });
   const moduleIds = new Map<string, string>();
   let last = existing.reduce((max, m) => Math.max(max, m.position), 0);
+  if (topics) {
+    const lessonTargets = new Map<string, string>();
+    for (const topic of topicsOf(topics)) {
+      const found = existing.find((m) => m.title === topic.title);
+      const data = { titleI18n: topic.titleI18n, part: topic.part };
+      let id = found?.id;
+      if (id) await db.module.update({ where: { id }, data });
+      else {
+        last += 1;
+        id = (
+          await db.module.create({
+            data: { courseId: course.id, title: topic.title, position: last, ...data },
+            select: { id: true },
+          })
+        ).id;
+      }
+      moduleIds.set(topic.id, id);
+      lessonTargets.set(id, topic.lesson);
+    }
+    return { courseId: course.id, moduleIds, lessonTargets };
+  }
   for (const [area, title] of Object.entries(areas)) {
     const found = existing.find((m) => m.title === title);
     const titleI18n = TITLE_I18N.areas[paper][area as keyof (typeof TITLE_I18N.areas)[typeof paper]];
@@ -108,7 +145,36 @@ async function ensureCourse(
     });
     moduleIds.set(area, created.id);
   }
-  return { courseId: course.id, moduleIds };
+  return {
+    courseId: course.id,
+    moduleIds,
+    lessonTargets: new Map([...moduleIds].map(([area, id]) => [id, area])),
+  };
+}
+
+/**
+ * FEAT-12: once the questions are in their topics, the old area modules (A–H) are removed — unless the owner added
+ * questions or cases of their own to one, which then stays after the topics — and positions follow the schedule.
+ */
+async function finishTopicLayout(paper: Paper, layout: CourseLayout): Promise<void> {
+  const areaTitles = Object.values(PAPERS[paper].areas) as string[];
+  const modules = await db.module.findMany({
+    where: { courseId: layout.courseId },
+    orderBy: { position: "asc" },
+    select: { id: true, title: true, _count: { select: { questions: true, cases: true } } },
+  });
+  const removable = modules.filter(
+    (m) => areaTitles.includes(m.title) && m._count.questions === 0 && m._count.cases === 0,
+  );
+  if (removable.length > 0) await db.module.deleteMany({ where: { id: { in: removable.map((m) => m.id) } } });
+  const topicIds = [...layout.moduleIds.values()];
+  const rest = modules.filter((m) => !topicIds.includes(m.id) && !removable.includes(m)).map((m) => m.id);
+  const order = [...topicIds, ...rest];
+  // Two steps, so the unique (course, position) never clashes while renumbering.
+  await runInBatches([
+    ...order.map((id, i) => db.module.update({ where: { id }, data: { position: 10_000 + i } })),
+    ...order.map((id, i) => db.module.update({ where: { id }, data: { position: i + 1 } })),
+  ]);
 }
 
 type PlannedQuestion = { part: BankPart; moduleId: string; caseExternalId: string | null; position: number };
@@ -118,6 +184,7 @@ type PlannedCase = { bankCase: BankCase; moduleId: string; position: number };
 function plan(
   mocks: MockFile[],
   moduleIds: Map<string, string>,
+  keyOf: (id: string, area: string) => string = (_id, area) => area,
 ): { questions: PlannedQuestion[]; cases: PlannedCase[] } {
   const counters = new Map<string, { questions: number; cases: number }>();
   const next = (moduleId: string, key: "questions" | "cases"): number => {
@@ -126,16 +193,16 @@ function plan(
     counters.set(moduleId, counter);
     return counter[key];
   };
-  const moduleOf = (area: string): string => moduleIds.get(area) ?? "";
+  const moduleOf = (id: string, area: string): string => moduleIds.get(keyOf(id, area)) ?? "";
   const questions: PlannedQuestion[] = [];
   const cases: PlannedCase[] = [];
   for (const mock of mocks) {
     for (const q of mock.sectionA) {
-      const moduleId = moduleOf(q.area);
+      const moduleId = moduleOf(q.id, q.area);
       questions.push({ part: q, moduleId, caseExternalId: null, position: next(moduleId, "questions") });
     }
     for (const bankCase of [...mock.sectionB, ...(mock.sectionC ?? [])]) {
-      const moduleId = moduleOf(bankCase.area);
+      const moduleId = moduleOf(bankCase.id, bankCase.area);
       cases.push({ bankCase, moduleId, position: next(moduleId, "cases") });
       for (const part of bankCase.parts) {
         questions.push({ part, moduleId, caseExternalId: bankCase.id, position: next(moduleId, "questions") });
@@ -266,6 +333,27 @@ async function upsertMocks(
   return locked;
 }
 
+/**
+ * FEAT-12: reads prisma/data/<paper>/topics.json and topic-questions.json (extra questions for thin topics). A paper
+ * without topics.json keeps its area modules.
+ */
+export function loadTopics(paper: Paper, mocks: MockFile[], root: string = process.cwd()): PaperTopics | null {
+  const dir = join(root, "prisma", "data", PAPERS[paper].folder);
+  if (!existsSync(join(dir, "topics.json"))) return null;
+  const errors: string[] = [];
+  const read = (name: string): unknown => JSON.parse(readFileSync(join(dir, name), "utf8"));
+  const planResult = topicPlanSchema.safeParse(read("topics.json"));
+  const extrasPath = join(dir, "topic-questions.json");
+  const extrasResult = existsSync(extrasPath) ? mockFileSchema.safeParse(read("topic-questions.json")) : null;
+  if (!planResult.success) errors.push(...planResult.error.issues.map((i) => `topics.json: ${i.path.join(".")}: ${i.message}`));
+  if (extrasResult && !extrasResult.success)
+    errors.push(...extrasResult.error.issues.map((i) => `topic-questions.json: ${i.path.join(".")}: ${i.message}`));
+  const extras = extrasResult?.success ? [extrasResult.data] : [];
+  if (planResult.success) errors.push(...topicPlanErrors(planResult.data, [...mocks, ...extras]));
+  if (errors.length > 0 || !planResult.success) throw new BankInvalidError(errors);
+  return { plan: planResult.data, extras };
+}
+
 /** Reads and validates the paper's lessons (prisma/data/<paper>/lessons/<area>.<locale>.md). */
 export function loadLessons(paper: Paper, root: string = process.cwd()): LessonFile[] {
   const dir = join(root, "prisma", "data", PAPERS[paper].folder, "lessons");
@@ -280,11 +368,14 @@ export function loadLessons(paper: Paper, root: string = process.cwd()): LessonF
   return lessons;
 }
 
-async function upsertLessons(lessons: LessonFile[], moduleIds: Map<string, string>): Promise<void> {
-  await runInBatches(
-    lessons.flatMap(({ area, locale, body }) => {
-      const moduleId = moduleIds.get(area);
-      if (!moduleId) return [];
+async function upsertLessons(lessons: LessonFile[], targets: Map<string, string>): Promise<void> {
+  const operations = [...targets].flatMap(([moduleId, areas]) =>
+    LESSON_LOCALES.flatMap((locale) => {
+      const parts = [...areas].flatMap(
+        (area) => lessons.find((l) => l.area === area && l.locale === locale)?.body.trim() ?? [],
+      );
+      if (parts.length === 0) return [];
+      const body = parts.join("\n\n");
       return [
         db.moduleLesson.upsert({
           where: { moduleId_locale: { moduleId, locale } },
@@ -294,6 +385,7 @@ async function upsertLessons(lessons: LessonFile[], moduleIds: Map<string, strin
       ];
     }),
   );
+  await runInBatches(operations);
 }
 
 /** Upserts the paper's section tests (FEAT-09); a test with attempts keeps its question set. */
@@ -348,6 +440,91 @@ async function upsertSectionTests(
     );
   }
   return count;
+}
+
+type ExamSlot = { questionId: string; section: "A" | "B" };
+type SeededExam = {
+  externalId: string;
+  title: string;
+  titleI18n: Record<ContentLocale, string>;
+  kind: "TOPIC_TEST" | "SECTION_TEST";
+  durationMinutes: number;
+  passPercent: number;
+  slots: ExamSlot[];
+};
+
+/** Upserts one seeded test by `externalId`; a test that already has attempts keeps its question set. */
+async function upsertExam(userId: string, courseId: string, exam: SeededExam): Promise<void> {
+  const { externalId, slots, ...fields } = exam;
+  const data = { userId, courseId, ...fields };
+  const stored = await db.mockExam.upsert({
+    where: { externalId },
+    create: { ...data, externalId },
+    update: data,
+    select: { id: true, _count: { select: { attempts: true } } },
+  });
+  if (stored._count.attempts > 0) return;
+  await db.$transaction(
+    [
+      db.mockExamQuestion.deleteMany({ where: { mockExamId: stored.id } }),
+      db.mockExamQuestion.createMany({
+        data: slots.map((slot, i) => ({ mockExamId: stored.id, ...slot, position: i + 1 })),
+      }),
+    ],
+    TRANSACTION_OPTIONS,
+  );
+}
+
+/**
+ * FEAT-12: a topic test after every topic and a part test after every part. The old area section tests are removed,
+ * or kept as mocks when they already have attempts (past results stay).
+ */
+async function upsertTopicAndPartTests(
+  userId: string,
+  courseId: string,
+  paper: Paper,
+  topics: TopicPlan,
+  bank: MockFile[],
+  questionIds: Map<string, string>,
+): Promise<number> {
+  const slotsOf = (ids: string[], section: "A" | "B"): ExamSlot[] =>
+    ids.flatMap((id) => {
+      const questionId = questionIds.get(id);
+      return questionId ? [{ questionId, section }] : [];
+    });
+  const exams: SeededExam[] = [
+    ...topicsOf(topics).map(
+      (topic): SeededExam => ({
+        externalId: `${topic.id}-TEST`,
+        ...topicTestTitle(topic),
+        kind: "TOPIC_TEST",
+        durationMinutes: TOPIC_TEST.durationMinutes,
+        passPercent: TOPIC_TEST.passPercent,
+        slots: slotsOf(pickTopicTestQuestions(topics, bank, topic.id), "A"),
+      }),
+    ),
+    ...topics.parts.map((part): SeededExam => {
+      const picked = pickPartTestQuestions(topics, bank, part.number);
+      return {
+        externalId: `${paper}-P${part.number}-TEST`,
+        ...partTestTitle(paper, part.number),
+        kind: "SECTION_TEST",
+        durationMinutes: PART_TEST.durationMinutes,
+        passPercent: PART_TEST.passPercent,
+        slots: [...slotsOf(picked.sectionA, "A"), ...slotsOf(picked.caseParts, "B")],
+      };
+    }),
+  ];
+  for (const exam of exams) await upsertExam(userId, courseId, exam);
+  const legacy = await db.mockExam.findMany({
+    where: { externalId: { in: PAPERS[paper].sectionTests.map((t) => t.id) } },
+    select: { id: true, _count: { select: { attempts: true } } },
+  });
+  for (const exam of legacy) {
+    if (exam._count.attempts > 0) await db.mockExam.update({ where: { id: exam.id }, data: { kind: "MOCK" } });
+    else await db.mockExam.delete({ where: { id: exam.id } });
+  }
+  return exams.length;
 }
 
 export type PaperTranslations = Map<string, Partial<Record<ContentLocale, MockTranslation>>>;
@@ -460,21 +637,31 @@ async function upsertTranslations(
   return count;
 }
 
+/** FEAT-12 data of a paper: its topic plan and extra topic questions, or null when the paper keeps its areas. */
+export type PaperTopics = { plan: TopicPlan; extras: MockFile[] };
+
 export async function seedPaper(
   userId: string,
   paper: Paper,
   mocks: MockFile[],
   lessons: LessonFile[] = [],
   translations: PaperTranslations = new Map(),
+  topics: PaperTopics | null = null,
 ): Promise<SeedSummary> {
-  const { courseId, moduleIds } = await ensureCourse(userId, paper);
-  await upsertLessons(lessons, moduleIds);
-  const layout = plan(mocks, moduleIds);
+  const bank = [...mocks, ...(topics?.extras ?? [])];
+  const course = await ensureCourse(userId, paper, topics?.plan ?? null);
+  const { courseId, moduleIds } = course;
+  await upsertLessons(lessons, course.lessonTargets);
+  const assign = topics?.plan.assign;
+  const layout = plan(bank, moduleIds, assign ? (id) => assign[id] ?? "" : undefined);
   const caseIds = await upsertCases(layout.cases);
   const questionIds = await upsertQuestions(layout.questions, caseIds);
+  if (topics) await finishTopicLayout(paper, course);
   const lockedMocks = await upsertMocks(userId, courseId, paper, mocks, questionIds);
-  const sectionTests = await upsertSectionTests(userId, courseId, paper, mocks, questionIds);
-  const translatedMocks = await upsertTranslations(mocks, translations, questionIds, caseIds);
+  const sectionTests = topics
+    ? await upsertTopicAndPartTests(userId, courseId, paper, topics.plan, bank, questionIds)
+    : await upsertSectionTests(userId, courseId, paper, mocks, questionIds);
+  const translatedMocks = await upsertTranslations(bank, translations, questionIds, caseIds);
   return {
     paper,
     course: PAPERS[paper].courseTitle,
@@ -495,12 +682,16 @@ export async function seedQuestionBank(root?: string): Promise<SeedSummary[]> {
       mocks: loadPaper(paper, root),
       lessons: loadLessons(paper, root),
     }))
-    .map((bank) => ({ ...bank, translations: loadTranslations(bank.paper, bank.mocks, root) }));
+    .map((bank) => ({ ...bank, topics: loadTopics(bank.paper, bank.mocks, root) }))
+    .map((bank) => ({
+      ...bank,
+      translations: loadTranslations(bank.paper, [...bank.mocks, ...(bank.topics?.extras ?? [])], root),
+    }));
   const owner = await db.user.findFirst({ orderBy: { createdAt: "asc" }, select: { id: true } });
   if (!owner) throw new NoAccountError();
   const summaries: SeedSummary[] = [];
-  for (const { paper, mocks, lessons, translations } of banks) {
-    summaries.push(await seedPaper(owner.id, paper, mocks, lessons, translations));
+  for (const { paper, mocks, lessons, translations, topics } of banks) {
+    summaries.push(await seedPaper(owner.id, paper, mocks, lessons, translations, topics));
   }
   return summaries;
 }

@@ -1,0 +1,146 @@
+{
+  "id": "FA-M00",
+  "title": "FA topic questions",
+  "durationMinutes": 0,
+  "passPercent": 50,
+  "sectionA": [
+    {
+      "id": "FA-M00-A01",
+      "area": "G",
+      "type": "number",
+      "marks": 2,
+      "prompt": "During the year Pax Co sold goods to its subsidiary Sol Co for $60,000 at a mark-up of 20% on cost. At the year end half of these goods were still in Sol Co's inventory. What is the unrealised profit, in $, to be eliminated on consolidation?",
+      "correct": 5000,
+      "commonMistakes": [
+        {
+          "answer": 6000,
+          "note": "You treated 20% as a margin on the selling price. A mark-up is on cost, so the profit is 20/120 of the selling price."
+        },
+        {
+          "answer": 10000,
+          "note": "This is the profit on all the goods sold; only the half still held in inventory at the year end is unrealised."
+        }
+      ],
+      "explanation": "Profit in the goods = $60,000 x 20/120 = $10,000. Half are still held, so the unrealised profit = $10,000 x 1/2 = $5,000."
+    },
+    {
+      "id": "FA-M00-A02",
+      "area": "G",
+      "type": "number",
+      "marks": 2,
+      "prompt": "Pax Co's revenue for the year was $800,000 and its subsidiary's revenue was $450,000. During the year Pax Co sold goods to the subsidiary for $70,000. What is consolidated revenue, in $?",
+      "correct": 1180000,
+      "commonMistakes": [
+        {
+          "answer": 1250000,
+          "note": "You added the two revenues but did not eliminate the intra-group sale of $70,000."
+        },
+        {
+          "answer": 1110000,
+          "note": "You eliminated the intra-group sale twice; it is deducted once from the combined revenue."
+        }
+      ],
+      "explanation": "Consolidated revenue = $800,000 + $450,000 - $70,000 intra-group sales = $1,180,000."
+    },
+    {
+      "id": "FA-M00-A03",
+      "area": "G",
+      "type": "number",
+      "marks": 2,
+      "prompt": "Pax Co's cost of sales was $500,000 and its subsidiary's was $280,000. Pax Co sold goods to the subsidiary for $70,000 during the year, and the unrealised profit on goods still held at the year end is $4,000. What is consolidated cost of sales, in $?",
+      "correct": 714000,
+      "commonMistakes": [
+        {
+          "answer": 706000,
+          "note": "You deducted the unrealised profit. It is added to cost of sales, because it reduces closing inventory and so increases cost of sales."
+        },
+        {
+          "answer": 710000,
+          "note": "You eliminated the intra-group purchase but forgot to add the unrealised profit to cost of sales."
+        }
+      ],
+      "explanation": "Consolidated cost of sales = $500,000 + $280,000 - $70,000 intra-group purchases + $4,000 unrealised profit = $714,000."
+    },
+    {
+      "id": "FA-M00-A04",
+      "area": "G",
+      "type": "number",
+      "marks": 2,
+      "prompt": "Sol Co, a 75% subsidiary, made a profit after tax of $120,000 for the year. During the year it sold goods to its parent, and the unrealised profit on goods still held by the parent at the year end is $8,000. What is the profit for the year attributable to the non-controlling interest, in $?",
+      "correct": 28000,
+      "commonMistakes": [
+        {
+          "answer": 30000,
+          "note": "You ignored the unrealised profit. The subsidiary was the seller, so its profit is reduced by $8,000 before the NCI share is taken."
+        },
+        {
+          "answer": 84000,
+          "note": "This is the parent's 75% share; the non-controlling interest owns the other 25%."
+        }
+      ],
+      "explanation": "Adjusted subsidiary profit = $120,000 - $8,000 = $112,000. NCI share = $112,000 x 25% = $28,000."
+    },
+    {
+      "id": "FA-M00-A05",
+      "area": "G",
+      "type": "number",
+      "marks": 2,
+      "prompt": "Pax Co acquired 80% of Sol Co on 1 April 20X6. Both companies have a year end of 31 December. Sol Co's revenue for the year ended 31 December 20X6 was $360,000, earned evenly. How much of Sol Co's revenue, in $, is included in consolidated revenue for the year?",
+      "correct": 270000,
+      "commonMistakes": [
+        {
+          "answer": 360000,
+          "note": "Only the revenue earned after the acquisition date is consolidated: 9 of the 12 months."
+        },
+        {
+          "answer": 216000,
+          "note": "You took 80% of the revenue. A subsidiary's income and expenses are consolidated in full; the NCI share is shown only as an allocation of profit."
+        }
+      ],
+      "explanation": "Sol Co is a subsidiary from 1 April, so 9 months are consolidated: $360,000 x 9/12 = $270,000 (in full, not 80%)."
+    },
+    {
+      "id": "FA-M00-A06",
+      "area": "G",
+      "type": "single",
+      "marks": 2,
+      "prompt": "How is the non-controlling interest's share of a subsidiary's profit presented in the consolidated statement of profit or loss?",
+      "options": [
+        "Deducted as an expense before profit for the year",
+        "Shown after profit for the year, as the part of profit attributable to the non-controlling interest",
+        "Included in other comprehensive income only",
+        "Added to consolidated revenue"
+      ],
+      "correct": [1],
+      "optionNotes": [
+        "It is not an expense: the whole of the subsidiary's profit is consolidated first, then shared out.",
+        null,
+        "The NCI share of profit is part of profit for the year, not other comprehensive income.",
+        "Revenue is never adjusted for the NCI; all of the subsidiary's revenue is included."
+      ],
+      "explanation": "The subsidiary's results are consolidated in full. Profit for the year is then split into the amount attributable to owners of the parent and the amount attributable to the non-controlling interest."
+    },
+    {
+      "id": "FA-M00-A07",
+      "area": "D",
+      "type": "single",
+      "marks": 2,
+      "prompt": "How is internally generated goodwill treated in the financial statements?",
+      "options": [
+        "Recognised as an intangible asset at its fair value",
+        "Not recognised as an asset",
+        "Capitalised and amortised over 10 years",
+        "Credited to the revaluation surplus"
+      ],
+      "correct": [1],
+      "optionNotes": [
+        "Internally generated goodwill cannot be measured reliably, so IAS 38 does not allow it to be recognised.",
+        null,
+        "There is no cost to capitalise: internally generated goodwill is never recognised, so it is not amortised.",
+        "Goodwill is not revalued; internally generated goodwill is not recognised at all."
+      ],
+      "explanation": "IAS 38 prohibits recognising internally generated goodwill, because it is not an identifiable resource whose cost can be measured reliably. Only purchased goodwill arising on a business combination is recognised."
+    }
+  ],
+  "sectionB": []
+}

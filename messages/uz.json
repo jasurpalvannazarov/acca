@@ -182,7 +182,11 @@
       "passedTest": "Topshirildi",
       "courseMocks": "Kursning sinov imtihonlari",
       "lessonStudied": "Dars o‘rganildi",
-      "lessonNotStudied": "Dars o‘rganilmagan"
+      "lessonNotStudied": "Dars o‘rganilmagan",
+      "topicTest": "Mavzu testi",
+      "partTest": "Qism testi",
+      "part": "{number}-qism",
+      "partProgress": "{done} / {total} mavzu o‘rganildi"
     }
   },
   "notFound": {
@@ -367,7 +371,8 @@
       "inProgress": "Davom etmoqda",
       "pending": "Tekshiriladigan yozma javoblar: {count}",
       "view": "Natijalar",
-      "continue": "Davom ettirish"
+      "continue": "Davom ettirish",
+      "infoUntimed": "{course} · {count} ta savol · {marks} ball · vaqt cheklanmagan · o‘tish {pass}%"
     },
     "exam": {
       "timeLeft": "Qolgan vaqt",
@@ -447,6 +452,8 @@
     },
     "breadcrumb": "Yoʻl",
     "sectionTests": "Oraliq imtihonlar",
-    "fullMocks": "To‘liq sinov imtihonlari"
+    "fullMocks": "To‘liq sinov imtihonlari",
+    "noTimeLimit": "Vaqt cheklanmagan",
+    "topicTests": "Mavzu testlari"
   }
 }

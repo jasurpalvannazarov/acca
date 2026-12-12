@@ -5,7 +5,7 @@ const db = vi.hoisted(() => {
   return {
     user: { findFirst: fn() },
     course: { findFirst: fn(), create: fn(), update: fn() },
-    module: { findMany: fn(), create: fn(), update: fn() },
+    module: { findMany: fn(), create: fn(), update: fn(), deleteMany: fn() },
     moduleLesson: { upsert: fn() },
     questionCase: { upsert: fn(), findMany: fn() },
     question: { findMany: fn(), create: fn(), update: fn() },
@@ -13,7 +13,7 @@ const db = vi.hoisted(() => {
     questionTranslation: { upsert: fn() },
     optionTranslation: { upsert: fn() },
     caseTranslation: { upsert: fn() },
-    mockExam: { upsert: fn() },
+    mockExam: { upsert: fn(), findMany: fn(), update: fn(), delete: fn() },
     mockExamQuestion: { deleteMany: fn(), createMany: fn() },
     $transaction: fn(),
   };
@@ -25,6 +25,7 @@ import {
   BankInvalidError,
   loadLessons,
   loadPaper,
+  loadTopics,
   NoAccountError,
   seedPaper,
   seedQuestionBank,
@@ -132,18 +133,22 @@ describe("question bank seed", () => {
       { area: "A", locale: "ru" as const, body: "# А" },
     ];
     await seedPaper("u1", "FA", MOCKS, lessons);
-    expect(db.moduleLesson.upsert.mock.calls.map((c) => c[0])).toEqual([
-      {
-        where: { moduleId_locale: { moduleId: "m1", locale: "en" } },
-        create: { moduleId: "m1", locale: "en", body: "# A" },
-        update: { body: "# A" },
-      },
-      {
-        where: { moduleId_locale: { moduleId: "m1", locale: "ru" } },
-        create: { moduleId: "m1", locale: "ru", body: "# А" },
-        update: { body: "# А" },
-      },
-    ]);
+    const calls = db.moduleLesson.upsert.mock.calls.map((c) => c[0]);
+    expect(calls).toHaveLength(2);
+    expect(calls).toEqual(
+      expect.arrayContaining([
+        {
+          where: { moduleId_locale: { moduleId: "m1", locale: "en" } },
+          create: { moduleId: "m1", locale: "en", body: "# A" },
+          update: { body: "# A" },
+        },
+        {
+          where: { moduleId_locale: { moduleId: "m1", locale: "ru" } },
+          create: { moduleId: "m1", locale: "ru", body: "# А" },
+          update: { body: "# А" },
+        },
+      ]),
+    );
   });
 
   it("loads the real lesson files of both papers", () => {
@@ -161,5 +166,42 @@ describe("question bank seed", () => {
       ["FA-T2", "FA section test 2: D–E"],
       ["FA-T3", "FA section test 3: F–H"],
     ]);
+  });
+});
+
+describe("FA topics seed (FEAT-12)", () => {
+  it("lays FA out by topic: 19 topic modules with parts, a topic test each, 4 part tests; old area modules go", async () => {
+    const topics = loadTopics("FA", loadPaper("FA"));
+    expect(topics).not.toBeNull();
+    const allMocks = loadPaper("FA");
+    db.module.findMany
+      .mockResolvedValueOnce([]) // ensureCourse: no modules yet
+      .mockResolvedValueOnce([
+        { id: "old-a", title: PAPERS.FA.areas.A, _count: { questions: 0, cases: 0 } },
+        { id: "old-d", title: PAPERS.FA.areas.D, _count: { questions: 2, cases: 0 } },
+      ]);
+    db.mockExam.findMany.mockResolvedValue([
+      { id: "legacy-1", _count: { attempts: 0 } },
+      { id: "legacy-2", _count: { attempts: 3 } },
+    ]);
+    const summary = await seedPaper("u1", "FA", allMocks, [], new Map(), topics);
+    const created = db.module.create.mock.calls.map((c) => c[0].data as { title: string; part: number });
+    expect(created).toHaveLength(19);
+    expect(created[0]).toMatchObject({ title: "Double entry bookkeeping (Chapter 3)", part: 1 });
+    expect(created[18]).toMatchObject({ part: 4 });
+    const exams = db.mockExam.upsert.mock.calls.map((c) => c[0].create as { kind: string; durationMinutes: number });
+    expect(exams.filter((e) => e.kind === "TOPIC_TEST")).toHaveLength(19);
+    expect(exams.filter((e) => e.kind === "TOPIC_TEST").every((e) => e.durationMinutes === 1440)).toBe(true);
+    expect(exams.filter((e) => e.kind === "SECTION_TEST").map((e) => e.durationMinutes)).toEqual([54, 54, 54, 54]);
+    expect(summary.sectionTests).toBe(23);
+    // The empty old module goes; the one with the owner's own questions stays.
+    expect(db.module.deleteMany).toHaveBeenCalledWith({ where: { id: { in: ["old-a"] } } });
+    // Old section tests: removed, or kept as a mock when they have attempts.
+    expect(db.mockExam.delete).toHaveBeenCalledWith({ where: { id: "legacy-1" } });
+    expect(db.mockExam.update).toHaveBeenCalledWith({ where: { id: "legacy-2" }, data: { kind: "MOCK" } });
+  });
+
+  it("a paper without topics.json keeps its areas", () => {
+    expect(loadTopics("FR", loadPaper("FR"))).toBeNull();
   });
 });

@@ -20,7 +20,7 @@ export async function MockExamRows({ exams }: { exams: MockExamSummary[] }): Pro
             <Translation text={exam.titleTr} />
             <p className="text-sm text-muted-foreground">
               {exam.courseTitle} · {t("questionCount", { count: exam.questionCount })} ·{" "}
-              {t("minutes", { count: exam.durationMinutes })}
+              {exam.kind === "TOPIC_TEST" ? t("noTimeLimit") : t("minutes", { count: exam.durationMinutes })}
             </p>
           </div>
           <span className="min-w-40 text-sm tabular-nums text-muted-foreground">

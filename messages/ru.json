@@ -182,7 +182,11 @@
       "passedTest": "Сдан",
       "courseMocks": "Пробные экзамены курса",
       "lessonStudied": "Урок изучен",
-      "lessonNotStudied": "Урок не изучен"
+      "lessonNotStudied": "Урок не изучен",
+      "topicTest": "Тест темы",
+      "partTest": "Тест части",
+      "part": "Часть {number}",
+      "partProgress": "Изучено тем: {done} / {total}"
     }
   },
   "notFound": {
@@ -367,7 +371,8 @@
       "inProgress": "Идёт",
       "pending": "Проверить письменных: {count}",
       "view": "Результаты",
-      "continue": "Продолжить"
+      "continue": "Продолжить",
+      "infoUntimed": "{course} · {count, plural, one {# вопрос} few {# вопроса} many {# вопросов} other {# вопроса}} · {marks} баллов · без ограничения времени · проходной {pass}%"
     },
     "exam": {
       "timeLeft": "Осталось",
@@ -447,6 +452,8 @@
     },
     "breadcrumb": "Навигационная цепочка",
     "sectionTests": "Промежуточные экзамены",
-    "fullMocks": "Полные пробные экзамены"
+    "fullMocks": "Полные пробные экзамены",
+    "noTimeLimit": "Без ограничения времени",
+    "topicTests": "Тесты тем"
   }
 }

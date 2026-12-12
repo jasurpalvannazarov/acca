@@ -182,7 +182,11 @@
       "passedTest": "Passed",
       "courseMocks": "Mock exams for this course",
       "lessonStudied": "Lesson studied",
-      "lessonNotStudied": "Lesson not studied"
+      "lessonNotStudied": "Lesson not studied",
+      "topicTest": "Topic test",
+      "partTest": "Part test",
+      "part": "Part {number}",
+      "partProgress": "{done} / {total} topics studied"
     }
   },
   "notFound": {
@@ -367,7 +371,8 @@
       "inProgress": "In progress",
       "pending": "{count} written to mark",
       "view": "Results",
-      "continue": "Continue"
+      "continue": "Continue",
+      "infoUntimed": "{course} · {count, plural, one {# question} other {# questions}} · {marks} marks · no time limit · pass {pass}%"
     },
     "exam": {
       "timeLeft": "Time left",
@@ -447,6 +452,8 @@
     },
     "breadcrumb": "Breadcrumb",
     "sectionTests": "Section tests",
-    "fullMocks": "Full mock exams"
+    "fullMocks": "Full mock exams",
+    "noTimeLimit": "No time limit",
+    "topicTests": "Topic tests"
   }
 }

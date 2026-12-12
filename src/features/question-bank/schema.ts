@@ -474,3 +474,105 @@ export function examTitleI18n(
     ? { ru: `${paper} пробный экзамен ${number}`, uz: `${paper} sinov imtihoni ${number}` }
     : { ru: `${paper} промежуточный экзамен ${number}: ${range}`, uz: `${paper} oraliq imtihoni ${number}: ${range}` };
 }
+
+// ---------- topics, topic tests and part tests (FEAT-12) ----------
+
+const topicSchema = z.object({
+  id: z.string().regex(/^[A-Z]{2}-CH\d{2}$/),
+  title: text,
+  titleI18n: z.object({ ru: text, uz: text }),
+  /** The area(s) whose lesson is shown in this topic, e.g. "D" or "AB". */
+  lesson: z.string().regex(/^[A-Z]+$/),
+});
+
+/** prisma/data/<paper>/topics.json: the class schedule (parts → topics) and the topic of every question and case. */
+export const topicPlanSchema = z.object({
+  parts: z.array(z.object({ number: z.number().int().min(1), topics: z.array(topicSchema).min(1) })).min(1),
+  assign: z.record(z.string(), z.string()),
+});
+export type TopicPlan = z.infer<typeof topicPlanSchema>;
+export type Topic = z.infer<typeof topicSchema> & { part: number };
+
+export const TOPIC_TEST = { questions: 10, durationMinutes: 1440, passPercent: 50 } as const;
+export const PART_TEST = { questions: 30, durationMinutes: 54, passPercent: 50 } as const;
+/** Parts whose test also includes one Section B case (financial statements, consolidation). */
+const PARTS_WITH_CASE = new Set([3, 4]);
+
+export const topicsOf = (plan: TopicPlan): Topic[] =>
+  plan.parts.flatMap((p) => p.topics.map((t) => ({ ...t, part: p.number })));
+
+/** Every question and case of the bank (mocks + extra topic questions) belongs to exactly one known topic. */
+export function topicPlanErrors(plan: TopicPlan, mocks: MockFile[]): string[] {
+  const errors: string[] = [];
+  const topics = topicsOf(plan);
+  const known = new Set(topics.map((t) => t.id));
+  if (known.size !== topics.length) errors.push("topics: duplicate topic id");
+  const ids = new Set<string>();
+  for (const m of mocks) {
+    for (const q of m.sectionA) ids.add(q.id);
+    for (const c of [...m.sectionB, ...(m.sectionC ?? [])]) ids.add(c.id);
+  }
+  for (const id of ids) {
+    const topic = plan.assign[id];
+    if (!topic) errors.push(`${id}: no topic`);
+    else if (!known.has(topic)) errors.push(`${id}: unknown topic ${topic}`);
+  }
+  for (const id of Object.keys(plan.assign)) if (!ids.has(id)) errors.push(`${id}: assigned but not in the bank`);
+  for (const t of topics) {
+    const count = topicQuestionIds(plan, mocks, t.id).length;
+    if (count < TOPIC_TEST.questions) errors.push(`${t.id}: only ${count} Section A questions (needs ${TOPIC_TEST.questions})`);
+  }
+  return errors;
+}
+
+/** The topic's Section A questions in file order (mocks first, extra questions last). */
+export function topicQuestionIds(plan: TopicPlan, mocks: MockFile[], topicId: string): string[] {
+  return mocks.flatMap((m) => m.sectionA.filter((q) => plan.assign[q.id] === topicId).map((q) => q.id));
+}
+
+/** Topic test: the topic's first questions — deterministic, so re-seeding keeps the test. */
+export function pickTopicTestQuestions(plan: TopicPlan, mocks: MockFile[], topicId: string): string[] {
+  return topicQuestionIds(plan, mocks, topicId).slice(0, TOPIC_TEST.questions);
+}
+
+/**
+ * Part test: one Section B case for parts 3–4 (the first case of the part's topics), then Section A questions taken in
+ * turn from each topic, starting from the end of each topic's list (so they overlap little with the topic tests).
+ */
+export function pickPartTestQuestions(
+  plan: TopicPlan,
+  mocks: MockFile[],
+  part: number,
+): { caseId: string | null; caseParts: string[]; sectionA: string[] } {
+  const topics = topicsOf(plan).filter((t) => t.part === part);
+  const inPart = new Set(topics.map((t) => t.id));
+  const bankCase = PARTS_WITH_CASE.has(part)
+    ? mocks.flatMap((m) => m.sectionB).find((c) => inPart.has(plan.assign[c.id] ?? ""))
+    : undefined;
+  const caseParts = bankCase ? bankCase.parts.map((p) => p.id) : [];
+  const lists = topics.map((t) => [...topicQuestionIds(plan, mocks, t.id)].reverse());
+  const sectionA: string[] = [];
+  const count = PART_TEST.questions - caseParts.length;
+  for (let round = 0; sectionA.length < count && lists.some((l) => round < l.length); round += 1) {
+    for (const list of lists) {
+      const id = list[round];
+      if (id && sectionA.length < count) sectionA.push(id);
+    }
+  }
+  return { caseId: bankCase?.id ?? null, caseParts, sectionA };
+}
+
+export const topicTestTitle = (topic: Pick<Topic, "title" | "titleI18n">): { title: string } & {
+  titleI18n: Record<ContentLocale, string>;
+} => ({
+  title: `Test: ${topic.title}`,
+  titleI18n: { ru: `Тест: ${topic.titleI18n.ru}`, uz: `Test: ${topic.titleI18n.uz}` },
+});
+
+export const partTestTitle = (
+  paper: Paper,
+  part: number,
+): { title: string; titleI18n: Record<ContentLocale, string> } => ({
+  title: `${paper} part ${part} test`,
+  titleI18n: { ru: `${paper}: тест ${part}-й части`, uz: `${paper}: ${part}-qism testi` },
+});

@@ -85,11 +85,14 @@ test("the seed loads both banks for the account and a second run duplicates noth
   const env = { ...process.env, ...E2E_ENV };
   execSync("npm run -s seed", { env, stdio: "pipe" });
   const output = execSync("npm run -s seed", { env, encoding: "utf8" });
-  expect(output).toContain("Seeded FA — Financial Accounting: 450 questions, 20 cases, 10 mock exams");
+  expect(output).toContain("Seeded FA — Financial Accounting: 457 questions, 20 cases, 10 mock exams");
   expect(output).toContain("Seeded FR — Financial Reporting: 430 questions, 50 cases, 10 mock exams");
-  expect(await count("SELECT count(*) AS n FROM questions WHERE external_id IS NOT NULL")).toBe(880);
+  expect(await count("SELECT count(*) AS n FROM questions WHERE external_id IS NOT NULL")).toBe(887);
   expect(await count("SELECT count(*) AS n FROM mock_exams WHERE external_id IS NOT NULL AND kind = 'MOCK'")).toBe(20);
-  expect(await count("SELECT count(*) AS n FROM mock_exams WHERE kind = 'SECTION_TEST'")).toBe(5);
+  // FEAT-12: FA has 4 part tests and 19 topic tests; FR keeps its 2 section tests.
+  expect(await count("SELECT count(*) AS n FROM mock_exams WHERE kind = 'SECTION_TEST'")).toBe(6);
+  expect(await count("SELECT count(*) AS n FROM mock_exams WHERE kind = 'TOPIC_TEST'")).toBe(19);
+  expect(await count("SELECT count(*) AS n FROM modules WHERE part IS NOT NULL")).toBe(19);
   expect(
     await count(
       "SELECT count(*) AS n FROM courses WHERE title IN ('FA — Financial Accounting', 'FR — Financial Reporting')",
@@ -146,13 +149,15 @@ test("a large seeded module lists its questions 50 per page (BUG-03-c)", async (
 test("a seeded module shows its lesson in the interface language (FEAT-08)", async () => {
   await page.goto("/courses");
   await page.getByRole("link", { name: "FA — Financial Accounting" }).click();
-  await page.getByRole("link", { name: "A. The context and purpose of financial reporting", exact: true }).click();
+  await page
+    .getByRole("link", { name: "Theory, regulatory and conceptual framework (Chapters 1–2)", exact: true })
+    .click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
   await expect(page.getByRole("heading", { name: "Why financial reporting exists" })).toBeVisible();
   await page.getByRole("button", { name: "Русский" }).click();
   await expect(page.getByRole("heading", { name: "Зачем нужна финансовая отчётность" })).toBeVisible();
   await expect(
-    page.getByRole("heading", { level: 1, name: /A\. Контекст и цель финансовой отчётности/ }),
+    page.getByRole("heading", { level: 1, name: /Теория, регулирование и концептуальные основы/ }),
   ).toBeVisible();
   await page.getByRole("button", { name: "Oʻzbekcha" }).click();
   await expect(page.getByRole("heading", { name: "Moliyaviy hisobot nima uchun kerak" })).toBeVisible();
@@ -160,34 +165,52 @@ test("a seeded module shows its lesson in the interface language (FEAT-08)", asy
   await expect(page.getByRole("heading", { name: "Why financial reporting exists" })).toBeVisible();
 });
 
-test("the course page shows the learning path with section tests, and they are sat like mocks (FEAT-09)", async () => {
+test("FA follows the schedule: parts of topics, a topic test after each topic, a part test after each part (FEAT-12)", async () => {
   await page.goto("/courses");
   await page.getByRole("link", { name: "FA — Financial Accounting" }).click();
   await expect(page.getByRole("heading", { name: "Learning path" })).toBeVisible();
-  const steps = page.getByRole("region", { name: "Learning path" }).getByRole("list").first().getByRole("listitem");
-  const titles = await steps.allInnerTexts();
+  for (const part of [1, 2, 3, 4]) await expect(page.getByRole("heading", { name: `Part ${part}` })).toBeVisible();
+  const part1 = page.getByRole("region", { name: "Part 1" }).getByRole("listitem");
+  const titles = await part1.allInnerTexts();
   const indexOf = (text: string) => titles.findIndex((t) => t.includes(text));
-  expect(indexOf("FA section test 1: A–C")).toBe(indexOf("C. The use of double-entry and accounting systems") + 1);
-  expect(indexOf("FA section test 3: F–H")).toBe(titles.length - 1);
-  await expect(page.getByRole("heading", { name: "Mock exams for this course" })).toBeVisible();
+  expect(indexOf("Double entry bookkeeping (Chapter 3)")).toBe(0);
+  expect(indexOf("Test: Double entry bookkeeping (Chapter 3)")).toBe(1);
+  expect(titles[1]?.toLowerCase()).toContain("topic test");
+  expect(indexOf("FA part 1 test")).toBe(titles.length - 1);
+  expect(titles[titles.length - 1]?.toLowerCase()).toContain("part test");
+  await expect(page.getByText("0 / 6 topics studied")).toBeVisible();
 
-  await page.goto("/mock-exams");
-  await expect(page.getByRole("heading", { name: "Section tests" })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Full mock exams" })).toBeVisible();
-  await page.getByRole("link", { name: "FA section test 2: D–E", exact: true }).click();
-  await expect(page.getByRole("heading", { level: 1, name: "FA section test 2: D–E" })).toBeVisible();
-  await expect(page.getByText("25 questions", { exact: false })).toBeVisible();
+  // A topic test: about 10 questions, no countdown, results with explanations.
+  await page.getByRole("link", { name: "Test: Sales tax, discounts and returns (Chapter 4)", exact: true }).click();
+  await expect(page.getByText("no time limit", { exact: false })).toBeVisible();
   await page.getByRole("button", { name: "Start exam" }).click();
-  await expect(page.getByText("Question 1 of 25")).toBeVisible();
+  await expect(page.getByText("Question 1 of 10")).toBeVisible();
+  await expect(page.getByText("No time limit")).toBeVisible();
+  await expect(page.getByRole("timer")).toHaveCount(0);
+  await page.getByLabel("Your answer").fill("2,400");
   await page.getByRole("button", { name: "Submit exam" }).click();
   await page.getByRole("button", { name: "Submit", exact: true }).click();
-  await expect(page.getByText("0 / 50 marks · 0%")).toBeVisible();
+  await expect(page.getByText("0 / 20 marks · 0%")).toBeVisible();
+  await expect(page.getByText("use 20/120", { exact: false })).toBeVisible();
+
+  // A part test is sat like a mock: 30 questions, 54 minutes.
+  await page.goto("/mock-exams");
+  await expect(page.getByRole("heading", { name: "Section tests" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Topic tests" })).toBeVisible();
+  await page.getByRole("link", { name: "FA part 3 test", exact: true }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "FA part 3 test" })).toBeVisible();
+  await expect(page.getByText(/30 questions · \d+ marks · 54 min · pass 50%/)).toBeVisible();
+  await page.getByRole("button", { name: "Start exam" }).click();
+  await expect(page.getByText("Question 1 of 30")).toBeVisible();
+  await expect(page.getByRole("timer")).toBeVisible();
 });
 
 test("a wrong practice answer explains why it is wrong (FEAT-10)", async () => {
   await page.goto("/courses");
   await page.getByRole("link", { name: "FA — Financial Accounting" }).click();
-  await page.getByRole("link", { name: "A. The context and purpose of financial reporting", exact: true }).click();
+  await page
+    .getByRole("link", { name: "Theory, regulatory and conceptual framework (Chapters 1–2)", exact: true })
+    .click();
   await page.getByRole("link", { name: /^Practise/ }).click();
   await page.getByRole("radio", { name: "The IFRS Foundation", exact: true }).click();
   await page.getByRole("button", { name: "Check answer" }).click();
@@ -196,7 +219,7 @@ test("a wrong practice answer explains why it is wrong (FEAT-10)", async () => {
 
   await page.goto("/courses");
   await page.getByRole("link", { name: "FA — Financial Accounting" }).click();
-  await page.getByRole("link", { name: "D. Recording transactions and events", exact: true }).click();
+  await page.getByRole("link", { name: "Sales tax, discounts and returns (Chapter 4)", exact: true }).click();
   await page.getByRole("link", { name: /^Practise/ }).click();
   await page.getByLabel("Your answer").fill("2,400");
   await page.getByRole("button", { name: "Check answer" }).click();
@@ -206,16 +229,18 @@ test("a wrong practice answer explains why it is wrong (FEAT-10)", async () => {
 test("study content stays in English with the translation underneath (FEAT-11)", async () => {
   await page.goto("/courses");
   await page.getByRole("link", { name: "FA — Financial Accounting" }).click();
-  await page.getByRole("link", { name: "A. The context and purpose of financial reporting", exact: true }).click();
+  await page
+    .getByRole("link", { name: "Theory, regulatory and conceptual framework (Chapters 1–2)", exact: true })
+    .click();
   await page.getByRole("button", { name: "Русский" }).click();
   // The module title: English first, its translation under it.
   // Read as two phrases, each in its own language (BUG-11-a).
   const h1 = page.getByRole("heading", { level: 1 });
   await expect(h1).toHaveText(
-    "A. The context and purpose of financial reporting A. Контекст и цель финансовой отчётности",
+    "Theory, regulatory and conceptual framework (Chapters 1–2) Теория, регулирование и концептуальные основы (главы 1–2)",
   );
-  await expect(h1.locator('[lang="en"]')).toHaveText("A. The context and purpose of financial reporting");
-  await expect(h1.locator('[lang="ru"]')).toHaveText("A. Контекст и цель финансовой отчётности");
+  await expect(h1.locator('[lang="en"]')).toHaveText("Theory, regulatory and conceptual framework (Chapters 1–2)");
+  await expect(h1.locator('[lang="ru"]')).toHaveText("Теория, регулирование и концептуальные основы (главы 1–2)");
   await page.getByRole("link", { name: /^Практика/ }).click();
   await expect(page.getByText("Which body is responsible for developing and issuing IFRS Standards?")).toBeVisible();
   await expect(page.getByText("Какой орган отвечает за разработку и выпуск стандартов МСФО (IFRS)?")).toBeVisible();

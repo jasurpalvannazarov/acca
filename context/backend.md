@@ -106,6 +106,7 @@ Better Auth tables (`user`, `session`, `account`, `verification`) — generated 
 | Module | courseId | String | no | — | FK course, cascade |
 | Module | title | String | no | — | 1–120 chars |
 | Module | notes | Text | no | "" | Markdown |
+| Module | part | Int | yes | null | FEAT-12: course part of a seeded FA topic |
 | Module | position | Int | no | — | order within the course; unique (courseId, position) |
 | ModuleCompletion | userId, moduleId | String | no | — | unique (userId, moduleId); FK cascade |
 | ModuleCompletion | completedAt | DateTime | no | now() | |
@@ -149,7 +150,7 @@ Better Auth tables (`user`, `session`, `account`, `verification`) — generated 
 | MockExam | title | String | no | — | |
 | MockExam | durationMinutes | Int | no | — | 1–300 |
 | MockExam | passPercent | Int | no | 50 | |
-| MockExam | kind | enum ExamKind (`MOCK`, `SECTION_TEST`) | no | `MOCK` | FEAT-09: section tests per group of modules |
+| MockExam | kind | enum ExamKind (`MOCK`, `SECTION_TEST`, `TOPIC_TEST`) | no | `MOCK` | FEAT-09: section tests per group of modules; FEAT-12: `SECTION_TEST` = FA part tests, `TOPIC_TEST` = untimed test after a topic (duration 1440 = safety cap) |
 | MockExam | externalId | String | yes | null | e.g. `FA-M01`; unique per user |
 | MockExamQuestion | mockExamId, questionId | String | no | — | unique pair; FK cascade |
 | MockExamQuestion | position | Int | no | — | |
@@ -210,6 +211,7 @@ Better Auth tables (`user`, `session`, `account`, `verification`) — generated 
 
 Dated, newest first: what changed and which feature asked for it.
 
+- 2026-12-12 `20261212062342_topics_and_topic_tests` — `modules.part` (Int, null), `ExamKind` value `TOPIC_TEST` — FEAT-12
 - 2026-12-09 `20261209151154_content_translations` — `question_translations`, `option_translations`, `case_translations` (unique per row + locale, cascade); `title_i18n` (Json) on courses, modules, mock_exams — FEAT-11
 - 2026-12-09 `20261209145757_common_mistakes` — `questions.common_mistakes` (Json) — FEAT-10
 - 2026-12-09 `20261209145746_mistake_notes` — `question_options.note` (Text) — FEAT-10

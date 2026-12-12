@@ -216,9 +216,17 @@ describe("courses service", () => {
     ]);
     const path = await service.getLearningPath("u1", "c1");
     expect(path.steps).toEqual([
-      { kind: "module", id: "m1", title: "A", titleTr: null, completed: true, accuracy: 67 },
-      { kind: "test", id: "t1", title: "FA section test 1", titleTr: null, bestPercent: 50, passed: false },
-      { kind: "module", id: "m2", title: "B", titleTr: null, completed: false, accuracy: null },
+      { kind: "module", id: "m1", title: "A", titleTr: null, completed: true, accuracy: 67, part: undefined },
+      {
+        kind: "test",
+        testKind: "section",
+        id: "t1",
+        title: "FA section test 1",
+        titleTr: null,
+        bestPercent: 50,
+        passed: false,
+      },
+      { kind: "module", id: "m2", title: "B", titleTr: null, completed: false, accuracy: null, part: undefined },
     ]);
     expect(path.nextId).toBe("t1");
     expect(db.practiceAttempt.findMany.mock.calls[0]?.[0].where).toEqual({

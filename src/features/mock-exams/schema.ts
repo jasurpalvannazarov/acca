@@ -147,7 +147,7 @@ export { isPassed, percentOf } from "@/lib/percent";
 
 // ---------- shapes the UI receives (never raw Prisma records) ----------
 
-export type ExamKind = "MOCK" | "SECTION_TEST";
+export type ExamKind = "MOCK" | "SECTION_TEST" | "TOPIC_TEST";
 
 export type MockExamSummary = {
   id: string;
@@ -202,6 +202,8 @@ export type MockExamDetail = {
   courseId: string;
   courseTitle: string;
   durationMinutes: number;
+  /** FEAT-12: topic tests have no time limit (the stored duration is only a safety cap). */
+  untimed: boolean;
   passPercent: number;
   questionCount: number;
   totalMarks: number;
@@ -234,6 +236,8 @@ export type AttemptSession = {
   examId: string;
   examTitle: string;
   examTitleTr: string | null;
+  /** FEAT-12: no countdown and no auto-submit (topic tests). */
+  untimed: boolean;
   endsAt: string;
   serverNow: string;
   questions: ExamQuestion[];
