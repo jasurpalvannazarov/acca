@@ -261,3 +261,13 @@ test("study content stays in English with the translation underneath (FEAT-11)",
   await expect(page.getByText("Which body is responsible for developing and issuing IFRS Standards?")).toBeVisible();
   await expect(page.getByText("Какой орган отвечает за разработку и выпуск стандартов МСФО (IFRS)?")).toHaveCount(0);
 });
+
+test("a topic shows its own chapter lesson in the interface language (FEAT-12)", async () => {
+  await page.goto("/courses");
+  await page.getByRole("link", { name: "FA — Financial Accounting" }).click();
+  await page.getByRole("link", { name: "Sales tax, discounts and returns (Chapter 4)", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "How sales tax works" })).toBeVisible();
+  await page.getByRole("button", { name: "Русский" }).click();
+  await expect(page.getByRole("heading", { name: "Как работает налог с продаж" })).toBeVisible();
+  await page.getByRole("button", { name: "English" }).click();
+});

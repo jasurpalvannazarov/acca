@@ -47,7 +47,9 @@ export default async function ModulePage({ params }: { params: Params }): Promis
             <Original text={courseModule.title} translated={courseModule.titleTr} />
             <Translation text={courseModule.titleTr} className="text-base" />
           </h1>
-          {lesson?.title && lesson.title !== courseModule.title && lesson.title !== courseModule.titleTr ? (
+          {/* The lesson title is shown only when it adds something (a topic lesson repeats the topic name). */}
+          {lesson?.title &&
+          ![courseModule.title, courseModule.titleTr ?? ""].some((t) => t.startsWith(lesson.title ?? "")) ? (
             <p className="mt-1 text-lg text-muted-foreground">{lesson.title}</p>
           ) : null}
         </div>

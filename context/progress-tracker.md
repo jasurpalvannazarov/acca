@@ -9,7 +9,7 @@ before finishing. Sessions resume from this file, not from chat history.
 
 > The single next action. Every stage updates this line as its last step.
 
-- `/review 12` (practice rounds released 2026-12-12; exam on 2026-12-29).
+- `/review 12`; release the chapter lessons when the developer says "push to main" (exam on 2026-12-29).
 
 ---
 
@@ -40,6 +40,8 @@ Statuses: `todo` · `in-progress` · `done` (derived from the capability checkbo
 Append-only, newest first. One dated line per significant event (build, review, solve,
 scope change), with the gates that ran.
 
+- 2026-12-12: FEAT-12 follow-up — 16 chapter lessons (Ch4–Ch17, Ch19, Ch20) in en/ru/uz. Gates: lint ✓ typecheck ✓
+  vitest 208 ✓ playwright question-bank 9 ✓.
 - 2026-12-12: FEAT-12 follow-up — practice rounds of 10 (mistakes first, then unseen). Gates: lint ✓ typecheck ✓
   vitest 208 ✓ playwright 39 ✓ (re-run after a cold-server first run).
 - 2026-12-12: build FEAT-12 — FA in 4 parts × 19 chapter topics, topic test (10 q, untimed) after each topic, part test
