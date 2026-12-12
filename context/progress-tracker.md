@@ -9,7 +9,7 @@ before finishing. Sessions resume from this file, not from chat history.
 
 > The single next action. Every stage updates this line as its last step.
 
-- Run `/review 11` to confirm (BUG-11-a solved); released to production 2026-12-10.
+- FEAT-11 is done.
 
 ---
 
@@ -29,7 +29,7 @@ Statuses: `todo` · `in-progress` · `done` (derived from the capability checkbo
 | FEAT-08 | Lessons | done | 5/5 | 0 | 2026-12-09 |
 | FEAT-09 | Learning path and section tests | done | 5/5 | 0 | 2026-12-09 |
 | FEAT-10 | Mistake explanations | done | 4/4 | 0 | 2026-12-09 |
-| FEAT-11 | Question bank in Uzbek and Russian | done | 6/6 | 0 | 2026-12-10 |
+| FEAT-11 | Question bank in Uzbek and Russian | done | 6/6 | 0 | 2026-12-12 |
 
 
 ---
@@ -39,6 +39,8 @@ Statuses: `todo` · `in-progress` · `done` (derived from the capability checkbo
 Append-only, newest first. One dated line per significant event (build, review, solve,
 scope change), with the gates that ran.
 
+- 2026-12-12: /review 11 — 6/6 available, 0 open bugs (BUG-11-a confirmed). Gates: lint ✓ typecheck ✓ vitest 198 ✓
+  playwright 39 ✓ (re-run; first run hit the cold server and the known auth overflow flake) design lint 0.
 - 2026-12-10: /solve 11 — BUG-11-a solved (`lang="en"` on English study text, `lang` on translations, spaced names).
   Gates: lint ✓ typecheck ✓ vitest 198 ✓ playwright 39 ✓ design lint 0.
 - 2026-12-10: /review 11 — 5/6 available, 1 minor bug (BUG-11-a, English text lacks `lang="en"`). Gates: lint ✓ typecheck ✓

@@ -41,6 +41,16 @@ so the student learns the English terms and still understands every line.
 
 <!-- Written by /review. Leave empty. -->
 
+### 2026-12-12 — /review: 6/6 available, 0 bugs
+- [x] Data — 40 i18n files; data test in `test/features/question-bank/schema.spec.ts` passes
+- [x] Number check — `translationErrors`, same data test passes
+- [x] Stored per language, idempotent — `test/features/question-bank/service.spec.ts` passes (mock `title_i18n` asserted)
+- [x] English with translation underneath — `src/components/Translation.tsx` (`Translation`, `MarkdownTranslation`, `Original`, `englishIf`); `test/lib/content-locale.spec.ts`, `test/lib/mistakes.spec.ts` and e2e FEAT-11 (two-phrase h1, `lang="en"` / `lang="ru"`) pass; BUG-11-a confirmed solved
+- [x] Titles — courses, dashboard and mock-exams service specs pass
+- [x] Marking unchanged — practice / mock-exams specs and FA/FR mock e2e at 100% pass
+- Gates: lint ✓ typecheck ✓ vitest 198 ✓ playwright 39 ✓ design lint 0
+- Warnings: first e2e run after the container restart timed out on the cold server and hit the known auth 360px overflow flake (8px, not FEAT-11); the re-run passed 39/39
+
 ### 2026-12-10 — /solve: BUG-11-a solved
 - English study text marked `lang="en"`, translations carry the interface language, title and translation read as two phrases; e2e FEAT-11 regression passes; gates: lint ✓ typecheck ✓ vitest 198 ✓ playwright 39 ✓ design lint 0
 
