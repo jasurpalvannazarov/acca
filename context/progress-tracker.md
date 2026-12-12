@@ -9,7 +9,7 @@ before finishing. Sessions resume from this file, not from chat history.
 
 > The single next action. Every stage updates this line as its last step.
 
-- `/review 12`, then release to production when the developer says "push to main" (exam on 2026-12-29).
+- `/review 12` (released to production 2026-12-12; exam on 2026-12-29).
 
 ---
 
