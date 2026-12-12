@@ -151,7 +151,19 @@ export async function deleteQuestion(userId: string, questionId: string): Promis
   return { moduleId: question.moduleId };
 }
 
-/** The module's practice set without answers. WRITTEN parts are self-marked in mock exams only. */
+/** FEAT-12 follow-up (developer, 2026-12-12): one practice round is at most 10 questions. */
+export const PRACTICE_ROUND = 10;
+
+/**
+ * Rank for the next round: last answered wrong first (repeat the mistakes), then never answered, then last answered
+ * right; ties keep the module order. So each round brings back the mistakes and then new questions.
+ */
+const roundRank = (last: { isCorrect: boolean } | undefined): number => (!last ? 1 : last.isCorrect ? 2 : 0);
+
+/**
+ * One practice round of the module without answers (at most `PRACTICE_ROUND`). WRITTEN parts are self-marked in mock
+ * exams only.
+ */
 export async function getPracticeQuestions(
   userId: string,
   moduleId: string,
@@ -165,6 +177,7 @@ export async function getPracticeQuestions(
       id: true,
       type: true,
       prompt: true,
+      attempts: { where: { userId }, orderBy: { createdAt: "desc" }, take: 1, select: { isCorrect: true } },
       translations: { ...inLocale(locale), select: { prompt: true } },
       options: {
         orderBy: { position: "asc" },
@@ -179,7 +192,11 @@ export async function getPracticeQuestions(
       },
     },
   });
-  return questions.map((q) => ({ id: q.id, type: q.type, ...localizeQuestion(q) }));
+  return questions
+    .map((q, index) => ({ q, index, rank: roundRank(q.attempts[0]) }))
+    .sort((a, b) => a.rank - b.rank || a.index - b.index)
+    .slice(0, PRACTICE_ROUND)
+    .map(({ q }) => ({ id: q.id, type: q.type, ...localizeQuestion(q) }));
 }
 
 export async function countPracticeQuestions(userId: string, moduleId: string): Promise<number> {

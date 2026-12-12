@@ -34,6 +34,7 @@ describe("practice service", () => {
         id: "q1",
         type: "SINGLE",
         prompt: "P",
+        attempts: [],
         translations: [],
         options: [{ id: "o1", text: "A", translations: [] }],
         case: null,
@@ -43,7 +44,29 @@ describe("practice service", () => {
     expect(questions[0]?.options[0]).toEqual({ id: "o1", text: "A" });
     expect(questions[0]?.translation).toBeNull();
     expect(db.question.findMany.mock.calls[0]?.[0].where).toEqual({ moduleId: "m1", type: { not: "WRITTEN" } });
-    expect(JSON.stringify(db.question.findMany.mock.calls[0]?.[0].select)).not.toContain("isCorrect");
+    expect(JSON.stringify(db.question.findMany.mock.calls[0]?.[0].select.options)).not.toContain("isCorrect");
+    expect(questions[0]).not.toHaveProperty("attempts");
+  });
+
+  it("serves a round of at most 10: last answered wrong first, then unseen, then right (FEAT-12)", async () => {
+    const q = (id: string, last: boolean | null) => ({
+      id,
+      type: "SINGLE",
+      prompt: id,
+      attempts: last === null ? [] : [{ isCorrect: last }],
+      translations: [],
+      options: [],
+      case: null,
+    });
+    db.question.findMany.mockResolvedValue([
+      q("right1", true),
+      q("wrong1", false),
+      ...Array.from({ length: 9 }, (_, i) => q(`new${i + 1}`, null)),
+      q("wrong2", false),
+    ]);
+    const round = await service.getPracticeQuestions("u1", "m1");
+    expect(round.map((r) => r.id)).toEqual(["wrong1", "wrong2", ...Array.from({ length: 8 }, (_, i) => `new${i + 1}`)]);
+    expect(db.question.findMany.mock.calls[0]?.[0].select.attempts).toMatchObject({ where: { userId: "u1" }, take: 1 });
   });
 
   it("refuses another user's module", async () => {
@@ -158,6 +181,7 @@ describe("practice service", () => {
         id: "q1",
         type: "SINGLE",
         prompt: "Which is an asset?",
+        attempts: [],
         translations: [{ prompt: "Что из этого актив?" }],
         options: [{ id: "o1", text: "Inventory", translations: [{ text: "Запасы" }] }],
         case: null,

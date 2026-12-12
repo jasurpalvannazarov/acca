@@ -8,7 +8,7 @@ import { CompletionToggle } from "@/features/courses/components/CompletionToggle
 import { Markdown } from "@/components/Markdown";
 import { splitLessonTitle } from "@/features/courses/schema";
 import { getModule, NotFoundError } from "@/features/courses/service";
-import { countPracticeQuestions } from "@/features/practice/service";
+import { countPracticeQuestions, PRACTICE_ROUND } from "@/features/practice/service";
 import { isLocale } from "@/i18n/locales";
 import { requirePageUser } from "@/lib/auth";
 import { Original, Translation } from "@/components/Translation";
@@ -56,7 +56,7 @@ export default async function ModulePage({ params }: { params: Params }): Promis
             <Button asChild className="h-11 px-4">
               <Link href={`${moduleBase}/practice`}>
                 <PlayIcon aria-hidden="true" />
-                {tp("practise", { count: questionCount })}
+                {tp("practise", { count: Math.min(questionCount, PRACTICE_ROUND) })}
               </Link>
             </Button>
           ) : null}
