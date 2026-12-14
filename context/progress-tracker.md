@@ -9,7 +9,7 @@ before finishing. Sessions resume from this file, not from chat history.
 
 > The single next action. Every stage updates this line as its last step.
 
-- Release the exam-format change when the developer says "push to main"; then `/solve 12` (BUG-12-a) — exam on 2026-12-29.
+- Run `/solve 12` (BUG-12-a; exam format released 2026-12-14) — exam on 2026-12-29.
 
 ---
 
