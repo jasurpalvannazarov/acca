@@ -9,7 +9,7 @@ before finishing. Sessions resume from this file, not from chat history.
 
 > The single next action. Every stage updates this line as its last step.
 
-- `/review 12` (chapter lessons released 2026-12-12; exam on 2026-12-29).
+- Run `/solve 12` (BUG-12-a, important: topic tests cannot be edited) — exam on 2026-12-29.
 
 ---
 
@@ -30,7 +30,7 @@ Statuses: `todo` · `in-progress` · `done` (derived from the capability checkbo
 | FEAT-09 | Learning path and section tests | done | 5/5 | 0 | 2026-12-09 |
 | FEAT-10 | Mistake explanations | done | 4/4 | 0 | 2026-12-09 |
 | FEAT-11 | Question bank in Uzbek and Russian | done | 6/6 | 0 | 2026-12-12 |
-| FEAT-12 | FA by chapter: parts, topics, topic tests and part tests | done | 5/5 | 0 | 2026-12-12 |
+| FEAT-12 | FA by chapter: parts, topics, topic tests and part tests | in-progress | 4/5 | 1 | 2026-12-14 |
 
 
 ---
@@ -40,6 +40,8 @@ Statuses: `todo` · `in-progress` · `done` (derived from the capability checkbo
 Append-only, newest first. One dated line per significant event (build, review, solve,
 scope change), with the gates that ran.
 
+- 2026-12-14: /review 12 — 4/5 available, 1 bug (BUG-12-a important: editing a topic test). Gates: lint ✓ typecheck ✓
+  vitest 208 ✓ design lint 0.
 - 2026-12-12: FEAT-12 follow-up — 16 chapter lessons (Ch4–Ch17, Ch19, Ch20) in en/ru/uz. Gates: lint ✓ typecheck ✓
   vitest 208 ✓ playwright question-bank 9 ✓.
 - 2026-12-12: FEAT-12 follow-up — practice rounds of 10 (mistakes first, then unseen). Gates: lint ✓ typecheck ✓

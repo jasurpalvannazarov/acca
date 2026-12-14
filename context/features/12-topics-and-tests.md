@@ -1,7 +1,7 @@
 # Feature 12 — FA by chapter: parts, topics, topic tests and part tests
 
 - Feature ID: FEAT-12
-- Status: done
+- Status: in-progress
 - Depends on: FEAT-11
 - App: `acca`
 - Out of scope: locking topics (decided 2026-12-12: nothing is locked, the next step is highlighted); FR keeps its A–D structure; a study calendar with dates
@@ -18,7 +18,7 @@ exam on 29 December 2026.
 
 - [x] Data: `prisma/data/fa/topics.json` lists 4 parts and 19 topics (chapter titles in en/ru/uz, the lesson area) and assigns every FA question and case to exactly one topic; a data test checks the assignment is complete and each topic has at least 10 Section A questions (extra questions in `prisma/data/fa/topic-questions.json`, with ru/uz translations and option notes)
 - [x] Seed restructures the FA course: one module per topic in schedule order with its part number, questions and cases moved to their topic, the matching area lesson attached; old A–H modules removed; idempotent; past attempts kept
-- [x] Topic test after each topic: about 10 questions of that topic, no timer, results with explanations; retakes allowed
+- [ ] Topic test after each topic: about 10 questions of that topic, no timer, results with explanations; retakes allowed
 - [x] Part test after each part: 30 questions from the part's topics (parts 3–4 include one Section B case), 54 minutes, pass 50%, sat and reviewed like a mock
 - [x] Course page shows the path grouped by part ("Part 1 · 6/6 studied"), each topic followed by its topic test with best score, then the part test; nothing locked, the next step highlighted; the old FA section tests disappear (kept as mocks if they have attempts)
 
@@ -41,6 +41,15 @@ exam on 29 December 2026.
 ## Check log
 
 <!-- Written by /review. Leave empty. -->
+
+### 2026-12-14 — /review: 4/5 available, 1 bug
+- [x] Data — `topics.json` (4 parts, 19 topics), `topic-questions.json` + ru/uz; schema spec "FA topics…" passes (complete assignment, ≥10 per topic, notes, translations)
+- [x] Seed restructure — service spec "lays FA out by topic" passes; production seed 2026-12-12 logs 23 tests, attempts kept; 16 chapter lessons attached (lessonErrors OK, e2e "a topic shows its own chapter lesson")
+- [ ] Topic tests — sitting works (e2e: 10 questions, no timer, results with notes; mock-exams spec `untimed`), but broken on edit: BUG-12-a (duration 1440 fails the form; a lowered duration auto-submits an "untimed" test)
+- [x] Part tests — schema spec (30 questions, parts 3–4 with a case), e2e opens FA part 3 test (30 questions, 54 min, timer)
+- [x] Path by part — courses specs (`part`, `testKind`, topic before part test), e2e "FA follows the schedule…"
+- Also checked: practice rounds of 10 (practice spec "round of at most 10"), lesson subtitle rule
+- Gates: lint ✓ typecheck ✓ vitest 208 ✓ design lint 0 · playwright: question-bank 9/9 after the last code change (2026-12-12), full 39/39 before the lessons
 
 ### 2026-12-12 — build: 5/5 available, 0 open bugs
 - [x] Data — `prisma/data/fa/topics.json` (4 parts, 19 topics, 377 ids assigned), `topic-questions.json` (7 new: 6 consolidated P/L, 1 intangibles) + `i18n/<ru|uz>/mock-00.json`; schema spec "FA topics…" (complete assignment, ≥10 per topic, notes, translations)
