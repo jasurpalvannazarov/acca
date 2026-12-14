@@ -19,7 +19,28 @@ type Props = {
   answer: SavedAnswer;
   total: number;
   onChange: (next: SavedAnswer, immediate: boolean) => void;
+  /** False for the parts of a multi-task case: the screen shows the case once, beside all its parts. */
+  showCase?: boolean;
 };
+
+/** The case scenario panel (English with the translation under it). */
+export function CasePanel({ question }: { question: ExamQuestion }): React.JSX.Element | null {
+  const t = useTranslations("mockExams.exam");
+  if (!question.case) return null;
+  const tr = question.translation;
+  return (
+    <section className="rounded-lg border border-border bg-muted/40 p-4 lg:sticky lg:top-20 lg:max-h-[calc(100vh-6rem)] lg:self-start lg:overflow-y-auto">
+      <h2 className="mb-3 font-semibold">
+        {t("case", { title: question.case.title })}
+        <Translation text={translationOf(question.case.title, tr?.case?.title)} />
+      </h2>
+      <div lang={englishIf(tr?.case)}>
+        <Markdown source={question.case.scenario} />
+      </div>
+      <MarkdownTranslation source={translationOf(question.case.scenario, tr?.case?.scenario)} />
+    </section>
+  );
+}
 
 const optionClass = (selected: boolean): string =>
   cn(
@@ -27,7 +48,7 @@ const optionClass = (selected: boolean): string =>
     selected ? "border-foreground/40 bg-muted" : "border-border",
   );
 
-export function ExamQuestionView({ question, answer, total, onChange }: Props): React.JSX.Element {
+export function ExamQuestionView({ question, answer, total, onChange, showCase = true }: Props): React.JSX.Element {
   const t = useTranslations("mockExams.exam");
   // FEAT-11: English is the main text; the translation in the interface language sits under it.
   const tr = question.translation;
@@ -110,23 +131,13 @@ export function ExamQuestionView({ question, answer, total, onChange }: Props): 
     );
 
   return (
-    <div className={cn("grid gap-5", question.case ? "lg:grid-cols-2" : null)}>
-      {question.case ? (
-        <section className="rounded-lg border border-border bg-muted/40 p-4 lg:max-h-screen lg:overflow-y-auto">
-          <h2 className="mb-3 font-semibold">
-            {t("case", { title: question.case.title })}
-            <Translation text={translationOf(question.case.title, tr?.case?.title)} />
-          </h2>
-          <div lang={englishIf(tr?.case)}>
-            <Markdown source={question.case.scenario} />
-          </div>
-          <MarkdownTranslation source={translationOf(question.case.scenario, tr?.case?.scenario)} />
-        </section>
-      ) : null}
+    <div className={cn("grid gap-5", showCase && question.case ? "lg:grid-cols-2" : null)}>
+      {showCase ? <CasePanel question={question} /> : null}
       <section className="flex flex-col gap-4 rounded-lg border border-border bg-card p-5 md:p-6">
         <div className="flex flex-wrap items-baseline justify-between gap-2 text-sm text-muted-foreground">
           <span>
             {t("sectionLabel", { section: question.section })} · {t("questionOf", { number: question.number, total })}
+            {question.part ? ` · (${question.part})` : null}
           </span>
           <span className="font-medium text-foreground">{t("marks", { count: question.marks })}</span>
         </div>

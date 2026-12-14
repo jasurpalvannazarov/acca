@@ -321,6 +321,7 @@ Updated by the build after every new shared or feature component; checked before
 - Purpose: exam screen — server-timed countdown, autosave, question navigation by section, submit
 - Used by: /mock-exams/[examId]/attempts/[attemptId]
 
+- FEAT-12 (2026-12-14): one navigator button and one screen per numbered question; a multi-task case shows its scenario once (sticky panel) beside all its parts "(a)–(e)"
 ### ExamQuestionView
 - Path: `src/features/mock-exams/components/ExamQuestionView.tsx`
 - Built on: shadcn radio-group, checkbox, input, textarea, field; Markdown

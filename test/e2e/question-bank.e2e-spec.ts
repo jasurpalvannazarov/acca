@@ -11,6 +11,7 @@ test.describe.configure({ mode: "serial" });
 type Part = {
   id: string;
   type: "single" | "multi" | "truefalse" | "number" | "written";
+  marks: number;
   prompt: string;
   options?: string[];
   correct?: number[] | number;
@@ -20,10 +21,12 @@ type MockFile = { title: string; sectionA: Part[]; sectionB: { parts: Part[] }[]
 
 const readMock = (folder: string): MockFile =>
   JSON.parse(readFileSync(join(process.cwd(), "prisma", "data", folder, "mock-01.json"), "utf8")) as MockFile;
-const partsOf = (mock: MockFile): Part[] => [
-  ...mock.sectionA,
-  ...mock.sectionB.flatMap((c) => c.parts),
-  ...(mock.sectionC ?? []).flatMap((c) => c.parts),
+/** The exam screens: a multi-task case (parts not all 2 marks) is one question with parts, as in the real exam. */
+const screensOf = (mock: MockFile): Part[][] => [
+  ...mock.sectionA.map((q) => [q]),
+  ...[...mock.sectionB, ...(mock.sectionC ?? [])].flatMap((c) =>
+    c.parts.every((p) => p.marks === 2) ? c.parts.map((p) => [p]) : [c.parts],
+  ),
 ];
 
 let page: Page;
@@ -49,12 +52,12 @@ async function count(sql: string): Promise<number> {
   }
 }
 
-/** Answers the question on screen correctly from the data file. */
-async function answer(part: Part): Promise<void> {
+/** Answers a question on screen correctly from the data file; `input` is its place among the typed answers. */
+async function answer(part: Part, input = 0): Promise<void> {
   if (part.type === "number") {
-    await page.getByLabel("Your answer").fill(String(part.correct));
+    await page.getByLabel("Your answer").nth(input).fill(String(part.correct));
   } else if (part.type === "written") {
-    await page.getByLabel("Your answer").fill("My answer covers every point of the marking guide.");
+    await page.getByLabel("Your answer").nth(input).fill("My answer covers every point of the marking guide.");
   } else {
     const correct = Array.isArray(part.correct) ? part.correct : [];
     for (const index of correct) {
@@ -69,11 +72,15 @@ async function takeMock(mock: MockFile): Promise<void> {
   await page.goto("/mock-exams");
   await page.getByRole("link", { name: mock.title, exact: true }).click();
   await page.getByRole("button", { name: "Start exam" }).click();
-  const parts = partsOf(mock);
-  for (const [index, part] of parts.entries()) {
-    await expect(page.getByText(`Question ${index + 1} of ${parts.length}`)).toBeVisible();
-    await answer(part);
-    if (index < parts.length - 1) await page.getByRole("button", { name: "Next", exact: true }).click();
+  const screens = screensOf(mock);
+  for (const [index, parts] of screens.entries()) {
+    await expect(page.getByText(`Question ${index + 1} of ${screens.length}`).first()).toBeVisible();
+    let input = 0;
+    for (const part of parts) {
+      await answer(part, input);
+      if (part.type === "number" || part.type === "written") input += 1;
+    }
+    if (index < screens.length - 1) await page.getByRole("button", { name: "Next", exact: true }).click();
   }
   await page.getByRole("button", { name: "Submit exam" }).click();
   await expect(page.getByText("All questions are answered.")).toBeVisible();
@@ -114,7 +121,9 @@ test("an FR mock scores its objective parts, then the written parts are self-mar
   test.setTimeout(180_000);
   const mock = readMock("fr");
   await takeMock(mock);
-  const written = partsOf(mock).filter((p) => p.type === "written");
+  const written = screensOf(mock)
+    .flat()
+    .filter((p) => p.type === "written");
   const writtenMarks = written.reduce((sum, p) => sum + (p.markingGuide ?? []).reduce((s, g) => s + g.marks, 0), 0);
   await expect(page.getByText(`${100 - writtenMarks} / 100 marks`)).toBeVisible();
   await expect(page.getByText(/written answers? (is|are) not marked yet/)).toBeVisible();
@@ -199,9 +208,13 @@ test("FA follows the schedule: parts of topics, a topic test after each topic, a
   await expect(page.getByRole("heading", { name: "Topic tests" })).toBeVisible();
   await page.getByRole("link", { name: "FA part 3 test", exact: true }).click();
   await expect(page.getByRole("heading", { level: 1, name: "FA part 3 test" })).toBeVisible();
-  await expect(page.getByText(/30 questions · \d+ marks · 54 min · pass 50%/)).toBeVisible();
+  // The real FA format: 35 Section A questions + 2 Section B questions, 2 hours.
+  await expect(page.getByText(/37 questions · \d+ marks · 120 min · pass 50%/)).toBeVisible();
   await page.getByRole("button", { name: "Start exam" }).click();
-  await expect(page.getByText("Question 1 of 30")).toBeVisible();
+  await expect(page.getByText("Question 1 of 37")).toBeVisible();
+  await page.getByRole("button", { name: "Question 36", exact: true }).click();
+  await expect(page.getByText("Question 36 of 37 · (a)")).toBeVisible();
+  await expect(page.getByText("Question 36 of 37 · (e)")).toBeVisible();
   await expect(page.getByRole("timer")).toBeVisible();
 });
 

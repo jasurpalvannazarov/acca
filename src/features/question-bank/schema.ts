@@ -497,9 +497,12 @@ export type TopicPlan = z.infer<typeof topicPlanSchema>;
 export type Topic = z.infer<typeof topicSchema> & { part: number };
 
 export const TOPIC_TEST = { questions: 10, durationMinutes: 1440, passPercent: 50 } as const;
-export const PART_TEST = { questions: 30, durationMinutes: 54, passPercent: 50 } as const;
-/** Parts whose test also includes one Section B case (financial statements, consolidation). */
-const PARTS_WITH_CASE = new Set([3, 4]);
+/**
+ * Part test in the real FA format (developer, 2026-12-14, after the specimen): 35 Section A questions and up to 2
+ * Section B cases from the part's topics, 2 hours, pass 50%. Only parts 3–4 have cases (financial statements,
+ * consolidation), so parts 1–2 are Section A only.
+ */
+export const PART_TEST = { sectionA: 35, cases: 2, durationMinutes: 120, passPercent: 50 } as const;
 
 export const topicsOf = (plan: TopicPlan): Topic[] =>
   plan.parts.flatMap((p) => p.topics.map((t) => ({ ...t, part: p.number })));
@@ -539,30 +542,33 @@ export function pickTopicTestQuestions(plan: TopicPlan, mocks: MockFile[], topic
 }
 
 /**
- * Part test: one Section B case for parts 3–4 (the first case of the part's topics), then Section A questions taken in
- * turn from each topic, starting from the end of each topic's list (so they overlap little with the topic tests).
+ * Part test: 35 Section A questions taken in turn from each topic of the part, starting from the end of each topic's
+ * list (so they overlap little with the topic tests), and up to 2 Section B cases — the first case of each topic,
+ * from different topics where possible.
  */
 export function pickPartTestQuestions(
   plan: TopicPlan,
   mocks: MockFile[],
   part: number,
-): { caseId: string | null; caseParts: string[]; sectionA: string[] } {
+): { caseIds: string[]; caseParts: string[]; sectionA: string[] } {
   const topics = topicsOf(plan).filter((t) => t.part === part);
   const inPart = new Set(topics.map((t) => t.id));
-  const bankCase = PARTS_WITH_CASE.has(part)
-    ? mocks.flatMap((m) => m.sectionB).find((c) => inPart.has(plan.assign[c.id] ?? ""))
-    : undefined;
-  const caseParts = bankCase ? bankCase.parts.map((p) => p.id) : [];
+  const partCases = mocks.flatMap((m) => m.sectionB).filter((c) => inPart.has(plan.assign[c.id] ?? ""));
+  const firstOfTopic = partCases.filter(
+    (c, i) => partCases.findIndex((other) => plan.assign[other.id] === plan.assign[c.id]) === i,
+  );
+  const cases = [...firstOfTopic, ...partCases.filter((c) => !firstOfTopic.includes(c))].slice(0, PART_TEST.cases);
+  const caseParts = cases.flatMap((c) => c.parts.map((p) => p.id));
   const lists = topics.map((t) => [...topicQuestionIds(plan, mocks, t.id)].reverse());
   const sectionA: string[] = [];
-  const count = PART_TEST.questions - caseParts.length;
+  const count = PART_TEST.sectionA;
   for (let round = 0; sectionA.length < count && lists.some((l) => round < l.length); round += 1) {
     for (const list of lists) {
       const id = list[round];
       if (id && sectionA.length < count) sectionA.push(id);
     }
   }
-  return { caseId: bankCase?.id ?? null, caseParts, sectionA };
+  return { caseIds: cases.map((c) => c.id), caseParts, sectionA };
 }
 
 export const topicTestTitle = (topic: Pick<Topic, "title" | "titleI18n">): { title: string } & {

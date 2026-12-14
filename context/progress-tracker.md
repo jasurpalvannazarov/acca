@@ -9,7 +9,7 @@ before finishing. Sessions resume from this file, not from chat history.
 
 > The single next action. Every stage updates this line as its last step.
 
-- Run `/solve 12` (BUG-12-a, important: topic tests cannot be edited) — exam on 2026-12-29.
+- Release the exam-format change when the developer says "push to main"; then `/solve 12` (BUG-12-a) — exam on 2026-12-29.
 
 ---
 
@@ -40,6 +40,8 @@ Statuses: `todo` · `in-progress` · `done` (derived from the capability checkbo
 Append-only, newest first. One dated line per significant event (build, review, solve,
 scope change), with the gates that ran.
 
+- 2026-12-14: FEAT-12 change after the ACCA specimen — a case is one question with parts (FA mock = 37 questions), part
+  tests 35 A + 2 B cases, 120 min. Gates: lint ✓ typecheck ✓ vitest 210 ✓ playwright 40 ✓ design lint 0.
 - 2026-12-14: /review 12 — 4/5 available, 1 bug (BUG-12-a important: editing a topic test). Gates: lint ✓ typecheck ✓
   vitest 208 ✓ design lint 0.
 - 2026-12-12: FEAT-12 follow-up — 16 chapter lessons (Ch4–Ch17, Ch19, Ch20) in en/ru/uz. Gates: lint ✓ typecheck ✓

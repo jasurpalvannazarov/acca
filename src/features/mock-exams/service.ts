@@ -9,11 +9,14 @@ import {
   isPassed,
   percentOf,
   pickRandom,
+  numberSlots,
+  questionCountOf,
   readGuide,
   sectionScores,
   writtenPoints,
   type AttemptResult,
   type AttemptRow,
+  type SlotNumber,
   type AttemptSession,
   type ExamAnswerInput,
   type ExamQuestion,
@@ -71,7 +74,7 @@ export async function listMockExams(userId: string, locale: string = "en"): Prom
       titleI18n: true,
       durationMinutes: true,
       course: { select: { title: true, titleI18n: true } },
-      _count: { select: { questions: true } },
+      questions: { orderBy: { position: "asc" }, select: { question: { select: { caseId: true, marks: true } } } },
       attempts: { select: { score: true, total: true, submittedAt: true } },
     },
   });
@@ -81,7 +84,7 @@ export async function listMockExams(userId: string, locale: string = "en"): Prom
     title: exam.title,
     titleTr: titleTranslation(exam.titleI18n, locale),
     courseTitle: exam.course.title,
-    questionCount: exam._count.questions,
+    questionCount: questionCountOf(exam.questions.map((q) => q.question)),
     durationMinutes: exam.durationMinutes,
     bestPercent: bestPercent(exam.attempts),
   }));
@@ -324,9 +327,16 @@ function toAttemptRow(a: AttemptRecord, passPercent: number, now: number): Attem
   };
 }
 
-function sectionCounts(questions: { section: Section }[]): { section: Section; count: number }[] {
+/** Questions per section as the owner sees them (a multi-task case counts once). */
+function sectionCounts(
+  questions: { section: Section; question: { caseId: string | null; marks: number } }[],
+): { section: Section; count: number }[] {
+  const numbers = numberSlots(questions.map((q) => q.question));
   return (["A", "B", "C"] as Section[])
-    .map((section) => ({ section, count: questions.filter((q) => q.section === section).length }))
+    .map((section) => ({
+      section,
+      count: new Set(numbers.filter((_, i) => questions[i]?.section === section).map((n) => n.number)).size,
+    }))
     .filter((s) => s.count > 0);
 }
 
@@ -343,7 +353,8 @@ export async function getMockExam(userId: string, examId: string, locale: string
       passPercent: true,
       course: { select: { id: true, title: true, titleI18n: true } },
       questions: {
-        select: { section: true, question: { select: { marks: true } } },
+        orderBy: { position: "asc" },
+        select: { section: true, question: { select: { marks: true, caseId: true } } },
       },
       attempts: {
         orderBy: { startedAt: "desc" },
@@ -370,7 +381,7 @@ export async function getMockExam(userId: string, examId: string, locale: string
     durationMinutes: exam.durationMinutes,
     untimed: exam.kind === "TOPIC_TEST",
     passPercent: exam.passPercent,
-    questionCount: exam.questions.length,
+    questionCount: questionCountOf(exam.questions.map((q) => q.question)),
     totalMarks: exam.questions.reduce((sum, q) => sum + q.question.marks, 0),
     sections: sectionCounts(exam.questions),
     attempts,
@@ -464,11 +475,16 @@ const sessionSlotSelect = (locale: string) =>
 type SessionSlot = Prisma.MockExamQuestionGetPayload<{ select: ReturnType<typeof sessionSlotSelect> }>;
 type SavedRecord = Prisma.ExamAnswerGetPayload<{ select: typeof ANSWER_SELECT }>;
 
-function toExamQuestion({ section, question: q }: SessionSlot, index: number, saved?: SavedRecord): ExamQuestion {
+function toExamQuestion(
+  { section, question: q }: SessionSlot,
+  { number, part }: SlotNumber,
+  saved?: SavedRecord,
+): ExamQuestion {
   const text = localizeQuestion(q);
   return {
     id: q.id,
-    number: index + 1,
+    number,
+    part,
     section,
     type: q.type,
     prompt: text.prompt,
@@ -510,6 +526,7 @@ export async function getAttemptSession(
     db.examAnswer.findMany({ where: { examAttemptId: attemptId }, select: ANSWER_SELECT }),
   ]);
   const byQuestion = new Map(answers.map((a) => [a.questionId, a]));
+  const numbers = numberSlots(slots.map((s) => ({ caseId: s.question.case?.id ?? null, marks: s.question.marks })));
   return {
     attemptId,
     examId: exam.id,
@@ -518,7 +535,9 @@ export async function getAttemptSession(
     untimed: exam.kind === "TOPIC_TEST",
     endsAt: attempt.endsAt.toISOString(),
     serverNow: now.toISOString(),
-    questions: slots.map((slot, index) => toExamQuestion(slot, index, byQuestion.get(slot.question.id))),
+    questions: slots.map((slot, index) =>
+      toExamQuestion(slot, numbers[index] ?? { number: index + 1, part: null }, byQuestion.get(slot.question.id)),
+    ),
   };
 }
 
@@ -732,7 +751,11 @@ const RESULT_ANSWER_SELECT = { ...ANSWER_SELECT, awardedPoints: true, marked: tr
 type ResultSlot = Prisma.MockExamQuestionGetPayload<{ select: ReturnType<typeof resultSlotSelect> }>;
 type ResultAnswer = Prisma.ExamAnswerGetPayload<{ select: typeof RESULT_ANSWER_SELECT }>;
 
-function toResultQuestion({ section, question: q }: ResultSlot, index: number, answer?: ResultAnswer): ResultQuestion {
+function toResultQuestion(
+  { section, question: q }: ResultSlot,
+  { number, part }: SlotNumber,
+  answer?: ResultAnswer,
+): ResultQuestion {
   const t = q.translations[0];
   const text = localizeQuestion(q);
   const guide = readGuide(q.markingGuide);
@@ -743,7 +766,8 @@ function toResultQuestion({ section, question: q }: ResultSlot, index: number, a
   const points = q.type === "WRITTEN" ? (marked ? writtenPoints(guide, awarded) : 0) : isCorrect ? q.marks : 0;
   return {
     id: q.id,
-    number: index + 1,
+    number,
+    part,
     section,
     type: q.type,
     prompt: text.prompt,
@@ -809,7 +833,10 @@ export async function getAttemptResult(
     select: resultSlotSelect(locale),
   });
   const byQuestion = new Map(attempt.answers.map((a) => [a.questionId, a]));
-  const questions = slots.map((slot, index) => toResultQuestion(slot, index, byQuestion.get(slot.question.id)));
+  const numbers = numberSlots(slots.map((s) => ({ caseId: s.question.case?.id ?? null, marks: s.question.marks })));
+  const questions = slots.map((slot, index) =>
+    toResultQuestion(slot, numbers[index] ?? { number: index + 1, part: null }, byQuestion.get(slot.question.id)),
+  );
   const score = attempt.score ?? 0;
   const submittedAt = attempt.submittedAt ?? now;
   return {

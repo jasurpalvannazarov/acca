@@ -217,9 +217,46 @@ export type SavedAnswer = {
   text: string | null;
 };
 
+/**
+ * How exam slots are numbered (developer, 2026-12-14, after the ACCA FA specimen: 35 + 2 = 37 questions). A
+ * multi-task case — parts not all worth 2 marks, e.g. an FA Section B question of 15 marks — is ONE numbered
+ * question whose parts are (a), (b)…; a case of 2-mark OT parts (FR Section B) keeps one number per part.
+ */
+export type SlotNumber = { number: number; part: string | null };
+
+export function numberSlots(slots: { caseId: string | null; marks: number }[]): SlotNumber[] {
+  const result: SlotNumber[] = [];
+  let number = 0;
+  for (let i = 0; i < slots.length; ) {
+    const caseId = slots[i]?.caseId ?? null;
+    let end = i + 1;
+    while (caseId && end < slots.length && slots[end]?.caseId === caseId) end += 1;
+    const group = slots.slice(i, end);
+    const multiTask = caseId !== null && group.length > 1 && group.some((s) => s.marks !== 2);
+    if (multiTask) {
+      number += 1;
+      group.forEach((_, k) => result.push({ number, part: String.fromCharCode(97 + k) }));
+    } else {
+      group.forEach(() => {
+        number += 1;
+        result.push({ number, part: null });
+      });
+    }
+    i = end;
+  }
+  return result;
+}
+
+/** The number of questions the owner sees (a multi-task case counts once). */
+export const questionCountOf = (slots: { caseId: string | null; marks: number }[]): number =>
+  numberSlots(slots).at(-1)?.number ?? 0;
+
 export type ExamQuestion = {
   id: string;
+  /** The question number on screen; the parts of a multi-task case share one number. */
   number: number;
+  /** "a", "b"… for a part of a multi-task case, else null. */
+  part: string | null;
   section: Section;
   type: MarkableType;
   prompt: string;
@@ -246,6 +283,7 @@ export type AttemptSession = {
 export type ResultQuestion = {
   id: string;
   number: number;
+  part: string | null;
   section: Section;
   type: MarkableType;
   prompt: string;

@@ -340,15 +340,18 @@ describe("FA topics, topic tests and part tests (FEAT-12)", () => {
     expect(pickTopicTestQuestions(plan, bank, "FA-CH04")).toEqual(picked);
   });
 
-  it("a part test has 30 questions from its topics; parts 3 and 4 include one case", () => {
+  it("a part test follows the real format: 35 Section A questions, and 2 cases in parts 3 and 4", () => {
     for (const part of [1, 2, 3, 4]) {
-      const { caseId, caseParts, sectionA } = pickPartTestQuestions(plan, bank, part);
+      const { caseIds, caseParts, sectionA } = pickPartTestQuestions(plan, bank, part);
       const topics = new Set(plan.parts.find((p) => p.number === part)?.topics.map((t) => t.id));
-      expect(sectionA.length + caseParts.length).toBe(30);
-      expect(new Set(sectionA).size).toBe(sectionA.length);
+      expect(sectionA).toHaveLength(35);
+      expect(new Set(sectionA).size).toBe(35);
       expect(sectionA.every((id) => topics.has(plan.assign[id] ?? ""))).toBe(true);
-      expect(caseId !== null).toBe(part >= 3);
-      if (caseId) expect(topics.has(plan.assign[caseId] ?? "")).toBe(true);
+      expect(caseIds).toHaveLength(part >= 3 ? 2 : 0);
+      expect(caseIds.every((id) => topics.has(plan.assign[id] ?? ""))).toBe(true);
+      // Two cases from different topics, 5 parts each.
+      expect(new Set(caseIds.map((id) => plan.assign[id])).size).toBe(caseIds.length);
+      expect(caseParts).toHaveLength(caseIds.length * 5);
     }
   });
 });

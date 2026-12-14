@@ -3,9 +3,11 @@ import {
   formatClock,
   isPassed,
   mockExamInputSchema,
+  numberSlots,
   orderExamQuestions,
   percentOf,
   pickRandom,
+  questionCountOf,
   readGuide,
   sectionScores,
   writtenPoints,
@@ -135,5 +137,26 @@ describe("isPassed", () => {
     expect(isPassed(99, 200, 50)).toBe(false);
     expect(isPassed(100, 200, 50)).toBe(true);
     expect(isPassed(0, 0, 50)).toBe(false);
+  });
+});
+
+describe("question numbering like the real exam (after the ACCA FA specimen)", () => {
+  it("numbers an FA mock 1–37: a 15-mark case is one question with parts (a)–(e)", () => {
+    const slots = [
+      ...Array.from({ length: 35 }, () => ({ caseId: null, marks: 2 })),
+      ...Array.from({ length: 5 }, () => ({ caseId: "B1", marks: 3 })),
+      ...Array.from({ length: 5 }, () => ({ caseId: "B2", marks: 3 })),
+    ];
+    const numbers = numberSlots(slots);
+    expect(numbers[34]).toEqual({ number: 35, part: null });
+    expect(numbers.slice(35, 40)).toEqual(["a", "b", "c", "d", "e"].map((part) => ({ number: 36, part })));
+    expect(numbers[44]).toEqual({ number: 37, part: "e" });
+    expect(questionCountOf(slots)).toBe(37);
+  });
+
+  it("keeps one number per part in a case of 2-mark OT questions (FR Section B)", () => {
+    const slots = Array.from({ length: 5 }, () => ({ caseId: "FR-B1", marks: 2 }));
+    expect(numberSlots(slots).map((n) => n.number)).toEqual([1, 2, 3, 4, 5]);
+    expect(questionCountOf([])).toBe(0);
   });
 });

@@ -63,6 +63,7 @@ export async function ResultQuestionItem({ attemptId, question: q, showCase }: P
             <XCircleIcon className="size-5 text-destructive" aria-hidden="true" />
           )}
           {t("exam.goTo", { number: q.number })}
+          {q.part ? ` (${q.part})` : null}
           {written ? (
             <span className="font-normal text-muted-foreground">
               · {q.marked ? t("results.marked") : t("results.notMarked")}

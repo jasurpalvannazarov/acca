@@ -4,7 +4,7 @@
 import { CheckIcon, ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { useCallback, useEffect, useRef, useState, useTransition } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, useTransition } from "react";
 import { toast } from "sonner";
 import {
   AlertDialog,
@@ -19,8 +19,14 @@ import {
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
 import { saveAnswerAction, submitAttemptAction } from "@/features/mock-exams/actions";
-import { ExamQuestionView } from "@/features/mock-exams/components/ExamQuestionView";
-import { formatClock, SECTIONS, type AttemptSession, type SavedAnswer } from "@/features/mock-exams/schema";
+import { CasePanel, ExamQuestionView } from "@/features/mock-exams/components/ExamQuestionView";
+import {
+  formatClock,
+  SECTIONS,
+  type AttemptSession,
+  type ExamQuestion,
+  type SavedAnswer,
+} from "@/features/mock-exams/schema";
 import { cn } from "@/lib/utils";
 
 const TYPING_DELAY_MS = 700;
@@ -36,6 +42,16 @@ export function ExamSession({ session }: { session: AttemptSession }): React.JSX
   const [answers, setAnswers] = useState<Record<string, SavedAnswer>>(() =>
     Object.fromEntries(questions.map((q) => [q.id, q.answer])),
   );
+  // One screen per numbered question: a multi-task case is one screen with all its parts (FA: 35 + 2 = 37).
+  const screens = useMemo(() => {
+    const list: ExamQuestion[][] = [];
+    for (const q of questions) {
+      const last = list[list.length - 1];
+      if (last && last[0]?.number === q.number) last.push(q);
+      else list.push([q]);
+    }
+    return list;
+  }, [questions]);
   const [index, setIndex] = useState(0);
   const [saveState, setSaveState] = useState<SaveState>("idle");
   const [submitting, startSubmit] = useTransition();
@@ -122,12 +138,14 @@ export function ExamSession({ session }: { session: AttemptSession }): React.JSX
 
   function go(next: number): void {
     void flush();
-    setIndex(Math.min(Math.max(next, 0), questions.length - 1));
+    setIndex(Math.min(Math.max(next, 0), screens.length - 1));
   }
 
-  const question = questions[index];
-  if (!question) return <p className="text-muted-foreground">{t("errors.noQuestions")}</p>;
-  const unanswered = questions.filter((q) => !isAnswered(answers[q.id])).length;
+  const screen = screens[index];
+  const question = screen?.[0];
+  if (!screen || !question) return <p className="text-muted-foreground">{t("errors.noQuestions")}</p>;
+  const screenAnswered = (parts: ExamQuestion[]): boolean => parts.every((q) => isAnswered(answers[q.id]));
+  const unanswered = screens.filter((parts) => !screenAnswered(parts)).length;
   const lowTime = remaining < 5 * 60_000;
   const saveText = { idle: "", saving: t("exam.saving"), saved: t("exam.saved"), failed: t("exam.saveFailed") }[
     saveState
@@ -185,10 +203,11 @@ export function ExamSession({ session }: { session: AttemptSession }): React.JSX
         {SECTIONS.filter((section) => questions.some((q) => q.section === section)).map((section) => (
           <div key={section} className="flex flex-wrap items-center gap-2">
             <span className="min-w-24 text-sm font-medium">{t("exam.sectionLabel", { section })}</span>
-            {questions
-              .filter((q) => q.section === section)
-              .map((q) => {
-                const answered = isAnswered(answers[q.id]);
+            {screens
+              .filter((parts) => parts[0]?.section === section)
+              .map((parts) => {
+                const q = parts[0] as ExamQuestion;
+                const answered = screenAnswered(parts);
                 const current = q.number === question.number;
                 return (
                   <Button
@@ -215,13 +234,31 @@ export function ExamSession({ session }: { session: AttemptSession }): React.JSX
         ))}
       </nav>
 
-      <ExamQuestionView
-        key={question.id}
-        question={question}
-        total={questions.length}
-        answer={answers[question.id] ?? question.answer}
-        onChange={(next, immediate) => change(question.id, next, immediate)}
-      />
+      {screen.length === 1 ? (
+        <ExamQuestionView
+          key={question.id}
+          question={question}
+          total={screens.length}
+          answer={answers[question.id] ?? question.answer}
+          onChange={(next, immediate) => change(question.id, next, immediate)}
+        />
+      ) : (
+        <div key={question.id} className="grid gap-5 lg:grid-cols-2">
+          <CasePanel question={question} />
+          <div className="flex flex-col gap-4">
+            {screen.map((part) => (
+              <ExamQuestionView
+                key={part.id}
+                question={part}
+                total={screens.length}
+                showCase={false}
+                answer={answers[part.id] ?? part.answer}
+                onChange={(next, immediate) => change(part.id, next, immediate)}
+              />
+            ))}
+          </div>
+        </div>
+      )}
 
       <div className="flex flex-wrap gap-3">
         <Button
@@ -238,7 +275,7 @@ export function ExamSession({ session }: { session: AttemptSession }): React.JSX
           type="button"
           variant="outline"
           className="h-11 px-5"
-          disabled={index === questions.length - 1}
+          disabled={index === screens.length - 1}
           onClick={() => go(index + 1)}
         >
           {t("exam.next")}

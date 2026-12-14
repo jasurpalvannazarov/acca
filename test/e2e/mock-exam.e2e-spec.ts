@@ -55,7 +55,8 @@ test("a hand-picked exam puts the single question in A and the written case in C
   await page.getByText("Pine Co group").click();
   await page.getByRole("button", { name: "Create mock exam" }).click();
   await expect(page.getByRole("heading", { level: 1, name: "Groups mock" })).toBeVisible();
-  await expect(page.getByText("Section A: 1 · Section C: 2")).toBeVisible();
+  // The case (a number part and a written part) is one question with parts, as in the real exam.
+  await expect(page.getByText("Section A: 1 · Section C: 1")).toBeVisible();
   await expect(page.getByText("No attempts yet.")).toBeVisible();
   examUrl = new URL(page.url()).pathname;
 });
@@ -67,13 +68,13 @@ test("answers are kept across a reload and the countdown runs from the server ti
   await expect(page.getByText("Saved")).toBeVisible();
   await page.getByRole("button", { name: "Question 2", exact: true }).click();
   await expect(page.getByText("Case: Pine Co group")).toBeVisible();
-  await page.getByLabel("Your answer").fill("1,400");
-  await page.getByRole("button", { name: "Next", exact: true }).click();
-  await page.getByLabel("Your answer").fill("Goodwill is consideration plus NCI less net assets.");
+  await expect(page.getByText("Question 2 of 2 · (a)")).toBeVisible();
+  await page.getByLabel("Your answer").nth(0).fill("1,400");
+  await page.getByLabel("Your answer").nth(1).fill("Goodwill is consideration plus NCI less net assets.");
   await expect(page.getByText("Saved")).toBeVisible();
   await page.reload();
   await expect(page.getByRole("button", { name: "Question 1, answered" })).toBeVisible();
-  await expect(page.getByRole("button", { name: "Question 3, answered" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Question 2, answered" })).toBeVisible();
   await expect(page.getByRole("timer")).toHaveText(/^(29|30):\d\d$/);
 });
 

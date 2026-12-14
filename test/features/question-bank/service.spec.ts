@@ -196,7 +196,7 @@ describe("FA topics seed (FEAT-12)", () => {
     const exams = db.mockExam.upsert.mock.calls.map((c) => c[0].create as { kind: string; durationMinutes: number });
     expect(exams.filter((e) => e.kind === "TOPIC_TEST")).toHaveLength(19);
     expect(exams.filter((e) => e.kind === "TOPIC_TEST").every((e) => e.durationMinutes === 1440)).toBe(true);
-    expect(exams.filter((e) => e.kind === "SECTION_TEST").map((e) => e.durationMinutes)).toEqual([54, 54, 54, 54]);
+    expect(exams.filter((e) => e.kind === "SECTION_TEST").map((e) => e.durationMinutes)).toEqual([120, 120, 120, 120]);
     expect(summary.sectionTests).toBe(23);
     // The empty old module goes; the one with the owner's own questions stays.
     expect(db.module.deleteMany).toHaveBeenCalledWith({ where: { id: { in: ["old-a"] } } });
