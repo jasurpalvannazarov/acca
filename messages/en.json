@@ -439,7 +439,8 @@
       "notFound": "This item no longer exists.",
       "attemptClosed": "The time is up — this answer was not saved.",
       "noQuestions": "There are no questions to put in this exam.",
-      "generic": "Something went wrong. Try again."
+      "generic": "Something went wrong. Try again.",
+      "readOnly": "A topic test cannot be edited."
     },
     "validation": {
       "titleRequired": "Enter a title.",

@@ -95,6 +95,13 @@ describe("mock exam CRUD", () => {
     expect(db.course.findFirst).not.toHaveBeenCalled();
   });
 
+  it("refuses to edit a topic test, which has no time limit and is kept by the seed (BUG-12-a)", async () => {
+    db.mockExam.findFirst.mockResolvedValue({ id: "e1", courseId: "c1", kind: "TOPIC_TEST" });
+    await expect(service.updateMockExam("u1", "e1", input)).rejects.toBeInstanceOf(service.ReadOnlyExamError);
+    await expect(service.getMockExamForEdit("u1", "e1")).rejects.toBeInstanceOf(service.ReadOnlyExamError);
+    expect(db.mockExam.update).not.toHaveBeenCalled();
+  });
+
   it("refuses to delete another user's exam", async () => {
     db.mockExam.findFirst.mockResolvedValue(null);
     await expect(service.deleteMockExam("u2", "e1")).rejects.toBeInstanceOf(service.NotFoundError);

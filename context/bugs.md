@@ -5,7 +5,7 @@ Every bug for this app. `/review` adds bugs, `/solve` fixes them, the developer 
 
 | Bug | Feature | Severity | Status |
 | --- | --- | --- | --- |
-| BUG-12-a | FEAT-12 | important | open |
+| BUG-12-a | FEAT-12 | important | solved |
 | BUG-11-a | FEAT-11 | minor | solved |
 | BUG-10-a | FEAT-10 | minor | wont-fix |
 | BUG-09-b | FEAT-09 | minor | solved |
@@ -37,11 +37,13 @@ Every bug for this app. `/review` adds bugs, `/solve` fixes them, the developer 
 
 - Feature: FEAT-12 · Capability: Topic test after each topic: about 10 questions of that topic, no timer, results with explanations; retakes allowed
 - Severity: important
-- Status: open
+- Status: solved
 - Found: 2026-12-14 by /review
 - Where: `src/features/mock-exams/schema.ts` (`mockExamInputSchema.durationMinutes` max 300), `MockExamRows` edit link, `/mock-exams/[examId]/edit`, `ExamSession` (`untimed`)
 - Expected: a topic test (19 in the Topic tests list) can be renamed or re-picked like any exam, and stays untimed
 - Actual: its stored duration is 1440 (the safety cap), so the edit form fails validation with "durationInvalid" and nothing can be saved. If the owner lowers the duration to save, the test still shows "No time limit" but the server closes the attempt at the new end time — the answers are submitted without any warning
+- Decision: fix → remove "Edit" for topic tests; the server refuses the edit (they are kept by the seed) — developer, 2026-12-14
+- Fix: `ReadOnlyExamError` in `getMockExamForEdit` / `updateMockExam` for `TOPIC_TEST` (action error "readOnly"); no edit button in `MockExamRows` and on the test page; `/mock-exams/[id]/edit` redirects to the test. Regression: mock-exams service spec "refuses to edit a topic test…", e2e "a topic test has no edit button…" (2026-12-14)
 
 ### BUG-11-a — English study text is not marked as English for screen readers
 

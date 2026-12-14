@@ -284,3 +284,13 @@ test("a topic shows its own chapter lesson in the interface language (FEAT-12)",
   await expect(page.getByRole("heading", { name: "Как работает налог с продаж" })).toBeVisible();
   await page.getByRole("button", { name: "English" }).click();
 });
+
+test("a topic test has no edit button and its edit page leads back to the test (BUG-12-a)", async () => {
+  await page.goto("/mock-exams");
+  await page.getByRole("link", { name: "Test: Inventory (Chapter 5)", exact: true }).click();
+  await expect(page.getByRole("heading", { level: 1, name: /Test: Inventory/ })).toBeVisible();
+  await expect(page.getByRole("link", { name: /^Edit/ })).toHaveCount(0);
+  const testUrl = new URL(page.url()).pathname;
+  await page.goto(`${testUrl}/edit`);
+  await expect(page).toHaveURL(new RegExp(`${testUrl}$`));
+});

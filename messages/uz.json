@@ -439,7 +439,8 @@
       "notFound": "Bu element endi mavjud emas.",
       "attemptClosed": "Vaqt tugadi — bu javob saqlanmadi.",
       "noQuestions": "Bu imtihon uchun savollar yo‘q.",
-      "generic": "Nimadir xato ketdi. Qayta urinib ko‘ring."
+      "generic": "Nimadir xato ketdi. Qayta urinib ko‘ring.",
+      "readOnly": "Mavzu testini tahrirlab bo‘lmaydi."
     },
     "validation": {
       "titleRequired": "Nomini kiriting.",

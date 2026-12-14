@@ -48,12 +48,32 @@ export class AttemptClosedError extends Error {
 
 const PROMPT_PREVIEW = 160;
 
-async function ownedExam(userId: string, examId: string): Promise<{ id: string; courseId: string }> {
+async function ownedExam(
+  userId: string,
+  examId: string,
+): Promise<{ id: string; courseId: string; kind?: "MOCK" | "SECTION_TEST" | "TOPIC_TEST" }> {
   const exam = await db.mockExam.findFirst({
     where: { id: examId, userId },
-    select: { id: true, courseId: true },
+    select: { id: true, courseId: true, kind: true },
   });
   if (!exam) throw new NotFoundError();
+  return exam;
+}
+
+/**
+ * BUG-12-a: a topic test has no time limit (its stored duration is only a safety cap) and is kept by the seed, so it
+ * is not edited in the form; it can still be sat and deleted.
+ */
+export class ReadOnlyExamError extends Error {
+  constructor() {
+    super("Topic tests cannot be edited");
+    this.name = "ReadOnlyExamError";
+  }
+}
+
+async function editableExam(userId: string, examId: string): Promise<{ id: string; courseId: string }> {
+  const exam = await ownedExam(userId, examId);
+  if (exam.kind === "TOPIC_TEST") throw new ReadOnlyExamError();
   return exam;
 }
 
@@ -232,7 +252,7 @@ export async function createMockExam(
 
 /** Form values for editing; `locked` = attempts exist, so the question set (and course) can no longer change. */
 export async function getMockExamForEdit(userId: string, examId: string): Promise<MockExamInput & { locked: boolean }> {
-  await ownedExam(userId, examId);
+  await editableExam(userId, examId);
   const exam = await db.mockExam.findUniqueOrThrow({
     where: { id: examId },
     select: {
@@ -269,7 +289,7 @@ export async function updateMockExam(
   input: MockExamInput,
   random?: () => number,
 ): Promise<void> {
-  const exam = await ownedExam(userId, examId);
+  const exam = await editableExam(userId, examId);
   const details = {
     title: input.title,
     durationMinutes: input.durationMinutes,

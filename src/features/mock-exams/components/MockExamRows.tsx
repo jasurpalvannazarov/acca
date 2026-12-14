@@ -27,11 +27,13 @@ export async function MockExamRows({ exams }: { exams: MockExamSummary[] }): Pro
             {exam.bestPercent === null ? t("notTaken") : t("bestScore", { percent: exam.bestPercent })}
           </span>
           <div className="flex gap-2">
-            <Button asChild variant="outline" size="icon" className="size-11">
-              <Link href={`/mock-exams/${exam.id}/edit`} aria-label={t("editItem", { title: exam.title })}>
-                <PencilIcon aria-hidden="true" />
-              </Link>
-            </Button>
+            {exam.kind === "TOPIC_TEST" ? null : (
+              <Button asChild variant="outline" size="icon" className="size-11">
+                <Link href={`/mock-exams/${exam.id}/edit`} aria-label={t("editItem", { title: exam.title })}>
+                  <PencilIcon aria-hidden="true" />
+                </Link>
+              </Button>
+            )}
             <DeleteMockExamButton exam={exam} />
           </div>
         </li>

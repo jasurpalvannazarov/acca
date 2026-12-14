@@ -1,8 +1,8 @@
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { MockExamForm } from "@/features/mock-exams/components/MockExamForm";
-import { getCourseBanks, getMockExamForEdit, NotFoundError } from "@/features/mock-exams/service";
+import { getCourseBanks, getMockExamForEdit, NotFoundError, ReadOnlyExamError } from "@/features/mock-exams/service";
 import { requirePageUser } from "@/lib/auth";
 
 type Params = Promise<{ examId: string }>;
@@ -15,6 +15,8 @@ export default async function EditMockExamPage({ params }: { params: Params }): 
     getCourseBanks(user.id),
     getMockExamForEdit(user.id, examId).catch((error: unknown) => {
       if (error instanceof NotFoundError) notFound();
+      // BUG-12-a: topic tests are not edited; show the test instead.
+      if (error instanceof ReadOnlyExamError) redirect(`/mock-exams/${examId}`);
       throw error;
     }),
   ]);

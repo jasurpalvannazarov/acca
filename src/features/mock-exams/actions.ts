@@ -12,6 +12,7 @@ function handleError(operation: string, error: unknown): Result<never> {
   if (error instanceof service.NotFoundError) return fail("notFound");
   if (error instanceof service.AttemptClosedError) return fail("attemptClosed");
   if (error instanceof service.EmptyExamError) return fail("noQuestions");
+  if (error instanceof service.ReadOnlyExamError) return fail("readOnly");
   console.error(`[mock-exams/${operation}]`, error instanceof Error ? error.message : error);
   return fail("generic");
 }

@@ -51,11 +51,13 @@ export default async function MockExamPage({ params }: { params: Params }): Prom
         </div>
         <div className="flex flex-wrap gap-2">
           <StartAttemptButton examId={exam.id} resume={running} />
-          <Button asChild variant="outline" size="icon" className="size-11">
-            <Link href={`/mock-exams/${exam.id}/edit`} aria-label={t("editItem", { title: exam.title })}>
-              <PencilIcon aria-hidden="true" />
-            </Link>
-          </Button>
+          {exam.untimed ? null : (
+            <Button asChild variant="outline" size="icon" className="size-11">
+              <Link href={`/mock-exams/${exam.id}/edit`} aria-label={t("editItem", { title: exam.title })}>
+                <PencilIcon aria-hidden="true" />
+              </Link>
+            </Button>
+          )}
           <DeleteMockExamButton exam={exam} redirectTo="/mock-exams" />
         </div>
       </div>
