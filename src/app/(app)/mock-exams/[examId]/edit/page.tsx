@@ -3,13 +3,13 @@ import { getTranslations } from "next-intl/server";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { MockExamForm } from "@/features/mock-exams/components/MockExamForm";
 import { getCourseBanks, getMockExamForEdit, NotFoundError, ReadOnlyExamError } from "@/features/mock-exams/service";
-import { requirePageUser } from "@/lib/auth";
+import { requirePageAdmin } from "@/lib/auth";
 
 type Params = Promise<{ examId: string }>;
 
 export default async function EditMockExamPage({ params }: { params: Params }): Promise<React.JSX.Element> {
   const { examId } = await params;
-  const user = await requirePageUser();
+  const user = await requirePageAdmin();
   const [t, banks, exam] = await Promise.all([
     getTranslations("mockExams"),
     getCourseBanks(user.id),

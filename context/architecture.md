@@ -148,3 +148,4 @@ Locked decisions agents must not re-litigate. One line each: decision, why.
 - 2026-12-09: `react-day-picker` + `date-fns` come with the shadcn `calendar` that FEAT-05's contract names (date picker).
 - 2026-12-09: app name "ACCA balans" (developer's choice; the agent noted that "ACCA" is the association's trademark); one `BrandMark` component.
 - 2026-12-09: course content plan (developer): lessons in uz/ru/en; seeded questions translated to uz and ru; intermediate tests per module group; learning path recommended, nothing locked; explanations of mistakes (FEAT-08…11).
+- 2026-12-15: admin + students (FEAT-14, developer): the first account is the admin and owns the content; the admin creates student accounts (no self sign-up) and resets their passwords; students read the shared seeded bank (`courses.shared`) and own only their attempts and progress. Replaces "single user" above.

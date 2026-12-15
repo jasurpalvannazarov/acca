@@ -7,12 +7,19 @@ datasource db {
   provider = "postgresql"
 }
 
+/// FEAT-14: the owner is the admin; every account the admin creates is a student.
+enum Role {
+  admin
+  student
+}
+
 model User {
   id               String             @id
   name             String
   email            String
   emailVerified    Boolean            @default(false)
   image            String?
+  role             Role               @default(student)
   createdAt        DateTime           @default(now())
   updatedAt        DateTime           @updatedAt
   sessions         Session[]
@@ -94,6 +101,8 @@ model Course {
   /// FEAT-11: seeded title per interface language { ru, uz }
   titleI18n   Json?      @map("title_i18n")
   description String?
+  /// FEAT-14: a seeded bank course (FA, FR) that every student studies read-only
+  shared      Boolean    @default(false)
   modules     Module[]
   mockExams   MockExam[]
   createdAt   DateTime   @default(now()) @map("created_at") @db.Timestamptz

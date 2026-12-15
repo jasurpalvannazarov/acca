@@ -6,14 +6,21 @@ import { DeleteCourseButton } from "@/features/courses/components/DeleteCourseBu
 import type { CourseSummary } from "@/features/courses/schema";
 import { Original, Translation } from "@/components/Translation";
 
-export async function CourseList({ courses }: { courses: CourseSummary[] }): Promise<React.JSX.Element> {
+/** `canEdit`: the admin sees create, edit and delete; a student only studies (FEAT-14). */
+export async function CourseList({
+  courses,
+  canEdit,
+}: {
+  courses: CourseSummary[];
+  canEdit: boolean;
+}): Promise<React.JSX.Element> {
   const t = await getTranslations("courses");
 
   if (courses.length === 0) {
     return (
       <div className="flex flex-col items-start gap-4 rounded-lg border border-border bg-card p-8">
-        <p className="max-w-prose text-muted-foreground">{t("empty")}</p>
-        <CourseFormDialog />
+        <p className="max-w-prose text-muted-foreground">{canEdit ? t("empty") : t("emptyStudent")}</p>
+        {canEdit ? <CourseFormDialog /> : null}
       </div>
     );
   }
@@ -43,10 +50,12 @@ export async function CourseList({ courses }: { courses: CourseSummary[] }): Pro
               <Progress value={course.completionPercent} aria-label={`${course.completionPercent}%`} />
             ) : null}
           </div>
-          <div className="flex gap-2">
-            <CourseFormDialog course={course} />
-            <DeleteCourseButton course={course} />
-          </div>
+          {canEdit ? (
+            <div className="flex gap-2">
+              <CourseFormDialog course={course} />
+              <DeleteCourseButton course={course} />
+            </div>
+          ) : null}
         </li>
       ))}
     </ul>

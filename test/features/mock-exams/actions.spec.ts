@@ -18,7 +18,18 @@ const mocks = vi.hoisted(() => ({
 }));
 
 vi.mock("next/cache", () => ({ revalidatePath: vi.fn() }));
-vi.mock("@/lib/auth", () => ({ requireUser: mocks.requireUser, UnauthorizedError: errors.UnauthorizedError }));
+// FEAT-14: requireAdmin behaves like the real one — the signed-in user, or 403 for a student.
+const { ForbiddenError } = vi.hoisted(() => ({ ForbiddenError: class ForbiddenError extends Error {} }));
+vi.mock("@/lib/auth", () => ({
+  requireUser: mocks.requireUser,
+  requireAdmin: async (): Promise<unknown> => {
+    const user = (await mocks.requireUser()) as { role?: string };
+    if (user.role === "student") throw new ForbiddenError();
+    return user;
+  },
+  UnauthorizedError: errors.UnauthorizedError,
+  ForbiddenError,
+}));
 vi.mock("@/features/mock-exams/service", () => ({
   ...mocks.service,
   NotFoundError: errors.NotFoundError,
@@ -65,6 +76,26 @@ describe("mock exam actions", () => {
     });
     expect(result).toEqual({ success: true, data: { id: "e1" }, error: null });
     expect(mocks.service.createMockExam.mock.calls[0]?.[0]).toBe("u1");
+  });
+
+  it("a student sits an exam but cannot build one (FEAT-14)", async () => {
+    mocks.requireUser.mockResolvedValue({ id: "s1", name: "S", email: "s@example.com", role: "student" });
+    const input = {
+      title: "FA",
+      courseId: "c1",
+      durationMinutes: 120,
+      passPercent: 50,
+      mode: "random",
+      randomCount: 35,
+      randomCases: 2,
+      questionIds: [],
+      caseIds: [],
+    };
+    expect(await createMockExamAction(input)).toMatchObject({ success: false, error: "forbidden" });
+    expect(mocks.service.createMockExam).not.toHaveBeenCalled();
+    mocks.service.startAttempt.mockResolvedValue({ id: "a1" });
+    expect(await startAttemptAction("e1")).toMatchObject({ success: true, data: { id: "a1" } });
+    expect(mocks.service.startAttempt.mock.calls[0]?.[0]).toBe("s1");
   });
 
   it("reports a late answer as attemptClosed", async () => {

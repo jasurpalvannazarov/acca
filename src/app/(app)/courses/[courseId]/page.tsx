@@ -30,6 +30,7 @@ export default async function CoursePage({
 }): Promise<React.JSX.Element> {
   const { courseId } = await params;
   const user = await requirePageUser();
+  const canEdit = user.role === "admin";
   const [t, course] = await Promise.all([getTranslations("courses"), loadCourse(user.id, courseId)]);
   const path = await getLearningPath(user.id, courseId, await getLocale());
   return (
@@ -43,18 +44,20 @@ export default async function CoursePage({
           </h1>
           {course.description ? <p className="max-w-prose text-muted-foreground">{course.description}</p> : null}
         </div>
-        <div className="flex flex-wrap gap-2">
-          {course.moduleCount > 0 ? (
-            <Button asChild className="h-11 px-4">
-              <Link href={`/courses/${course.id}/modules/new`}>
-                <PlusIcon aria-hidden="true" />
-                {t("newModule")}
-              </Link>
-            </Button>
-          ) : null}
-          <CourseFormDialog course={course} />
-          <DeleteCourseButton course={course} redirectTo="/courses" />
-        </div>
+        {canEdit ? (
+          <div className="flex flex-wrap gap-2">
+            {course.moduleCount > 0 ? (
+              <Button asChild className="h-11 px-4">
+                <Link href={`/courses/${course.id}/modules/new`}>
+                  <PlusIcon aria-hidden="true" />
+                  {t("newModule")}
+                </Link>
+              </Button>
+            ) : null}
+            <CourseFormDialog course={course} />
+            <DeleteCourseButton course={course} redirectTo="/courses" />
+          </div>
+        ) : null}
       </div>
       {course.moduleCount > 0 ? (
         <div className="flex max-w-md flex-col gap-1.5">
@@ -73,7 +76,9 @@ export default async function CoursePage({
           {course.modules.length > 0 ? t("path.pathHeading") : t("modules")}
         </h2>
         {/* No modules yet: the empty state, plus any mocks the course already has (BUG-09-b). */}
-        {course.modules.length === 0 ? <ModuleList courseId={course.id} modules={course.modules} /> : null}
+        {course.modules.length === 0 ? (
+          <ModuleList courseId={course.id} modules={course.modules} canEdit={canEdit} />
+        ) : null}
         {course.modules.length > 0 || path.mocks.length > 0 ? (
           <LearningPathList courseId={course.id} path={path} />
         ) : null}

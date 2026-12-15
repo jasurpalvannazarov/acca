@@ -18,6 +18,8 @@ type Params = Promise<{ courseId: string; moduleId: string }>;
 export default async function ModulePage({ params }: { params: Params }): Promise<React.JSX.Element> {
   const { courseId, moduleId } = await params;
   const user = await requirePageUser();
+  // FEAT-14: the question list (with answers) and editing are the admin's; a student practises and reads.
+  const canEdit = user.role === "admin";
   const t = await getTranslations("courses");
   const tp = await getTranslations("practice");
   const locale = await getLocale();
@@ -62,21 +64,25 @@ export default async function ModulePage({ params }: { params: Params }): Promis
               </Link>
             </Button>
           ) : null}
-          <Button asChild variant="outline" className="h-11 px-4">
-            <Link href={`${moduleBase}/questions`}>
-              <ListChecksIcon aria-hidden="true" />
-              {tp("questions")}
-            </Link>
-          </Button>
+          {canEdit ? (
+            <Button asChild variant="outline" className="h-11 px-4">
+              <Link href={`${moduleBase}/questions`}>
+                <ListChecksIcon aria-hidden="true" />
+                {tp("questions")}
+              </Link>
+            </Button>
+          ) : null}
           <CompletionToggle moduleId={courseModule.id} completed={courseModule.completed} />
-          <Button asChild variant="outline" size="icon" className="size-11">
-            <Link
-              href={`${base}/modules/${courseModule.id}/edit`}
-              aria-label={t("editItem", { title: courseModule.title })}
-            >
-              <PencilIcon aria-hidden="true" />
-            </Link>
-          </Button>
+          {canEdit ? (
+            <Button asChild variant="outline" size="icon" className="size-11">
+              <Link
+                href={`${base}/modules/${courseModule.id}/edit`}
+                aria-label={t("editItem", { title: courseModule.title })}
+              >
+                <PencilIcon aria-hidden="true" />
+              </Link>
+            </Button>
+          ) : null}
         </div>
       </div>
       {/* BUG-02-b: notes read as plain page text — no card around them. */}

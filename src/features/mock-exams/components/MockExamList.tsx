@@ -4,16 +4,25 @@ import { Button } from "@/components/ui/button";
 import { MockExamRows } from "@/features/mock-exams/components/MockExamRows";
 import type { MockExamSummary } from "@/features/mock-exams/schema";
 
-export async function MockExamList({ exams }: { exams: MockExamSummary[] }): Promise<React.JSX.Element> {
+/** `canEdit`: the admin builds, edits and deletes exams; a student only sits them (FEAT-14). */
+export async function MockExamList({
+  exams,
+  canEdit,
+}: {
+  exams: MockExamSummary[];
+  canEdit: boolean;
+}): Promise<React.JSX.Element> {
   const t = await getTranslations("mockExams");
 
   if (exams.length === 0) {
     return (
       <div className="flex flex-col items-start gap-4 rounded-lg border border-border bg-card p-8">
-        <p className="max-w-prose text-muted-foreground">{t("empty")}</p>
-        <Button asChild className="h-11 px-5">
-          <Link href="/mock-exams/new">{t("newExam")}</Link>
-        </Button>
+        <p className="max-w-prose text-muted-foreground">{canEdit ? t("empty") : t("emptyStudent")}</p>
+        {canEdit ? (
+          <Button asChild className="h-11 px-5">
+            <Link href="/mock-exams/new">{t("newExam")}</Link>
+          </Button>
+        ) : null}
       </div>
     );
   }
@@ -35,7 +44,7 @@ export async function MockExamList({ exams }: { exams: MockExamSummary[] }): Pro
           <h2 id={`exams-${group.kind}`} className="font-heading text-xl font-semibold">
             {group.heading}
           </h2>
-          <MockExamRows exams={group.exams} />
+          <MockExamRows exams={group.exams} canEdit={canEdit} />
         </section>
       ))}
     </div>

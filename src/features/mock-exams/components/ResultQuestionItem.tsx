@@ -10,9 +10,15 @@ import { translationOf } from "@/lib/content-locale";
 import { optionLabel } from "@/lib/option-label";
 import { cn } from "@/lib/utils";
 
-type Props = { attemptId: string; question: ResultQuestion; showCase: boolean };
+/** `readOnly`: the admin looking at a student's result (FEAT-14) — no self-marking controls. */
+type Props = { attemptId: string; question: ResultQuestion; showCase: boolean; readOnly?: boolean };
 
-export async function ResultQuestionItem({ attemptId, question: q, showCase }: Props): Promise<React.JSX.Element> {
+export async function ResultQuestionItem({
+  attemptId,
+  question: q,
+  showCase,
+  readOnly = false,
+}: Props): Promise<React.JSX.Element> {
   const t = await getTranslations("mockExams");
   const label = (text: string): string => optionLabel(q.type, text, { true: t("exam.true"), false: t("exam.false") });
   const written = q.type === "WRITTEN";
@@ -98,7 +104,7 @@ export async function ResultQuestionItem({ attemptId, question: q, showCase }: P
               <MarkdownTranslation source={q.modelAnswerTr} />
             </div>
           ) : null}
-          {q.text?.trim() && q.guide.length > 0 ? (
+          {!readOnly && q.text?.trim() && q.guide.length > 0 ? (
             <WrittenMarking
               attemptId={attemptId}
               questionId={q.id}

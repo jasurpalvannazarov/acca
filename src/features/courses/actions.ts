@@ -4,14 +4,15 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { courseInputSchema, idSchema, moduleInputSchema, moveDirectionSchema } from "@/features/courses/schema";
 import * as service from "@/features/courses/service";
-import { requireUser, UnauthorizedError } from "@/lib/auth";
+import { ForbiddenError, requireAdmin, requireUser, UnauthorizedError } from "@/lib/auth";
 import { fail, ok, type Result } from "@/lib/result";
 
 /** Error keys (under "courses.errors") the UI translates. */
-export type CourseActionError = "validation" | "unauthorized" | "notFound" | "generic";
+export type CourseActionError = "validation" | "unauthorized" | "forbidden" | "notFound" | "generic";
 
 function handleError(operation: string, error: unknown): Result<never> {
   if (error instanceof UnauthorizedError) return fail("unauthorized");
+  if (error instanceof ForbiddenError) return fail("forbidden");
   if (error instanceof service.NotFoundError) return fail("notFound");
   console.error(`[courses/${operation}]`, error instanceof Error ? error.message : error);
   return fail("generic");
@@ -27,7 +28,7 @@ export async function createCourseAction(input: unknown): Promise<Result<{ id: s
   const parsed = courseInputSchema.safeParse(input);
   if (!parsed.success) return fail("validation");
   try {
-    const user = await requireUser();
+    const user = await requireAdmin();
     const course = await service.createCourse(user.id, parsed.data);
     revalidateCourses();
     return ok(course);
@@ -41,7 +42,7 @@ export async function updateCourseAction(courseId: unknown, input: unknown): Pro
   const parsed = courseInputSchema.safeParse(input);
   if (!id.success || !parsed.success) return fail("validation");
   try {
-    const user = await requireUser();
+    const user = await requireAdmin();
     await service.updateCourse(user.id, id.data, parsed.data);
     revalidateCourses(id.data);
     return ok(null);
@@ -54,7 +55,7 @@ export async function deleteCourseAction(courseId: unknown): Promise<Result<null
   const id = idSchema.safeParse(courseId);
   if (!id.success) return fail("validation");
   try {
-    const user = await requireUser();
+    const user = await requireAdmin();
     await service.deleteCourse(user.id, id.data);
     revalidateCourses();
     return ok(null);
@@ -68,7 +69,7 @@ export async function createModuleAction(courseId: unknown, input: unknown): Pro
   const parsed = moduleInputSchema.safeParse(input);
   if (!id.success || !parsed.success) return fail("validation");
   try {
-    const user = await requireUser();
+    const user = await requireAdmin();
     const courseModule = await service.createModule(user.id, id.data, parsed.data);
     revalidateCourses(id.data);
     return ok(courseModule);
@@ -82,7 +83,7 @@ export async function updateModuleAction(moduleId: unknown, input: unknown): Pro
   const parsed = moduleInputSchema.safeParse(input);
   if (!id.success || !parsed.success) return fail("validation");
   try {
-    const user = await requireUser();
+    const user = await requireAdmin();
     const { courseId } = await service.updateModule(user.id, id.data, parsed.data);
     revalidateCourses(courseId);
     return ok(null);
@@ -95,7 +96,7 @@ export async function deleteModuleAction(moduleId: unknown): Promise<Result<null
   const id = idSchema.safeParse(moduleId);
   if (!id.success) return fail("validation");
   try {
-    const user = await requireUser();
+    const user = await requireAdmin();
     const { courseId } = await service.deleteModule(user.id, id.data);
     revalidateCourses(courseId);
     return ok(null);
@@ -109,7 +110,7 @@ export async function moveModuleAction(moduleId: unknown, direction: unknown): P
   const dir = moveDirectionSchema.safeParse(direction);
   if (!id.success || !dir.success) return fail("validation");
   try {
-    const user = await requireUser();
+    const user = await requireAdmin();
     const moved = await service.moveModule(user.id, id.data, dir.data);
     revalidatePath("/courses", "layout");
     return ok({ moved });

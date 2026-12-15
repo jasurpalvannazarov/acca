@@ -1,7 +1,7 @@
 "use client";
 
 // Client component: highlights the active route and uses the sidebar's open/close state.
-import { BookOpenIcon, ClipboardCheckIcon, HouseIcon } from "lucide-react";
+import { BookOpenIcon, ClipboardCheckIcon, HouseIcon, UsersIcon } from "lucide-react";
 import Link from "next/link";
 import { BrandMark } from "@/components/layout/BrandMark";
 import { usePathname } from "next/navigation";
@@ -25,6 +25,9 @@ const NAV = [
   { href: "/mock-exams", key: "mockExams", icon: ClipboardCheckIcon },
 ] as const;
 
+/** FEAT-14: only the admin sees the students section. */
+const ADMIN_NAV = [{ href: "/admin/users", key: "students", icon: UsersIcon }] as const;
+
 function initials(name: string): string {
   const parts = name.trim().split(/\s+/).filter(Boolean);
   return (
@@ -35,7 +38,7 @@ function initials(name: string): string {
   );
 }
 
-export function AppSidebar({ user }: { user: { name: string; email: string } }): React.JSX.Element {
+export function AppSidebar({ user }: { user: { name: string; email: string; isAdmin: boolean } }): React.JSX.Element {
   const t = useTranslations("nav");
   const tApp = useTranslations("app");
   const pathname = usePathname();
@@ -51,7 +54,7 @@ export function AppSidebar({ user }: { user: { name: string; email: string } }):
         <SidebarGroup>
           <SidebarGroupContent>
             <SidebarMenu aria-label={t("label")}>
-              {NAV.map(({ href, key, icon: Icon }) => {
+              {[...NAV, ...(user.isAdmin ? ADMIN_NAV : [])].map(({ href, key, icon: Icon }) => {
                 const active = pathname === href || pathname.startsWith(`${href}/`);
                 return (
                   <SidebarMenuItem key={href}>

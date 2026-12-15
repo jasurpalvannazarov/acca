@@ -48,3 +48,9 @@ Rules for all code. UI rules live in `ui.md`, backend rules in `backend.md`, pla
 - No secrets in source — `.env` only, validated in `src/lib/env.ts`.
 - Auth + ownership checks before business logic.
 - Sanitize anything rendered as HTML; never log tokens, passwords or personal data.
+- Role checks (FEAT-14): content-changing actions call `requireAdmin()` (403 `forbidden`) and their pages
+  `requirePageAdmin()`; pages hide edit controls with `canEdit = user.role === "admin"`. Reads of content go through
+  `readableCourse` / `readableExam` (`src/lib/access.ts`); every per-user sub-select (attempts, completions, practice)
+  filters by the reader's `userId`; 2026-12-15.
+- A dialog that must outlive its own action's revalidation (e.g. one showing a password once) is rendered where the
+  re-render keeps it mounted — not inside an empty state that the new data replaces; 2026-12-15.

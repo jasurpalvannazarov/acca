@@ -4,7 +4,7 @@ const db = vi.hoisted(() => {
   const fn = () => vi.fn();
   return {
     course: { findFirst: fn() },
-    mockExam: { findFirst: fn(), findUniqueOrThrow: fn(), create: fn(), update: fn(), delete: fn() },
+    mockExam: { findFirst: fn(), count: fn(), findUniqueOrThrow: fn(), create: fn(), update: fn(), delete: fn() },
     mockExamQuestion: { findMany: fn(), findFirst: fn(), deleteMany: fn() },
     examAttempt: {
       findFirst: fn(),
@@ -63,6 +63,7 @@ beforeEach(() => {
   vi.resetAllMocks();
   db.$transaction.mockResolvedValue([]);
   db.mockExam.findFirst.mockResolvedValue({ id: "e1", courseId: "c1" });
+  db.mockExam.count.mockResolvedValue(1);
 });
 
 describe("mock exam CRUD", () => {
@@ -388,5 +389,16 @@ describe("pass or fail in the attempt history (BUG-04-d)", () => {
       [50, false],
       [50, true],
     ]);
+    // FEAT-14: only this user's attempts are listed under a shared bank exam.
+    expect(db.mockExam.findUniqueOrThrow.mock.calls[0]?.[0].select.attempts.where).toEqual({ userId: "u1" });
+  });
+
+  it("a student may open a bank exam of the shared course, not another user's own exam (FEAT-14)", async () => {
+    db.mockExam.count.mockResolvedValue(0);
+    await expect(service.getMockExam("s1", "e9")).rejects.toBeInstanceOf(service.NotFoundError);
+    expect(db.mockExam.count.mock.calls[0]?.[0].where).toEqual({
+      AND: [{ id: "e9" }, { OR: [{ userId: "s1" }, { externalId: { not: null }, course: { shared: true } }] }],
+    });
+    await expect(service.startAttempt("s1", "e9")).rejects.toBeInstanceOf(service.NotFoundError);
   });
 });

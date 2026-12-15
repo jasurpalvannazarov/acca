@@ -1,6 +1,7 @@
 import "server-only";
 import ExcelJS from "exceljs";
 import { Readable } from "node:stream";
+import { readableCourse } from "@/lib/access";
 import { db } from "@/lib/db";
 import { inLocale, localizeQuestion, translationOf } from "@/lib/content-locale";
 import { markAnswer } from "@/lib/marking";
@@ -39,6 +40,17 @@ export class ImportFileError extends Error {
 async function assertModuleOwner(userId: string, moduleId: string): Promise<void> {
   const owned = await db.module.count({ where: { id: moduleId, course: { userId } } });
   if (owned === 0) throw new NotFoundError();
+}
+
+/** FEAT-14: practice works on the user's own modules and on the shared bank. */
+async function assertModuleReadable(userId: string, moduleId: string): Promise<void> {
+  const readable = await db.module.count({ where: { id: moduleId, course: readableCourse(userId) } });
+  if (readable === 0) throw new NotFoundError();
+}
+
+async function readableQuestion(userId: string, questionId: string): Promise<void> {
+  const readable = await db.question.count({ where: { id: questionId, module: { course: readableCourse(userId) } } });
+  if (readable === 0) throw new NotFoundError();
 }
 
 async function ownedQuestion(userId: string, questionId: string): Promise<{ id: string; moduleId: string }> {
@@ -169,7 +181,7 @@ export async function getPracticeQuestions(
   moduleId: string,
   locale: string = "en",
 ): Promise<PracticeQuestion[]> {
-  await assertModuleOwner(userId, moduleId);
+  await assertModuleReadable(userId, moduleId);
   const questions = await db.question.findMany({
     where: { moduleId, type: { notIn: ["WRITTEN", "PROFORMA"] } },
     orderBy: [{ position: "asc" }],
@@ -201,7 +213,7 @@ export async function getPracticeQuestions(
 
 export async function countPracticeQuestions(userId: string, moduleId: string): Promise<number> {
   return db.question.count({
-    where: { moduleId, type: { notIn: ["WRITTEN", "PROFORMA"] }, module: { course: { userId } } },
+    where: { moduleId, type: { notIn: ["WRITTEN", "PROFORMA"] }, module: { course: readableCourse(userId) } },
   });
 }
 
@@ -212,7 +224,7 @@ export async function answerQuestion(
   answer: AnswerInput,
   locale: string = "en",
 ): Promise<AnswerFeedback> {
-  await ownedQuestion(userId, questionId);
+  await readableQuestion(userId, questionId);
   const q = await db.question.findUniqueOrThrow({
     where: { id: questionId },
     select: {

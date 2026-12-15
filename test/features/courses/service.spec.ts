@@ -60,7 +60,8 @@ describe("courses service", () => {
         completionPercent: 33,
       },
     ]);
-    expect(db.course.findMany.mock.calls[0]?.[0].where).toEqual({ userId: "u1" });
+    // FEAT-14: the user's own courses and the shared bank.
+    expect(db.course.findMany.mock.calls[0]?.[0].where).toEqual({ OR: [{ userId: "u1" }, { shared: true }] });
   });
 
   it("returns a course with its modules in order", async () => {
@@ -71,7 +72,9 @@ describe("courses service", () => {
       ["m2", false],
       ["m3", false],
     ]);
-    expect(db.course.findFirst.mock.calls[0]?.[0].where).toEqual({ id: "c1", userId: "u1" });
+    expect(db.course.findFirst.mock.calls[0]?.[0].where).toEqual({
+      AND: [{ id: "c1" }, { OR: [{ userId: "u1" }, { shared: true }] }],
+    });
   });
 
   it("treats another user's course as not found", async () => {
@@ -233,6 +236,36 @@ describe("courses service", () => {
       userId: "u1",
       question: { module: { courseId: "c1" } },
     });
+    // FEAT-14: bank exams of the shared course, scored only by this user's own attempts.
+    const exams = db.mockExam.findMany.mock.calls[0]?.[0];
+    expect(exams.where).toEqual({
+      AND: [{ courseId: "c1" }, { OR: [{ userId: "u1" }, { externalId: { not: null }, course: { shared: true } }] }],
+    });
+    expect(exams.select.attempts.where).toEqual({ userId: "u1", submittedAt: { not: null } });
+  });
+
+  it("lets a student tick a module of the shared bank as their own completion (FEAT-14)", async () => {
+    db.module.findFirst.mockResolvedValue({ courseId: "c1" });
+    await service.setModuleCompleted("s1", "m1", true);
+    expect(db.module.findFirst.mock.calls[0]?.[0].where).toEqual({
+      id: "m1",
+      course: { OR: [{ userId: "s1" }, { shared: true }] },
+    });
+    expect(db.moduleCompletion.upsert).toHaveBeenCalledWith(
+      expect.objectContaining({ create: { userId: "s1", moduleId: "m1" } }),
+    );
+  });
+
+  it("never lets a student change the bank: writes stay owner-only (FEAT-14)", async () => {
+    db.course.count.mockResolvedValue(0);
+    db.module.findFirst.mockResolvedValue(null);
+    await expect(service.deleteCourse("s1", "c1")).rejects.toBeInstanceOf(service.NotFoundError);
+    expect(db.course.count.mock.calls[0]?.[0].where).toEqual({ id: "c1", userId: "s1" });
+    await expect(service.updateModule("s1", "m1", { title: "X", notes: "" })).rejects.toBeInstanceOf(
+      service.NotFoundError,
+    );
+    expect(db.course.delete).not.toHaveBeenCalled();
+    expect(db.module.update).not.toHaveBeenCalled();
   });
 
   it("refuses another user's course for the learning path", async () => {

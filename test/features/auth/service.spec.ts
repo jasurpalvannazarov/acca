@@ -1,12 +1,18 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const db = vi.hoisted(() => ({
-  user: { count: vi.fn() },
+  user: { count: vi.fn(), update: vi.fn() },
   userSettings: { upsert: vi.fn(), findUnique: vi.fn() },
 }));
 vi.mock("@/lib/db", () => ({ db }));
 
-import { createUserSettings, getUserLocale, isSignUpOpen, setUserLocale } from "@/features/auth/service";
+import {
+  createUserSettings,
+  getUserLocale,
+  isSignUpOpen,
+  promoteFirstAccount,
+  setUserLocale,
+} from "@/features/auth/service";
 
 describe("auth service", () => {
   beforeEach(() => {
@@ -21,6 +27,16 @@ describe("auth service", () => {
   it("closes sign-up once an account exists", async () => {
     db.user.count.mockResolvedValue(1);
     expect(await isSignUpOpen()).toBe(false);
+  });
+
+  it("makes the very first account the admin, and leaves later accounts students (FEAT-14)", async () => {
+    db.user.count.mockResolvedValue(1);
+    await promoteFirstAccount("u1");
+    expect(db.user.update).toHaveBeenCalledWith({ where: { id: "u1" }, data: { role: "admin" } });
+    db.user.update.mockClear();
+    db.user.count.mockResolvedValue(2);
+    await promoteFirstAccount("s1");
+    expect(db.user.update).not.toHaveBeenCalled();
   });
 
   it("creates settings with the chosen language, or Uzbek", async () => {

@@ -102,3 +102,9 @@ Small implementation decisions — decision, why, date.
 - Vercel build runs `migrate deploy` + seed BEFORE the new code goes live: a new enum value written by the seed breaks
   the still-serving old deployment (Prisma "Value not found in enum") for ~10 min. Ship a new enum value in one
   release and seed data that uses it in the next, or accept the window and warn the developer; 2026-12-15.
+- FEAT-14 (2026-12-15): roles come from `user.role` in the database (read per request in `getCurrentUser`), so a role
+  change needs no new session. Students see the bank through `courses.shared`, which the seed sets on every run; a
+  course made by hand is never shared. A server action's `revalidatePath` re-renders the page under an open dialog —
+  the "New student" dialog lives in the page header so the shown-once password is not lost. The e2e
+  `students.e2e-spec.ts` seeds the bank itself (idempotent) and signs the student in through the API; a student created
+  by the admin starts in Uzbek (no cookie at creation), which the sign-in hook copies into `NEXT_LOCALE`.

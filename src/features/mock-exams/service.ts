@@ -1,5 +1,6 @@
 import "server-only";
 import type { Prisma } from "@/generated/prisma/client";
+import { readableExam } from "@/lib/access";
 import { db } from "@/lib/db";
 import { markAnswer, parseNumberAnswer, type MarkableType } from "@/lib/marking";
 import { inLocale, localizeQuestion, titleTranslation, translationOf } from "@/lib/content-locale";
@@ -68,6 +69,12 @@ async function ownedExam(
   return exam;
 }
 
+/** FEAT-14: the user may sit the exam — their own, or a bank exam of the shared course. */
+async function readableExamById(userId: string, examId: string): Promise<void> {
+  const readable = await db.mockExam.count({ where: { AND: [{ id: examId }, readableExam(userId)] } });
+  if (readable === 0) throw new NotFoundError();
+}
+
 /**
  * BUG-12-a: a topic test has no time limit (its stored duration is only a safety cap) and is kept by the seed, so it
  * is not edited in the form; it can still be sat and deleted.
@@ -93,7 +100,7 @@ function bestPercent(attempts: { score: number | null; total: number; submittedA
 
 export async function listMockExams(userId: string, locale: string = "en"): Promise<MockExamSummary[]> {
   const exams = await db.mockExam.findMany({
-    where: { userId },
+    where: readableExam(userId),
     orderBy: [{ createdAt: "asc" }, { title: "asc" }],
     select: {
       id: true,
@@ -104,7 +111,7 @@ export async function listMockExams(userId: string, locale: string = "en"): Prom
       durationMinutes: true,
       course: { select: { title: true, titleI18n: true } },
       questions: { orderBy: { position: "asc" }, select: { question: { select: { caseId: true, marks: true } } } },
-      attempts: { select: { score: true, total: true, submittedAt: true } },
+      attempts: { where: { userId }, select: { score: true, total: true, submittedAt: true } },
     },
   });
   return [...exams].sort(byTitle).map((exam) => ({
@@ -391,7 +398,7 @@ function sectionCounts(
 }
 
 export async function getMockExam(userId: string, examId: string, locale: string = "en"): Promise<MockExamDetail> {
-  await ownedExam(userId, examId);
+  await readableExamById(userId, examId);
   const exam = await db.mockExam.findUniqueOrThrow({
     where: { id: examId },
     select: {
@@ -408,6 +415,7 @@ export async function getMockExam(userId: string, examId: string, locale: string
         select: { section: true, question: { select: { marks: true, caseId: true } } },
       },
       attempts: {
+        where: { userId },
         orderBy: { startedAt: "desc" },
         select: {
           id: true,
@@ -467,7 +475,7 @@ async function ownedAttempt(userId: string, attemptId: string): Promise<OwnedAtt
 
 /** Resumes the running attempt, or submits expired ones and starts a new one with a server-side end time. */
 export async function startAttempt(userId: string, examId: string, now: Date = new Date()): Promise<{ id: string }> {
-  await ownedExam(userId, examId);
+  await readableExamById(userId, examId);
   const open = await db.examAttempt.findMany({
     where: { mockExamId: examId, userId, submittedAt: null },
     select: { id: true, endsAt: true },

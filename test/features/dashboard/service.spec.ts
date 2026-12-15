@@ -62,7 +62,7 @@ describe("dashboard service", () => {
       },
       { id: "c2", title: "FR", titleTr: null, completed: 1, total: 1, percent: 100, next: null },
     ]);
-    expect(db.course.findMany.mock.calls[0]?.[0].where).toEqual({ userId: "u1" });
+    expect(db.course.findMany.mock.calls[0]?.[0].where).toEqual({ OR: [{ userId: "u1" }, { shared: true }] });
   });
 
   it("lists the latest 5 submitted attempts with pass/fail and not-final state", async () => {

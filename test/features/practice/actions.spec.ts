@@ -16,7 +16,18 @@ const mocks = vi.hoisted(() => ({
 
 vi.mock("next/cache", () => ({ revalidatePath: vi.fn() }));
 vi.mock("next-intl/server", () => ({ getLocale: vi.fn().mockResolvedValue("en") }));
-vi.mock("@/lib/auth", () => ({ requireUser: mocks.requireUser, UnauthorizedError }));
+// FEAT-14: requireAdmin behaves like the real one — the signed-in user, or 403 for a student.
+const { ForbiddenError } = vi.hoisted(() => ({ ForbiddenError: class ForbiddenError extends Error {} }));
+vi.mock("@/lib/auth", () => ({
+  requireUser: mocks.requireUser,
+  requireAdmin: async (): Promise<unknown> => {
+    const user = (await mocks.requireUser()) as { role?: string };
+    if (user.role === "student") throw new ForbiddenError();
+    return user;
+  },
+  UnauthorizedError: UnauthorizedError,
+  ForbiddenError,
+}));
 vi.mock("@/features/practice/service", () => ({ ...mocks.service, NotFoundError, ImportFileError }));
 
 import {

@@ -1,4 +1,5 @@
 import "server-only";
+import { readableCourse, readableExam } from "@/lib/access";
 import { db } from "@/lib/db";
 import { titleTranslation } from "@/lib/content-locale";
 import { isPassed, percentOf } from "@/lib/percent";
@@ -73,7 +74,7 @@ function courseSelect(userId: string) {
 
 export async function listCourses(userId: string, locale: string = "en"): Promise<CourseSummary[]> {
   const courses = await db.course.findMany({
-    where: { userId },
+    where: readableCourse(userId),
     orderBy: { createdAt: "asc" },
     select: courseSelect(userId),
   });
@@ -92,9 +93,18 @@ export async function listCourses(userId: string, locale: string = "en"): Promis
 }
 
 export async function getCourse(userId: string, courseId: string, locale: string = "en"): Promise<CourseDetail> {
-  const course = await db.course.findFirst({ where: { id: courseId, userId }, select: courseSelect(userId) });
+  const course = await db.course.findFirst({
+    where: { AND: [{ id: courseId }, readableCourse(userId)] },
+    select: courseSelect(userId),
+  });
   if (!course) throw new NotFoundError();
   return toDetail(course, locale);
+}
+
+/** FEAT-14: the user may read the course (their own or a shared bank course). */
+async function assertCourseReadable(userId: string, courseId: string): Promise<void> {
+  const readable = await db.course.count({ where: { AND: [{ id: courseId }, readableCourse(userId)] } });
+  if (readable === 0) throw new NotFoundError();
 }
 
 async function assertCourseOwner(userId: string, courseId: string): Promise<void> {
@@ -180,7 +190,11 @@ export async function setModuleCompleted(
   moduleId: string,
   completed: boolean,
 ): Promise<{ courseId: string }> {
-  const courseModule = await ownedModule(userId, moduleId);
+  const courseModule = await db.module.findFirst({
+    where: { id: moduleId, course: readableCourse(userId) },
+    select: { courseId: true },
+  });
+  if (!courseModule) throw new NotFoundError();
   if (completed) {
     await db.moduleCompletion.upsert({
       where: { userId_moduleId: { userId, moduleId } },
@@ -204,7 +218,7 @@ export async function getModule(
   locale?: Locale,
 ): Promise<ModuleDetail> {
   const courseModule = await db.module.findFirst({
-    where: { id: moduleId, courseId, course: { userId } },
+    where: { id: moduleId, courseId, course: readableCourse(userId) },
     select: {
       id: true,
       courseId: true,
@@ -251,7 +265,7 @@ export async function getModule(
 
 /** The course as a learning path: modules with lesson tick and practice accuracy, section tests, then mocks. */
 export async function getLearningPath(userId: string, courseId: string, locale: string = "en"): Promise<LearningPath> {
-  await assertCourseOwner(userId, courseId);
+  await assertCourseReadable(userId, courseId);
   const [modules, practice, exams] = await Promise.all([
     db.module.findMany({
       where: { courseId },
@@ -269,7 +283,7 @@ export async function getLearningPath(userId: string, courseId: string, locale: 
       select: { isCorrect: true, question: { select: { moduleId: true } } },
     }),
     db.mockExam.findMany({
-      where: { courseId, userId },
+      where: { AND: [{ courseId }, readableExam(userId)] },
       orderBy: [{ createdAt: "asc" }, { title: "asc" }],
       select: {
         id: true,
@@ -277,7 +291,7 @@ export async function getLearningPath(userId: string, courseId: string, locale: 
         titleI18n: true,
         kind: true,
         passPercent: true,
-        attempts: { where: { submittedAt: { not: null } }, select: { score: true, total: true } },
+        attempts: { where: { userId, submittedAt: { not: null } }, select: { score: true, total: true } },
         questions: { select: { question: { select: { moduleId: true } } } },
       },
     }),

@@ -9,9 +9,12 @@ import { Original, Translation } from "@/components/Translation";
 export async function ModuleList({
   courseId,
   modules,
+  canEdit,
 }: {
   courseId: string;
   modules: ModuleSummary[];
+  /** FEAT-14: only the admin adds, edits, moves and deletes modules. */
+  canEdit: boolean;
 }): Promise<React.JSX.Element> {
   const t = await getTranslations("courses");
 
@@ -20,12 +23,14 @@ export async function ModuleList({
     return (
       <div className="flex flex-col items-start gap-4 rounded-lg border border-border bg-card p-6">
         <p className="max-w-prose text-muted-foreground">{t("emptyModules")}</p>
-        <Button asChild className="h-11 px-4">
-          <Link href={`/courses/${courseId}/modules/new`}>
-            <PlusIcon aria-hidden="true" />
-            {t("newModule")}
-          </Link>
-        </Button>
+        {canEdit ? (
+          <Button asChild className="h-11 px-4">
+            <Link href={`/courses/${courseId}/modules/new`}>
+              <PlusIcon aria-hidden="true" />
+              {t("newModule")}
+            </Link>
+          </Button>
+        ) : null}
       </div>
     );
   }
@@ -46,12 +51,14 @@ export async function ModuleList({
               <Translation text={courseModule.titleTr} />
             </Link>
           </div>
-          <ModuleRowActions
-            courseId={courseId}
-            courseModule={{ id: courseModule.id, title: courseModule.title }}
-            isFirst={index === 0}
-            isLast={index === modules.length - 1}
-          />
+          {canEdit ? (
+            <ModuleRowActions
+              courseId={courseId}
+              courseModule={{ id: courseModule.id, title: courseModule.title }}
+              isFirst={index === 0}
+              isLast={index === modules.length - 1}
+            />
+          ) : null}
         </li>
       ))}
     </ol>

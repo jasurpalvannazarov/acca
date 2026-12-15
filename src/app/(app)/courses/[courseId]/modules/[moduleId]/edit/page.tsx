@@ -3,13 +3,13 @@ import { getTranslations } from "next-intl/server";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { ModuleForm } from "@/features/courses/components/ModuleForm";
 import { getModule, NotFoundError } from "@/features/courses/service";
-import { requirePageUser } from "@/lib/auth";
+import { requirePageAdmin } from "@/lib/auth";
 
 type Params = Promise<{ courseId: string; moduleId: string }>;
 
 export default async function EditModulePage({ params }: { params: Params }): Promise<React.JSX.Element> {
   const { courseId, moduleId } = await params;
-  const user = await requirePageUser();
+  const user = await requirePageAdmin();
   const t = await getTranslations("courses");
   const courseModule = await getModule(user.id, courseId, moduleId).catch((error: unknown) => {
     if (error instanceof NotFoundError) notFound();

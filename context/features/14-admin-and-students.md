@@ -1,7 +1,7 @@
 # Feature 14 — Admin and student accounts: a shared question bank
 
 - Feature ID: FEAT-14
-- Status: todo
+- Status: done
 - Depends on: FEAT-01, FEAT-13
 - App: `acca`
 - Out of scope: self sign-up for students; a student changing their own password; blocking or deleting accounts; email (invitations, password reset by email); students creating their own courses, questions or mocks
@@ -16,24 +16,24 @@ attempts and progress. The admin resets a forgotten password and sees every stud
 
 `[x]` = available in this app (checked by `/review`). `[ ]` = not available yet.
 
-- [ ] Roles: every account is `admin` or `student`; the existing (first) account becomes the admin by migration, every account the admin creates is a student; self sign-up stays closed once an account exists
-- [ ] Admin creates a student account at `/admin/users` (name, email, password ≥ 8 characters); a taken email is refused; the student signs in with it and sees the interface in their own saved language
-- [ ] Admin resets a student's password: sets a new one, and every session of that student ends (the old password no longer signs in)
-- [ ] Shared bank: a student sees the seeded FA and FR courses, modules, lessons, mock exams and section, part and topic tests read-only; their practice answers, completions, exam attempts, results, dashboard and settings are their own and never visible to another student
-- [ ] A student cannot change content: no create, edit, delete or import buttons, and the server refuses such actions (403); admin pages and actions refuse a student
-- [ ] Admin sees the list of students and each student's mock and test results (exam, date, score, pass/fail), opening any result read-only
+- [x] Roles: every account is `admin` or `student`; the existing (first) account becomes the admin by migration, every account the admin creates is a student; self sign-up stays closed once an account exists
+- [x] Admin creates a student account at `/admin/users` (name, email, password ≥ 8 characters); a taken email is refused; the student signs in with it and sees the interface in their own saved language
+- [x] Admin resets a student's password: sets a new one, and every session of that student ends (the old password no longer signs in)
+- [x] Shared bank: a student sees the seeded FA and FR courses, modules, lessons, mock exams and section, part and topic tests read-only; their practice answers, completions, exam attempts, results, dashboard and settings are their own and never visible to another student
+- [x] A student cannot change content: no create, edit, delete or import buttons, and the server refuses such actions (403); admin pages and actions refuse a student
+- [x] Admin sees the list of students and each student's mock and test results (exam, date, score, pass/fail), opening any result read-only
 
 ## Contract
 
-- Prisma: `User.role` (`Role` enum: `admin`, `student`; default `student`), migration sets the oldest account to `admin` — `backend.md` §6. The bank stays on the admin's account (no data copy per student).
-- Auth: Better Auth `admin` plugin (part of the installed `better-auth`, not a new library) for creating users and setting passwords, or the same through the existing auth instance — chosen at build time, recorded in `backend.md`.
-- Server Actions (admin only): `createStudentAction`, `resetStudentPasswordAction`; reads: `listStudents`, `listStudentResults`.
-- UI: `/admin/users` (list, create dialog, reset-password dialog), `/admin/users/[userId]` (results); an "Admin" link in the shell for the admin only.
+- Prisma: `User.role` (`Role` enum: `admin`, `student`; default `student`), `Course.shared`; migration `20261215142723_admin_and_students` sets the oldest account to `admin` and seeded courses to shared — `backend.md` §6. The bank stays on the admin's account (no data copy per student).
+- Auth: the existing Better Auth instance (`auth.$context`: its adapter and password hashing — the same steps its admin plugin takes, without the plugin's extra columns): `createStudentLogin`, `resetLoginPassword` in `src/lib/auth.ts`; self sign-up is closed by a `hooks.before` on `/sign-up/email`, and the first self-signed-up account becomes the admin (`promoteFirstAccount`) — `backend.md` §5.
+- Server Actions (admin only): `createStudentAction`, `resetStudentPasswordAction`; reads: `listStudents`, `getStudentResults`, `studentOfAttempt`.
+- UI: `/admin/users` (list, create dialog, reset-password dialog), `/admin/users/[userId]` (results), `/admin/users/[userId]/attempts/[attemptId]` (one result, read-only); a "Students" link in the sidebar for the admin only.
 
 ## Notes
 
 - Decided 2026-12-15 (developer): shared bank (not a copy per student); students only study and take tests; the admin creates accounts with name, email and password and gives them to the person; the admin resets a forgotten password by creating a new one; the admin sees the students and their results. Self password change, blocking and deleting were not chosen.
-- Shared content = the courses seeded from `prisma/data` (FA, FR) and everything in them, including seeded exams (`externalId`). Content the admin creates by hand stays the admin's own.
+- Shared content = the courses seeded from `prisma/data` (FA, FR; `courses.shared`, set by the seed) and everything in them; of their exams only the seeded ones (`externalId`) are shared, so a mock the admin builds by hand stays the admin's own. A course the admin creates by hand is not shared.
 - Every per-user record (practice attempts, module completions, exam attempts and answers, settings) keeps its `userId`; reads and writes stay checked against the signed-in user. A student opening another student's attempt gets 404.
 - The admin can also study and take tests as before; nothing the admin already has is lost.
 - Passwords are never shown again after creation, never logged and never stored in plain text.
@@ -47,3 +47,13 @@ tests mirrored in `test/`.
 ## Check log
 
 <!-- Written by /review. Leave empty. -->
+
+### 2026-12-15 — build: 6/6 available, 0 open bugs
+- [x] Roles — `Role` enum + migration, `getCurrentUser` role from the DB, `requireAdmin`/`requirePageAdmin`, `promoteFirstAccount`; `test/lib/auth.spec.ts`, `test/features/auth/service.spec.ts`
+- [x] Create a student — `createStudentAction` → `createStudentLogin`; admin schema/service/actions specs; e2e `students.e2e-spec.ts` (login shown once, taken email refused, student starts in their saved language)
+- [x] Reset password — `resetStudentPasswordAction` → `resetLoginPassword` (sessions deleted); e2e: student signed out, old password 401, new 200
+- [x] Shared bank — `src/lib/access.ts` in courses, practice, mock-exams, dashboard; per-user sub-selects by `userId`; `test/lib/access.spec.ts`, courses + mock-exams service specs; e2e: student sits a bank topic test, the admin's own history does not gain it
+- [x] Student cannot change content — content actions `requireAdmin` (403 `forbidden`), content pages `requirePageAdmin`, edit controls hidden (`canEdit`); actions specs; e2e: no create/edit buttons, /admin/users and /mock-exams/new redirect
+- [x] Admin sees results — `/admin/users`, `/admin/users/[userId]`, read-only `/admin/users/[userId]/attempts/[attemptId]` (`ResultQuestionItem readOnly`); e2e
+- Gates: lint ✓ typecheck ✓ build ✓ vitest 244 ✓ playwright 47 ✓ design lint 0
+- Design check: 1 safe fix applied (header title for /admin/users), 0 decisions

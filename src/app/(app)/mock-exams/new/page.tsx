@@ -2,10 +2,10 @@ import { getTranslations } from "next-intl/server";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { MockExamForm } from "@/features/mock-exams/components/MockExamForm";
 import { getCourseBanks } from "@/features/mock-exams/service";
-import { requirePageUser } from "@/lib/auth";
+import { requirePageAdmin } from "@/lib/auth";
 
 export default async function NewMockExamPage(): Promise<React.JSX.Element> {
-  const user = await requirePageUser();
+  const user = await requirePageAdmin();
   const [t, banks] = await Promise.all([getTranslations("mockExams"), getCourseBanks(user.id)]);
   return (
     <div className="flex flex-col gap-6">

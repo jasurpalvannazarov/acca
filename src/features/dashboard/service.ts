@@ -2,6 +2,7 @@ import "server-only";
 import { nextStepLink } from "@/features/courses/schema";
 import { getLearningPath } from "@/features/courses/service";
 import { titleTranslation } from "@/lib/content-locale";
+import { readableCourse } from "@/lib/access";
 import { db } from "@/lib/db";
 import { isPassed, percentOf } from "@/lib/percent";
 import {
@@ -16,7 +17,7 @@ const RECENT_SCORES = 5;
 
 async function courseProgress(userId: string, locale: string): Promise<CourseProgress[]> {
   const courses = await db.course.findMany({
-    where: { userId },
+    where: readableCourse(userId),
     orderBy: { createdAt: "asc" },
     select: {
       id: true,

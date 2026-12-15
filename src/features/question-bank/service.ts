@@ -37,7 +37,7 @@ import {
   type TopicPlan,
 } from "@/features/question-bank/schema";
 
-/** The seed attaches the bank to the single account, so one must exist first. */
+/** The seed attaches the bank to the admin account, so one must exist first. */
 export class NoAccountError extends Error {
   constructor() {
     super("No account exists yet. Sign up in the app first, then run the seed again.");
@@ -102,7 +102,8 @@ async function ensureCourse(userId: string, paper: Paper, topics: TopicPlan | nu
   const course =
     (await db.course.findFirst({ where: { userId, title: courseTitle }, select: { id: true } })) ??
     (await db.course.create({ data: { userId, title: courseTitle }, select: { id: true } }));
-  await db.course.update({ where: { id: course.id }, data: { titleI18n: TITLE_I18N.course[paper] } });
+  // FEAT-14: the bank course is shared with every student (read-only for them).
+  await db.course.update({ where: { id: course.id }, data: { titleI18n: TITLE_I18N.course[paper], shared: true } });
   const existing = await db.module.findMany({
     where: { courseId: course.id },
     select: { id: true, title: true, position: true },
@@ -724,7 +725,7 @@ export async function seedPaper(
   };
 }
 
-/** Validates both papers first (nothing is written if any file is invalid), then seeds them for the single account. */
+/** Validates both papers first (nothing is written if any file is invalid), then seeds them for the admin account. */
 export async function seedQuestionBank(root?: string): Promise<SeedSummary[]> {
   const banks = (Object.keys(PAPERS) as Paper[])
     .map((paper) => ({
@@ -737,7 +738,8 @@ export async function seedQuestionBank(root?: string): Promise<SeedSummary[]> {
       ...bank,
       translations: loadTranslations(bank.paper, [...bank.mocks, ...(bank.topics?.extras ?? [])], root),
     }));
-  const owner = await db.user.findFirst({ orderBy: { createdAt: "asc" }, select: { id: true } });
+  // FEAT-14: the bank belongs to the admin (the first account) and is shared with the students.
+  const owner = await db.user.findFirst({ orderBy: [{ role: "asc" }, { createdAt: "asc" }], select: { id: true } });
   if (!owner) throw new NoAccountError();
   const summaries: SeedSummary[] = [];
   for (const { paper, mocks, lessons, translations, topics } of banks) {

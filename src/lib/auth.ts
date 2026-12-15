@@ -5,7 +5,7 @@ import { APIError, createAuthMiddleware } from "better-auth/api";
 import { nextCookies } from "better-auth/next-js";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
-import { createUserSettings, getUserLocale, isSignUpOpen } from "@/features/auth/service";
+import { createUserSettings, getUserLocale, isSignUpOpen, promoteFirstAccount } from "@/features/auth/service";
 import { LOCALE_COOKIE, localeFromCookieHeader } from "@/i18n/locales";
 import { createAuthStorage } from "@/lib/auth-storage";
 import { db } from "@/lib/db";
@@ -37,19 +37,21 @@ export const auth = betterAuth({
   databaseHooks: {
     user: {
       create: {
-        before: async () => {
-          if (!(await isSignUpOpen())) {
-            throw new APIError("FORBIDDEN", { message: "Sign-up is closed", code: SIGN_UP_CLOSED });
-          }
-        },
         after: async (user, context) => {
           const cookieHeader = context?.request?.headers.get("cookie") ?? context?.headers?.get("cookie");
           await createUserSettings(user.id, localeFromCookieHeader(cookieHeader));
+          await promoteFirstAccount(user.id);
         },
       },
     },
   },
   hooks: {
+    // Self sign-up is open only while no account exists; later accounts are students the admin creates (FEAT-14).
+    before: createAuthMiddleware(async (ctx) => {
+      if (ctx.path === "/sign-up/email" && !(await isSignUpOpen())) {
+        throw new APIError("FORBIDDEN", { message: "Sign-up is closed", code: SIGN_UP_CLOSED });
+      }
+    }),
     after: createAuthMiddleware(async (ctx) => {
       // Carry the saved interface language to this browser after sign-in.
       if (ctx.path !== "/sign-in/email") return;
@@ -62,7 +64,9 @@ export const auth = betterAuth({
   plugins: [nextCookies()],
 });
 
-export type SessionUser = { id: string; name: string; email: string };
+export type Role = "admin" | "student";
+
+export type SessionUser = { id: string; name: string; email: string; role: Role };
 
 export class UnauthorizedError extends Error {
   readonly status = 401;
@@ -73,11 +77,23 @@ export class UnauthorizedError extends Error {
   }
 }
 
-/** The signed-in user, or null. */
+/** Thrown when a signed-in student calls something only the admin may do (403). */
+export class ForbiddenError extends Error {
+  readonly status = 403;
+
+  constructor() {
+    super("Forbidden");
+    this.name = "ForbiddenError";
+  }
+}
+
+/** The signed-in user with their role, or null. The role is read from the database, never from the session cache. */
 export async function getCurrentUser(): Promise<SessionUser | null> {
   const session = await auth.api.getSession({ headers: await headers() });
   if (!session) return null;
-  return { id: session.user.id, name: session.user.name, email: session.user.email };
+  const account = await db.user.findUnique({ where: { id: session.user.id }, select: { role: true } });
+  if (!account) return null;
+  return { id: session.user.id, name: session.user.name, email: session.user.email, role: account.role };
 }
 
 /** For Server Actions and Route Handlers: the signed-in user, or an UnauthorizedError (401). */
@@ -92,4 +108,59 @@ export async function requirePageUser(): Promise<SessionUser> {
   const user = await getCurrentUser();
   if (!user) redirect("/sign-in");
   return user;
+}
+
+/** For admin Server Actions: the signed-in admin; 401 when signed out, 403 for a student. */
+export async function requireAdmin(): Promise<SessionUser> {
+  const user = await requireUser();
+  if (user.role !== "admin") throw new ForbiddenError();
+  return user;
+}
+
+/** For admin pages: the signed-in admin; a student is sent to the dashboard. */
+export async function requirePageAdmin(): Promise<SessionUser> {
+  const user = await requirePageUser();
+  if (user.role !== "admin") redirect("/");
+  return user;
+}
+
+/** Thrown when an account with this email already exists. */
+export class EmailTakenError extends Error {
+  constructor() {
+    super("Email taken");
+    this.name = "EmailTakenError";
+  }
+}
+
+/**
+ * FEAT-14: creates a student account with an email + password login, through Better Auth's own adapter and password
+ * hashing (the same steps its admin plugin takes). Only admin actions call this.
+ */
+export async function createStudentLogin(values: { name: string; email: string; password: string }): Promise<{
+  id: string;
+}> {
+  const ctx = await auth.$context;
+  const email = values.email.toLowerCase();
+  if (await ctx.internalAdapter.findUserByEmail(email)) throw new EmailTakenError();
+  const hash = await ctx.password.hash(values.password);
+  const user = await ctx.internalAdapter.createUser(
+    { name: values.name, email, emailVerified: false },
+    { method: "admin" },
+  );
+  await ctx.internalAdapter.linkAccount({
+    providerId: "credential",
+    accountId: user.id,
+    password: hash,
+    userId: user.id,
+  });
+  return { id: user.id };
+}
+
+/** FEAT-14: sets a new password for the account and ends all its sessions, so the old password stops working. */
+export async function resetLoginPassword(userId: string, password: string): Promise<void> {
+  const ctx = await auth.$context;
+  const hash = await ctx.password.hash(password);
+  if (await ctx.internalAdapter.findCredentialAccount(userId)) await ctx.internalAdapter.updatePassword(userId, hash);
+  else await ctx.internalAdapter.linkAccount({ providerId: "credential", accountId: userId, password: hash, userId });
+  await ctx.internalAdapter.deleteUserSessions(userId);
 }

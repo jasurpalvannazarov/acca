@@ -7,6 +7,14 @@ export async function isSignUpOpen(): Promise<boolean> {
   return (await db.user.count()) === 0;
 }
 
+/**
+ * FEAT-14: the account created by self sign-up while none existed is the admin. Later accounts are created by the
+ * admin and stay students (the column default).
+ */
+export async function promoteFirstAccount(userId: string): Promise<void> {
+  if ((await db.user.count()) === 1) await db.user.update({ where: { id: userId }, data: { role: "admin" } });
+}
+
 export async function createUserSettings(userId: string, locale: Locale | null): Promise<void> {
   await db.userSettings.upsert({
     where: { userId },

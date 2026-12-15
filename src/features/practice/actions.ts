@@ -10,7 +10,7 @@ import {
   type ImportPreview,
 } from "@/features/practice/schema";
 import * as service from "@/features/practice/service";
-import { requireUser, UnauthorizedError } from "@/lib/auth";
+import { ForbiddenError, requireAdmin, requireUser, UnauthorizedError } from "@/lib/auth";
 import { fail, ok, type Result } from "@/lib/result";
 import { z } from "zod";
 
@@ -19,6 +19,7 @@ const idSchema = z.string().min(1).max(64);
 /** Error keys (under "practice.errors") the UI translates; import file errors use their own keys. */
 function handleError(operation: string, error: unknown): Result<never> {
   if (error instanceof UnauthorizedError) return fail("unauthorized");
+  if (error instanceof ForbiddenError) return fail("forbidden");
   if (error instanceof service.NotFoundError) return fail("notFound");
   if (error instanceof service.ImportFileError) return fail(error.key);
   console.error(`[practice/${operation}]`, error instanceof Error ? error.message : error);
@@ -34,7 +35,7 @@ export async function createQuestionAction(moduleId: unknown, input: unknown): P
   const parsed = questionInputSchema.safeParse(input);
   if (!id.success || !parsed.success) return fail("validation");
   try {
-    const user = await requireUser();
+    const user = await requireAdmin();
     const question = await service.createQuestion(user.id, id.data, parsed.data);
     revalidateModule();
     return ok(question);
@@ -48,7 +49,7 @@ export async function updateQuestionAction(questionId: unknown, input: unknown):
   const parsed = questionInputSchema.safeParse(input);
   if (!id.success || !parsed.success) return fail("validation");
   try {
-    const user = await requireUser();
+    const user = await requireAdmin();
     await service.updateQuestion(user.id, id.data, parsed.data);
     revalidateModule();
     return ok(null);
@@ -61,7 +62,7 @@ export async function deleteQuestionAction(questionId: unknown): Promise<Result<
   const id = idSchema.safeParse(questionId);
   if (!id.success) return fail("validation");
   try {
-    const user = await requireUser();
+    const user = await requireAdmin();
     await service.deleteQuestion(user.id, id.data);
     revalidateModule();
     return ok(null);
@@ -96,7 +97,7 @@ export async function previewImportAction(form: FormData): Promise<Result<Import
   const upload = await readUpload(form);
   if (typeof upload === "string") return fail(upload);
   try {
-    const user = await requireUser();
+    const user = await requireAdmin();
     return ok(await service.previewImport(user.id, upload.moduleId, upload.name, upload.bytes));
   } catch (error) {
     return handleError("previewImport", error);
@@ -107,7 +108,7 @@ export async function confirmImportAction(form: FormData): Promise<Result<{ coun
   const upload = await readUpload(form);
   if (typeof upload === "string") return fail(upload);
   try {
-    const user = await requireUser();
+    const user = await requireAdmin();
     const result = await service.confirmImport(user.id, upload.moduleId, upload.name, upload.bytes);
     revalidateModule();
     return ok(result);

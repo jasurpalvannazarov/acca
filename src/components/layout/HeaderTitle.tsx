@@ -8,6 +8,7 @@ const TITLES = [
   { prefix: "/dashboard", key: "dashboard" },
   { prefix: "/courses", key: "courses" },
   { prefix: "/mock-exams", key: "mockExams" },
+  { prefix: "/admin/users", key: "students" },
 ] as const;
 
 export function HeaderTitle(): React.JSX.Element {

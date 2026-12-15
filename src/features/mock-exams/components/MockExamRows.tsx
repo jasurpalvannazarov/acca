@@ -7,7 +7,13 @@ import type { MockExamSummary } from "@/features/mock-exams/schema";
 import { Original, Translation } from "@/components/Translation";
 
 /** Rows of mock exams or section tests: title, course, size, best score, edit and delete. */
-export async function MockExamRows({ exams }: { exams: MockExamSummary[] }): Promise<React.JSX.Element> {
+export async function MockExamRows({
+  exams,
+  canEdit,
+}: {
+  exams: MockExamSummary[];
+  canEdit: boolean;
+}): Promise<React.JSX.Element> {
   const t = await getTranslations("mockExams");
   return (
     <ul className="divide-y divide-border overflow-hidden rounded-lg border border-border bg-card">
@@ -27,14 +33,14 @@ export async function MockExamRows({ exams }: { exams: MockExamSummary[] }): Pro
             {exam.bestPercent === null ? t("notTaken") : t("bestScore", { percent: exam.bestPercent })}
           </span>
           <div className="flex gap-2">
-            {exam.kind === "TOPIC_TEST" ? null : (
+            {!canEdit || exam.kind === "TOPIC_TEST" ? null : (
               <Button asChild variant="outline" size="icon" className="size-11">
                 <Link href={`/mock-exams/${exam.id}/edit`} aria-label={t("editItem", { title: exam.title })}>
                   <PencilIcon aria-hidden="true" />
                 </Link>
               </Button>
             )}
-            {exam.seeded ? null : <DeleteMockExamButton exam={exam} />}
+            {!canEdit || exam.seeded ? null : <DeleteMockExamButton exam={exam} />}
           </div>
         </li>
       ))}

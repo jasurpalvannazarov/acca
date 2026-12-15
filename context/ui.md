@@ -114,7 +114,7 @@ Updated by the build after every new shared or feature component; checked before
 ### AppSidebar
 - Path: `src/components/layout/AppSidebar.tsx`
 - Built on: shadcn sidebar, avatar
-- Purpose: navy sidebar: Dashboard, Courses, Mock exams; profile (initials, name, email) at its foot
+- Purpose: navy sidebar: Dashboard, Courses, Mock exams (+ Students for the admin, FEAT-14); profile (initials, name, email) at its foot
 - Used by: (app) layout
 
 ### AppHeader
@@ -406,6 +406,27 @@ Updated by the build after every new shared or feature component; checked before
 - Purpose: rows of exams (title, course, size, best score, edit/delete)
 - Used by: MockExamList (grouped: section tests / full mocks / topic tests; topic tests show "No time limit")
 
+### StudentList
+- Path: `src/features/admin/components/StudentList.tsx`
+- Built on: shadcn table; ResetPasswordDialog
+- Purpose: the admin's students — name + email, finished exams, newest result, Results link, new-password icon button;
+  empty state is one sentence (the "New student" dialog stays in the page header so it survives the re-render, FEAT-14)
+- Used by: /admin/users
+
+### CreateStudentDialog / ResetPasswordDialog / PasswordField / LoginDetails
+- Path: `src/features/admin/components/`
+- Built on: shadcn dialog, field, input, alert, button; react-hook-form + the admin Zod schemas
+- Purpose: create a student (name, email, password) or set a new password; "Generate" fills a readable random password;
+  after saving, the login is shown once with a copy button and is dropped when the dialog closes
+- Used by: /admin/users, /admin/users/[userId]
+
+### StudentResultsTable
+- Path: `src/features/admin/components/StudentResultsTable.tsx`
+- Built on: shadcn table, badge; Translation
+- Purpose: a student's finished exams (title, date, score, pass/fail or "written answers not marked"), each opening the
+  result read-only (`ResultQuestionItem readOnly` hides self-marking)
+- Used by: /admin/users/[userId]
+
 ### Translation under English (pattern, FEAT-11)
 - Path: `src/components/Translation.tsx` — `Translation` (inline text) and `MarkdownTranslation` (case scenarios, model answers)
 - Built on: plain elements with tokens (`text-sm text-muted-foreground`; markdown block set apart by a top border)
@@ -442,7 +463,7 @@ screen, then writes the approved recipe here. Later features reuse them.
 
 Approved by the developer on 2026-12-07 (proposed by the FEAT-01 and FEAT-02 builds):
 
-- **Shell:** app — navy sidebar (Dashboard, Courses, Mock exams; profile at the foot) and a header
+- **Shell:** app — navy sidebar (Dashboard, Courses, Mock exams, and Students for the admin — FEAT-14; profile at the foot) and a header
   (page title, UZ/RU/EN switch, theme toggle, sign-out); content up to 72rem with 32 px padding
   (16 px on phones); the sidebar becomes a sheet below md. Auth — navy panel beside a form column,
   stacking below md. Components in `src/components/layout/`.

@@ -3,12 +3,13 @@
 import { revalidatePath } from "next/cache";
 import { examAnswerSchema, idSchema, markWrittenSchema, mockExamInputSchema } from "@/features/mock-exams/schema";
 import * as service from "@/features/mock-exams/service";
-import { requireUser, UnauthorizedError } from "@/lib/auth";
+import { ForbiddenError, requireAdmin, requireUser, UnauthorizedError } from "@/lib/auth";
 import { fail, ok, type Result } from "@/lib/result";
 
 /** Error keys (under "mockExams.errors") the UI translates. */
 function handleError(operation: string, error: unknown): Result<never> {
   if (error instanceof UnauthorizedError) return fail("unauthorized");
+  if (error instanceof ForbiddenError) return fail("forbidden");
   if (error instanceof service.NotFoundError) return fail("notFound");
   if (error instanceof service.AttemptClosedError) return fail("attemptClosed");
   if (error instanceof service.EmptyExamError) return fail("noQuestions");
@@ -26,7 +27,7 @@ export async function createMockExamAction(input: unknown): Promise<Result<{ id:
   const parsed = mockExamInputSchema.safeParse(input);
   if (!parsed.success) return fail("validation");
   try {
-    const user = await requireUser();
+    const user = await requireAdmin();
     const exam = await service.createMockExam(user.id, parsed.data);
     revalidateExams();
     return ok(exam);
@@ -40,7 +41,7 @@ export async function updateMockExamAction(examId: unknown, input: unknown): Pro
   const parsed = mockExamInputSchema.safeParse(input);
   if (!id.success || !parsed.success) return fail("validation");
   try {
-    const user = await requireUser();
+    const user = await requireAdmin();
     await service.updateMockExam(user.id, id.data, parsed.data);
     revalidateExams();
     return ok(null);
@@ -53,7 +54,7 @@ export async function deleteMockExamAction(examId: unknown): Promise<Result<null
   const id = idSchema.safeParse(examId);
   if (!id.success) return fail("validation");
   try {
-    const user = await requireUser();
+    const user = await requireAdmin();
     await service.deleteMockExam(user.id, id.data);
     revalidateExams();
     return ok(null);

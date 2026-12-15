@@ -17,7 +17,8 @@
     "dashboard": "Bosh sahifa",
     "courses": "Kurslar",
     "mockExams": "Mock imtihonlar",
-    "openMenu": "Menyuni ochish"
+    "openMenu": "Menyuni ochish",
+    "students": "O‘quvchilar"
   },
   "header": {
     "signOut": "Chiqish",
@@ -122,6 +123,7 @@
     "moduleCount": "{count, plural, =0 {Modul yoʻq} other {# ta modul}}",
     "completion": "{completed} / {total} modul · {percent}%",
     "empty": "Hali kurslar yoʻq. Tayyorlanayotgan har bir ACCA fani uchun kurs yarating.",
+    "emptyStudent": "Hozircha kurslar yo‘q. Admin ularni qo‘shganda shu yerda paydo bo‘ladi.",
     "titleLabel": "Nomi",
     "descriptionLabel": "Tavsif",
     "descriptionHint": "Ixtiyoriy, 500 belgigacha.",
@@ -160,6 +162,7 @@
     "errors": {
       "validation": "Belgilangan maydonlarni tekshiring.",
       "unauthorized": "Sessiya tugadi. Qayta kiring.",
+      "forbidden": "Kurs materiallarini faqat admin o‘zgartira oladi.",
       "notFound": "Bu element endi mavjud emas.",
       "generic": "Nimadir xato ketdi. Qayta urinib koʻring."
     },
@@ -273,6 +276,7 @@
     "errors": {
       "validation": "Belgilangan maydonlarni tekshiring.",
       "unauthorized": "Sessiya tugadi. Qayta kiring.",
+      "forbidden": "Kurs materiallarini faqat admin o‘zgartira oladi.",
       "notFound": "Bu element endi mavjud emas.",
       "generic": "Nimadir xato ketdi. Qayta urinib koʻring.",
       "fileType": ".xlsx yoki .csv faylni tanlang.",
@@ -317,6 +321,7 @@
     "newExam": "Yangi sinov imtihoni",
     "editExam": "Sinov imtihonini tahrirlash",
     "empty": "Hali sinov imtihonlari yo‘q. Birinchisini kurs savollaridan tuzing.",
+    "emptyStudent": "Hozircha sinov imtihonlari yo‘q. Admin ularni qo‘shganda shu yerda paydo bo‘ladi.",
     "noCourses": "Avval savollari bor kurs yarating, keyin undan sinov imtihoni tuzing.",
     "questionCount": "{count, plural, other {# ta savol}}",
     "minutes": "{count} daq",
@@ -443,6 +448,7 @@
     "errors": {
       "validation": "Belgilangan maydonlarni tekshiring.",
       "unauthorized": "Sessiya tugadi. Qaytadan kiring.",
+      "forbidden": "Kurs materiallarini faqat admin o‘zgartira oladi.",
       "notFound": "Bu element endi mavjud emas.",
       "attemptClosed": "Vaqt tugadi — bu javob saqlanmadi.",
       "noQuestions": "Bu imtihon uchun savollar yo‘q.",
@@ -468,5 +474,63 @@
     "deleteAttemptTitle": "Bu urinish o‘chirilsinmi?",
     "deleteAttemptText": "Urinish va uning javoblari o‘chiriladi. Imtihonning o‘zi qoladi, uni qayta topshirish mumkin.",
     "attemptDeleted": "Urinish o‘chirildi"
+  },
+  "admin": {
+    "title": "O‘quvchilar",
+    "subtitle": "Siz yaratgan akkauntlar. Har bir o‘quvchi FA va FR banki bo‘yicha o‘z natijalari bilan o‘qiydi.",
+    "breadcrumb": "Navigatsiya",
+    "newStudent": "Yangi o‘quvchi",
+    "name": "Ism",
+    "email": "Email",
+    "password": "Parol",
+    "passwordHint": "Kamida {min} ta belgi. Uni o‘quvchiga o‘zingiz berasiz.",
+    "generate": "Yaratish",
+    "create": "Akkaunt yaratish",
+    "creating": "Yaratilmoqda…",
+    "created": "O‘quvchi akkaunti yaratildi",
+    "createdTitle": "Akkaunt yaratildi",
+    "giveLogin": "O‘quvchiga kirish uchun quyidagi ma’lumotlarni bering:",
+    "shownOnce": "Parol boshqa ko‘rsatilmaydi. Yo‘qolsa, yangisini o‘rnating.",
+    "copy": "Ma’lumotlarni nusxalash",
+    "copied": "Ma’lumotlar nusxalandi",
+    "copyFailed": "Nusxalab bo‘lmadi. Matnni belgilab, nusxalang.",
+    "done": "Tayyor",
+    "empty": "Hozircha o‘quvchilar yo‘q. «Yangi o‘quvchi» tugmasi bilan akkaunt yarating va odamga uning email va parolini bering.",
+    "student": "O‘quvchi",
+    "finished": "Topshirilgan imtihonlar",
+    "lastResult": "Oxirgi natija",
+    "actions": "Amallar",
+    "results": "Natijalar",
+    "noResults": "Hozircha yakunlangan imtihonlar yo‘q",
+    "passed": "O‘tdi",
+    "failed": "O‘tmadi",
+    "pending": "Yozma javoblar baholanmagan",
+    "resultsHeading": "Sinov imtihonlari va testlar",
+    "exam": "Imtihon",
+    "date": "Yakunlangan",
+    "score": "Ball",
+    "status": "Holat",
+    "view": "Ochish",
+    "resetFor": "{name} uchun yangi parol o‘rnatish",
+    "resetTitle": "{name} uchun yangi parol",
+    "resetText": "Eski parol ishlamay qoladi va o‘quvchi barcha qurilmalardan chiqariladi.",
+    "setPassword": "Parolni o‘rnatish",
+    "saving": "Saqlanmoqda…",
+    "passwordReset": "Parol o‘zgartirildi",
+    "validation": {
+      "nameRequired": "O‘quvchining ismini kiriting.",
+      "nameLong": "Ism juda uzun.",
+      "emailInvalid": "To‘g‘ri email kiriting.",
+      "passwordShort": "Parol kamida {min} ta belgidan iborat bo‘lishi kerak.",
+      "passwordLong": "Parol juda uzun."
+    },
+    "errors": {
+      "validation": "Maydonlarni tekshirib, qayta urinib ko‘ring.",
+      "unauthorized": "Seans tugadi. Qayta kiring.",
+      "forbidden": "O‘quvchilarni faqat admin boshqara oladi.",
+      "emailTaken": "Bu email bilan akkaunt allaqachon bor.",
+      "notFound": "O‘quvchi topilmadi.",
+      "generic": "Nimadir xato ketdi. Qayta urinib ko‘ring."
+    }
   }
 }

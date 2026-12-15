@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { getModule, NotFoundError } from "@/features/courses/service";
-import { requirePageUser } from "@/lib/auth";
+import { requirePageAdmin } from "@/lib/auth";
 import { PlusIcon, UploadIcon } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -21,7 +21,7 @@ export default async function QuestionsPage({
   searchParams: SearchParams;
 }): Promise<React.JSX.Element> {
   const [{ courseId, moduleId }, { page }] = await Promise.all([params, searchParams]);
-  const user = await requirePageUser();
+  const user = await requirePageAdmin();
   const t = await getTranslations("practice");
   const courseModule = await getModule(user.id, courseId, moduleId).catch((error: unknown) => {
     if (error instanceof NotFoundError) notFound();

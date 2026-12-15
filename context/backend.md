@@ -53,15 +53,24 @@ Route Handler status codes: 200/201 success · 400 validation · 401 unauthentic
 
 - Mechanism: Better Auth, email + password, Prisma adapter (its tables live in Postgres).
   Sessions live in httpOnly cookies — never localStorage.
-- Single user: sign-up is allowed only while the `user` table is empty; enforced on the
-  server (not just hidden in the UI). Afterwards sign-up returns 403.
+- Self sign-up is allowed only while the `user` table is empty (a `hooks.before` on `/sign-up/email`,
+  enforced on the server); afterwards it returns 403. That first account becomes the admin
+  (`promoteFirstAccount`). FEAT-14: every later account is a student the admin creates
+  (`createStudentLogin` in `src/lib/auth.ts`, through Better Auth's own adapter and password hashing).
+- Roles (FEAT-14): `User.role` `admin` | `student`, read from the database on every request
+  (`getCurrentUser`), never from the session cache. `requireAdmin()` → 403 `ForbiddenError` for a
+  student; `requirePageAdmin()` sends a student to the dashboard. A password reset by the admin
+  (`resetLoginPassword`) ends every session of that account.
 - How server code gets the current user: `auth.api.getSession({ headers: await headers() })`
   wrapped once in `src/lib/auth.ts` as `requireUser()` (redirects / 401 when signed out).
 - Better Auth's own tables are generated with its CLI — never hand-written.
 - Redis is Better Auth's `secondaryStorage` (session lookups) and backs its rate limiter
   (`rateLimit.storage = "secondary-storage"`); sign-in/sign-up are rate-limited per IP.
   If Redis is down, auth falls back to the Postgres session — sign-in must still work.
-- Every app table has a `userId`; services filter every query by it.
+- Every app table has a `userId`; services filter every query by it. FEAT-14: content is read through
+  `readableCourse` / `readableExam` (`src/lib/access.ts`): the user's own, or a shared bank course
+  (`courses.shared`) and its seeded exams. Writes stay owner-only (`userId`), and per-user rows
+  (practice attempts, completions, exam attempts) are always filtered by the reader's `userId`.
 
 ## 6. Database (PostgreSQL + Prisma)
 
@@ -71,7 +80,9 @@ Route Handler status codes: 200/201 success · 400 validation · 401 unauthentic
 - Timestamps: `createdAt` / `updatedAt` on every model, stored as `timestamptz`
 - Delete: hard delete after a confirmation dialog; parent deletes cascade (`onDelete: Cascade`)
 - Money: none in this app
-- Tenancy: single user, but every owned row carries `userId` (directly or through its course)
+- Tenancy: one admin who owns all content (the seeded bank and anything made by hand) and students who
+  own only their attempts, completions and settings; every owned row carries `userId` (directly or
+  through its course)
 - Naming: models PascalCase singular, mapped to snake_case plural tables (`@@map`), fields
   camelCase mapped to snake_case columns (`@map`)
 
@@ -92,6 +103,7 @@ Better Auth tables (`user`, `session`, `account`, `verification`) — generated 
 
 | Model | Field | Type | Null | Default | Notes |
 | --- | --- | --- | --- | --- | --- |
+| User | role | enum Role (`admin`, `student`) | no | `student` | FEAT-14; the first account is `admin` |
 | UserSettings | userId | String | no | — | unique, FK user, cascade |
 | UserSettings | examDate | Date | yes | null | real ACCA exam date (FEAT-05) |
 | UserSettings | locale | enum Locale (`uz`, `ru`, `en`) | no | `uz` | interface language (FEAT-01) |
@@ -103,6 +115,7 @@ Better Auth tables (`user`, `session`, `account`, `verification`) — generated 
 | Course | userId | String | no | — | FK user, cascade |
 | Course | title | String | no | — | 1–120 chars |
 | Course | description | String | yes | null | ≤ 500 chars |
+| Course | shared | Boolean | no | false | FEAT-14: a seeded bank course every student reads |
 | Module | courseId | String | no | — | FK course, cascade |
 | Module | title | String | no | — | 1–120 chars |
 | Module | notes | Text | no | "" | Markdown |
@@ -199,7 +212,8 @@ Better Auth tables (`user`, `session`, `account`, `verification`) — generated 
   WRITTEN answer is marked. The
   attempt's `total` is the sum of the exam's question marks; pass = score ÷ total ≥ `passPercent`.
 - Seeding is idempotent: rows with an `externalId` are updated, never duplicated.
-- Every read/write checks the row belongs to the current user (via `userId` or its course).
+- Every write checks the row belongs to the current user (via `userId` or its course); every read
+  allows the user's own rows or the shared bank (FEAT-14), never another user's attempts or progress.
 - A mock exam only contains questions from modules of its own course.
 - The exam timer is server-authoritative: answers saved after `endsAt` are rejected; an
   attempt past `endsAt` is submitted with the answers saved so far.
@@ -211,6 +225,7 @@ Better Auth tables (`user`, `session`, `account`, `verification`) — generated 
 
 Dated, newest first: what changed and which feature asked for it.
 
+- 2026-12-15 `20261215142723_admin_and_students` — enum `Role`, `user.role` (default `student`; the oldest account set to `admin`), `courses.shared` (Boolean; set for seeded courses, kept by the seed) — FEAT-14
 - 2026-12-15 `20261215054844_statement_questions` — `QuestionType` value `PROFORMA`, `questions.proforma` (Json), `question_translations.proforma` (Json), `exam_answers.row_answers` (text[]) — FEAT-13
 - 2026-12-12 `20261212062342_topics_and_topic_tests` — `modules.part` (Int, null), `ExamKind` value `TOPIC_TEST` — FEAT-12
 - 2026-12-09 `20261209151154_content_translations` — `question_translations`, `option_translations`, `case_translations` (unique per row + locale, cascade); `title_i18n` (Json) on courses, modules, mock_exams — FEAT-11
@@ -242,15 +257,17 @@ one (reuse over duplicate).
 | Kind | Name / path | Auth | Feature | Purpose |
 | --- | --- | --- | --- | --- |
 | Route Handler | `GET/POST /api/auth/[...all]` (Better Auth) | public (sign-up closed after the first account; sign-in rate-limited) | FEAT-01 | sign-up, sign-in, sign-out, session |
+| Server Action | `createStudentAction` (`src/features/admin/actions.ts`) | admin (403 student) | FEAT-14 | create a student account: name, email, password ≥ 8 (`emailTaken`) |
+| Server Action | `resetStudentPasswordAction` | admin (403 student) | FEAT-14 | set a student's new password; their sessions end |
 | Server Action | `setLocaleAction` (`src/features/auth/actions.ts`) | public; saves to UserSettings when signed in | FEAT-01 | switch interface language |
-| Server Action | `createCourseAction`, `updateCourseAction`, `deleteCourseAction` (`src/features/courses/actions.ts`) | owner | FEAT-02 | course CRUD (delete cascades) |
-| Server Action | `createModuleAction`, `updateModuleAction`, `deleteModuleAction`, `moveModuleAction` | owner | FEAT-02 | module CRUD and ordering |
+| Server Action | `createCourseAction`, `updateCourseAction`, `deleteCourseAction` (`src/features/courses/actions.ts`) | admin (403 student, FEAT-14) | FEAT-02 | course CRUD (delete cascades) |
+| Server Action | `createModuleAction`, `updateModuleAction`, `deleteModuleAction`, `moveModuleAction` | admin (403 student, FEAT-14) | FEAT-02 | module CRUD and ordering |
 | Server Action | `setModuleCompletedAction` | owner | FEAT-02 | mark a module complete / not complete |
-| Server Action | `createQuestionAction`, `updateQuestionAction`, `deleteQuestionAction` (`src/features/practice/actions.ts`) | owner | FEAT-03 | question CRUD (four types) |
+| Server Action | `createQuestionAction`, `updateQuestionAction`, `deleteQuestionAction` (`src/features/practice/actions.ts`) | admin (403 student, FEAT-14) | FEAT-03 | question CRUD (four types) |
 | Server Action | `answerQuestionAction` | owner | FEAT-03 | mark on the server, save PracticeAttempt, return feedback |
-| Server Action | `previewImportAction`, `confirmImportAction` (FormData: moduleId, file ≤ 2 MB) | owner | FEAT-03 | question import preview / all-or-nothing save |
+| Server Action | `previewImportAction`, `confirmImportAction` (FormData: moduleId, file ≤ 2 MB) | admin (403 student, FEAT-14) | FEAT-03 | question import preview / all-or-nothing save |
 | Route Handler | `GET /api/questions/import-template` | owner (401 otherwise) | FEAT-03 | .xlsx import template |
-| Server Action | `createMockExamAction`, `updateMockExamAction`, `deleteMockExamAction` (`src/features/mock-exams/actions.ts`) | owner | FEAT-04 | mock exam CRUD (questions only from the exam's course; question set locked once attempts exist) |
+| Server Action | `createMockExamAction`, `updateMockExamAction`, `deleteMockExamAction` (`src/features/mock-exams/actions.ts`) | admin (403 student, FEAT-14) | FEAT-04 | mock exam CRUD (questions only from the exam's course; question set locked once attempts exist) |
 | Server Action | `startAttemptAction` | owner | FEAT-04 | resume the running attempt or start one with a server-side `endsAt` |
 | Server Action | `saveAnswerAction` | owner; rejected after `endsAt` (`attemptClosed`) | FEAT-04 | save one answer during an attempt |
 | Server Action | `submitAttemptAction` | owner | FEAT-04 | score the attempt (all or nothing); idempotent |

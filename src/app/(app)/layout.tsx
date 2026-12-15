@@ -7,7 +7,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   const user = await requirePageUser();
   return (
     <SidebarProvider>
-      <AppSidebar user={{ name: user.name, email: user.email }} />
+      <AppSidebar user={{ name: user.name, email: user.email, isAdmin: user.role === "admin" }} />
       <SidebarInset>
         <AppHeader />
         <main className="w-full max-w-6xl px-4 py-8 md:px-8">{children}</main>

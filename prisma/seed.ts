@@ -1,4 +1,4 @@
-// Loads the original FA and FR question banks (prisma/data) for the app's single account.
+// Loads the original FA and FR question banks (prisma/data) for the admin account; students share it (FEAT-14).
 // `npm run seed` — fails when no account exists; `npm run seed -- --if-account` skips quietly instead (deploys).
 import "dotenv/config";
 import { BankInvalidError, NoAccountError, seedQuestionBank } from "@/features/question-bank/service";

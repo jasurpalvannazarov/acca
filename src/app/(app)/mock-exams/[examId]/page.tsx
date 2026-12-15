@@ -16,6 +16,7 @@ type Params = Promise<{ examId: string }>;
 export default async function MockExamPage({ params }: { params: Params }): Promise<React.JSX.Element> {
   const { examId } = await params;
   const user = await requirePageUser();
+  const canEdit = user.role === "admin";
   const [t, exam] = await Promise.all([
     getTranslations("mockExams"),
     getMockExam(user.id, examId, await getLocale()).catch((error: unknown) => {
@@ -51,14 +52,14 @@ export default async function MockExamPage({ params }: { params: Params }): Prom
         </div>
         <div className="flex flex-wrap gap-2">
           <StartAttemptButton examId={exam.id} resume={running} />
-          {exam.untimed ? null : (
+          {!canEdit || exam.untimed ? null : (
             <Button asChild variant="outline" size="icon" className="size-11">
               <Link href={`/mock-exams/${exam.id}/edit`} aria-label={t("editItem", { title: exam.title })}>
                 <PencilIcon aria-hidden="true" />
               </Link>
             </Button>
           )}
-          {exam.seeded ? null : <DeleteMockExamButton exam={exam} redirectTo="/mock-exams" />}
+          {!canEdit || exam.seeded ? null : <DeleteMockExamButton exam={exam} redirectTo="/mock-exams" />}
         </div>
       </div>
       <section className="flex flex-col gap-3">
