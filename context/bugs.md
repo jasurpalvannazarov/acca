@@ -5,6 +5,8 @@ Every bug for this app. `/review` adds bugs, `/solve` fixes them, the developer 
 
 | Bug | Feature | Severity | Status |
 | --- | --- | --- | --- |
+| BUG-13-b | FEAT-13 | minor | open |
+| BUG-13-a | FEAT-13 | important | open |
 | BUG-12-a | FEAT-12 | important | solved |
 | BUG-11-a | FEAT-11 | minor | solved |
 | BUG-10-a | FEAT-10 | minor | wont-fix |
@@ -32,6 +34,26 @@ Every bug for this app. `/review` adds bugs, `/solve` fixes them, the developer 
 | BUG-01-a | FEAT-01 | minor | wont-fix |
 
 <!-- Bug blocks go below this line, newest first. -->
+
+### BUG-13-b — Lint warning: unused import `pairNotes` in the mock-exams service
+
+- Feature: FEAT-13 · Capability: Marking: each line is correct when the typed figure equals the answer (sign ignored, commas allowed); points = sum of the marks of correct lines; results show your figure, the correct figure and a tick per line, with the workings
+- Severity: minor
+- Status: open
+- Found: 2026-12-15 by /review
+- Where: `src/features/mock-exams/service.ts:5`
+- Expected: `npm run lint` is clean (0 problems)
+- Actual: `5:38 warning 'pairNotes' is defined but never used @typescript-eslint/no-unused-vars`
+
+### BUG-13-a — Cash-flow pro forma has no "Finance costs" line, so its lines do not add up to "Cash generated from operations"
+
+- Feature: FEAT-13 · Capability: FA mocks 2–10 Section B rewritten in the same format, with ru/uz translations; replaced seeded parts that no exam uses are removed
+- Severity: important
+- Status: open
+- Found: 2026-12-15 by /review
+- Where: `prisma/data/fa/mock-02.json`, `mock-06.json`, `mock-10.json` — question 37 (`FA-M0n-B2-7`), and the ru/uz files `prisma/data/fa/i18n/{ru,uz}/mock-02|06|10.json`; generator `b2cf.py`
+- Expected: as in the ACCA indirect-method pro forma, the lines between "Profit before tax" and "Cash generated from operations" add up to it — the finance costs added back have their own line (here 16 / 12 / 20), and that line is marked like the others
+- Actual: the statement lists profit before tax, depreciation, profit/loss on disposal and the three working-capital lines, then "Cash generated from operations". Only the workings add back the finance costs. Mock 2: 210 + 90 − 12 − 25 + 10 + 18 = 291, but the answer is 307. A student who follows the visible lines and types 291 loses the mark. The same gap is in mock 6 (258) and mock 10 (422)
 
 ### BUG-12-a — A topic test cannot be edited, and a changed duration makes it end without a timer
 

@@ -9,7 +9,7 @@ before finishing. Sessions resume from this file, not from chat history.
 
 > The single next action. Every stage updates this line as its last step.
 
-- Released a670299 to production (delete an attempt, keep the bank mock; mocks ordered FA mock 1–10). Next: `/review 13` — exam on 2026-12-29.
+- Run `/solve 13` (BUG-13-a important: finance-costs line in the cash-flow pro forma; BUG-13-b minor) — exam on 2026-12-29.
 
 ---
 
@@ -31,7 +31,7 @@ Statuses: `todo` · `in-progress` · `done` (derived from the capability checkbo
 | FEAT-10 | Mistake explanations | done | 4/4 | 0 | 2026-12-09 |
 | FEAT-11 | Question bank in Uzbek and Russian | done | 6/6 | 0 | 2026-12-12 |
 | FEAT-12 | FA by chapter: parts, topics, topic tests and part tests | done | 5/5 | 0 | 2026-12-14 |
-| FEAT-13 | FA Section B as in the real exam: statement questions | done | 5/5 | 0 | 2026-12-15 |
+| FEAT-13 | FA Section B as in the real exam: statement questions | in-progress | 3/5 | 2 | 2026-12-15 |
 
 
 ---
@@ -43,6 +43,7 @@ scope change), with the gates that ran.
 
 - 2026-12-15: varied Section B released. Bank mocks can no longer be deleted (only their attempts, one by one); mocks
   listed FA mock 1 … 10. Gates: lint ✓ typecheck ✓ vitest 218 ✓ playwright 43 ✓ design lint 0.
+- 2026-12-15: /review 13 — 3/5; BUG-13-a (cash-flow pro forma of mocks 2, 6, 10 lacks a finance-costs line), BUG-13-b (lint warning).
 - 2026-12-15: FEAT-13 change — Section B varies between mocks: 4 Q36 structures, 4 Q37 types (TB accounts, cash flows,
   incomplete records, errors + SOCIE). Gates: lint ✓ typecheck ✓ vitest 215 ✓ playwright 42 ✓.
 - 2026-12-15: build FEAT-13 — FA mocks 2–10 Section B in the specimen format (Q36 7+2+2+4, Q37 accounts from a TB),

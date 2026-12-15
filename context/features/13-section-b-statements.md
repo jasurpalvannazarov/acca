@@ -1,7 +1,7 @@
 # Feature 13 — FA Section B as in the real exam: statement questions
 
 - Feature ID: FEAT-13
-- Status: done
+- Status: in-progress
 - Depends on: FEAT-12
 - App: `acca`
 - Out of scope: FR question banks (FR keeps its format); half marks
@@ -17,9 +17,9 @@ balance (15 marks). Statements are answered in a pro forma, one figure per line,
 
 - [x] A new question part type "statement" (pro forma): titled statements with lines (label, answer, marks); the data test checks the lines' marks add up to the part's marks; stored with the question and loaded by the seed
 - [x] Exam screen: the statement is a table with one number box per line (English label with its translation underneath); answers are saved like other answers
-- [x] Marking: each line is correct when the typed figure equals the answer (sign ignored, commas allowed); points = sum of the marks of correct lines; results show your figure, the correct figure and a tick per line, with the workings
+- [ ] Marking: each line is correct when the typed figure equals the answer (sign ignored, commas allowed); points = sum of the marks of correct lines; results show your figure, the correct figure and a tick per line, with the workings
 - [x] FA mock 1 Section B rewritten in the specimen format (consolidation 7+2+2+4; accounts from a trial balance 15), with ru/uz translations
-- [x] FA mocks 2–10 Section B rewritten in the same format, with ru/uz translations; replaced seeded parts that no exam uses are removed
+- [ ] FA mocks 2–10 Section B rewritten in the same format, with ru/uz translations; replaced seeded parts that no exam uses are removed
 
 ## Contract
 
@@ -42,6 +42,14 @@ balance (15 marks). Statements are answered in a pro forma, one figure per line,
 ## Check log
 
 <!-- Written by /review. Leave empty. -->
+
+### 2026-12-15 — /review: 3/5 available, 2 bugs
+- [x] Statement part type — `statementPartSchema` (lines' marks add up), `PROFORMA`; `test/lib/statements.spec.ts`, question-bank schema spec pass; an independent check of all 10 FA mocks agrees: every pro forma's line marks equal the part's marks, Section A 70 + Section B 30, every part translated in ru/uz
+- [x] Exam screen — `StatementInput`; mock-exams spec + e2e "FA Section B follows the specimen… (FEAT-13)" pass
+- [ ] Marking per line — works (statements spec + e2e: per-line marks, "Your figure", "Workings"), kept unticked for BUG-13-b (lint warning in the mock-exams service)
+- [x] FA mock 1 Section B (Q36 7+2+2+4, Q37 15) — e2e "an FA mock answered correctly scores 100%" passes; profit and the statement totals were checked by hand
+- [ ] FA mocks 2–10 — broken: BUG-13-a (the cash-flow pro forma in mocks 2, 6 and 10 has no finance-costs line, so its lines do not add up to "Cash generated from operations"). Structures and totals match the Notes; incomplete records (mock 3) and SOCIE (mock 5) were rechecked and add up; old versions removed (e2e: 10 mocks, 1 to 10)
+- Gates: lint ✓ (1 warning → BUG-13-b) typecheck ✓ vitest 111/111 (related) ✓ playwright question-bank 12/12 ✓ design lint 0
 
 ### 2026-12-15 — build: Section B varied (developer request)
 - 4 Q36 structures and 4 Q37 task types across the 10 FA mocks, ru/uz checked by the translation data test; e2e 42 ✓; vitest 215 ✓
