@@ -9,7 +9,7 @@ before finishing. Sessions resume from this file, not from chat history.
 
 > The single next action. Every stage updates this line as its last step.
 
-- Release FA mocks 2–10 Section B when the developer says "push to main"; then `/review 13` — exam on 2026-12-29.
+- `/review 13` (FA mocks 1–10 Section B released 2026-12-15) — exam on 2026-12-29.
 
 ---
 
