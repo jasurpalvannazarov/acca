@@ -50,6 +50,15 @@ tests mirrored in `test/`.
 
 <!-- Written by /review. Leave empty. -->
 
+### 2026-12-15 — /review: 6/6 available, 0 bugs
+- [x] Roles — auth lib and auth service specs pass; production migration made the first account the admin
+- [x] Create a student — login + password only (`studentInputSchema`, `loginToEmail`), empty name; e2e: two fields only, bad login and taken login refused, login shown once; student signs in with the login, `/welcome` blocks every page until the name is given, then the sidebar shows name + login
+- [x] Reset password — e2e: sessions end, old password 401, new 200
+- [x] Shared bank — readable filters with per-user sub-selects; archived (replaced) mocks hidden, attempts kept (BUG-14-a solved); e2e student sits a bank topic test, the admin's history unchanged
+- [x] Student cannot change content — admin-only actions, pages and the import template (BUG-14-b solved); e2e redirects, no edit controls
+- [x] Admin sees results — list (pending written answers shown, BUG-14-c solved), student page, read-only result; e2e
+- Gates: lint ✓ typecheck ✓ vitest 252 ✓ playwright auth + students 13/13 ✓ (full run 48/48 at the change) design lint 0
+
 ### 2026-12-15 — build (developer change): login + password only; the student gives their name
 - [x] Create a student — `studentInputSchema` {login, password}, `createStudent` → `<login>@students.invalid` with an empty name; sign-in takes "login or email" (`loginToEmail`); `/welcome` + `OwnNameForm` + `setOwnNameAction`, the app layout sends a student without a name there; `test/lib/login.spec.ts`, admin and auth specs; e2e "the student signs in with the login and must give their name first"
 - Gates: lint ✓ typecheck ✓ vitest 252 ✓ playwright 48 ✓ design lint 0

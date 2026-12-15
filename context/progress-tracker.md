@@ -9,7 +9,7 @@ before finishing. Sessions resume from this file, not from chat history.
 
 > The single next action. Every stage updates this line as its last step.
 
-- Released 3ba649b (student login + name at first sign-in). Next: `/review 14` — exam on 2026-12-29.
+- FEAT-14 is done (live since 3ba649b). Next: whatever the developer asks — exam on 2026-12-29.
 
 ---
 
@@ -44,6 +44,7 @@ scope change), with the gates that ran.
 
 - 2026-12-15: varied Section B released. Bank mocks can no longer be deleted (only their attempts, one by one); mocks
   listed FA mock 1 … 10. Gates: lint ✓ typecheck ✓ vitest 218 ✓ playwright 43 ✓ design lint 0.
+- 2026-12-15: /review 14 — 6/6, 0 bugs (login + name at first sign-in, archived mocks, admin-only import template confirmed).
 - 2026-12-15: FEAT-14 change (developer) — the admin gives only a login and a password; the student signs in with the login and must write their name first (/welcome).
 - 2026-12-15: /solve 14 — BUG-14-a (archive a changed bank mock instead of deleting it; developer's choice), BUG-14-b, BUG-14-c solved; FEAT-14 (996f92a) released to production.
 - 2026-12-15: /review 14 — 3/6; BUG-14-a (bank mock re-seed deletes students' attempts), BUG-14-b (import template open to students), BUG-14-c (students list ignores unmarked written answers).
