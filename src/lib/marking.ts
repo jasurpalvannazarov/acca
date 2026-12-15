@@ -1,5 +1,5 @@
 /** Question types the marking understands (mirrors the Prisma enum, so client code can import it). */
-export type MarkableType = "SINGLE" | "MULTIPLE" | "NUMBER" | "TRUE_FALSE" | "WRITTEN";
+export type MarkableType = "SINGLE" | "MULTIPLE" | "NUMBER" | "TRUE_FALSE" | "WRITTEN" | "PROFORMA";
 
 export type MarkableQuestion = {
   type: MarkableType;
@@ -42,6 +42,8 @@ export function markAnswer(question: MarkableQuestion, answer: GivenAnswer): boo
     case "MULTIPLE":
       return answer.optionIds.length > 0 && sameSet(answer.optionIds, question.correctOptionIds);
     case "WRITTEN":
+    case "PROFORMA":
+      // Written parts are self-marked; statement parts are marked per line (src/lib/statements.ts).
       return false;
   }
 }

@@ -402,7 +402,9 @@
       "timeUp": "Vaqt tugadi. Javoblar topshirilmoqda.",
       "true": "To‘g‘ri",
       "false": "Noto‘g‘ri",
-      "timeLow": "Besh daqiqa qoldi."
+      "timeLow": "Besh daqiqa qoldi.",
+      "statementHint": "Har bir summani ko‘rsatilgan birlikda (masalan, $000) qavslarsiz kiriting. Har bir to‘g‘ri qator o‘z ballini beradi.",
+      "statementLine": "Qator"
     },
     "results": {
       "title": "Natijalar: {title}",
@@ -431,7 +433,12 @@
       "notMarked": "Baholanmagan",
       "backToExam": "Sinov imtihoniga qaytish",
       "again": "Yana topshirish",
-      "whyWrong": "Javobingiz nega noto‘g‘ri"
+      "whyWrong": "Javobingiz nega noto‘g‘ri",
+      "statementGiven": "Sizning summangiz",
+      "statementAnswer": "To‘g‘ri",
+      "statementWorkings": "Hisob-kitoblar",
+      "correct": "To‘g‘ri",
+      "wrong": "Noto‘g‘ri"
     },
     "errors": {
       "validation": "Belgilangan maydonlarni tekshiring.",

@@ -118,6 +118,29 @@ export const writtenPartSchema = z
     message: "marking guide must add up to the part's marks",
   });
 
+/** FEAT-13: prepare a statement in a pro forma — one figure per line, each line with its marks. */
+export const statementPartSchema = z
+  .object({
+    id,
+    type: z.literal("proforma"),
+    marks: z.number().int().min(1).max(20),
+    prompt: text,
+    explanation: text,
+    statements: z
+      .array(
+        z.object({
+          title: text,
+          lines: z
+            .array(z.object({ label: text, answer: z.number().finite(), marks: z.number().int().min(0).max(10) }))
+            .min(1),
+        }),
+      )
+      .min(1),
+  })
+  .refine((p) => p.statements.flatMap((s) => s.lines).reduce((sum, l) => sum + l.marks, 0) === p.marks, {
+    message: "the lines' marks must add up to the part's marks",
+  });
+
 const sectionAQuestionSchema = objectiveQuestionSchema.and(z.object({ area: z.string() }));
 
 export const caseSchema = z.object({
@@ -125,7 +148,7 @@ export const caseSchema = z.object({
   area: z.string(),
   title: text,
   scenario: text,
-  parts: z.array(z.union([objectiveQuestionSchema, writtenPartSchema])).min(1),
+  parts: z.array(z.union([objectiveQuestionSchema, writtenPartSchema, statementPartSchema])).min(1),
 });
 
 export const mockFileSchema = z.object({
@@ -140,6 +163,7 @@ export const mockFileSchema = z.object({
 
 export type ObjectiveQuestion = z.infer<typeof objectiveQuestionSchema>;
 export type WrittenPart = z.infer<typeof writtenPartSchema>;
+export type StatementPart = z.infer<typeof statementPartSchema>;
 export type BankCase = z.infer<typeof caseSchema>;
 export type MockFile = z.infer<typeof mockFileSchema>;
 export type BankPart = BankCase["parts"][number];
@@ -235,13 +259,14 @@ export function validateBank(
 }
 
 /** Maps a data-file question to the stored form: Prisma type, options with `isCorrect`, number answer. */
-export function toStoredParts(q: ObjectiveQuestion | WrittenPart): {
-  type: "SINGLE" | "MULTIPLE" | "NUMBER" | "TRUE_FALSE" | "WRITTEN";
+export function toStoredParts(q: ObjectiveQuestion | WrittenPart | StatementPart): {
+  type: "SINGLE" | "MULTIPLE" | "NUMBER" | "TRUE_FALSE" | "WRITTEN" | "PROFORMA";
   options: { text: string; isCorrect: boolean; position: number; note: string | null }[];
   numberAnswer: string | null;
   commonMistakes: { answer: number; note: string }[] | null;
 } {
   if (q.type === "written") return { type: "WRITTEN", options: [], numberAnswer: null, commonMistakes: null };
+  if (q.type === "proforma") return { type: "PROFORMA", options: [], numberAnswer: null, commonMistakes: null };
   if (q.type === "number") {
     return { type: "NUMBER", options: [], numberAnswer: String(q.correct), commonMistakes: q.commonMistakes ?? null };
   }
@@ -337,7 +362,7 @@ export function sectionTestTitle(paper: Paper, index: number, areas: readonly st
 export function missingOptionNotes(mocks: MockFile[]): string[] {
   return mocks.flatMap((m) =>
     [...m.sectionA, ...[...m.sectionB, ...(m.sectionC ?? [])].flatMap((c) => c.parts)].flatMap((q) =>
-      q.type !== "number" && q.type !== "written" && !q.optionNotes ? [q.id] : [],
+      q.type !== "number" && q.type !== "written" && q.type !== "proforma" && !q.optionNotes ? [q.id] : [],
     ),
   );
 }
@@ -357,6 +382,8 @@ export const questionTranslationSchema = z.object({
   commonMistakes: z.array(translatedText).optional(),
   modelAnswer: translatedText.optional(),
   markingGuide: z.array(translatedText).optional(),
+  /** FEAT-13: translated statement titles and line labels, in order. */
+  statements: z.object({ titles: z.array(translatedText), labels: z.array(translatedText) }).optional(),
 });
 
 export const mockTranslationSchema = z.object({
@@ -400,6 +427,12 @@ export function translationErrors(mock: MockFile, raw: unknown, locale: ContentL
     }
     if (!tq.explanation || !sameNumbers(q.explanation, tq.explanation))
       errors.push(`${where(q.id, "explanation")}: missing or numbers differ`);
+    if (q.type === "proforma") {
+      const labels = q.statements.flatMap((s) => s.lines.map((l) => l.label));
+      if (tq.statements?.titles.length !== q.statements.length || tq.statements.labels.length !== labels.length)
+        errors.push(`${where(q.id, "statements")}: needs ${q.statements.length} titles and ${labels.length} labels`);
+      continue;
+    }
     if (q.type === "number") {
       if ((q.commonMistakes?.length ?? 0) !== (tq.commonMistakes?.length ?? 0))
         errors.push(`${where(q.id, "commonMistakes")}: count differs`);

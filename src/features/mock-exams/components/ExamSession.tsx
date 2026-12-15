@@ -33,7 +33,10 @@ const TYPING_DELAY_MS = 700;
 type SaveState = "idle" | "saving" | "saved" | "failed";
 
 const isAnswered = (answer: SavedAnswer | undefined): boolean =>
-  Boolean(answer && (answer.optionIds.length > 0 || answer.number?.trim() || answer.text?.trim()));
+  Boolean(
+    answer &&
+    (answer.optionIds.length > 0 || answer.number?.trim() || answer.text?.trim() || answer.rows.some((r) => r.trim())),
+  );
 
 export function ExamSession({ session }: { session: AttemptSession }): React.JSX.Element {
   const t = useTranslations("mockExams");
@@ -76,6 +79,7 @@ export function ExamSession({ session }: { session: AttemptSession }): React.JSX
           optionIds: answer.optionIds,
           number: answer.number,
           text: answer.text,
+          rows: answer.rows,
         }),
       ),
     );

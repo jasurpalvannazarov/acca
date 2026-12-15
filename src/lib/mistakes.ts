@@ -37,7 +37,7 @@ export function mistakeNotes(
 }
 
 type TranslatableQuestion = {
-  type: MarkableType | "WRITTEN";
+  type: MarkableType;
   commonMistakes: unknown;
   translations: { commonMistakes: unknown }[];
   options: { id: string; isCorrect: boolean; note: string | null; translations: { note: string | null }[] }[];
@@ -52,7 +52,7 @@ export function bilingualMistakes(
   q: TranslatableQuestion,
   given: { optionIds: string[]; number: string | null },
 ): Bilingual[] {
-  if (q.type === "WRITTEN") return [];
+  if (q.type === "WRITTEN" || q.type === "PROFORMA") return [];
   const type = q.type;
   const english = mistakeNotes(
     { type, options: q.options, commonMistakes: readCommonMistakes(q.commonMistakes) },

@@ -170,6 +170,8 @@ model QuestionTranslation {
   modelAnswer    String?  @map("model_answer") @db.Text
   markingGuide   Json?    @map("marking_guide")
   commonMistakes Json?    @map("common_mistakes")
+  /// FEAT-13: translated statement titles and line labels
+  proforma       Json?
   createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz
   updatedAt      DateTime @updatedAt @map("updated_at") @db.Timestamptz
 
@@ -215,6 +217,8 @@ enum QuestionType {
   NUMBER
   TRUE_FALSE
   WRITTEN
+  /// FEAT-13: prepare a statement in a pro forma, marked per line
+  PROFORMA
 }
 
 model QuestionCase {
@@ -247,6 +251,8 @@ model Question {
   markingGuide   Json?                 @map("marking_guide")
   /// FEAT-10: typical wrong number answers [{ answer, note }] (NUMBER only)
   commonMistakes Json?                 @map("common_mistakes")
+  /// FEAT-13: statements → lines { label, answer, marks } of a PROFORMA part
+  proforma       Json?
   explanation    String?               @db.Text
   position       Int
   externalId     String?               @unique @map("external_id")
@@ -382,6 +388,8 @@ model ExamAnswer {
   numberAnswer      Decimal?    @map("number_answer") @db.Decimal(18, 4)
   textAnswer        String?     @map("text_answer") @db.Text
   awardedPoints     Int[]       @default([]) @map("awarded_points")
+  /// FEAT-13: the typed figure of each line of a statement (PROFORMA) part
+  rowAnswers        String[]    @default([]) @map("row_answers")
   marked            Boolean     @default(true)
   isCorrect         Boolean     @default(false) @map("is_correct")
   createdAt         DateTime    @default(now()) @map("created_at") @db.Timestamptz

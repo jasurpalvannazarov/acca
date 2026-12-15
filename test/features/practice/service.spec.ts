@@ -43,7 +43,10 @@ describe("practice service", () => {
     const questions = await service.getPracticeQuestions("u1", "m1");
     expect(questions[0]?.options[0]).toEqual({ id: "o1", text: "A" });
     expect(questions[0]?.translation).toBeNull();
-    expect(db.question.findMany.mock.calls[0]?.[0].where).toEqual({ moduleId: "m1", type: { not: "WRITTEN" } });
+    expect(db.question.findMany.mock.calls[0]?.[0].where).toEqual({
+      moduleId: "m1",
+      type: { notIn: ["WRITTEN", "PROFORMA"] },
+    });
     expect(JSON.stringify(db.question.findMany.mock.calls[0]?.[0].select.options)).not.toContain("isCorrect");
     expect(questions[0]).not.toHaveProperty("attempts");
   });

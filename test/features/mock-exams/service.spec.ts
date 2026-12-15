@@ -186,6 +186,32 @@ describe("attempts", () => {
     expect(db.examAnswer.upsert).not.toHaveBeenCalled();
   });
 
+  it("saves the typed figures of a statement part, one per line (FEAT-13)", async () => {
+    db.examAttempt.findFirst.mockResolvedValue(running);
+    db.mockExamQuestion.findFirst.mockResolvedValue({
+      question: {
+        type: "PROFORMA",
+        options: [],
+        proforma: [
+          {
+            title: "SPL",
+            lines: [
+              { label: "Revenue", answer: 820, marks: 1 },
+              { label: "Cost of sales", answer: 450, marks: 1 },
+            ],
+          },
+        ],
+      },
+    });
+    await service.saveAnswer(
+      "u1",
+      "a1",
+      { questionId: "q1", optionIds: [], number: null, text: null, rows: ["820", "(450)", "extra"] },
+      NOW,
+    );
+    expect(db.examAnswer.upsert.mock.calls[0]?.[0].update.rowAnswers).toEqual(["820", "(450)"]);
+  });
+
   it("saves a number answer as a cleaned number", async () => {
     db.examAttempt.findFirst.mockResolvedValue(running);
     db.mockExamQuestion.findFirst.mockResolvedValue({ question: { type: "NUMBER", options: [] } });
@@ -194,6 +220,7 @@ describe("attempts", () => {
       selectedOptionIds: [],
       numberAnswer: "4800",
       textAnswer: null,
+      rowAnswers: [],
     });
   });
 

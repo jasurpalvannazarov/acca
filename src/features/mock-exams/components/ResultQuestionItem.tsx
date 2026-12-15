@@ -3,6 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { Markdown } from "@/components/Markdown";
 import { MistakeNotes } from "@/components/MistakeNotes";
 import { englishIf, MarkdownTranslation, Original, Translation } from "@/components/Translation";
+import { StatementResult } from "@/features/mock-exams/components/StatementResult";
 import { WrittenMarking } from "@/features/mock-exams/components/WrittenMarking";
 import type { ResultQuestion } from "@/features/mock-exams/schema";
 import { translationOf } from "@/lib/content-locale";
@@ -108,6 +109,8 @@ export async function ResultQuestionItem({ attemptId, question: q, showCase }: P
             />
           ) : null}
         </>
+      ) : q.type === "PROFORMA" && q.statements ? (
+        <StatementResult statements={q.statements} explanation={q.explanation} explanationTr={q.explanationTr} />
       ) : (
         <div
           className={cn(

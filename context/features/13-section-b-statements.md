@@ -1,0 +1,48 @@
+# Feature 13 — FA Section B as in the real exam: statement questions
+
+- Feature ID: FEAT-13
+- Status: in-progress
+- Depends on: FEAT-12
+- App: `acca`
+- Out of scope: FR question banks (FR keeps its format); half marks
+
+## Goal
+
+FA Section B questions look and mark like the ACCA specimen (F3, June 2014): question 36 is a consolidation question
+— (a) prepare a consolidated statement (7 marks), (b) a choice (2), (c) a number (2), (d) choose all that apply (4) —
+and question 37 asks to prepare the statement of profit or loss and statement of financial position from a trial
+balance (15 marks). Statements are answered in a pro forma, one figure per line, and each correct line earns its marks.
+
+## Capabilities
+
+- [x] A new question part type "statement" (pro forma): titled statements with lines (label, answer, marks); the data test checks the lines' marks add up to the part's marks; stored with the question and loaded by the seed
+- [x] Exam screen: the statement is a table with one number box per line (English label with its translation underneath); answers are saved like other answers
+- [x] Marking: each line is correct when the typed figure equals the answer (sign ignored, commas allowed); points = sum of the marks of correct lines; results show your figure, the correct figure and a tick per line, with the workings
+- [x] FA mock 1 Section B rewritten in the specimen format (consolidation 7+2+2+4; accounts from a trial balance 15), with ru/uz translations
+- [ ] FA mocks 2–10 Section B rewritten in the same format, with ru/uz translations; replaced seeded parts that no exam uses are removed
+
+## Contract
+
+- `QuestionType` gains `PROFORMA`; `Question.proforma` (Json: statements → lines), `QuestionTranslation.proforma` (Json: translated titles and labels), `ExamAnswer.rowAnswers` (text[]) — `backend.md` §6
+- Statement parts are never practice questions (like written parts)
+
+## Notes
+
+- Decided 2026-12-15 (developer): mock 1 first, shown to the developer, then mocks 2–10. Marking per line (recommended option; the developer skipped the question, standing instruction "всё по рекомендациям").
+- Figures are entered in the units the question states (usually $000), without brackets; the sign is ignored.
+
+## Implementation home
+
+`prisma/data/fa/`, `src/features/question-bank/`, `src/features/mock-exams/`, `src/lib/marking.ts`; tests mirrored in `test/`.
+
+## Check log
+
+<!-- Written by /review. Leave empty. -->
+
+### 2026-12-15 — build: 4/5 available, 0 open bugs
+- [x] Statement part type — `statementPartSchema`, `PROFORMA`, `src/lib/statements.ts`; `test/lib/statements.spec.ts`, schema spec (lines' marks add up; full marks with the answers)
+- [x] Exam screen — `StatementInput` (one box per line, label with translation); mock-exams spec "saves the typed figures…"; e2e FEAT-13
+- [x] Marking per line — `markStatements` in `gradeAnswer`, points in `awardedPoints[0]`; `StatementResult` table; e2e (2 of 15 lines → 2 marks, "Your figure", "Workings")
+- [x] FA mock 1 Section B in the specimen format (Q36 7+2+2+4, Q37 15) with ru/uz; e2e FA mock 1 scores 100 / 100; an attempted mock is kept as "(old version)" and a fresh one seeded; retired parts removed when unused
+- [ ] FA mocks 2–10 — not built yet (developer reviews mock 1 first)
+- Gates: lint ✓ typecheck ✓ vitest 216 ✓ playwright 42 ✓ design lint 0

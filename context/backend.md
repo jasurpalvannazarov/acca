@@ -211,6 +211,7 @@ Better Auth tables (`user`, `session`, `account`, `verification`) — generated 
 
 Dated, newest first: what changed and which feature asked for it.
 
+- 2026-12-15 `20261215054844_statement_questions` — `QuestionType` value `PROFORMA`, `questions.proforma` (Json), `question_translations.proforma` (Json), `exam_answers.row_answers` (text[]) — FEAT-13
 - 2026-12-12 `20261212062342_topics_and_topic_tests` — `modules.part` (Int, null), `ExamKind` value `TOPIC_TEST` — FEAT-12
 - 2026-12-09 `20261209151154_content_translations` — `question_translations`, `option_translations`, `case_translations` (unique per row + locale, cascade); `title_i18n` (Json) on courses, modules, mock_exams — FEAT-11
 - 2026-12-09 `20261209145757_common_mistakes` — `questions.common_mistakes` (Json) — FEAT-10

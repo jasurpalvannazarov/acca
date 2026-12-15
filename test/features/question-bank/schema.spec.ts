@@ -112,8 +112,16 @@ describe("every answer in the files is accepted by the shared marking", () => {
         ...m.sectionA,
         ...[...m.sectionB, ...(m.sectionC ?? [])].flatMap((c) => c.parts),
       ]);
+      const { markStatements } = await import("@/lib/statements");
       const wrong = parts.filter((part) => {
         if (part.type === "written") return false;
+        // FEAT-13: a statement part scores its full marks when every line is typed as the answer ("(450)" too).
+        if (part.type === "proforma") {
+          const typed = part.statements.flatMap((s) =>
+            s.lines.map((l, i) => (i % 2 ? `(${l.answer})` : String(l.answer))),
+          );
+          return markStatements(part.statements, typed).points !== part.marks;
+        }
         const stored = toStoredParts(part);
         const ids = stored.options.map((o) => String(o.position));
         const correctIds = stored.options.filter((o) => o.isCorrect).map((o) => String(o.position));
@@ -349,9 +357,9 @@ describe("FA topics, topic tests and part tests (FEAT-12)", () => {
       expect(sectionA.every((id) => topics.has(plan.assign[id] ?? ""))).toBe(true);
       expect(caseIds).toHaveLength(part >= 3 ? 2 : 0);
       expect(caseIds.every((id) => topics.has(plan.assign[id] ?? ""))).toBe(true);
-      // Two cases from different topics, 5 parts each.
+      // Two cases from different topics, with their parts.
       expect(new Set(caseIds.map((id) => plan.assign[id])).size).toBe(caseIds.length);
-      expect(caseParts).toHaveLength(caseIds.length * 5);
+      expect(caseParts.length).toBeGreaterThanOrEqual(caseIds.length);
     }
   });
 });

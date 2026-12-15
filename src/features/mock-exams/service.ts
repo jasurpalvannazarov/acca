@@ -4,6 +4,7 @@ import { db } from "@/lib/db";
 import { markAnswer, parseNumberAnswer, type MarkableType } from "@/lib/marking";
 import { inLocale, localizeQuestion, pairNotes, titleTranslation, translationOf } from "@/lib/content-locale";
 import { bilingualMistakes } from "@/lib/mistakes";
+import { lineCorrect, linesOf, markStatements, readStatements, readStatementTranslation } from "@/lib/statements";
 import {
   orderExamQuestions,
   isPassed,
@@ -17,6 +18,8 @@ import {
   type AttemptResult,
   type AttemptRow,
   type SlotNumber,
+  type StatementResult,
+  type StatementView,
   type AttemptSession,
   type ExamAnswerInput,
   type ExamQuestion,
@@ -463,7 +466,29 @@ export async function startAttempt(userId: string, examId: string, now: Date = n
   });
 }
 
-const ANSWER_SELECT = { questionId: true, selectedOptionIds: true, numberAnswer: true, textAnswer: true } as const;
+const ANSWER_SELECT = {
+  questionId: true,
+  selectedOptionIds: true,
+  numberAnswer: true,
+  textAnswer: true,
+  rowAnswers: true,
+} as const;
+
+/** FEAT-13: the statements of a PROFORMA part with their translated titles and labels (no answers). */
+function statementViews(proforma: unknown, translated: unknown): StatementView[] {
+  const statements = readStatements(proforma);
+  const tr = readStatementTranslation(translated);
+  let line = 0;
+  return statements.map((s, i) => ({
+    title: s.title,
+    titleTr: translationOf(s.title, tr?.titles[i]),
+    lines: s.lines.map((l) => {
+      const labelTr = translationOf(l.label, tr?.labels[line]);
+      line += 1;
+      return { label: l.label, labelTr, marks: l.marks };
+    }),
+  }));
+}
 
 /** FEAT-11: translations of the current locale ride along with every text field. */
 const sessionSlotSelect = (locale: string) =>
@@ -475,7 +500,8 @@ const sessionSlotSelect = (locale: string) =>
         type: true,
         prompt: true,
         marks: true,
-        translations: { ...inLocale(locale), select: { prompt: true } },
+        proforma: true,
+        translations: { ...inLocale(locale), select: { prompt: true, proforma: true } },
         options: {
           orderBy: { position: "asc" },
           select: { id: true, text: true, translations: { ...inLocale(locale), select: { text: true } } },
@@ -512,10 +538,12 @@ function toExamQuestion(
     options: text.options,
     case: q.case && text.case ? { id: q.case.id, ...text.case } : null,
     translation: text.translation,
+    statements: q.type === "PROFORMA" ? statementViews(q.proforma, q.translations[0]?.proforma) : null,
     answer: {
       optionIds: saved?.selectedOptionIds ?? [],
       number: saved?.numberAnswer?.toString() ?? null,
       text: saved?.textAnswer ?? null,
+      rows: saved?.rowAnswers ?? [],
     },
   };
 }
@@ -573,7 +601,7 @@ export async function saveAnswer(
   const slot = await db.mockExamQuestion.findFirst({
     where: { mockExamId: attempt.mockExamId, questionId: input.questionId },
     select: {
-      question: { select: { type: true, options: { select: { id: true } } } },
+      question: { select: { type: true, proforma: true, options: { select: { id: true } } } },
     },
   });
   if (!slot) throw new NotFoundError();
@@ -587,6 +615,8 @@ export async function saveAnswer(
       type === "MULTIPLE" ? chosen : type === "SINGLE" || type === "TRUE_FALSE" ? chosen.slice(0, 1) : [],
     numberAnswer: parsed === null ? null : String(parsed),
     textAnswer: type === "WRITTEN" && input.text ? input.text : null,
+    rowAnswers:
+      type === "PROFORMA" ? (input.rows ?? []).slice(0, linesOf(readStatements(slot.question.proforma)).length) : [],
   };
   await db.examAnswer.upsert({
     where: {
@@ -605,14 +635,20 @@ type GradableQuestion = {
   type: MarkableType;
   marks: number;
   numberAnswer: { toString(): string } | null;
+  proforma: unknown;
   options: { id: string; isCorrect: boolean }[];
 };
-type Graded = { questionId: string; isCorrect: boolean; marked: boolean; points: number };
+type Graded = { questionId: string; isCorrect: boolean; marked: boolean; points: number; awarded?: number[] };
 
 /** All-or-nothing grade of one answer; a written answer waits for self-marking unless it is empty. */
 function gradeAnswer(q: GradableQuestion, answer?: SavedRecord): Graded {
   if (q.type === "WRITTEN")
     return { questionId: q.id, isCorrect: false, marked: !answer?.textAnswer?.trim(), points: 0 };
+  if (q.type === "PROFORMA") {
+    // FEAT-13: each correct line earns its marks; the points are kept in awardedPoints[0].
+    const { points, allCorrect } = markStatements(readStatements(q.proforma), answer?.rowAnswers ?? []);
+    return { questionId: q.id, isCorrect: allCorrect, marked: true, points, awarded: [points] };
+  }
   const isCorrect = answer
     ? markAnswer(
         {
@@ -647,6 +683,7 @@ export async function submitAttempt(
             type: true,
             marks: true,
             numberAnswer: true,
+            proforma: true,
             options: { select: { id: true, isCorrect: true } },
           },
         },
@@ -657,11 +694,17 @@ export async function submitAttempt(
   const byQuestion = new Map(answers.map((a) => [a.questionId, a]));
   const graded = slots.map(({ question }) => gradeAnswer(question, byQuestion.get(question.id)));
   await db.$transaction([
-    ...graded.map(({ questionId, isCorrect, marked }) =>
+    ...graded.map(({ questionId, isCorrect, marked, awarded }) =>
       db.examAnswer.upsert({
         where: { examAttemptId_questionId: { examAttemptId: attemptId, questionId } },
-        create: { examAttemptId: attemptId, questionId, isCorrect, marked },
-        update: { isCorrect, marked },
+        create: {
+          examAttemptId: attemptId,
+          questionId,
+          isCorrect,
+          marked,
+          ...(awarded ? { awardedPoints: awarded } : {}),
+        },
+        update: { isCorrect, marked, ...(awarded ? { awardedPoints: awarded } : {}) },
       }),
     ),
     db.examAttempt.update({
@@ -717,9 +760,11 @@ export async function markWrittenAnswer(
       sum +
       (row.question.type === "WRITTEN"
         ? writtenPoints(readGuide(row.question.markingGuide), row.awardedPoints)
-        : row.isCorrect
-          ? row.question.marks
-          : 0),
+        : row.question.type === "PROFORMA"
+          ? (row.awardedPoints[0] ?? 0)
+          : row.isCorrect
+            ? row.question.marks
+            : 0),
     0,
   );
   await db.examAttempt.update({ where: { id: attemptId }, data: { score } });
@@ -740,9 +785,17 @@ const resultSlotSelect = (locale: string) =>
         markingGuide: true,
         explanation: true,
         commonMistakes: true,
+        proforma: true,
         translations: {
           ...inLocale(locale),
-          select: { prompt: true, explanation: true, modelAnswer: true, markingGuide: true, commonMistakes: true },
+          select: {
+            prompt: true,
+            explanation: true,
+            modelAnswer: true,
+            markingGuide: true,
+            commonMistakes: true,
+            proforma: true,
+          },
         },
         options: {
           orderBy: { position: "asc" },
@@ -771,6 +824,22 @@ const RESULT_ANSWER_SELECT = { ...ANSWER_SELECT, awardedPoints: true, marked: tr
 type ResultSlot = Prisma.MockExamQuestionGetPayload<{ select: ReturnType<typeof resultSlotSelect> }>;
 type ResultAnswer = Prisma.ExamAnswerGetPayload<{ select: typeof RESULT_ANSWER_SELECT }>;
 
+/** FEAT-13: each line of a statement part with the figure given, the answer and whether it is right. */
+function statementResults(proforma: unknown, translated: unknown, typed: string[]): StatementResult[] {
+  const views = statementViews(proforma, translated);
+  const lines = linesOf(readStatements(proforma));
+  let index = 0;
+  return views.map((view) => ({
+    ...view,
+    lines: view.lines.map((line) => {
+      const source = lines[index];
+      const given = typed[index] ?? "";
+      index += 1;
+      return { ...line, answer: source?.answer ?? 0, given, correct: source ? lineCorrect(source, given) : false };
+    }),
+  }));
+}
+
 function toResultQuestion(
   { section, question: q }: ResultSlot,
   { number, part }: SlotNumber,
@@ -783,7 +852,17 @@ function toResultQuestion(
   const awarded = answer?.awardedPoints ?? [];
   const isCorrect = answer?.isCorrect ?? false;
   const marked = answer?.marked ?? true;
-  const points = q.type === "WRITTEN" ? (marked ? writtenPoints(guide, awarded) : 0) : isCorrect ? q.marks : 0;
+  const points =
+    q.type === "WRITTEN"
+      ? marked
+        ? writtenPoints(guide, awarded)
+        : 0
+      : q.type === "PROFORMA"
+        ? (awarded[0] ?? 0)
+        : isCorrect
+          ? q.marks
+          : 0;
+  const statements = q.type === "PROFORMA" ? statementResults(q.proforma, t?.proforma, answer?.rowAnswers ?? []) : null;
   return {
     id: q.id,
     number,
@@ -816,6 +895,7 @@ function toResultQuestion(
     case: q.case && text.case ? { id: q.case.id, ...text.case } : null,
     modelAnswer: q.modelAnswer,
     modelAnswerTr: translationOf(q.modelAnswer, t?.modelAnswer),
+    statements,
     translation: text.translation ? { prompt: text.translation.prompt, case: text.translation.case } : null,
     guide,
     guideTr: guide.map((g, i) => translationOf(g.point, guideTr[i]?.point)),

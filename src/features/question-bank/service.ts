@@ -254,6 +254,8 @@ async function upsertQuestions(
       explanation: part.type === "written" ? null : part.explanation,
       modelAnswer: part.type === "written" ? part.modelAnswer : null,
       ...(part.type === "written" ? { markingGuide: part.markingGuide } : {}),
+      // FEAT-13: a statement part keeps its pro forma (titles, lines with answers and marks).
+      ...(part.type === "proforma" ? { proforma: part.statements } : {}),
       position,
     };
     const id = existing.get(part.id);
@@ -300,28 +302,58 @@ async function upsertMocks(
       durationMinutes: mock.durationMinutes,
       passPercent: mock.passPercent,
     };
-    const exam = await db.mockExam.upsert({
-      where: { externalId: mock.id },
-      create: { ...data, externalId: mock.id },
-      update: data,
-      select: { id: true, _count: { select: { attempts: true } } },
-    });
-    if (exam._count.attempts > 0) {
-      locked += 1;
-      continue;
-    }
     const slots = [
       ...mock.sectionA.map((q) => ({ externalId: q.id, section: "A" as const })),
       ...mock.sectionB.flatMap((c) => c.parts.map((p) => ({ externalId: p.id, section: "B" as const }))),
       ...(mock.sectionC ?? []).flatMap((c) => c.parts.map((p) => ({ externalId: p.id, section: "C" as const }))),
     ];
+    const wanted = slots.map((slot) => questionIds.get(slot.externalId) ?? "");
+    const existing = await db.mockExam.findUnique({
+      where: { externalId: mock.id },
+      select: {
+        id: true,
+        title: true,
+        _count: { select: { attempts: true } },
+        questions: { orderBy: { position: "asc" }, select: { questionId: true } },
+      },
+    });
+    if (existing && existing._count.attempts > 0) {
+      if (existing.questions.map((q) => q.questionId).join() === wanted.join()) {
+        // Same questions: details may change, the question set stays.
+        await db.mockExam.update({ where: { id: existing.id }, data });
+        locked += 1;
+        continue;
+      }
+      // FEAT-13: the bank changed (e.g. Section B rewritten). The attempted exam is kept under a new name with its
+      // questions and results, and a fresh exam takes the externalId.
+      await db.mockExam.update({
+        where: { id: existing.id },
+        data: {
+          externalId: `${mock.id}-V${Date.now()}`,
+          title: `${mock.title} (old version)`,
+          titleI18n: Object.fromEntries(
+            Object.entries(examTitleI18n(paper, "MOCK", mockNumber(mock.title))).map(([locale, title]) => [
+              locale,
+              `${title} (${locale === "ru" ? "старая версия" : "eski versiya"})`,
+            ]),
+          ),
+        },
+      });
+      locked += 1;
+    }
+    const exam = await db.mockExam.upsert({
+      where: { externalId: mock.id },
+      create: { ...data, externalId: mock.id },
+      update: data,
+      select: { id: true },
+    });
     await db.$transaction(
       [
         db.mockExamQuestion.deleteMany({ where: { mockExamId: exam.id } }),
         db.mockExamQuestion.createMany({
           data: slots.map((slot, index) => ({
             mockExamId: exam.id,
-            questionId: questionIds.get(slot.externalId) ?? "",
+            questionId: wanted[index] ?? "",
             section: slot.section,
             position: index + 1,
           })),
@@ -331,6 +363,19 @@ async function upsertMocks(
     );
   }
   return locked;
+}
+
+/**
+ * FEAT-13: seeded questions of the course that are no longer in the bank (e.g. replaced Section B parts) are removed,
+ * unless an exam still uses them (an old version kept with its results).
+ */
+async function removeRetiredQuestions(courseId: string, bankIds: Set<string>): Promise<void> {
+  const seeded = await db.question.findMany({
+    where: { module: { courseId }, externalId: { not: null } },
+    select: { id: true, externalId: true, _count: { select: { examLinks: true } } },
+  });
+  const retired = seeded.filter((q) => !bankIds.has(q.externalId ?? "") && q._count.examLinks === 0).map((q) => q.id);
+  if (retired.length > 0) await db.question.deleteMany({ where: { id: { in: retired } } });
 }
 
 /**
@@ -345,7 +390,8 @@ export function loadTopics(paper: Paper, mocks: MockFile[], root: string = proce
   const planResult = topicPlanSchema.safeParse(read("topics.json"));
   const extrasPath = join(dir, "topic-questions.json");
   const extrasResult = existsSync(extrasPath) ? mockFileSchema.safeParse(read("topic-questions.json")) : null;
-  if (!planResult.success) errors.push(...planResult.error.issues.map((i) => `topics.json: ${i.path.join(".")}: ${i.message}`));
+  if (!planResult.success)
+    errors.push(...planResult.error.issues.map((i) => `topics.json: ${i.path.join(".")}: ${i.message}`));
   if (extrasResult && !extrasResult.success)
     errors.push(...extrasResult.error.issues.map((i) => `topic-questions.json: ${i.path.join(".")}: ${i.message}`));
   const extras = extrasResult?.success ? [extrasResult.data] : [];
@@ -588,6 +634,7 @@ async function upsertTranslations(
           prompt: tq.prompt,
           explanation: tq.explanation ?? null,
           modelAnswer: tq.modelAnswer ?? null,
+          ...(q.type === "proforma" && tq.statements ? { proforma: tq.statements } : {}),
           ...(q.type === "written" && tq.markingGuide
             ? {
                 markingGuide: q.markingGuide.map((g, i) => ({
@@ -670,6 +717,7 @@ export async function seedPaper(
   const sectionTests = topics
     ? await upsertTopicAndPartTests(userId, courseId, paper, topics.plan, bank, questionIds)
     : await upsertSectionTests(userId, courseId, paper, mocks, questionIds);
+  await removeRetiredQuestions(courseId, new Set(layout.questions.map((q) => q.part.id)));
   const translatedMocks = await upsertTranslations(bank, translations, questionIds, caseIds);
   return {
     paper,

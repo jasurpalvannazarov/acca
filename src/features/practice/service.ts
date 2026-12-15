@@ -171,7 +171,7 @@ export async function getPracticeQuestions(
 ): Promise<PracticeQuestion[]> {
   await assertModuleOwner(userId, moduleId);
   const questions = await db.question.findMany({
-    where: { moduleId, type: { not: "WRITTEN" } },
+    where: { moduleId, type: { notIn: ["WRITTEN", "PROFORMA"] } },
     orderBy: [{ position: "asc" }],
     select: {
       id: true,
@@ -200,7 +200,9 @@ export async function getPracticeQuestions(
 }
 
 export async function countPracticeQuestions(userId: string, moduleId: string): Promise<number> {
-  return db.question.count({ where: { moduleId, type: { not: "WRITTEN" }, module: { course: { userId } } } });
+  return db.question.count({
+    where: { moduleId, type: { notIn: ["WRITTEN", "PROFORMA"] }, module: { course: { userId } } },
+  });
 }
 
 /** Marks the answer on the server, saves the attempt and returns the feedback (answers revealed only now). */
@@ -229,7 +231,7 @@ export async function answerQuestion(
       },
     },
   });
-  if (q.type === "WRITTEN") throw new NotFoundError();
+  if (q.type === "WRITTEN" || q.type === "PROFORMA") throw new NotFoundError();
   const known = new Set(q.options.map((o) => o.id));
   const optionIds = [...new Set(answer.optionIds)].filter((id) => known.has(id));
   const correctOptionIds = q.options.filter((o) => o.isCorrect).map((o) => o.id);

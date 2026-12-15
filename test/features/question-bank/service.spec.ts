@@ -8,12 +8,12 @@ const db = vi.hoisted(() => {
     module: { findMany: fn(), create: fn(), update: fn(), deleteMany: fn() },
     moduleLesson: { upsert: fn() },
     questionCase: { upsert: fn(), findMany: fn() },
-    question: { findMany: fn(), create: fn(), update: fn() },
+    question: { findMany: fn(), create: fn(), update: fn(), deleteMany: fn() },
     questionOption: { upsert: fn(), deleteMany: fn(), findMany: fn() },
     questionTranslation: { upsert: fn() },
     optionTranslation: { upsert: fn() },
     caseTranslation: { upsert: fn() },
-    mockExam: { upsert: fn(), findMany: fn(), update: fn(), delete: fn() },
+    mockExam: { upsert: fn(), findMany: fn(), findUnique: fn(), update: fn(), delete: fn() },
     mockExamQuestion: { deleteMany: fn(), createMany: fn() },
     $transaction: fn(),
   };
@@ -57,6 +57,7 @@ beforeEach(() => {
   );
   db.question.findMany.mockResolvedValue([]);
   db.mockExam.upsert.mockResolvedValue({ id: "e1", _count: { attempts: 0 } });
+  db.mockExam.findUnique.mockResolvedValue(null);
   db.questionOption.findMany.mockResolvedValue([]);
 });
 
@@ -100,9 +101,34 @@ describe("question bank seed", () => {
 
   it("keeps the questions of a mock that already has attempts", async () => {
     db.mockExam.upsert.mockResolvedValue({ id: "e1", _count: { attempts: 2 } });
+    db.mockExam.findUnique.mockResolvedValue({
+      id: "e1",
+      title: "FA mock 1",
+      _count: { attempts: 2 },
+      questions: allQuestionIds.map(() => ({ questionId: "" })),
+    });
     const summary = await seedPaper("u1", "FA", MOCKS);
     expect(summary.lockedMocks).toBe(1);
     expect(db.mockExamQuestion.deleteMany).not.toHaveBeenCalled();
+  });
+
+  it("keeps an attempted mock as an old version when its questions changed, and seeds a fresh one (FEAT-13)", async () => {
+    db.mockExam.upsert.mockResolvedValue({ id: "e2", _count: { attempts: 0 } });
+    db.mockExam.findUnique.mockResolvedValue({
+      id: "e1",
+      title: "FA mock 1",
+      _count: { attempts: 2 },
+      questions: [{ questionId: "old-part" }],
+    });
+    await seedPaper("u1", "FA", MOCKS);
+    const archived = db.mockExam.update.mock.calls.map((c) => c[0]).find((a) => a.where.id === "e1");
+    expect(archived?.data.externalId).toMatch(/^FA-M01-V\d+$/);
+    expect(archived?.data.title).toBe("FA mock 1 (old version)");
+    expect(archived?.data.titleI18n).toEqual({
+      ru: "FA пробный экзамен 1 (старая версия)",
+      uz: "FA sinov imtihoni 1 (eski versiya)",
+    });
+    expect(db.mockExamQuestion.createMany).toHaveBeenCalled();
   });
 
   it("fails clearly when no account exists, before writing anything", async () => {

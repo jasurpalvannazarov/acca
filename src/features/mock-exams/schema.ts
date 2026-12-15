@@ -61,6 +61,8 @@ export const examAnswerSchema = z.object({
   optionIds: ids(6),
   number: z.string().max(50).nullable(),
   text: z.string().max(20_000).nullable(),
+  /** FEAT-13: one typed figure per line of a statement part. */
+  rows: z.array(z.string().max(30)).max(80).optional(),
 });
 export type ExamAnswerInput = z.infer<typeof examAnswerSchema>;
 
@@ -215,6 +217,22 @@ export type SavedAnswer = {
   optionIds: string[];
   number: string | null;
   text: string | null;
+  /** FEAT-13: typed figures of a statement part, one per line. */
+  rows: string[];
+};
+
+/** FEAT-13: a statement as the exam screen shows it — titles and line labels only, never the answers. */
+export type StatementView = {
+  title: string;
+  titleTr: string | null;
+  lines: { label: string; labelTr: string | null; marks: number }[];
+};
+
+/** A statement in the results: each line with the figure given, the answer and whether it earned its marks. */
+export type StatementResult = {
+  title: string;
+  titleTr: string | null;
+  lines: { label: string; labelTr: string | null; marks: number; answer: number; given: string; correct: boolean }[];
 };
 
 /**
@@ -265,6 +283,8 @@ export type ExamQuestion = {
   case: { id: string; title: string; scenario: string } | null;
   /** FEAT-11: the translation in the interface language, shown under the English text. */
   translation: ContentText | null;
+  /** FEAT-13: the pro forma of a statement part (PROFORMA), else null. */
+  statements: StatementView[] | null;
   answer: SavedAnswer;
 };
 
@@ -309,6 +329,8 @@ export type ResultQuestion = {
   modelAnswerTr: string | null;
   /** FEAT-11: the translation of the prompt and case, shown under the English text. */
   translation: { prompt: string; case: { title: string; scenario: string } | null } | null;
+  /** FEAT-13: a statement part's lines with the figures given and the answers, else null. */
+  statements: StatementResult[] | null;
   guide: GuidePoint[];
   /** Translations of the marking points, by position (null when none). */
   guideTr: (string | null)[];

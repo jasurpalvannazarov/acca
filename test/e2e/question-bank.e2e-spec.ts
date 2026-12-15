@@ -10,12 +10,13 @@ test.describe.configure({ mode: "serial" });
 
 type Part = {
   id: string;
-  type: "single" | "multi" | "truefalse" | "number" | "written";
+  type: "single" | "multi" | "truefalse" | "number" | "written" | "proforma";
   marks: number;
   prompt: string;
   options?: string[];
   correct?: number[] | number;
   markingGuide?: { point: string; marks: number }[];
+  statements?: { title: string; lines: { label: string; answer: number }[] }[];
 };
 type MockFile = { title: string; sectionA: Part[]; sectionB: { parts: Part[] }[]; sectionC?: { parts: Part[] }[] };
 
@@ -54,7 +55,12 @@ async function count(sql: string): Promise<number> {
 
 /** Answers a question on screen correctly from the data file; `input` is its place among the typed answers. */
 async function answer(part: Part, input = 0): Promise<void> {
-  if (part.type === "number") {
+  if (part.type === "proforma") {
+    // FEAT-13: one figure per line of the pro forma; expenses typed in brackets are accepted too.
+    for (const line of (part.statements ?? []).flatMap((s) => s.lines)) {
+      await page.getByRole("textbox", { name: line.label, exact: true }).fill(String(line.answer));
+    }
+  } else if (part.type === "number") {
     await page.getByLabel("Your answer").nth(input).fill(String(part.correct));
   } else if (part.type === "written") {
     await page.getByLabel("Your answer").nth(input).fill("My answer covers every point of the marking guide.");
@@ -92,9 +98,9 @@ test("the seed loads both banks for the account and a second run duplicates noth
   const env = { ...process.env, ...E2E_ENV };
   execSync("npm run -s seed", { env, stdio: "pipe" });
   const output = execSync("npm run -s seed", { env, encoding: "utf8" });
-  expect(output).toContain("Seeded FA — Financial Accounting: 457 questions, 20 cases, 10 mock exams");
+  expect(output).toContain("Seeded FA — Financial Accounting: 452 questions, 20 cases, 10 mock exams");
   expect(output).toContain("Seeded FR — Financial Reporting: 430 questions, 50 cases, 10 mock exams");
-  expect(await count("SELECT count(*) AS n FROM questions WHERE external_id IS NOT NULL")).toBe(887);
+  expect(await count("SELECT count(*) AS n FROM questions WHERE external_id IS NOT NULL")).toBe(882);
   expect(await count("SELECT count(*) AS n FROM mock_exams WHERE external_id IS NOT NULL AND kind = 'MOCK'")).toBe(20);
   // FEAT-12: FA has 4 part tests and 19 topic tests; FR keeps its 2 section tests.
   expect(await count("SELECT count(*) AS n FROM mock_exams WHERE kind = 'SECTION_TEST'")).toBe(6);
@@ -115,6 +121,28 @@ test("an FA mock answered correctly scores 100%", async () => {
   await takeMock(readMock("fa"));
   await expect(page.getByText("100 / 100 marks · 100%")).toBeVisible();
   await expect(page.getByText("Pass", { exact: true })).toBeVisible();
+});
+
+test("FA Section B follows the specimen: question 37 is a statement answered line by line (FEAT-13)", async () => {
+  await page.goto("/mock-exams");
+  await page.getByRole("link", { name: "FA mock 1", exact: true }).click();
+  await page.getByRole("button", { name: "Start exam" }).click();
+  await page.getByRole("button", { name: "Question 36", exact: true }).click();
+  await expect(page.getByText("Question 36 of 37 · (d)")).toBeVisible();
+  await page.getByRole("button", { name: "Question 37", exact: true }).click();
+  await expect(
+    page.getByText("Birch Co: statement of profit or loss for the year ended 31 March 20X9 ($000)"),
+  ).toBeVisible();
+  await page.getByRole("textbox", { name: "Revenue", exact: true }).fill("820");
+  await page.getByRole("textbox", { name: "Cost of sales", exact: true }).fill("(450)");
+  await page.getByRole("textbox", { name: "Administrative expenses", exact: true }).fill("96");
+  await expect(page.getByText("Saved")).toBeVisible();
+  await page.getByRole("button", { name: "Submit exam" }).click();
+  await page.getByRole("button", { name: "Submit", exact: true }).click();
+  // Two of fifteen lines are right: 2 marks.
+  await expect(page.getByText("2 / 100 marks · 2%")).toBeVisible();
+  await expect(page.getByRole("columnheader", { name: "Your figure" }).first()).toBeVisible();
+  await expect(page.getByText("Workings").first()).toBeVisible();
 });
 
 test("an FR mock scores its objective parts, then the written parts are self-marked to 100%", async () => {
@@ -213,8 +241,7 @@ test("FA follows the schedule: parts of topics, a topic test after each topic, a
   await page.getByRole("button", { name: "Start exam" }).click();
   await expect(page.getByText("Question 1 of 37")).toBeVisible();
   await page.getByRole("button", { name: "Question 36", exact: true }).click();
-  await expect(page.getByText("Question 36 of 37 · (a)")).toBeVisible();
-  await expect(page.getByText("Question 36 of 37 · (e)")).toBeVisible();
+  await expect(page.getByText("Question 36 of 37", { exact: false }).first()).toBeVisible();
   await expect(page.getByRole("timer")).toBeVisible();
 });
 

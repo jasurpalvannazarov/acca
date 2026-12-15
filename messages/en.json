@@ -402,7 +402,9 @@
       "timeUp": "Time is up. Your answers are being submitted.",
       "true": "True",
       "false": "False",
-      "timeLow": "Five minutes left."
+      "timeLow": "Five minutes left.",
+      "statementHint": "Enter each figure in the units shown (for example $000), without brackets. Each correct line earns its marks.",
+      "statementLine": "Line"
     },
     "results": {
       "title": "Results: {title}",
@@ -431,7 +433,12 @@
       "notMarked": "Not marked",
       "backToExam": "Back to the mock exam",
       "again": "Take it again",
-      "whyWrong": "Why your answer is wrong"
+      "whyWrong": "Why your answer is wrong",
+      "statementGiven": "Your figure",
+      "statementAnswer": "Correct",
+      "statementWorkings": "Workings",
+      "correct": "Correct",
+      "wrong": "Wrong"
     },
     "errors": {
       "validation": "Check the highlighted fields.",

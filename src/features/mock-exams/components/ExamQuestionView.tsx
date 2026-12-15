@@ -11,6 +11,7 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Textarea } from "@/components/ui/textarea";
 import type { ExamQuestion, SavedAnswer } from "@/features/mock-exams/schema";
 import { optionTranslation, translationOf } from "@/lib/content-locale";
+import { StatementInput } from "@/features/mock-exams/components/StatementInput";
 import { optionLabel } from "@/lib/option-label";
 import { cn } from "@/lib/utils";
 
@@ -57,7 +58,14 @@ export function ExamQuestionView({ question, answer, total, onChange, showCase =
   const inputId = `answer-${question.id}`;
 
   const input =
-    question.type === "NUMBER" ? (
+    question.type === "PROFORMA" && question.statements ? (
+      <StatementInput
+        questionId={question.id}
+        statements={question.statements}
+        rows={answer.rows}
+        onChange={(rows) => onChange({ ...answer, rows }, false)}
+      />
+    ) : question.type === "NUMBER" ? (
       <Field className="max-w-xs">
         <FieldLabel htmlFor={inputId}>{t("yourAnswer")}</FieldLabel>
         <Input

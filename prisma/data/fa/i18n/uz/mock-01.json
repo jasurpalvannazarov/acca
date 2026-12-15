@@ -392,23 +392,25 @@
         "Umidsiz qarzlarni hisobdan chiqarish debitorlik qarzlarini kamaytiradi, shuning uchun muddat qisqaradi."
       ]
     },
-    "FA-M01-B1-1": {
-      "prompt": "Elm Co ni sotib olishda qancha gudvill, $ da, yuzaga keladi?",
-      "explanation": "Sotib olish sanasidagi sof aktivlar = $500,000 + $640,000 + $100,000 = $1,240,000. Gudvill = $1,200,000 + $360,000 - $1,240,000 = $320,000."
+    "FA-M01-B1-6": {
+      "prompt": "Oak Co guruhining 20X7 yil 31 dekabr holatiga konsolidatsiyalangan moliyaviy holat hisoboti uchun quyidagi ko‘rsatkichlarni hisoblang. Har bir summani $000 da kiriting.",
+      "explanation": "Hisob-kitoblar ($000):\n\n- **Gudvil** = to‘lov 1,200 + adolatli qiymatdagi nazorat qilmaydigan ulush 360 − sotib olish sanasidagi sof aktivlar (500 + 640 + 100) = **320**\n- **Amalga oshmagan foyda** = 90 × 20% × 1/3 = 6 (tovarni Oak Co sotgan)\n- **Asosiy vositalar** = 2,600 + 1,250 + yerni adolatli qiymatga oshirish 100 = **3,950**\n- **Zaxiralar** = 420 + 180 − 6 = **594**\n- **Savdo debitorlik qarzlari** = 310 + 140 − guruh ichidagi 15 = **435**\n- Elm Co ning sotib olishdan keyingi taqsimlanmagan foydasi = 820 − 640 = 180\n- **Taqsimlanmagan foyda** = 2,150 + 75% × 180 − 6 = **2,279**\n- **Nazorat qilmaydigan ulush** = 360 + 25% × 180 = **405**\n- **Savdo kreditorlik qarzlari** = 500 + 300 − guruh ichidagi 15 = **785**",
+      "statements": {
+        "titles": [
+          "Oak Co guruhi: 20X7 yil 31 dekabr holatiga konsolidatsiyalangan moliyaviy holat hisoboti (ko‘chirma, $000)"
+        ],
+        "labels": [
+          "Asosiy vositalar",
+          "Gudvil",
+          "Zaxiralar",
+          "Savdo debitorlik qarzlari",
+          "Taqsimlanmagan foyda",
+          "Nazorat qilmaydigan ulush",
+          "Savdo kreditorlik qarzlari"
+        ]
+      }
     },
-    "FA-M01-B1-2": {
-      "prompt": "20X7 yil 31 dekabr holatiga amalga oshmagan foyda bo‘yicha rezerv, $ da, qancha?",
-      "explanation": "Sotuvdan foyda = $90,000 x 20% = $18,000. Uchdan bir qismi hali sotilmagan: $18,000 / 3 = $6,000."
-    },
-    "FA-M01-B1-3": {
-      "prompt": "20X7 yil 31 dekabr holatiga konsolidatsiyalangan moliyaviy holat hisobotida nazorat qilmaydigan ulush, $ da, qancha?",
-      "explanation": "Elm Co ning sotib olishdan keyingi foydasi = $820,000 - $640,000 = $180,000. Nazorat qilmaydigan ulush = $360,000 + 25% x $180,000 = $405,000. Amalga oshmagan foyda bosh kompaniyaning sotuvida yuzaga kelgan, shuning uchun u nazorat qilmaydigan ulushga ta’sir qilmaydi."
-    },
-    "FA-M01-B1-4": {
-      "prompt": "20X7 yil 31 dekabr holatiga konsolidatsiyalangan taqsimlanmagan foyda, $ da, qancha?",
-      "explanation": "Oak Co $2,150,000 - amalga oshmagan foyda $6,000 + 75% x $180,000 = $135,000. Jami = $2,279,000."
-    },
-    "FA-M01-B1-5": {
+    "FA-M01-B1-7": {
       "prompt": "Elm Co ning Oak Co ga $15,000 lik qarzi konsolidatsiyalangan moliyaviy holat hisobotida qanday aks ettiriladi?",
       "options": [
         "Konsolidatsiyalangan debitorlik va kreditorlik qarzlarini $15,000 ga kamaytirish",
@@ -424,49 +426,66 @@
         "Oshkor qilish yetarli emas; guruh ichidagi qoldiqlar konsolidatsiyalangan ko‘rsatkichlardan chiqariladi."
       ]
     },
-    "FA-M01-B2-1": {
-      "prompt": "20X9 yil 31 mart holatiga yakuniy zaxiralar qancha summada, $ da, ko‘rsatilishi kerak?",
-      "explanation": "Shikastlangan tovarlar NRV gacha kamaytiriladi: $6,000 - $2,500 = $3,500. Zaxiralar = $72,000 - $3,500 = $68,500."
+    "FA-M01-B1-8": {
+      "prompt": "20X7 yil 31 dekabr holatiga amalga oshmagan foyda bo‘yicha rezerv, $ da, qancha?",
+      "explanation": "Sotuvdan foyda = $90,000 x 20% = $18,000. Uchdan bir qismi hali sotilmagan: $18,000 / 3 = $6,000."
     },
-    "FA-M01-B2-2": {
-      "prompt": "Yil uchun jami amortizatsiya summasi, $ da, qancha?",
-      "explanation": "Binolar: $400,000 x 4% = $16,000. Uskunalar: ($150,000 - $60,000) x 20% = $18,000. Jami = $34,000."
-    },
-    "FA-M01-B2-3": {
-      "prompt": "Yil uchun sotuv tannarxi, $ da, qancha?",
-      "explanation": "Boshlang‘ich zaxiralar $64,000 + xaridlar $455,000 - yakuniy zaxiralar $68,500 = $450,500."
-    },
-    "FA-M01-B2-4": {
-      "prompt": "20X9 yil 31 martda tugagan yil uchun Birch Co ning soliqqa tortishgacha foydasi, $ da, qancha?",
-      "explanation": "Yalpi foyda = $820,000 - $450,500 = $369,500. Ma’muriy xarajatlar = $96,000 - $3,000 + $34,000 + rezerv oshishi $740 (3% x $88,000 = $2,640 minus $1,900) = $127,740. Moliyaviy xarajat = $100,000 x 8% = $8,000. Soliqqa tortishgacha foyda = $369,500 - $127,740 - $58,000 - $8,000 = $175,760."
-    },
-    "FA-M01-B2-5": {
-      "prompt": "Quyidagilardan qaysi IKKITASI 20X9 yil 31 mart holatiga Birch Co ning moliyaviy holat hisobotida qisqa muddatli majburiyat sifatida ko‘rsatiladi?",
+    "FA-M01-B1-9": {
+      "prompt": "Quyidagilardan qaysi UCHTASI investor investitsiya obyektini nazorat qilishini, ya’ni ona va sho‘ba kompaniya munosabati mavjudligini ko‘rsatadi?",
       "options": [
-        "Obligatsiyalar bo‘yicha hisoblangan foiz $4,000",
-        "To‘lanadigan foyda solig‘i $22,000",
-        "Oldindan to‘langan sug‘urta $3,000",
-        "8% obligatsiyalar $100,000",
-        "Debitorlik qarzlari bo‘yicha rezerv $2,640"
+        "Investor investitsiya obyekti direktorlar kengashining ko‘pchilik a’zolarini tayinlashi yoki olib tashlashi mumkin",
+        "Investor investitsiya obyekti oddiy aksiyalarining 30% iga ega va uning kengashida bitta o‘ringa ega",
+        "Investor investitsiya obyekti oddiy aksiyalarining 60% iga ega",
+        "Investor investitsiya obyektining ovozsiz imtiyozli aksiyalarining 80% iga ega, lekin oddiy aksiyalari yo‘q",
+        "Investor investitsiya obyekti ustidan vakolatga, o‘zgaruvchan daromadga va vakolatidan shu daromadga ta’sir qilish uchun foydalanish imkoniyatiga ega",
+        "Investor investitsiya obyektiga uning uzoq muddatli qarzlarining 70% ini bergan"
       ],
-      "explanation": "Foiz $8,000, lekin faqat $4,000 to‘langan, shuning uchun $4,000 hisoblanadi; soliq bahosi bir yil ichida to‘lanadi. Obligatsiyalar 20Y5 da qaytariladi (uzoq muddatli), oldindan to‘lov qisqa muddatli aktiv, rezerv esa debitorlik qarzlaridan ayiriladi.",
+      "explanation": "Nazorat (IFRS 10) — investitsiya obyekti ustidan vakolat, o‘zgaruvchan daromadga duch kelish va vakolatdan unga ta’sir qilish uchun foydalanish imkoniyati. Ovoz beruvchi aksiyalarning 50% dan ko‘pi yoki kengash ko‘pchiligini tayinlash huquqi vakolat beradi. Sezilarli ta’sir (20–50%) assotsiatsiyalangan kompaniyani bildiradi; ovozsiz aksiyalar va qarzlar nazorat bermaydi.",
       "optionNotes": [
         null,
+        "30% aksiya va kengashdagi o‘rin odatda sezilarli ta’sir beradi, shuning uchun bu sho‘ba emas, assotsiatsiyalangan kompaniya.",
         null,
-        "Oldindan to‘lov majburiyat emas, qisqa muddatli aktiv.",
-        "Obligatsiyalar 20Y5 da, ya’ni 12 oydan ko‘proq vaqtdan keyin qaytariladi, shuning uchun ular uzoq muddatli.",
-        "Rezerv debitorlik qarzlaridan (aktivdan) ayiriladi; u majburiyat emas."
+        "Ovozsiz imtiyozli aksiyalar vakolat bermaydi, shuning uchun nazorat ham bermaydi.",
+        null,
+        "Qarz beruvchi investitsiya obyekti faoliyatini boshqara olmaydi, shuning uchun bu nazorat emas."
       ]
+    },
+    "FA-M01-B2-6": {
+      "prompt": "Birch Co ning 20X9 yil 31 martda tugagan yil uchun foyda yoki zarar hisobotini va 20X9 yil 31 mart holatiga moliyaviy holat hisobotini tuzing. Har bir summani $000 da kiriting.",
+      "explanation": "Hisob-kitoblar ($000):\n\n- **Yakuniy zaxira** = 72 − (6 − 3) = 69\n- **Sotish tannarxi** = 64 + 455 − 69 = **450**\n- Amortizatsiya: binolar 400 × 4% = 16; uskunalar (150 − 60) × 20% = 18; jami 34\n- Zaxira: 5% × 80 = 4; oshish = 4 − 2 = 2\n- **Ma’muriy xarajatlar** = 96 − oldindan to‘langan sug‘urta 3 + amortizatsiya 34 + zaxira oshishi 2 = **129**\n- **Moliyaviy xarajatlar** = 100 × 8% = **8** (4 to‘langan, 4 hisoblangan)\n- Soliqdan oldingi foyda = 820 − 450 − 58 − 129 − 8 = 175; **yil foydasi** = 175 − 22 = **153**\n- **Asosiy vositalar** = (400 − 96) + (150 − 78) = 304 + 72 = **376**\n- **Savdo va boshqa debitorlik qarzlari** = 80 − 4 + oldindan to‘lov 3 = **79**\n- **Taqsimlanmagan foyda** = 64 + 153 = **217**\n- **Savdo va boshqa kreditorlik qarzlari** = 51 + hisoblangan foiz 4 = **55**\n- Tekshiruv: aktivlar 376 + 69 + 79 + 120 = 644 = kapital 200 + 50 + 217 + obligatsiyalar 100 + kreditorlar 55 + soliq 22",
+      "statements": {
+        "titles": [
+          "Birch Co: 20X9 yil 31 martda tugagan yil uchun foyda yoki zarar hisoboti ($000)",
+          "Birch Co: 20X9 yil 31 mart holatiga moliyaviy holat hisoboti ($000)"
+        ],
+        "labels": [
+          "Tushum",
+          "Sotish tannarxi",
+          "Tijorat xarajatlari",
+          "Ma’muriy xarajatlar",
+          "Moliyaviy xarajatlar",
+          "Foyda solig‘i xarajati",
+          "Yil foydasi",
+          "Asosiy vositalar",
+          "Zaxiralar",
+          "Savdo va boshqa debitorlik qarzlari",
+          "Taqsimlanmagan foyda",
+          "Uzoq muddatli majburiyatlar: 8% li obligatsiyalar",
+          "Savdo va boshqa kreditorlik qarzlari",
+          "To‘lanadigan foyda solig‘i",
+          "Jami kapital va majburiyatlar"
+        ]
+      }
     }
   },
   "cases": {
     "FA-M01-B1": {
       "title": "Oak Co guruhi",
-      "scenario": "20X7 yil 1 yanvarda Oak Co Elm Co oddiy aksiyalarining 75% ini $1,200,000 naqd pulga sotib oldi.\n\nO‘sha sanada Elm Co kapitali quyidagicha edi:\n\n| | $ |\n| --- | ---: |\n| Ustav kapitali | 500,000 |\n| Taqsimlanmagan foyda | 640,000 |\n\nElm Co sof aktivlarining haqqoniy qiymati balans qiymatiga teng edi, faqat yerning haqqoniy qiymati balans qiymatidan $100,000 yuqori edi. Yer hali ham balansda va amortizatsiya qilinmaydi. Nazorat qilmaydigan ulush sotib olishda $360,000 lik haqqoniy qiymatda o‘lchangan.\n\n20X7 yil 31 dekabrda taqsimlanmagan foyda: Oak Co $2,150,000 va Elm Co $820,000.\n\nYil davomida Oak Co Elm Co ga 20% yalpi marja bilan $90,000 lik tovar sotdi. 20X7 yil 31 dekabrda Elm Co da bu tovarlarning uchdan bir qismi qolgan edi. O‘sha sanada Elm Co Oak Co ga $15,000 qarzdor edi va ikkala kompaniya bu qoldiqni qayd etgan. Gudvill qadrsizlanmagan."
+      "scenario": "20X7 yil 1 yanvarda Oak Co Elm Co oddiy aksiyalarining 75% ini $1,200,000 naqd pulga sotib oldi. O‘sha sanada Elm Co ning aksiyadorlik kapitali $500,000, taqsimlanmagan foydasi esa $640,000 edi.\n\nElm Co sof aktivlarining adolatli qiymati balans qiymatiga teng edi, faqat yerning adolatli qiymati balans qiymatidan $100,000 yuqori edi. Yer hali kompaniyada va amortizatsiya qilinmaydi. Nazorat qilmaydigan ulush sotib olish sanasida $360,000 adolatli qiymatda baholangan. Gudvil qadrsizlanmagan.\n\n20X7 yil 31 dekabr holatiga moliyaviy holat hisobotlari:\n\n| | Oak Co $000 | Elm Co $000 |\n| --- | ---: | ---: |\n| Asosiy vositalar | 2,600 | 1,250 |\n| Elm Co ga investitsiya | 1,200 | – |\n| Zaxiralar | 420 | 180 |\n| Savdo debitorlik qarzlari | 310 | 140 |\n| Pul mablag‘lari | 120 | 50 |\n| **Jami aktivlar** | **4,650** | **1,620** |\n| Aksiyadorlik kapitali | 2,000 | 500 |\n| Taqsimlanmagan foyda | 2,150 | 820 |\n| Savdo kreditorlik qarzlari | 500 | 300 |\n| **Jami kapital va majburiyatlar** | **4,650** | **1,620** |\n\nYil davomida Oak Co Elm Co ga 20% yalpi marja bilan $90,000 lik tovar sotdi. 20X7 yil 31 dekabrda Elm Co da bu tovarlarning uchdan biri qolgan edi. O‘sha sanada Elm Co Oak Co ga $15,000 qarzdor edi va ikkala kompaniya bu qoldiqni yozgan edi."
     },
     "FA-M01-B2": {
       "title": "Birch Co",
-      "scenario": "Quyidagi qoldiqlar Birch Co ning 20X9 yil 31 mart holatidagi sinov balansidan olingan:\n\n| | $ |\n| --- | ---: |\n| Tushum | 820,000 |\n| 20X8 yil 1 aprel holatiga zaxiralar | 64,000 |\n| Xaridlar | 455,000 |\n| Ma’muriy xarajatlar | 96,000 |\n| Tarqatish xarajatlari | 58,000 |\n| Binolar boshlang‘ich qiymatda | 400,000 |\n| Binolar: 20X8 yil 1 aprel holatiga to‘plangan amortizatsiya | 80,000 |\n| Uskunalar boshlang‘ich qiymatda | 150,000 |\n| Uskunalar: 20X8 yil 1 aprel holatiga to‘plangan amortizatsiya | 60,000 |\n| 8% obligatsiyalar, 20X8 yil 1 aprelda chiqarilgan, 20Y5 da qaytariladi | 100,000 |\n| Obligatsiyalar bo‘yicha to‘langan foiz | 4,000 |\n| Savdo debitorlik qarzlari | 88,000 |\n| 20X8 yil 1 aprel holatiga debitorlik qarzlari bo‘yicha rezerv | 1,900 |\n\nQo‘shimcha ma’lumot:\n\n1. 20X9 yil 31 martdagi inventarizatsiya zaxiralarni tannarx bo‘yicha $72,000 deb baholadi. Bunga faqat $2,500 ga sotilishi mumkin bo‘lgan $6,000 tannarxli tovarlar kiradi.\n2. Binolar boshlang‘ich qiymatdan yiliga 4% (to‘g‘ri chiziqli) amortizatsiya qilinadi. Uskunalar kamayuvchi qoldiq usulida yiliga 20% amortizatsiya qilinadi. Amortizatsiya ma’muriy xarajatlarga olinadi.\n3. Ma’muriy xarajatlar 20Y0 yil 31 martgacha bo‘lgan yil uchun to‘langan $3,000 lik sug‘urtani o‘z ichiga oladi.\n4. Debitorlik qarzlari bo‘yicha rezerv savdo debitorlik qarzlarining 3% i bo‘lishi kerak. O‘zgarishlar ma’muriy xarajatlarga olinadi.\n5. Yil uchun foyda solig‘i $22,000 deb baholanadi."
+      "scenario": "Birch Co ning hisobot yili 31 martda tugaydi. 20X9 yil 31 mart holatiga bosh daftardan quyidagi sinov balansi tuzilgan:\n\n| Hisob | Dt $000 | Kt $000 |\n| --- | ---: | ---: |\n| Tushum | | 820 |\n| 20X8 yil 1 apreldagi zaxiralar | 64 | |\n| Xaridlar | 455 | |\n| Tijorat xarajatlari | 58 | |\n| Ma’muriy xarajatlar | 96 | |\n| Binolar qiymati | 400 | |\n| Binolar: 20X8 yil 1 apreldagi jamg‘arilgan amortizatsiya | | 80 |\n| Uskunalar qiymati | 150 | |\n| Uskunalar: 20X8 yil 1 apreldagi jamg‘arilgan amortizatsiya | | 60 |\n| Savdo debitorlik qarzlari | 80 | |\n| 20X8 yil 1 apreldagi shubhali qarzlar zaxirasi | | 2 |\n| Bankdagi pul | 120 | |\n| Savdo kreditorlik qarzlari | | 51 |\n| 8% li obligatsiyalar, 20X8 yil 1 aprelda chiqarilgan, 20Y5 da so‘ndiriladi | | 100 |\n| Obligatsiyalar bo‘yicha to‘langan foizlar | 4 | |\n| Har biri $1 lik oddiy aksiyalar | | 200 |\n| Emissiya daromadi | | 50 |\n| 20X8 yil 1 apreldagi taqsimlanmagan foyda | | 64 |\n| **Jami** | **1,427** | **1,427** |\n\nQo‘shimcha ma’lumot:\n\n1. 20X9 yil 31 martdagi inventarizatsiya zaxiralarni $72,000 tannarxda baholadi. Bunga tannarxi $6,000 bo‘lgan, endi faqat $3,000 ga sotish mumkin bo‘lgan tovarlar kiradi.\n2. Binolar yiliga qiymatning 4% i miqdorida amortizatsiya qilinadi. Uskunalar yiliga 20% kamayib boruvchi qoldiq usulida amortizatsiya qilinadi. Amortizatsiya ma’muriy xarajatlarga yoziladi.\n3. Ma’muriy xarajatlarga 20Y0 yil 31 martgacha bo‘lgan yil uchun to‘langan $3,000 lik sug‘urta kiradi.\n4. Shubhali qarzlar zaxirasi savdo debitorlik qarzlarining 5% i bo‘lishi kerak. O‘zgarish ma’muriy xarajatlarga yoziladi.\n5. Obligatsiyalar bo‘yicha to‘liq yil uchun foiz to‘lanishi kerak.\n6. Yil uchun foyda solig‘i $22,000 ga baholangan."
     }
   }
 }
