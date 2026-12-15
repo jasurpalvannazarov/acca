@@ -91,9 +91,10 @@ export class ForbiddenError extends Error {
 export async function getCurrentUser(): Promise<SessionUser | null> {
   const session = await auth.api.getSession({ headers: await headers() });
   if (!session) return null;
-  const account = await db.user.findUnique({ where: { id: session.user.id }, select: { role: true } });
+  // FEAT-14: role and name come from the database — the name a student gives at first sign-in shows at once.
+  const account = await db.user.findUnique({ where: { id: session.user.id }, select: { role: true, name: true } });
   if (!account) return null;
-  return { id: session.user.id, name: session.user.name, email: session.user.email, role: account.role };
+  return { id: session.user.id, name: account.name, email: session.user.email, role: account.role };
 }
 
 /** For Server Actions and Route Handlers: the signed-in user, or an UnauthorizedError (401). */
@@ -103,7 +104,7 @@ export async function requireUser(): Promise<SessionUser> {
   return user;
 }
 
-/** For pages and layouts: the signed-in user, or a redirect to /sign-in. */
+/** For pages and layouts: the signed-in user, or a redirect to /sign-in. A student without a name is asked first. */
 export async function requirePageUser(): Promise<SessionUser> {
   const user = await getCurrentUser();
   if (!user) redirect("/sign-in");

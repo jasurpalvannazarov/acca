@@ -2,6 +2,7 @@ import "server-only";
 import { createStudentLogin, EmailTakenError, resetLoginPassword } from "@/lib/auth";
 import { titleTranslation } from "@/lib/content-locale";
 import { db } from "@/lib/db";
+import { displayLogin, loginToEmail } from "@/lib/login";
 import { isPassed, percentOf } from "@/lib/percent";
 import type { StudentResults, StudentRow, StudentValues } from "@/features/admin/schema";
 
@@ -48,7 +49,7 @@ export async function listStudents(): Promise<StudentRow[]> {
     return {
       id: s.id,
       name: s.name,
-      email: s.email,
+      login: displayLogin(s.email),
       createdAt: s.createdAt.toISOString(),
       finished: s._count.examAttempts,
       last: last
@@ -64,13 +65,13 @@ export async function listStudents(): Promise<StudentRow[]> {
   });
 }
 
-async function studentById(studentId: string): Promise<{ id: string; name: string; email: string }> {
+async function studentById(studentId: string): Promise<{ id: string; name: string; login: string }> {
   const student = await db.user.findFirst({
     where: { id: studentId, role: "student" },
     select: { id: true, name: true, email: true },
   });
   if (!student) throw new StudentNotFoundError();
-  return student;
+  return { id: student.id, name: student.name, login: displayLogin(student.email) };
 }
 
 /** A student's finished mock exams and tests, newest first. */
@@ -111,12 +112,15 @@ export async function studentOfAttempt(studentId: string, attemptId: string): Pr
   const student = await studentById(studentId);
   const owned = await db.examAttempt.count({ where: { id: attemptId, userId: student.id } });
   if (owned === 0) throw new StudentNotFoundError();
-  return { id: student.id, name: student.name };
+  return { id: student.id, name: student.name || student.login };
 }
 
-/** Creates a student account; the admin hands the email and password to the person. */
+/**
+ * Creates a student account from a login and a password; the admin hands both to the person, who gives their name at
+ * first sign-in (FEAT-14). The name stays empty until then.
+ */
 export async function createStudent(values: StudentValues): Promise<{ id: string }> {
-  return createStudentLogin(values);
+  return createStudentLogin({ name: "", email: loginToEmail(values.login), password: values.password });
 }
 
 /** Sets a new password for a student; their sessions end, so the old password no longer works. */

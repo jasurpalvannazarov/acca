@@ -30,8 +30,8 @@
   },
   "signIn": {
     "title": "Kirish",
-    "subtitle": "Email va parolingizni kiriting.",
-    "email": "Email",
+    "subtitle": "Login (yoki email) va parolni kiriting.",
+    "email": "Login yoki email",
     "password": "Parol",
     "submit": "Kirish",
     "submitting": "Kirilmoqda…",
@@ -55,7 +55,9 @@
     "nameRequired": "Ismingizni kiriting.",
     "emailInvalid": "Toʻgʻri email kiriting.",
     "passwordTooShort": "Parol kamida 8 ta belgidan iborat boʻlishi kerak.",
-    "passwordsDontMatch": "Parollar mos kelmadi."
+    "passwordsDontMatch": "Parollar mos kelmadi.",
+    "loginRequired": "Login yoki emailni kiriting.",
+    "nameTooLong": "Ism juda uzun."
   },
   "errors": {
     "invalidCredentials": "Email yoki parol notoʻgʻri.",
@@ -478,11 +480,12 @@
   },
   "admin": {
     "title": "O‘quvchilar",
-    "subtitle": "Siz yaratgan akkauntlar. Har bir o‘quvchi FA va FR banki bo‘yicha o‘z natijalari bilan o‘qiydi.",
+    "subtitle": "Siz yaratgan akkauntlar. Har bir o‘quvchi FA va FR banki bo‘yicha o‘z natijalari bilan o‘qiydi va birinchi kirishda ismini yozadi.",
     "breadcrumb": "Navigatsiya",
     "newStudent": "Yangi o‘quvchi",
-    "name": "Ism",
-    "email": "Email",
+    "login": "Login",
+    "loginHint": "3–32 ta belgi: kichik lotin harflari, raqamlar, «.», «_» yoki «-». O‘quvchi u bilan ilovaga kiradi.",
+    "noName": "Ism hali kiritilmagan",
     "password": "Parol",
     "passwordHint": "Kamida {min} ta belgi. Uni o‘quvchiga o‘zingiz berasiz.",
     "generate": "Yaratish",
@@ -496,7 +499,7 @@
     "copied": "Ma’lumotlar nusxalandi",
     "copyFailed": "Nusxalab bo‘lmadi. Matnni belgilab, nusxalang.",
     "done": "Tayyor",
-    "empty": "Hozircha o‘quvchilar yo‘q. «Yangi o‘quvchi» tugmasi bilan akkaunt yarating va odamga uning email va parolini bering.",
+    "empty": "Hozircha o‘quvchilar yo‘q. «Yangi o‘quvchi» tugmasi bilan login va parol yarating va ularni odamga bering.",
     "student": "O‘quvchi",
     "finished": "Topshirilgan imtihonlar",
     "lastResult": "Oxirgi natija",
@@ -519,9 +522,7 @@
     "saving": "Saqlanmoqda…",
     "passwordReset": "Parol o‘zgartirildi",
     "validation": {
-      "nameRequired": "O‘quvchining ismini kiriting.",
-      "nameLong": "Ism juda uzun.",
-      "emailInvalid": "To‘g‘ri email kiriting.",
+      "loginInvalid": "3–32 ta belgi ishlating: kichik lotin harflari, raqamlar, «.», «_» yoki «-»; harf yoki raqam bilan boshlang.",
       "passwordShort": "Parol kamida {min} ta belgidan iborat bo‘lishi kerak.",
       "passwordLong": "Parol juda uzun."
     },
@@ -529,9 +530,18 @@
       "validation": "Maydonlarni tekshirib, qayta urinib ko‘ring.",
       "unauthorized": "Seans tugadi. Qayta kiring.",
       "forbidden": "O‘quvchilarni faqat admin boshqara oladi.",
-      "emailTaken": "Bu email bilan akkaunt allaqachon bor.",
+      "emailTaken": "Bu login allaqachon band.",
       "notFound": "O‘quvchi topilmadi.",
       "generic": "Nimadir xato ketdi. Qayta urinib ko‘ring."
     }
+  },
+  "welcome": {
+    "title": "Ismingiz nima?",
+    "subtitle": "Akkauntingiz tayyor. O‘qishni boshlash uchun ismingizni yozing.",
+    "name": "Ismingiz",
+    "hint": "Ism va familiya — o‘qituvchingiz sizni qanday bilsa.",
+    "continue": "Davom etish",
+    "saving": "Saqlanmoqda…",
+    "failed": "Ismni saqlab bo‘lmadi. Qayta urinib ko‘ring."
   }
 }

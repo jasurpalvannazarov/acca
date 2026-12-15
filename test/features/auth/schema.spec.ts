@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { authErrorKey, localeSchema, signInSchema, signUpSchema } from "@/features/auth/schema";
+import { authErrorKey, localeSchema, ownNameSchema, signInSchema, signUpSchema } from "@/features/auth/schema";
 
 const validSignUp = { name: "Jasur", email: "jasur@example.com", password: "password1", confirmPassword: "password1" };
 
@@ -20,8 +20,15 @@ describe("signUpSchema", () => {
 });
 
 describe("signInSchema", () => {
-  it("rejects an invalid email", () => {
-    expect(signInSchema.safeParse({ email: "nope", password: "x" }).error?.issues[0]?.message).toBe("emailInvalid");
+  it("takes a student's login or an email, and asks for one when empty (FEAT-14)", () => {
+    expect(signInSchema.safeParse({ email: "diyorbek937", password: "x" }).success).toBe(true);
+    expect(signInSchema.safeParse({ email: "owner@example.com", password: "x" }).success).toBe(true);
+    expect(signInSchema.safeParse({ email: "  ", password: "x" }).error?.issues[0]?.message).toBe("loginRequired");
+  });
+
+  it("needs a name for the student's first sign-in (FEAT-14)", () => {
+    expect(ownNameSchema.parse({ name: "  Diyorbek Karimov " })).toEqual({ name: "Diyorbek Karimov" });
+    expect(ownNameSchema.safeParse({ name: " " }).error?.issues[0]?.message).toBe("nameRequired");
   });
 });
 

@@ -24,7 +24,7 @@ import { LoginDetails } from "@/features/admin/components/LoginDetails";
 import { PasswordField } from "@/features/admin/components/PasswordField";
 import { passwordInputSchema, type PasswordInput } from "@/features/admin/schema";
 
-type Props = { student: { id: string; name: string; email: string } };
+type Props = { student: { id: string; name: string; login: string } };
 
 export function ResetPasswordDialog({ student }: Props): React.JSX.Element {
   const t = useTranslations("admin");
@@ -63,19 +63,19 @@ export function ResetPasswordDialog({ student }: Props): React.JSX.Element {
           variant="outline"
           size="icon"
           className="size-11"
-          aria-label={t("resetFor", { name: student.name })}
+          aria-label={t("resetFor", { name: student.name || student.login })}
         >
           <KeyRoundIcon aria-hidden="true" />
         </Button>
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>{t("resetTitle", { name: student.name })}</DialogTitle>
+          <DialogTitle>{t("resetTitle", { name: student.name || student.login })}</DialogTitle>
           {newPassword ? null : <DialogDescription>{t("resetText")}</DialogDescription>}
         </DialogHeader>
         {newPassword ? (
           <>
-            <LoginDetails email={student.email} password={newPassword} />
+            <LoginDetails login={student.login} password={newPassword} />
             <DialogFooter>
               <DialogClose asChild>
                 <Button type="button" className="h-11">

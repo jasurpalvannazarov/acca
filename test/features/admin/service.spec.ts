@@ -26,7 +26,7 @@ describe("admin service (FEAT-14)", () => {
       {
         id: "s1",
         name: "Aziza",
-        email: "aziza@example.com",
+        email: "aziza@students.invalid",
         createdAt: NOW,
         _count: { examAttempts: 3 },
         examAttempts: [
@@ -46,12 +46,12 @@ describe("admin service (FEAT-14)", () => {
       {
         id: "s1",
         name: "Aziza",
-        email: "aziza@example.com",
+        login: "aziza",
         createdAt: NOW.toISOString(),
         finished: 3,
         last: { title: "FA mock 2", percent: 50, passed: false, pending: false, submittedAt: NOW.toISOString() },
       },
-      { id: "s2", name: "Bek", email: "bek@example.com", createdAt: NOW.toISOString(), finished: 0, last: null },
+      { id: "s2", name: "Bek", login: "bek@example.com", createdAt: NOW.toISOString(), finished: 0, last: null },
     ]);
     expect(db.user.findMany.mock.calls[0]?.[0].where).toEqual({ role: "student" });
   });
@@ -131,11 +131,14 @@ describe("admin service (FEAT-14)", () => {
     expect(await service.studentOfAttempt("s1", "a1")).toEqual({ id: "s1", name: "Aziza" });
   });
 
-  it("creates the login and resets a student's password", async () => {
+  it("creates the account from a login (no name yet) and resets a student's password", async () => {
     auth.createStudentLogin.mockResolvedValue({ id: "s3" });
-    const values = { name: "Dilnoza", email: "d@example.com", password: "abcd1234" };
-    expect(await service.createStudent(values)).toEqual({ id: "s3" });
-    expect(auth.createStudentLogin).toHaveBeenCalledWith(values);
+    expect(await service.createStudent({ login: "dilnoza", password: "abcd1234" })).toEqual({ id: "s3" });
+    expect(auth.createStudentLogin).toHaveBeenCalledWith({
+      name: "",
+      email: "dilnoza@students.invalid",
+      password: "abcd1234",
+    });
     db.user.findFirst.mockResolvedValue({ id: "s3", name: "Dilnoza", email: "d@example.com" });
     await service.resetStudentPassword("s3", "newpass99");
     expect(auth.resetLoginPassword).toHaveBeenCalledWith("s3", "newpass99");

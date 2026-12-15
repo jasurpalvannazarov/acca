@@ -70,19 +70,19 @@ describe("auth helpers", () => {
     mocks.getSession.mockReset();
     mocks.isSignUpOpen.mockReset();
     mocks.findUser.mockReset();
-    mocks.findUser.mockResolvedValue({ role: "admin" });
+    mocks.findUser.mockResolvedValue({ role: "admin", name: "Jasur" });
   });
 
   it("returns the signed-in user with the role read from the database", async () => {
     mocks.getSession.mockResolvedValue(session);
     expect(await getCurrentUser()).toEqual({ id: "u1", name: "Jasur", email: "jasur@example.com", role: "admin" });
-    expect(mocks.findUser).toHaveBeenCalledWith({ where: { id: "u1" }, select: { role: true } });
+    expect(mocks.findUser).toHaveBeenCalledWith({ where: { id: "u1" }, select: { role: true, name: true } });
   });
 
   it("requireAdmin lets the admin through and refuses a student with 403 (FEAT-14)", async () => {
     mocks.getSession.mockResolvedValue(session);
     expect(await requireAdmin()).toMatchObject({ id: "u1", role: "admin" });
-    mocks.findUser.mockResolvedValue({ role: "student" });
+    mocks.findUser.mockResolvedValue({ role: "student", name: "" });
     const error = await requireAdmin().catch((e: unknown) => e);
     expect(error).toBeInstanceOf(ForbiddenError);
     expect((error as ForbiddenError).status).toBe(403);

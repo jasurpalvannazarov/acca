@@ -416,9 +416,15 @@ Updated by the build after every new shared or feature component; checked before
 ### CreateStudentDialog / ResetPasswordDialog / PasswordField / LoginDetails
 - Path: `src/features/admin/components/`
 - Built on: shadcn dialog, field, input, alert, button; react-hook-form + the admin Zod schemas
-- Purpose: create a student (name, email, password) or set a new password; "Generate" fills a readable random password;
+- Purpose: create a student (login, password — the student gives their name later) or set a new password; "Generate" fills a readable random password;
   after saving, the login is shown once with a copy button and is dropped when the dialog closes
 - Used by: /admin/users, /admin/users/[userId]
+
+### OwnNameForm
+- Path: `src/features/auth/components/OwnNameForm.tsx`
+- Built on: shadcn field, input, alert, button; react-hook-form + `ownNameSchema`
+- Purpose: a new student's first step at `/welcome` (route group `(onboarding)`, the sign-in shell): their name, required
+- Used by: /welcome
 
 ### StudentResultsTable
 - Path: `src/features/admin/components/StudentResultsTable.tsx`

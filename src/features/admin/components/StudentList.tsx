@@ -4,7 +4,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { ResetPasswordDialog } from "@/features/admin/components/ResetPasswordDialog";
 import type { StudentRow } from "@/features/admin/schema";
 
-/** The admin's students: name and email, how many exams they finished, the newest result, results and password reset. */
+/** The admin's students: name and login, how many exams they finished, the newest result, results and password reset. */
 export async function StudentList({ students }: { students: StudentRow[] }): Promise<React.JSX.Element> {
   const [t, format] = await Promise.all([getTranslations("admin"), getFormatter()]);
 
@@ -34,9 +34,9 @@ export async function StudentList({ students }: { students: StudentRow[] }): Pro
             <TableRow key={student.id}>
               <TableCell className="whitespace-normal">
                 <Link href={`/admin/users/${student.id}`} className="font-semibold hover:underline">
-                  {student.name}
+                  {student.name || t("noName")}
                 </Link>
-                <p className="break-all text-sm text-muted-foreground">{student.email}</p>
+                <p className="break-all font-mono text-sm text-muted-foreground">{student.login}</p>
               </TableCell>
               <TableCell className="tabular-nums">{student.finished}</TableCell>
               <TableCell className="whitespace-normal">

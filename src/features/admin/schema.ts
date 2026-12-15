@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { LOGIN_PATTERN } from "@/lib/login";
 
 /** FEAT-14: same rule as sign-up (Better Auth `minPasswordLength: 8`), with an upper bound against huge inputs. */
 export const PASSWORD_MIN = 8;
@@ -6,9 +7,9 @@ export const PASSWORD_MAX = 128;
 
 const passwordSchema = z.string().min(PASSWORD_MIN, "passwordShort").max(PASSWORD_MAX, "passwordLong");
 
+/** FEAT-14 (changed 2026-12-15): the admin gives a login and a password; the student enters their own name later. */
 export const studentInputSchema = z.object({
-  name: z.string().trim().min(1, "nameRequired").max(100, "nameLong"),
-  email: z.string().trim().toLowerCase().pipe(z.email("emailInvalid")),
+  login: z.string().trim().toLowerCase().regex(LOGIN_PATTERN, "loginInvalid"),
   password: passwordSchema,
 });
 
@@ -24,8 +25,10 @@ export const studentIdSchema = z.string().min(1).max(64);
 /** A row of the students list. */
 export type StudentRow = {
   id: string;
+  /** Empty until the student gives it at first sign-in. */
   name: string;
-  email: string;
+  /** What the student signs in with (their login, or an email for older accounts). */
+  login: string;
   createdAt: string;
   /** Finished mock exams and tests. */
   finished: number;
@@ -50,7 +53,7 @@ export type StudentResult = {
 };
 
 export type StudentResults = {
-  student: { id: string; name: string; email: string };
+  student: { id: string; name: string; login: string };
   results: StudentResult[];
 };
 

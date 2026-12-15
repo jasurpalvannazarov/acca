@@ -57,6 +57,9 @@ Route Handler status codes: 200/201 success · 400 validation · 401 unauthentic
   enforced on the server); afterwards it returns 403. That first account becomes the admin
   (`promoteFirstAccount`). FEAT-14: every later account is a student the admin creates
   (`createStudentLogin` in `src/lib/auth.ts`, through Better Auth's own adapter and password hashing).
+  A student signs in with a login (`src/lib/login.ts`: stored as `<login>@students.invalid`, the reserved
+  domain); the sign-in field takes "login or email". The admin creates the account with an empty name; the
+  app layout sends a student without a name to `/welcome` (`setOwnNameAction`).
 - Roles (FEAT-14): `User.role` `admin` | `student`, read from the database on every request
   (`getCurrentUser`), never from the session cache. `requireAdmin()` → 403 `ForbiddenError` for a
   student; `requirePageAdmin()` sends a student to the dashboard. A password reset by the admin
@@ -259,9 +262,10 @@ one (reuse over duplicate).
 | Kind | Name / path | Auth | Feature | Purpose |
 | --- | --- | --- | --- | --- |
 | Route Handler | `GET/POST /api/auth/[...all]` (Better Auth) | public (sign-up closed after the first account; sign-in rate-limited) | FEAT-01 | sign-up, sign-in, sign-out, session |
-| Server Action | `createStudentAction` (`src/features/admin/actions.ts`) | admin (403 student) | FEAT-14 | create a student account: name, email, password ≥ 8 (`emailTaken`) |
+| Server Action | `createStudentAction` (`src/features/admin/actions.ts`) | admin (403 student) | FEAT-14 | create a student account: login + password ≥ 8 (`emailTaken` = login taken) |
 | Server Action | `resetStudentPasswordAction` | admin (403 student) | FEAT-14 | set a student's new password; their sessions end |
 | Server Action | `setLocaleAction` (`src/features/auth/actions.ts`) | public; saves to UserSettings when signed in | FEAT-01 | switch interface language |
+| Server Action | `setOwnNameAction` | signed in | FEAT-14 | the user's own name (asked once at a student's first sign-in) |
 | Server Action | `createCourseAction`, `updateCourseAction`, `deleteCourseAction` (`src/features/courses/actions.ts`) | admin (403 student, FEAT-14) | FEAT-02 | course CRUD (delete cascades) |
 | Server Action | `createModuleAction`, `updateModuleAction`, `deleteModuleAction`, `moveModuleAction` | admin (403 student, FEAT-14) | FEAT-02 | module CRUD and ordering |
 | Server Action | `setModuleCompletedAction` | owner | FEAT-02 | mark a module complete / not complete |

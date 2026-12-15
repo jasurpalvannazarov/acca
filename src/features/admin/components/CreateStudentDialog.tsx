@@ -19,14 +19,14 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
+import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { createStudentAction } from "@/features/admin/actions";
 import { LoginDetails } from "@/features/admin/components/LoginDetails";
 import { PasswordField } from "@/features/admin/components/PasswordField";
 import { studentInputSchema, type StudentInput, type StudentValues } from "@/features/admin/schema";
 
-const EMPTY: StudentInput = { name: "", email: "", password: "" };
+const EMPTY: StudentInput = { login: "", password: "" };
 
 export function CreateStudentDialog(): React.JSX.Element {
   const t = useTranslations("admin");
@@ -34,7 +34,7 @@ export function CreateStudentDialog(): React.JSX.Element {
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [serverError, setServerError] = useState<string | null>(null);
-  const [created, setCreated] = useState<{ email: string; password: string } | null>(null);
+  const [created, setCreated] = useState<{ login: string; password: string } | null>(null);
   const form = useForm<StudentInput, unknown, StudentValues>({
     resolver: zodResolver(studentInputSchema),
     defaultValues: EMPTY,
@@ -62,7 +62,7 @@ export function CreateStudentDialog(): React.JSX.Element {
       return;
     }
     toast.success(t("created"));
-    setCreated({ email: values.email, password: values.password });
+    setCreated({ login: values.login, password: values.password });
   }
 
   return (
@@ -79,7 +79,7 @@ export function CreateStudentDialog(): React.JSX.Element {
         </DialogHeader>
         {created ? (
           <>
-            <LoginDetails email={created.email} password={created.password} />
+            <LoginDetails login={created.login} password={created.password} />
             <DialogFooter>
               <DialogClose asChild>
                 <Button type="button" className="h-11">
@@ -91,28 +91,24 @@ export function CreateStudentDialog(): React.JSX.Element {
         ) : (
           <form onSubmit={form.handleSubmit(onSubmit)} noValidate className="flex flex-col gap-6">
             <FieldGroup>
-              <Field data-invalid={Boolean(errors.name)}>
-                <FieldLabel htmlFor="student-name">{t("name")}</FieldLabel>
+              <Field data-invalid={Boolean(errors.login)}>
+                <FieldLabel htmlFor="student-login">{t("login")}</FieldLabel>
+                {/* A plain text field named "login": browsers do not offer the admin's own email for it. */}
                 <Input
-                  id="student-name"
+                  id="student-login"
+                  type="text"
                   autoComplete="off"
-                  className="h-11 text-base"
-                  aria-invalid={Boolean(errors.name)}
-                  {...form.register("name")}
+                  autoCapitalize="none"
+                  spellCheck={false}
+                  className="h-11 font-mono text-base"
+                  aria-invalid={Boolean(errors.login)}
+                  {...form.register("login")}
                 />
-                <FieldError>{errors.name?.message ? t(`validation.${errors.name.message}`) : null}</FieldError>
-              </Field>
-              <Field data-invalid={Boolean(errors.email)}>
-                <FieldLabel htmlFor="student-email">{t("email")}</FieldLabel>
-                <Input
-                  id="student-email"
-                  type="email"
-                  autoComplete="off"
-                  className="h-11 text-base"
-                  aria-invalid={Boolean(errors.email)}
-                  {...form.register("email")}
-                />
-                <FieldError>{errors.email?.message ? t(`validation.${errors.email.message}`) : null}</FieldError>
+                {errors.login?.message ? (
+                  <FieldError>{t(`validation.${errors.login.message}`)}</FieldError>
+                ) : (
+                  <FieldDescription>{t("loginHint")}</FieldDescription>
+                )}
               </Field>
               <PasswordField
                 id="student-password"

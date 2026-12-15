@@ -17,7 +17,7 @@ attempts and progress. The admin resets a forgotten password and sees every stud
 `[x]` = available in this app (checked by `/review`). `[ ]` = not available yet.
 
 - [x] Roles: every account is `admin` or `student`; the existing (first) account becomes the admin by migration, every account the admin creates is a student; self sign-up stays closed once an account exists
-- [x] Admin creates a student account at `/admin/users` (name, email, password ≥ 8 characters); a taken email is refused; the student signs in with it and sees the interface in their own saved language
+- [x] Admin creates a student account at `/admin/users` with a login and a password (≥ 8 characters) only; a taken login is refused; the student signs in with the login, must give their own name first (`/welcome`), and sees the interface in their own saved language
 - [x] Admin resets a student's password: sets a new one, and every session of that student ends (the old password no longer signs in)
 - [x] Shared bank: a student sees the seeded FA and FR courses, modules, lessons, mock exams and section, part and topic tests read-only; their practice answers, completions, exam attempts, results, dashboard and settings are their own and never visible to another student
 - [x] A student cannot change content: no create, edit, delete or import buttons, and the server refuses such actions (403); admin pages and actions refuse a student
@@ -37,6 +37,7 @@ attempts and progress. The admin resets a forgotten password and sees every stud
 - Every per-user record (practice attempts, module completions, exam attempts and answers, settings) keeps its `userId`; reads and writes stay checked against the signed-in user. A student opening another student's attempt gets 404.
 - The admin can also study and take tests as before; nothing the admin already has is lost.
 - Changed 2026-12-15 (developer, BUG-14-a): when a bank mock's questions change, the old mock is archived (hidden, no new attempts, every attempt and result kept) — not deleted. Replaces the FEAT-13 rule "removed with its attempts".
+- Changed 2026-12-15 (developer): the "New student" form has only a login and a password; the student must type their own name at first sign-in (nothing else opens until then). Login, as the agent recommended for ease: a simple word (3–32 lower-case letters, digits, ".", "_", "-"), stored as `<login>@students.invalid` (`src/lib/login.ts`); the sign-in field takes "login or email" (the admin keeps their email). Older students created with an email keep signing in with it.
 - Passwords are never shown again after creation, never logged and never stored in plain text.
 
 ## Implementation home
@@ -48,6 +49,10 @@ tests mirrored in `test/`.
 ## Check log
 
 <!-- Written by /review. Leave empty. -->
+
+### 2026-12-15 — build (developer change): login + password only; the student gives their name
+- [x] Create a student — `studentInputSchema` {login, password}, `createStudent` → `<login>@students.invalid` with an empty name; sign-in takes "login or email" (`loginToEmail`); `/welcome` + `OwnNameForm` + `setOwnNameAction`, the app layout sends a student without a name there; `test/lib/login.spec.ts`, admin and auth specs; e2e "the student signs in with the login and must give their name first"
+- Gates: lint ✓ typecheck ✓ vitest 252 ✓ playwright 48 ✓ design lint 0
 
 ### 2026-12-15 — /solve: BUG-14-a, BUG-14-b, BUG-14-c solved
 - BUG-14-a: a changed bank mock is archived (`archived_at`), never deleted — students keep their attempts; specs in question-bank and mock-exams services

@@ -8,7 +8,8 @@ import { signInOwner } from "./helpers";
 test.describe.configure({ mode: "serial" });
 
 const BASE = "http://localhost:3100";
-const STUDENT = { name: "Aziza Karimova", email: "aziza@example.com", password: "first-pass-1" };
+// FEAT-14: the admin gives a login and a password; the student writes their own name at first sign-in.
+const STUDENT = { name: "Aziza Karimova", login: "aziza937", password: "first-pass-1" };
 const NEW_PASSWORD = "second-pass-2";
 
 let admin: Page;
@@ -59,8 +60,12 @@ test("the admin creates a student account and sees the login once", async () => 
   await admin.getByRole("link", { name: "Students" }).click();
   await expect(admin.getByRole("heading", { level: 1, name: "Students" })).toBeVisible();
   await admin.getByRole("button", { name: "New student" }).click();
-  await admin.getByRole("dialog").getByLabel("Name").fill(STUDENT.name);
-  await admin.getByRole("dialog").getByLabel("Email").fill(STUDENT.email);
+  // Only a login and a password: no name, no email.
+  await expect(admin.getByRole("dialog").getByRole("textbox")).toHaveCount(2);
+  await admin.getByRole("dialog").getByLabel("Login").fill("Bad login");
+  await admin.getByRole("button", { name: "Create account" }).click();
+  await expect(admin.getByText("Use 3–32 lower-case letters", { exact: false })).toBeVisible();
+  await admin.getByRole("dialog").getByLabel("Login").fill(STUDENT.login);
   await admin.getByRole("dialog").getByRole("textbox", { name: "Password" }).fill("short");
   await admin.getByRole("button", { name: "Create account" }).click();
   await expect(admin.getByText("The password needs at least 8 characters.")).toBeVisible();
@@ -68,26 +73,43 @@ test("the admin creates a student account and sees the login once", async () => 
   await admin.getByRole("button", { name: "Create account" }).click();
   const dialog = admin.getByRole("dialog");
   await expect(dialog.getByRole("heading", { name: "Account created" })).toBeVisible();
+  await expect(dialog.getByText(STUDENT.login, { exact: true })).toBeVisible();
   await expect(dialog.getByText(STUDENT.password)).toBeVisible();
   await dialog.getByRole("button", { name: "Done" }).click();
-  await expect(admin.getByRole("link", { name: STUDENT.name })).toBeVisible();
+  // No name until the student gives it.
+  await expect(admin.getByRole("row", { name: new RegExp(STUDENT.login) }).getByText("No name yet")).toBeVisible();
 
-  // The same email twice is refused.
+  // The same login twice is refused.
   await admin.getByRole("button", { name: "New student" }).click();
-  await admin.getByRole("dialog").getByLabel("Name").fill("Copy");
-  await admin.getByRole("dialog").getByLabel("Email").fill(STUDENT.email);
+  await admin.getByRole("dialog").getByLabel("Login").fill(STUDENT.login);
   await admin.getByRole("dialog").getByRole("textbox", { name: "Password" }).fill("another-pass-3");
   await admin.getByRole("button", { name: "Create account" }).click();
-  await expect(admin.getByRole("alert").filter({ hasText: "already exists" })).toBeVisible();
+  await expect(admin.getByRole("alert").filter({ hasText: "already taken" })).toBeVisible();
   await admin.keyboard.press("Escape");
 });
 
-test("the student studies the shared bank but cannot change it", async () => {
-  expect(await signIn(student, STUDENT.email, STUDENT.password)).toBe(200);
-  // The student's own saved language (Uzbek by default) follows them; this test then reads in English.
-  const cookies = await student.context().cookies(BASE);
-  expect(cookies.find((c) => c.name === "NEXT_LOCALE")?.value).toBe("uz");
+test("the student signs in with the login and must give their name first", async () => {
+  await student.goto("/sign-in");
+  await student.locator("#email").fill(STUDENT.login);
+  await student.locator("#password").fill(STUDENT.password);
+  await student.locator("form button[type=submit]").click();
+  // The student's own saved language (Uzbek by default) follows them.
+  await expect(student).toHaveURL(/\/welcome$/);
+  await expect(student.getByRole("heading", { name: "Ismingiz nima?" })).toBeVisible();
   await student.context().addCookies([{ name: "NEXT_LOCALE", value: "en", url: BASE }]);
+  // Nothing else opens before the name is given.
+  await student.goto("/mock-exams");
+  await expect(student).toHaveURL(/\/welcome$/);
+  await student.getByRole("button", { name: "Continue" }).click();
+  await expect(student.getByText("Enter your name.")).toBeVisible();
+  await student.getByLabel("Your name").fill(STUDENT.name);
+  await student.getByRole("button", { name: "Continue" }).click();
+  await expect(student).toHaveURL(/\/dashboard$/);
+  await expect(student.getByText(STUDENT.name)).toBeVisible();
+  await expect(student.getByText(STUDENT.login, { exact: true })).toBeVisible();
+});
+
+test("the student studies the shared bank but cannot change it", async () => {
   await student.goto("/courses");
   await expect(student.getByRole("link", { name: "FA — Financial Accounting" })).toBeVisible();
   await expect(student.getByRole("button", { name: "New course" })).toHaveCount(0);
@@ -141,8 +163,9 @@ test("a forgotten password: the admin sets a new one and the old one stops worki
   // The student's session ended; the old password is refused, the new one works.
   await student.goto("/dashboard");
   await expect(student).toHaveURL(/\/sign-in$/);
-  expect(await signIn(student, STUDENT.email, STUDENT.password)).toBe(401);
-  expect(await signIn(student, STUDENT.email, NEW_PASSWORD)).toBe(200);
+  const email = `${STUDENT.login}@students.invalid`;
+  expect(await signIn(student, email, STUDENT.password)).toBe(401);
+  expect(await signIn(student, email, NEW_PASSWORD)).toBe(200);
   await student.goto("/dashboard");
   await expect(student).toHaveURL(/\/dashboard$/);
 });

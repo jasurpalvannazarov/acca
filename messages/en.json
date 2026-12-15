@@ -30,8 +30,8 @@
   },
   "signIn": {
     "title": "Sign in",
-    "subtitle": "Enter your email and password.",
-    "email": "Email",
+    "subtitle": "Enter your login (or email) and password.",
+    "email": "Login or email",
     "password": "Password",
     "submit": "Sign in",
     "submitting": "Signing in…",
@@ -55,7 +55,9 @@
     "nameRequired": "Enter your name.",
     "emailInvalid": "Enter a valid email address.",
     "passwordTooShort": "The password must be at least 8 characters.",
-    "passwordsDontMatch": "The passwords do not match."
+    "passwordsDontMatch": "The passwords do not match.",
+    "loginRequired": "Enter your login or email.",
+    "nameTooLong": "The name is too long."
   },
   "errors": {
     "invalidCredentials": "Wrong email or password.",
@@ -478,11 +480,12 @@
   },
   "admin": {
     "title": "Students",
-    "subtitle": "Accounts you created. Each student studies the FA and FR bank with their own results.",
+    "subtitle": "Accounts you created. Each student studies the FA and FR bank with their own results and gives their name at first sign-in.",
     "breadcrumb": "Breadcrumb",
     "newStudent": "New student",
-    "name": "Name",
-    "email": "Email",
+    "login": "Login",
+    "loginHint": "3–32 characters: lower-case letters, digits, \".\", \"_\" or \"-\". The student signs in with it.",
+    "noName": "No name yet",
     "password": "Password",
     "passwordHint": "At least {min} characters. You give it to the student yourself.",
     "generate": "Generate",
@@ -496,7 +499,7 @@
     "copied": "Login copied",
     "copyFailed": "Could not copy. Select the text and copy it.",
     "done": "Done",
-    "empty": "No students yet. Use \"New student\" to create an account, then give the person its email and password.",
+    "empty": "No students yet. Use \"New student\" to create a login and password, then give them to the person.",
     "student": "Student",
     "finished": "Finished exams",
     "lastResult": "Last result",
@@ -519,9 +522,7 @@
     "saving": "Saving…",
     "passwordReset": "Password changed",
     "validation": {
-      "nameRequired": "Enter the student's name.",
-      "nameLong": "The name is too long.",
-      "emailInvalid": "Enter a valid email.",
+      "loginInvalid": "Use 3–32 lower-case letters, digits, \".\", \"_\" or \"-\", starting with a letter or digit.",
       "passwordShort": "The password needs at least {min} characters.",
       "passwordLong": "The password is too long."
     },
@@ -529,9 +530,18 @@
       "validation": "Check the fields and try again.",
       "unauthorized": "Your session has ended. Sign in again.",
       "forbidden": "Only the admin can manage students.",
-      "emailTaken": "An account with this email already exists.",
+      "emailTaken": "This login is already taken.",
       "notFound": "This student was not found.",
       "generic": "Something went wrong. Try again."
     }
+  },
+  "welcome": {
+    "title": "What is your name?",
+    "subtitle": "Your account is ready. Tell us your name to start studying.",
+    "name": "Your name",
+    "hint": "First name and surname, as your teacher knows you.",
+    "continue": "Continue",
+    "saving": "Saving…",
+    "failed": "Could not save your name. Try again."
   }
 }

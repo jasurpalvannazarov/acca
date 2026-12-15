@@ -35,3 +35,8 @@ export async function setUserLocale(userId: string, locale: Locale): Promise<voi
     update: { locale },
   });
 }
+
+/** FEAT-14: the name a student gives at first sign-in (or changes later). */
+export async function setUserName(userId: string, name: string): Promise<void> {
+  await db.user.update({ where: { id: userId }, data: { name } });
+}

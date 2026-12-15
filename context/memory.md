@@ -108,3 +108,6 @@ Small implementation decisions — decision, why, date.
   the "New student" dialog lives in the page header so the shown-once password is not lost. The e2e
   `students.e2e-spec.ts` seeds the bank itself (idempotent) and signs the student in through the API; a student created
   by the admin starts in Uzbek (no cookie at creation), which the sign-in hook copies into `NEXT_LOCALE`.
+- FEAT-14 change (2026-12-15): students sign in with a login stored as `<login>@students.invalid` (Better Auth only
+  knows emails; `.invalid` can never receive mail). Convert with `loginToEmail` / `displayLogin` (`src/lib/login.ts`)
+  wherever a login is typed or shown; the name is read from the DB in `getCurrentUser`, so `/welcome` takes effect at once.

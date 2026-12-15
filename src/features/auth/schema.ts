@@ -2,10 +2,18 @@ import { z } from "zod";
 import { locales } from "@/i18n/locales";
 
 // Messages are next-intl keys (under "validation"); components translate them.
+// FEAT-14: the field takes a student's login or an email (the admin); `loginToEmail` turns it into Better Auth's email.
 export const signInSchema = z.object({
-  email: z.email({ message: "emailInvalid" }),
+  email: z.string().trim().min(1, { message: "loginRequired" }).max(254),
   password: z.string().min(1, { message: "passwordTooShort" }),
 });
+
+/** FEAT-14: the name a student gives on first sign-in (the admin creates the account with a login only). */
+export const ownNameSchema = z.object({
+  name: z.string().trim().min(1, { message: "nameRequired" }).max(100, { message: "nameTooLong" }),
+});
+
+export type OwnNameValues = z.infer<typeof ownNameSchema>;
 
 export const signUpSchema = z
   .object({

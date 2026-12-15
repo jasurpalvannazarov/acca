@@ -26,7 +26,7 @@ vi.mock("@/features/admin/service", () => ({
 
 import { createStudentAction, resetStudentPasswordAction } from "@/features/admin/actions";
 
-const student = { name: "Aziza", email: "Aziza@example.com", password: "abcd1234" };
+const student = { login: "Aziza", password: "abcd1234" };
 
 describe("admin actions (FEAT-14)", () => {
   beforeEach(() => {
@@ -37,7 +37,7 @@ describe("admin actions (FEAT-14)", () => {
   it("creates a student and refreshes the list", async () => {
     mocks.service.createStudent.mockResolvedValue({ id: "s1" });
     expect(await createStudentAction(student)).toEqual({ success: true, data: { id: "s1" }, error: null });
-    expect(mocks.service.createStudent).toHaveBeenCalledWith({ ...student, email: "aziza@example.com" });
+    expect(mocks.service.createStudent).toHaveBeenCalledWith({ login: "aziza", password: "abcd1234" });
     expect(mocks.revalidatePath).toHaveBeenCalledWith("/admin/users");
   });
 

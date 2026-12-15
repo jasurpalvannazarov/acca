@@ -13,6 +13,7 @@ import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field
 import { Input } from "@/components/ui/input";
 import { authErrorKey, signInSchema, type AuthErrorKey, type SignInValues } from "@/features/auth/schema";
 import { authClient } from "@/lib/auth-client";
+import { loginToEmail } from "@/lib/login";
 
 export function SignInForm(): React.JSX.Element {
   const t = useTranslations("signIn");
@@ -28,7 +29,7 @@ export function SignInForm(): React.JSX.Element {
 
   async function onSubmit(values: SignInValues): Promise<void> {
     setServerError(null);
-    const { error } = await authClient.signIn.email(values);
+    const { error } = await authClient.signIn.email({ ...values, email: loginToEmail(values.email) });
     if (error) {
       setServerError(authErrorKey(error));
       return;
@@ -49,8 +50,10 @@ export function SignInForm(): React.JSX.Element {
           <Input
             className="h-11 text-base"
             id="email"
-            type="email"
-            autoComplete="email"
+            type="text"
+            autoCapitalize="none"
+            spellCheck={false}
+            autoComplete="username"
             aria-invalid={Boolean(errors.email)}
             {...form.register("email")}
           />
