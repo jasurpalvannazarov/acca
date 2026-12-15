@@ -35,11 +35,12 @@ weak areas and the days left to the exam. The interface is in Uzbek, Russian and
 
 | Role | Description |
 | --- | --- |
-| Owner | the single account; can do everything. No other roles. |
+| Admin | the owner (first account); can do everything, creates student accounts and resets their passwords, sees their results (FEAT-14) |
+| Student | an account the admin created; studies the shared FA/FR bank and takes tests; owns only their attempts and progress (FEAT-14) |
 
 ## Key business rules
 
-- Single user: sign-up is open only while no account exists; after that it is closed.
+- Sign-up is open only while no account exists; after that it is closed. Further accounts are students created by the admin (FEAT-14, decided 2026-12-15).
 - Every record belongs to the owner's user ID (ownership checked on every read and write).
 - Interface languages: Uzbek (default), Russian, English; switched in the header and saved per
   user. Course, module and question content is shown exactly as written (not translated).
