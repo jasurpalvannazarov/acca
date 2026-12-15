@@ -99,3 +99,6 @@ Small implementation decisions — decision, why, date.
 - FA is laid out by topic (FEAT-12): `prisma/data/fa/topics.json` maps every question/case id to a chapter topic; a new
   FA question must be added there too or the seed refuses the bank. Extra questions live in `topic-questions.json`
   (id `FA-M00-A..`, translations `i18n/<ru|uz>/mock-00.json`); FR has no topics.json and keeps areas; 2026-12-12.
+- Vercel build runs `migrate deploy` + seed BEFORE the new code goes live: a new enum value written by the seed breaks
+  the still-serving old deployment (Prisma "Value not found in enum") for ~10 min. Ship a new enum value in one
+  release and seed data that uses it in the next, or accept the window and warn the developer; 2026-12-15.
