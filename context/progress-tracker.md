@@ -9,7 +9,7 @@ before finishing. Sessions resume from this file, not from chat history.
 
 > The single next action. Every stage updates this line as its last step.
 
-- Release "login + password only; the student gives their name" when the developer says "push to main"; then `/review 14` — exam on 2026-12-29.
+- Released 3ba649b (student login + name at first sign-in). Next: `/review 14` — exam on 2026-12-29.
 
 ---
 
