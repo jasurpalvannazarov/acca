@@ -616,7 +616,7 @@
         {
           "id": "FA-M02-B1-6",
           "type": "proforma",
-          "marks": 7,
+          "marks": 11,
           "prompt": "Prepare the following figures for the Pine Co group consolidated statement of profit or loss for the year ended 31 December 20X6 (extract, $). Give each figure in $.",
           "explanation": "Workings ($):\n\n- Ash Co is a subsidiary for 9 months: revenue 480,000 × 9/12 = 360,000; cost of sales 300,000 × 9/12 = 225,000; operating expenses 60,000 × 9/12 = 45,000; profit 90,000\n- **Revenue** = 900,000 + 360,000 − 60,000 intra-group = **1,200,000**\n- Unrealised profit = 60,000 × 50/150 × 40% = 8,000 (Ash Co sold the goods)\n- **Cost of sales** = 540,000 + 225,000 − 60,000 + 8,000 = **713,000**\n- **Operating expenses** = 160,000 + 45,000 + impairment 10,000 = **215,000**\n- **Profit for the year** = 1,200,000 − 713,000 − 215,000 = **272,000**\n- **Non-controlling interest** = 20% × (90,000 − 8,000 − 10,000) = **14,400**\n- **Owners of Pine Co** = 272,000 − 14,400 = **257,600**",
           "statements": [
@@ -626,17 +626,17 @@
                 {
                   "label": "Revenue",
                   "answer": 1200000,
-                  "marks": 1
+                  "marks": 2
                 },
                 {
                   "label": "Cost of sales",
                   "answer": 713000,
-                  "marks": 2
+                  "marks": 3
                 },
                 {
                   "label": "Operating expenses",
                   "answer": 215000,
-                  "marks": 1
+                  "marks": 2
                 },
                 {
                   "label": "Profit for the year",
@@ -646,7 +646,7 @@
                 {
                   "label": "Profit attributable to: non-controlling interest",
                   "answer": 14400,
-                  "marks": 1
+                  "marks": 2
                 },
                 {
                   "label": "Profit attributable to: owners of the parent",
@@ -656,34 +656,6 @@
               ]
             }
           ]
-        },
-        {
-          "id": "FA-M02-B1-7",
-          "type": "single",
-          "marks": 2,
-          "prompt": "When the non-controlling interest is measured at fair value, how is an impairment of goodwill treated in the consolidated statement of profit or loss?",
-          "options": [
-            "It is charged in full against the parent's share of profit",
-            "It is charged against group profit and shared between the parent and the NCI in their ownership proportions",
-            "It is charged to other comprehensive income",
-            "It is not recognised until the subsidiary is sold"
-          ],
-          "correct": [1],
-          "optionNotes": [
-            "With NCI at fair value goodwill includes the NCI's share, so the NCI bears its share of the impairment.",
-            null,
-            "Goodwill impairment is an expense in profit or loss, not other comprehensive income.",
-            "Goodwill is tested every year and impairment is recognised when it occurs."
-          ],
-          "explanation": "With NCI at fair value, goodwill includes the NCI's share, so the impairment is expensed and allocated 80% to the parent and 20% to the NCI."
-        },
-        {
-          "id": "FA-M02-B1-8",
-          "type": "number",
-          "marks": 2,
-          "prompt": "What is the provision for unrealised profit, in $, at 31 December 20X6?",
-          "correct": 8000,
-          "explanation": "Profit on the sale = $60,000 x 50/150 = $20,000. 40% is still held: $20,000 x 40% = $8,000."
         },
         {
           "id": "FA-M02-B1-9",
@@ -713,96 +685,91 @@
       "id": "FA-M02-B2",
       "area": "F",
       "title": "Cedar Co",
-      "scenario": "Cedar Co prepares its financial statements to 30 September 20X8. The following trial balance was extracted from its general ledger at that date:\n\n| Account | Dr $000 | Cr $000 |\n| --- | ---: | ---: |\n| Revenue |  | 960 |\n| Inventory at 1 October 20X7 | 70 |  |\n| Purchases | 540 |  |\n| Distribution costs | 64 |  |\n| Administrative expenses | 112 |  |\n| Buildings at cost | 500 |  |\n| Buildings: accumulated depreciation at 1 October 20X7 |  | 100 |\n| Plant at cost | 200 |  |\n| Plant: accumulated depreciation at 1 October 20X7 |  | 80 |\n| Trade receivables | 120 |  |\n| Allowance for receivables at 1 October 20X7 |  | 4 |\n| Cash at bank | 120 |  |\n| Trade payables |  | 66 |\n| 6% loan notes, repayable 20Y4 |  | 150 |\n| Loan note interest paid | 4 |  |\n| Equity shares of $1 |  | 250 |\n| Share premium |  | 60 |\n| Retained earnings at 1 October 20X7 |  | 60 |\n| **Total** | **1,730** | **1,730** |\n\nThe following additional information is available:\n\n1. The inventory count at 30 September 20X8 valued inventory at a cost of $85,000. This includes items costing $10,000 that can now be sold for only $6,000.\n2. Buildings are depreciated at 2% a year on cost. Plant is depreciated at 25% a year on the reducing balance basis. Depreciation is charged to cost of sales.\n3. Administrative expenses include rent of $4,000 paid in advance for the period to 30 September 20X9.\n4. The allowance for receivables is to be 5% of trade receivables. The change is charged to administrative expenses.\n5. A full year's interest is due on the loan notes.\n6. Income tax for the year is estimated at $30,000.",
+      "scenario": "The statements of financial position of Cedar Co at 30 September 20X8 and 30 September 20X7 were as follows:\n\n| | 30 September 20X8 $000 | 30 September 20X7 $000 |\n| --- | ---: | ---: |\n| Property, plant and equipment | 920 | 820 |\n| Inventories | 165 | 140 |\n| Trade receivables | 105 | 115 |\n| Cash and cash equivalents | 117 | 35 |\n| **Total assets** | **1,307** | **1,110** |\n| Equity shares of $1 | 500 | 400 |\n| Share premium | 130 | 80 |\n| Retained earnings | 402 | 300 |\n| Loan notes | 120 | 200 |\n| Trade payables | 113 | 95 |\n| Income tax payable | 42 | 35 |\n| **Total equity and liabilities** | **1,307** | **1,110** |\n\nAdditional information for the year ended 30 September 20X8:\n\n1. Profit before tax was $210,000, after charging finance costs of $16,000 (all paid in the year) and depreciation of $90,000. The income tax charge was $48,000.\n2. Plant with a carrying amount of $40,000 was sold for $52,000. There were no other disposals.\n3. Dividends of $60,000 were paid. Equity shares were issued for cash during the year, and loan notes were repaid.",
       "parts": [
         {
-          "id": "FA-M02-B2-6",
+          "id": "FA-M02-B2-7",
           "type": "proforma",
           "marks": 15,
-          "prompt": "Prepare the statement of profit or loss for the year ended 30 September 20X8 and the statement of financial position of Cedar Co at 30 September 20X8. Give each figure in $000.",
-          "explanation": "Workings ($000):\n\n- **Closing inventory** = 85 − (10 − 6) = 81\n- Depreciation: buildings 500 × 2% = 10; plant (200 − 80) × 25% = 30; total 40\n- **Cost of sales** = 70 + 540 − 81 + depreciation 40 = **569**\n- Allowance: 5% × 120 = 6; change = 6 − 4 = 2\n- **Administrative expenses** = 112 + allowance change 2 − prepaid rent 4 = **110**\n- **Finance costs** = 150 × 6% = **9** (4 paid, 5 accrued)\n- Profit before tax = 960 − 569 − 64 − 110 − 9 = 208; **profit for the year** = 208 − 30 = **178**\n- **Property, plant and equipment** = (500 − 100 − 10) + (200 − 80 − 30) = **480**\n- **Trade and other receivables** = 120 − 6 + prepayment 4 = **118**\n- **Retained earnings** = 60 + 178 = **238**\n- **Trade and other payables** = 66 + accrued interest 5 = **71**\n- Check: assets 480 + 81 + 118 + 120 = 799 = equity and liabilities 250 + 60 + 238 + 150 + 71 + 30",
+          "prompt": "Prepare the following figures for Cedar Co's statement of cash flows for the year ended 30 September 20X8, using the indirect method. Give each figure in $000 (ignore brackets and signs).",
+          "explanation": "Workings ($000):\n\n- **Cash generated from operations** = 210 + finance costs 16 + depreciation 90 − 12 − 25 + 10 + 18 = **307**\n- **Income tax paid** = 35 + 48 − 42 = **41**\n- **Net cash from operating activities** = 307 − 16 − 41 = **250**\n- **Purchase of PPE** = 920 − 820 + 90 + 40 = **230**\n- **Proceeds from issue of shares** = (500 − 400) + (130 − 80) = **150**\n- **Repayment of loan notes** = 200 − 120 = **80**\n- **Dividends paid** = 300 + 162 − 402 = **60**\n- Check: net change in cash = 250 − 230 + 52 + 150 − 80 − 60 = 82 = 117 − 35",
           "statements": [
             {
-              "title": "Cedar Co: statement of profit or loss for the year ended 30 September 20X8 ($000)",
+              "title": "Cedar Co: statement of cash flows for the year ended 30 September 20X8 ($000)",
               "lines": [
                 {
-                  "label": "Revenue",
-                  "answer": 960,
+                  "label": "Profit before tax",
+                  "answer": 210,
                   "marks": 1
                 },
                 {
-                  "label": "Cost of sales",
-                  "answer": 569,
+                  "label": "Depreciation",
+                  "answer": 90,
                   "marks": 1
                 },
                 {
-                  "label": "Distribution costs",
-                  "answer": 64,
+                  "label": "Profit on disposal of plant",
+                  "answer": 12,
                   "marks": 1
                 },
                 {
-                  "label": "Administrative expenses",
-                  "answer": 110,
+                  "label": "(Increase)/decrease in inventories",
+                  "answer": 25,
                   "marks": 1
                 },
                 {
-                  "label": "Finance costs",
-                  "answer": 9,
+                  "label": "(Increase)/decrease in trade receivables",
+                  "answer": 10,
                   "marks": 1
                 },
                 {
-                  "label": "Income tax expense",
-                  "answer": 30,
+                  "label": "Increase/(decrease) in trade payables",
+                  "answer": 18,
                   "marks": 1
                 },
                 {
-                  "label": "Profit for the year",
-                  "answer": 178,
-                  "marks": 1
-                }
-              ]
-            },
-            {
-              "title": "Cedar Co: statement of financial position at 30 September 20X8 ($000)",
-              "lines": [
-                {
-                  "label": "Property, plant and equipment",
-                  "answer": 480,
+                  "label": "Cash generated from operations",
+                  "answer": 307,
                   "marks": 1
                 },
                 {
-                  "label": "Inventory",
-                  "answer": 81,
+                  "label": "Interest paid",
+                  "answer": 16,
                   "marks": 1
                 },
                 {
-                  "label": "Trade and other receivables",
-                  "answer": 118,
+                  "label": "Income tax paid",
+                  "answer": 41,
                   "marks": 1
                 },
                 {
-                  "label": "Retained earnings",
-                  "answer": 238,
+                  "label": "Net cash from operating activities",
+                  "answer": 250,
                   "marks": 1
                 },
                 {
-                  "label": "Non-current liabilities: 6% loan notes",
+                  "label": "Purchase of property, plant and equipment",
+                  "answer": 230,
+                  "marks": 1
+                },
+                {
+                  "label": "Proceeds from sale of plant",
+                  "answer": 52,
+                  "marks": 1
+                },
+                {
+                  "label": "Proceeds from issue of shares",
                   "answer": 150,
                   "marks": 1
                 },
                 {
-                  "label": "Trade and other payables",
-                  "answer": 71,
+                  "label": "Repayment of loan notes",
+                  "answer": 80,
                   "marks": 1
                 },
                 {
-                  "label": "Income tax payable",
-                  "answer": 30,
-                  "marks": 1
-                },
-                {
-                  "label": "Total equity and liabilities",
-                  "answer": 799,
+                  "label": "Dividends paid",
+                  "answer": 60,
                   "marks": 1
                 }
               ]

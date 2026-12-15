@@ -544,7 +544,7 @@
         {
           "id": "FA-M03-B1-6",
           "type": "proforma",
-          "marks": 7,
+          "marks": 9,
           "prompt": "Prepare the following figures for the Maple Co group consolidated statement of financial position at 31 December 20X5 (extract, $). Give each figure in $.",
           "explanation": "Workings ($):\n\n- Consideration = cash 100,000 + shares (240,000 × 2/5 = 96,000 × 3.50 = 336,000) = 436,000\n- Net assets at acquisition = 400,000 + 120,000 = 520,000; NCI = 40% × 520,000 = 208,000\n- Goodwill = 436,000 + 208,000 − 520,000 = 124,000; **goodwill after impairment** = 124,000 − 20,000 = **104,000**\n- **Unrealised profit** = 50,000 × 30% × 1/2 = **7,500** (Willow Co sold the goods)\n- Post-acquisition profit = 210,000 − 120,000 − 7,500 = 82,500\n- **Non-controlling interest** = 208,000 + 40% × 82,500 = **241,000**\n- **Retained earnings** = 980,000 + 60% × 82,500 − 20,000 = **1,009,500**",
           "statements": [
@@ -554,12 +554,12 @@
                 {
                   "label": "Goodwill",
                   "answer": 104000,
-                  "marks": 2
+                  "marks": 3
                 },
                 {
                   "label": "Retained earnings",
                   "answer": 1009500,
-                  "marks": 2
+                  "marks": 3
                 },
                 {
                   "label": "Non-controlling interest",
@@ -598,128 +598,83 @@
         {
           "id": "FA-M03-B1-8",
           "type": "number",
-          "marks": 2,
+          "marks": 4,
           "prompt": "What is the goodwill, in $, arising on the acquisition of Willow Co (before impairment)?",
           "correct": 124000,
           "explanation": "Shares acquired = 240,000; Maple Co shares issued = 240,000 x 2/5 = 96,000 x $3.50 = $336,000. Consideration = $336,000 + $100,000 = $436,000. NCI = 40% x ($400,000 + $120,000) = $208,000. Goodwill = $436,000 + $208,000 - $520,000 = $124,000."
-        },
-        {
-          "id": "FA-M03-B1-9",
-          "type": "multi",
-          "marks": 4,
-          "prompt": "With the non-controlling interest measured at its proportionate share of net assets, which TWO statements are correct?",
-          "options": [
-            "Goodwill impairment is charged entirely against the parent's share",
-            "The NCI includes a share of goodwill",
-            "The NCI at the year end equals its share of the subsidiary's adjusted net assets at that date",
-            "The NCI is presented as a liability"
-          ],
-          "correct": [0, 2],
-          "optionNotes": [
-            null,
-            "Under the proportionate method goodwill belongs only to the parent, so the NCI has no share of it.",
-            null,
-            "The NCI is part of equity, not a liability."
-          ],
-          "explanation": "Under this method goodwill belongs only to the parent, so all impairment is the parent's, and NCI = NCI % x the subsidiary's adjusted net assets. NCI is presented within equity."
         }
       ]
     },
     {
       "id": "FA-M03-B2",
       "area": "F",
-      "title": "Spruce Co",
-      "scenario": "Spruce Co prepares its financial statements to 31 December 20X7. The following trial balance was extracted from its general ledger at that date:\n\n| Account | Dr $000 | Cr $000 |\n| --- | ---: | ---: |\n| Revenue |  | 1,250 |\n| Inventory at 1 January 20X7 | 95 |  |\n| Purchases | 720 |  |\n| Distribution costs | 85 |  |\n| Administrative expenses | 140 |  |\n| Buildings at cost | 600 |  |\n| Buildings: accumulated depreciation at 1 January 20X7 |  | 150 |\n| Plant at cost | 300 |  |\n| Plant: accumulated depreciation at 1 January 20X7 |  | 100 |\n| Trade receivables | 160 |  |\n| Allowance for receivables at 1 January 20X7 |  | 5 |\n| Cash at bank | 265 |  |\n| Trade payables |  | 90 |\n| 5% loan notes, repayable 20Y2 |  | 200 |\n| Loan note interest paid | 5 |  |\n| Equity shares of $1 |  | 400 |\n| Share premium |  | 100 |\n| Retained earnings at 1 January 20X7 |  | 75 |\n| **Total** | **2,370** | **2,370** |\n\nThe following additional information is available:\n\n1. The inventory count at 31 December 20X7 valued inventory at a cost of $110,000. This includes items costing $8,000 that can now be sold for only $5,000.\n2. Buildings are depreciated at 5% a year on cost. Plant is depreciated at 20% a year on the reducing balance basis. Depreciation is charged to administrative expenses.\n3. Energy costs of $12,000 for the last months of the year have not yet been invoiced or recorded. They are administrative expenses.\n4. A customer owing $10,000 has gone into liquidation; the debt is to be written off as irrecoverable (an administrative expense).\n5. The allowance for receivables is to be 4% of trade receivables. The change is charged to administrative expenses.\n6. A full year's interest is due on the loan notes.\n7. Income tax for the year is estimated at $45,000.",
+      "title": "Ravi",
+      "scenario": "Ravi runs a small shop as a sole trader and does not keep full accounting records. At 1 January 20X7 the business had: inventory $24,000, trade receivables $18,000, trade payables $15,000, cash at bank $20,000, equipment at a carrying amount of $60,000 and accrued expenses of $3,000.\n\nA summary of the business bank account for the year ended 31 December 20X7:\n\n| | $000 |\n| --- | ---: |\n| Receipts from credit customers | 311 |\n| Payments to suppliers | 250 |\n| Expenses paid | 48 |\n| Drawings by Ravi | 20 |\n\nAdditional information:\n\n1. At 31 December 20X7 trade receivables were $22,000, trade payables were $19,000 and accrued expenses were $4,000.\n2. All sales and purchases are on credit. Ravi sells goods at a mark-up of 40% on cost. Inventory was not counted at 31 December 20X7.\n3. Equipment is depreciated at 20% a year on the reducing balance basis. No equipment was bought or sold in the year.",
       "parts": [
         {
-          "id": "FA-M03-B2-6",
+          "id": "FA-M03-B2-7",
           "type": "proforma",
           "marks": 15,
-          "prompt": "Prepare the statement of profit or loss for the year ended 31 December 20X7 and the statement of financial position of Spruce Co at 31 December 20X7. Give each figure in $000.",
-          "explanation": "Workings ($000):\n\n- **Closing inventory** = 110 − (8 − 5) = 107\n- Depreciation: buildings 600 × 5% = 30; plant (300 − 100) × 20% = 40; total 70\n- **Cost of sales** = 95 + 720 − 107 = **708**\n- Irrecoverable debt written off 10: receivables 160 − 10 = 150\n- Allowance: 4% × 150 = 6; change = 6 − 5 = 1\n- **Administrative expenses** = 140 + depreciation 70 + allowance change 1 + irrecoverable debt 10 + accrued energy 12 = **233**\n- **Finance costs** = 200 × 5% = **10** (5 paid, 5 accrued)\n- Profit before tax = 1,250 − 708 − 85 − 233 − 10 = 214; **profit for the year** = 214 − 45 = **169**\n- **Property, plant and equipment** = (600 − 150 − 30) + (300 − 100 − 40) = **580**\n- **Trade and other receivables** = 150 − 6 = **144**\n- **Retained earnings** = 75 + 169 = **244**\n- **Trade and other payables** = 90 + accrued interest 5 + accrued energy 12 = **107**\n- Check: assets 580 + 107 + 144 + 265 = 1,096 = equity and liabilities 400 + 100 + 244 + 200 + 107 + 45",
+          "prompt": "Prepare the following figures for Ravi's statement of profit or loss for the year ended 31 December 20X7 and the capital account at that date. Give each figure in $000.",
+          "explanation": "Workings ($000):\n\n- **Sales** = receipts 311 + closing receivables 22 − opening receivables 18 = **315**\n- **Purchases** = payments 250 + closing payables 19 − opening payables 15 = **254**\n- **Cost of sales** = 315 × 100/140 = **225**; **gross profit** = 315 − 225 = **90**\n- **Closing inventory** = 24 + 254 − 225 = **53**\n- **Expenses** = 48 + 4 − 3 = **49**; **depreciation** = 60 × 20% = **12**\n- **Net profit** = 90 − 49 − 12 = **29**\n- **Cash at bank** = 20 + 311 − 250 − 48 − 20 = **13**\n- Opening capital = 24 + 18 + 20 + 60 − 15 − 3 = 104; **closing capital** = 104 + 29 − 20 = **113**",
           "statements": [
             {
-              "title": "Spruce Co: statement of profit or loss for the year ended 31 December 20X7 ($000)",
+              "title": "Ravi: statement of profit or loss for the year ended 31 December 20X7 ($000)",
               "lines": [
                 {
-                  "label": "Revenue",
-                  "answer": 1250,
-                  "marks": 1
+                  "label": "Sales",
+                  "answer": 315,
+                  "marks": 2
+                },
+                {
+                  "label": "Purchases",
+                  "answer": 254,
+                  "marks": 2
+                },
+                {
+                  "label": "Closing inventory",
+                  "answer": 53,
+                  "marks": 2
                 },
                 {
                   "label": "Cost of sales",
-                  "answer": 708,
+                  "answer": 225,
                   "marks": 1
                 },
                 {
-                  "label": "Distribution costs",
-                  "answer": 85,
+                  "label": "Gross profit",
+                  "answer": 90,
                   "marks": 1
                 },
                 {
-                  "label": "Administrative expenses",
-                  "answer": 233,
+                  "label": "Expenses",
+                  "answer": 49,
                   "marks": 1
                 },
                 {
-                  "label": "Finance costs",
-                  "answer": 10,
+                  "label": "Depreciation",
+                  "answer": 12,
                   "marks": 1
                 },
                 {
-                  "label": "Income tax expense",
-                  "answer": 45,
-                  "marks": 1
-                },
-                {
-                  "label": "Profit for the year",
-                  "answer": 169,
+                  "label": "Net profit for the year",
+                  "answer": 29,
                   "marks": 1
                 }
               ]
             },
             {
-              "title": "Spruce Co: statement of financial position at 31 December 20X7 ($000)",
+              "title": "Ravi: statement of financial position at 31 December 20X7 — extract ($000)",
               "lines": [
                 {
-                  "label": "Property, plant and equipment",
-                  "answer": 580,
-                  "marks": 1
+                  "label": "Cash at bank",
+                  "answer": 13,
+                  "marks": 2
                 },
                 {
-                  "label": "Inventory",
-                  "answer": 107,
-                  "marks": 1
-                },
-                {
-                  "label": "Trade and other receivables",
-                  "answer": 144,
-                  "marks": 1
-                },
-                {
-                  "label": "Retained earnings",
-                  "answer": 244,
-                  "marks": 1
-                },
-                {
-                  "label": "Non-current liabilities: 5% loan notes",
-                  "answer": 200,
-                  "marks": 1
-                },
-                {
-                  "label": "Trade and other payables",
-                  "answer": 107,
-                  "marks": 1
-                },
-                {
-                  "label": "Income tax payable",
-                  "answer": 45,
-                  "marks": 1
-                },
-                {
-                  "label": "Total equity and liabilities",
-                  "answer": 1096,
-                  "marks": 1
+                  "label": "Capital at 31 December 20X7",
+                  "answer": 113,
+                  "marks": 2
                 }
               ]
             }

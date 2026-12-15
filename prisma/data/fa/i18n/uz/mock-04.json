@@ -349,17 +349,6 @@
         "Uzoq muddatli kreditni pul sifatida saqlash joriy aktivlarni oshiradi, koeffitsiyent oshardi."
       ]
     },
-    "FA-M04-B1-7": {
-      "prompt": "Agar Rowan Co nazorat qilmaydigan ulushni Hazel Co sof aktivlaridagi mutanosib ulushi bo‘yicha o‘lchaganda, gudvill qancha bo‘lardi?",
-      "options": ["$530,000", "$680,000", "$780,000", "$150,000"],
-      "explanation": "Nazorat qilmaydigan ulush = 30% x $2,100,000 = $630,000. Gudvill = $2,000,000 + $630,000 - $2,100,000 = $530,000.",
-      "optionNotes": [
-        null,
-        "$680,000 — ulush haqqoniy qiymatda bo‘lgandagi gudvill; savol mutanosib usulni so‘raydi.",
-        "Bu yerda haqqoniy qiymatdagi ulush olingan — nazorat qilmaydigan ulush summasini qayta hisoblang.",
-        "$150,000 — ulushning ikki o‘lchovi orasidagi farq, gudvill emas."
-      ]
-    },
     "FA-M04-B1-6": {
       "prompt": "Rowan Co guruhi uchun quyidagi ko‘rsatkichlarni hisoblang: 20X8 yil 30 sentyabr holatiga konsolidatsiyalangan moliyaviy holat hisoboti (ko‘chirma, $). Har bir summani $ da kiriting.",
       "explanation": "Hisob-kitoblar ($):\n\n- **Gudvil** = 2,000,000 + 780,000 − (1,000,000 + 900,000 + 200,000) = **680,000**\n- Uskunani oshirish bo‘yicha qo‘shimcha amortizatsiya = 200,000 ÷ 5 × 2 yil = 80,000\n- **Asosiy vositalar** = 2,500,000 + 1,600,000 + 200,000 − 80,000 = **4,220,000**\n- Sotib olishdan keyingi foyda = 1,250,000 − 900,000 − 80,000 = 270,000\n- **Nazorat qilmaydigan ulush** = 780,000 + 30% × 270,000 = **861,000**\n- **Taqsimlanmagan foyda** = 3,400,000 + 70% × 270,000 = **3,589,000**",

@@ -381,26 +381,6 @@
         ]
       }
     },
-    "FA-M06-B1-7": {
-      "prompt": "Kiwi Co dagi nazorat qilmaydigan ulush adolatli qiymatda baholanadi. $12,000 lik gudvil qadrsizlanishi qanday aks ettiriladi?",
-      "options": [
-        "80% guruh taqsimlanmagan foydasiga, 20% nazorat qilmaydigan ulushga yoziladi",
-        "To‘liq guruh taqsimlanmagan foydasiga yoziladi",
-        "To‘liq nazorat qilmaydigan ulushga yoziladi",
-        "Kiwi Co sotilgunga qadar tan olinmaydi"
-      ],
-      "explanation": "Nazorat qilmaydigan ulush adolatli qiymatda bo‘lsa, gudvil uning ulushini ham o‘z ichiga oladi, shuning uchun qadrsizlanish 80% guruh / 20% ulush bo‘linadi: $9,600 va $2,400.",
-      "optionNotes": [
-        null,
-        "Bu nazorat qilmaydigan ulush sof aktivlardagi ulushda baholanganda bo‘ladi; bu yerda u adolatli qiymatda, shuning uchun o‘z ulushini ko‘taradi.",
-        "Ona kompaniyaga 80% tegishli, shuning uchun qadrsizlanishning katta qismi guruhga tushadi.",
-        "Qadrsizlanish sho‘ba sotilganda emas, yuz berganda darhol tan olinadi."
-      ]
-    },
-    "FA-M06-B1-8": {
-      "prompt": "20X6 yil 31 dekabr holatiga amalga oshmagan foyda bo‘yicha rezerv, $ da, qancha?",
-      "explanation": "Kiwi Co $30,000 lik tovarni tannarxga 50% ustama bilan sotgan, hammasi hali omborda: $30,000 × 50/150 = $10,000."
-    },
     "FA-M06-B1-9": {
       "prompt": "Guruh ichidagi sotuvlardan amalga oshmagan foyda haqidagi qaysi IKKITA fikr to‘g‘ri?",
       "options": [
@@ -419,30 +399,27 @@
         "Faqat yil oxirida qolgan tovarlardagi foyda amalga oshmagan; tashqariga qayta sotilganlari amalga oshgan."
       ]
     },
-    "FA-M06-B2-6": {
-      "prompt": "Poplar Co ning 20X9 yil 31 dekabr da tugagan yil uchun foyda yoki zarar hisobotini va 20X9 yil 31 dekabr holatiga moliyaviy holat hisobotini tuzing. Har bir summani $000 da kiriting.",
-      "explanation": "Hisob-kitoblar ($000):\n\n- **Yakuniy zaxira** = 58 − (6 − 2) = 54\n- Amortizatsiya: binolar 300 × 4% = 12; uskunalar (180 − 80) × 25% = 25; jami 37\n- **Sotish tannarxi** = 52 + 430 − 54 + amortizatsiya 37 = **465**\n- Zaxira: 4% × 100 = 4; o‘zgarish = 4 − 5 = -1\n- **Ma’muriy xarajatlar** = 98 − zaxira o‘zgarishi 1 − oldindan to‘langan ijara 8 = **89**\n- **Moliyaviy xarajatlar** = 120 × 5% = **6** (3 to‘langan, 3 hisoblangan)\n- Soliqdan oldingi foyda = 760 − 465 − 46 − 89 − 6 = 154; **yil foydasi** = 154 − 20 = **134**\n- **Asosiy vositalar** = (300 − 60 − 12) + (180 − 80 − 25) = **303**\n- **Savdo va boshqa debitorlik qarzlari** = 100 − 4 + oldindan to‘lov 8 = **104**\n- **Taqsimlanmagan foyda** = 120 + 134 = **254**\n- **Savdo va boshqa kreditorlik qarzlari** = 49 + hisoblangan foiz 3 = **52**\n- Tekshiruv: aktivlar 303 + 54 + 104 + 215 = 676 = kapital va majburiyatlar 200 + 30 + 254 + 120 + 52 + 20",
+    "FA-M06-B2-7": {
+      "prompt": "Poplar Co ning 20X9 yil 31 dekabr da tugagan yil uchun pul oqimlari hisobotining quyidagi ko‘rsatkichlarini bilvosita usulda hisoblang. Har bir summani $000 da kiriting (qavs va belgilar muhim emas).",
+      "explanation": "Hisob-kitoblar ($000):\n\n- **Operatsiyalardan pul** = 180 + moliyaviy xarajatlar 12 + amortizatsiya 75 + 8 + 15 − 20 − 12 = **258**\n- **To‘langan soliq** = 30 + 40 − 36 = **34**\n- **Operatsion faoliyatdan sof pul** = 258 − 12 − 34 = **212**\n- **Asosiy vositalar xaridi** = 730 − 650 + 75 + 35 = **190**\n- **Aksiya chiqarishdan tushum** = (350 − 300) + (65 − 40) = **75**\n- **Obligatsiyalarni so‘ndirish** = 150 − 100 = **50**\n- **To‘langan dividendlar** = 270 + 140 − 365 = **45**\n- Tekshiruv: puldagi o‘zgarish = 212 − 190 + 27 + 75 − 50 − 45 = 29 = 49 − 20",
       "statements": {
-        "titles": [
-          "Poplar Co: 20X9 yil 31 dekabr da tugagan yil uchun foyda yoki zarar hisoboti ($000)",
-          "Poplar Co: 20X9 yil 31 dekabr holatiga moliyaviy holat hisoboti ($000)"
-        ],
+        "titles": ["Poplar Co: 20X9 yil 31 dekabr da tugagan yil uchun pul oqimlari hisoboti ($000)"],
         "labels": [
-          "Tushum",
-          "Sotish tannarxi",
-          "Tijorat xarajatlari",
-          "Ma’muriy xarajatlar",
-          "Moliyaviy xarajatlar",
-          "Foyda solig‘i xarajati",
-          "Yil foydasi",
-          "Asosiy vositalar",
-          "Zaxiralar",
-          "Savdo va boshqa debitorlik qarzlari",
-          "Taqsimlanmagan foyda",
-          "Uzoq muddatli majburiyatlar: 5% li obligatsiyalar",
-          "Savdo va boshqa kreditorlik qarzlari",
-          "To‘lanadigan foyda solig‘i",
-          "Jami kapital va majburiyatlar"
+          "Soliqdan oldingi foyda",
+          "Amortizatsiya",
+          "Uskunani sotishdan zarar",
+          "Zaxiralarning (oshishi)/kamayishi",
+          "Savdo debitorlik qarzlarining (oshishi)/kamayishi",
+          "Savdo kreditorlik qarzlarining oshishi/(kamayishi)",
+          "Operatsiyalardan pul",
+          "To‘langan foizlar",
+          "To‘langan foyda solig‘i",
+          "Operatsion faoliyatdan sof pul",
+          "Asosiy vositalar xaridi",
+          "Uskunani sotishdan tushum",
+          "Aksiya chiqarishdan tushum",
+          "Obligatsiyalarni so‘ndirish",
+          "To‘langan dividendlar"
         ]
       }
     }
@@ -454,7 +431,7 @@
     },
     "FA-M06-B2": {
       "title": "Poplar Co",
-      "scenario": "Poplar Co moliyaviy hisobotini 20X9 yil 31 dekabr holatiga tuzadi. Shu sanada bosh daftardan quyidagi sinov balansi tuzilgan:\n\n| Hisob | Dt $000 | Kt $000 |\n| --- | ---: | ---: |\n| Tushum |  | 760 |\n| 20X9 yil 1 yanvar dagi zaxiralar | 52 |  |\n| Xaridlar | 430 |  |\n| Tijorat xarajatlari | 46 |  |\n| Ma’muriy xarajatlar | 98 |  |\n| Binolar qiymati | 300 |  |\n| Binolar: 20X9 yil 1 yanvar dagi jamg‘arilgan amortizatsiya |  | 60 |\n| Uskunalar qiymati | 180 |  |\n| Uskunalar: 20X9 yil 1 yanvar dagi jamg‘arilgan amortizatsiya |  | 80 |\n| Savdo debitorlik qarzlari | 100 |  |\n| 20X9 yil 1 yanvar dagi shubhali qarzlar zaxirasi |  | 5 |\n| Bankdagi pul | 215 |  |\n| Savdo kreditorlik qarzlari |  | 49 |\n| 5% li obligatsiyalar, 20Y6 da so‘ndiriladi |  | 120 |\n| Obligatsiyalar bo‘yicha to‘langan foizlar | 3 |  |\n| Har biri $1 lik oddiy aksiyalar |  | 200 |\n| Emissiya daromadi |  | 30 |\n| 20X9 yil 1 yanvar dagi taqsimlanmagan foyda |  | 120 |\n| **Jami** | **1,424** | **1,424** |\n\nQo‘shimcha ma’lumot:\n\n1. 20X9 yil 31 dekabr dagi inventarizatsiya zaxiralarni $58,000 tannarxda baholadi. Bunga tannarxi $6,000 bo‘lgan, endi faqat $2,000 ga sotish mumkin bo‘lgan tovarlar kiradi.\n2. Binolar yiliga qiymatning 4% i miqdorida amortizatsiya qilinadi. Uskunalar yiliga 25% kamayib boruvchi qoldiq usulida amortizatsiya qilinadi. Amortizatsiya sotish tannarxiga yoziladi.\n3. Ma’muriy xarajatlarga 20Y0 yil 30 iyun gacha bo‘lgan davr uchun oldindan to‘langan $8,000 lik ijara kiradi.\n4. Shubhali qarzlar zaxirasi savdo debitorlik qarzlarining 4% i bo‘lishi kerak. O‘zgarish ma’muriy xarajatlarga yoziladi.\n5. Obligatsiyalar bo‘yicha to‘liq yil uchun foiz to‘lanishi kerak.\n6. Yil uchun foyda solig‘i $20,000 ga baholangan."
+      "scenario": "Poplar Co ning 20X9 yil 31 dekabr va 20X8 yil 31 dekabr holatiga moliyaviy holat hisobotlari:\n\n| | 20X9 yil 31 dekabr $000 | 20X8 yil 31 dekabr $000 |\n| --- | ---: | ---: |\n| Asosiy vositalar | 730 | 650 |\n| Zaxiralar | 95 | 110 |\n| Savdo debitorlik qarzlari | 110 | 90 |\n| Pul mablag‘lari va ekvivalentlari | 49 | 20 |\n| **Jami aktivlar** | **984** | **870** |\n| Har biri $1 lik oddiy aksiyalar | 350 | 300 |\n| Emissiya daromadi | 65 | 40 |\n| Taqsimlanmagan foyda | 365 | 270 |\n| Obligatsiyalar | 100 | 150 |\n| Savdo kreditorlik qarzlari | 68 | 80 |\n| To‘lanadigan foyda solig‘i | 36 | 30 |\n| **Jami kapital va majburiyatlar** | **984** | **870** |\n\n20X9 yil 31 dekabr da tugagan yil uchun qo‘shimcha ma’lumot:\n\n1. Soliqdan oldingi foyda $12,000 moliyaviy xarajatlar (hammasi yil ichida to‘langan) va $75,000 amortizatsiyadan keyin $180,000 bo‘ldi. Foyda solig‘i xarajati $40,000.\n2. Balans qiymati $35,000 bo‘lgan uskuna $27,000 ga sotildi. Boshqa chiqib ketishlar bo‘lmagan.\n3. $45,000 dividend to‘landi. Yil davomida pulga aksiyalar chiqarildi va obligatsiyalar so‘ndirildi."
     }
   }
 }

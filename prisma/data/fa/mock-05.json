@@ -633,97 +633,57 @@
       "id": "FA-M05-B2",
       "area": "F",
       "title": "Alder Co",
-      "scenario": "Alder Co prepares its financial statements to 30 June 20X8. The following trial balance was extracted from its general ledger at that date:\n\n| Account | Dr $000 | Cr $000 |\n| --- | ---: | ---: |\n| Revenue |  | 1,100 |\n| Inventory at 1 July 20X7 | 88 |  |\n| Purchases | 650 |  |\n| Distribution costs | 72 |  |\n| Administrative expenses | 130 |  |\n| Buildings at cost | 800 |  |\n| Buildings: accumulated depreciation at 1 July 20X7 |  | 160 |\n| Plant at cost | 250 |  |\n| Plant: accumulated depreciation at 1 July 20X7 |  | 90 |\n| Trade receivables | 146 |  |\n| Allowance for receivables at 1 July 20X7 |  | 8 |\n| Cash at bank | 222 |  |\n| Trade payables |  | 75 |\n| 8% loan notes, repayable 20Y5 |  | 250 |\n| Loan note interest paid | 10 |  |\n| Equity shares of $1 |  | 500 |\n| Share premium |  | 80 |\n| Retained earnings at 1 July 20X7 |  | 105 |\n| **Total** | **2,368** | **2,368** |\n\nThe following additional information is available:\n\n1. The inventory count at 30 June 20X8 valued inventory at a cost of $96,000. This includes items costing $12,000 that can now be sold for only $7,000.\n2. Buildings are depreciated at 2% a year on cost. Plant is depreciated at 20% a year on the reducing balance basis. Depreciation is charged to administrative expenses.\n3. Electricity costs of $9,000 for the last months of the year have not yet been invoiced or recorded. They are administrative expenses.\n4. A customer owing $6,000 has gone into liquidation; the debt is to be written off as irrecoverable (an administrative expense).\n5. The allowance for receivables is to be 5% of trade receivables. The change is charged to administrative expenses.\n6. A full year's interest is due on the loan notes.\n7. Income tax for the year is estimated at $38,000.",
+      "scenario": "Alder Co's draft profit for the year ended 30 June 20X8 was $142,000. The trial balance did not agree, and the difference was put to a suspense account. The following errors were then found:\n\n1. A credit sale of $18,000 was correctly recorded in trade receivables but was omitted from revenue.\n2. Rent paid of $51,000 was correctly recorded in the bank account but was debited to the rent account as $15,000.\n3. Repairs to machinery of $9,000 were debited to property, plant and equipment. No depreciation has been charged on this amount.\n\nAt 1 July 20X7 Alder Co's equity was: equity shares of $1 $400,000, share premium $60,000, revaluation surplus $50,000 and retained earnings $210,000. During the year:\n\n- Alder Co issued 100,000 equity shares of $1 for cash at $1.50 each.\n- After that issue it made a 1 for 5 bonus issue, funded from the share premium account.\n- Land was revalued upwards by $40,000, and $6,000 of excess depreciation was transferred from the revaluation surplus to retained earnings.\n- Dividends of $55,000 were paid.",
       "parts": [
         {
-          "id": "FA-M05-B2-6",
+          "id": "FA-M05-B2-7",
           "type": "proforma",
           "marks": 15,
-          "prompt": "Prepare the statement of profit or loss for the year ended 30 June 20X8 and the statement of financial position of Alder Co at 30 June 20X8. Give each figure in $000.",
-          "explanation": "Workings ($000):\n\n- **Closing inventory** = 96 − (12 − 7) = 91\n- Depreciation: buildings 800 × 2% = 16; plant (250 − 90) × 20% = 32; total 48\n- **Cost of sales** = 88 + 650 − 91 = **647**\n- Irrecoverable debt written off 6: receivables 146 − 6 = 140\n- Allowance: 5% × 140 = 7; change = 7 − 8 = -1\n- **Administrative expenses** = 130 + depreciation 48 − allowance change 1 + irrecoverable debt 6 + accrued electricity 9 = **192**\n- **Finance costs** = 250 × 8% = **20** (10 paid, 10 accrued)\n- Profit before tax = 1,100 − 647 − 72 − 192 − 20 = 169; **profit for the year** = 169 − 38 = **131**\n- **Property, plant and equipment** = (800 − 160 − 16) + (250 − 90 − 32) = **752**\n- **Trade and other receivables** = 140 − 7 = **133**\n- **Retained earnings** = 105 + 131 = **236**\n- **Trade and other payables** = 75 + accrued interest 10 + accrued electricity 9 = **94**\n- Check: assets 752 + 91 + 133 + 222 = 1,198 = equity and liabilities 500 + 80 + 236 + 250 + 94 + 38",
+          "prompt": "Calculate the suspense account balance and the corrected profit for the year, and prepare the closing balances of Alder Co's statement of changes in equity for the year ended 30 June 20X8. Give each figure in $000.",
+          "explanation": "Workings ($000):\n\n- Error 1: revenue omitted — debits exceed credits by 18; correction Dr Suspense 18, Cr Revenue 18; profit + 18\n- Error 2: rent under-debited by 51 − 15 = 36; correction Dr Rent 36, Cr Suspense 36; profit − 36\n- Error 3: repairs capitalised — no suspense effect; correction Dr Repairs 9, Cr PPE 9; profit − 9\n- **Suspense balance**: debit 36 (error 2) against credit 18 (error 1) = **18** (debit balance)\n- **Corrected profit** = 142 + 18 − 36 − 9 = **115**\n- Share issue: 100 shares × $1.50 = 150: share capital + 100, share premium + 50\n- Bonus issue = (400 + 100) ÷ 5 = 100, from share premium\n- **Equity shares** = 400 + 100 + 100 = **600**; **share premium** = 60 + 50 − 100 = **10**\n- **Revaluation surplus** = 50 + 40 − 6 = **84**\n- **Retained earnings** = 210 + 115 − 55 + 6 = **276**; **total equity** = **970**",
           "statements": [
             {
-              "title": "Alder Co: statement of profit or loss for the year ended 30 June 20X8 ($000)",
+              "title": "Alder Co: errors and corrected profit ($000)",
               "lines": [
                 {
-                  "label": "Revenue",
-                  "answer": 1100,
-                  "marks": 1
+                  "label": "Balance on the suspense account before the corrections",
+                  "answer": 18,
+                  "marks": 2
                 },
                 {
-                  "label": "Cost of sales",
-                  "answer": 647,
-                  "marks": 1
-                },
-                {
-                  "label": "Distribution costs",
-                  "answer": 72,
-                  "marks": 1
-                },
-                {
-                  "label": "Administrative expenses",
-                  "answer": 192,
-                  "marks": 1
-                },
-                {
-                  "label": "Finance costs",
-                  "answer": 20,
-                  "marks": 1
-                },
-                {
-                  "label": "Income tax expense",
-                  "answer": 38,
-                  "marks": 1
-                },
-                {
-                  "label": "Profit for the year",
-                  "answer": 131,
-                  "marks": 1
+                  "label": "Corrected profit for the year",
+                  "answer": 115,
+                  "marks": 3
                 }
               ]
             },
             {
-              "title": "Alder Co: statement of financial position at 30 June 20X8 ($000)",
+              "title": "Alder Co: statement of changes in equity — balances at 30 June 20X8 ($000)",
               "lines": [
                 {
-                  "label": "Property, plant and equipment",
-                  "answer": 752,
-                  "marks": 1
+                  "label": "Equity shares",
+                  "answer": 600,
+                  "marks": 2
                 },
                 {
-                  "label": "Inventory",
-                  "answer": 91,
-                  "marks": 1
+                  "label": "Share premium",
+                  "answer": 10,
+                  "marks": 2
                 },
                 {
-                  "label": "Trade and other receivables",
-                  "answer": 133,
-                  "marks": 1
+                  "label": "Revaluation surplus",
+                  "answer": 84,
+                  "marks": 2
                 },
                 {
                   "label": "Retained earnings",
-                  "answer": 236,
-                  "marks": 1
+                  "answer": 276,
+                  "marks": 2
                 },
                 {
-                  "label": "Non-current liabilities: 8% loan notes",
-                  "answer": 250,
-                  "marks": 1
-                },
-                {
-                  "label": "Trade and other payables",
-                  "answer": 94,
-                  "marks": 1
-                },
-                {
-                  "label": "Income tax payable",
-                  "answer": 38,
-                  "marks": 1
-                },
-                {
-                  "label": "Total equity and liabilities",
-                  "answer": 1198,
-                  "marks": 1
+                  "label": "Total equity",
+                  "answer": 970,
+                  "marks": 2
                 }
               ]
             }

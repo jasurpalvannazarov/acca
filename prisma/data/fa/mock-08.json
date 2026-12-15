@@ -540,9 +540,17 @@
       "scenario": "On 1 October 20X7 Quartz Co acquired 75% of Onyx Co's equity shares. The non-controlling interest is measured at fair value. Statements of profit or loss for the year ended 31 March 20X8:\n\n| | Quartz Co $ | Onyx Co $ |\n| --- | ---: | ---: |\n| Revenue | 1,500,000 | 600,000 |\n| Cost of sales | (900,000) | (360,000) |\n| Operating expenses | (250,000) | (90,000) |\n| Income tax | (70,000) | (30,000) |\n| Profit for the year | 280,000 | 120,000 |\n\nNotes:\n\n1. Onyx Co's results accrue evenly over the year.\n2. After the acquisition, Onyx Co sold goods to Quartz Co for $80,000 at a gross profit margin of 25%. At 31 March 20X8 Quartz Co still held 30% of these goods.\n3. Goodwill was impaired by $8,000 at 31 March 20X8. The impairment is charged to operating expenses.",
       "parts": [
         {
+          "id": "FA-M08-B1-8",
+          "type": "number",
+          "marks": 3,
+          "prompt": "What is Onyx Co's post-acquisition profit for the year, in $, before any group adjustments?",
+          "correct": 60000,
+          "explanation": "$120,000 x 6/12 = $60,000."
+        },
+        {
           "id": "FA-M08-B1-6",
           "type": "proforma",
-          "marks": 7,
+          "marks": 8,
           "prompt": "Prepare the following figures for the Quartz Co group consolidated statement of profit or loss for the year ended 31 March 20X8 (extract, $). Give each figure in $.",
           "explanation": "Workings ($):\n\n- Onyx Co for 6 months: revenue 300,000; cost of sales 180,000; operating expenses 45,000; tax 15,000; profit 60,000\n- **Revenue** = 1,500,000 + 300,000 − 80,000 intra-group = **1,720,000**\n- Unrealised profit = 80,000 × 25% × 30% = 6,000 (Onyx Co sold the goods)\n- **Cost of sales** = 900,000 + 180,000 − 80,000 + 6,000 = **1,006,000**\n- **Operating expenses** = 250,000 + 45,000 + impairment 8,000 = **303,000**\n- **Income tax** = 70,000 + 15,000 = **85,000**\n- **Profit for the year** = 1,720,000 − 1,006,000 − 303,000 − 85,000 = **326,000**\n- **Non-controlling interest** = 25% × (60,000 − 6,000 − 8,000) = **11,500**",
           "statements": [
@@ -577,39 +585,11 @@
                 {
                   "label": "Profit attributable to: non-controlling interest",
                   "answer": 11500,
-                  "marks": 1
+                  "marks": 2
                 }
               ]
             }
           ]
-        },
-        {
-          "id": "FA-M08-B1-7",
-          "type": "single",
-          "marks": 2,
-          "prompt": "From which date are Onyx Co's results included in the consolidated statement of profit or loss?",
-          "options": [
-            "1 October 20X7, the date Quartz Co gained control",
-            "1 April 20X7, the start of the financial year",
-            "31 March 20X8, the year end",
-            "The date of the first sale between the two companies"
-          ],
-          "correct": [0],
-          "optionNotes": [
-            null,
-            "Before 1 October 20X7 Onyx Co was not a subsidiary, so its earlier results are not consolidated.",
-            "Not from the year end: the results from the acquisition date to the year end are included.",
-            "Consolidation starts when control is gained, not when trading between the companies starts."
-          ],
-          "explanation": "A subsidiary is consolidated from the date control is gained: 1 October 20X7, so 6 months of Onyx Co's results are included."
-        },
-        {
-          "id": "FA-M08-B1-8",
-          "type": "number",
-          "marks": 2,
-          "prompt": "What is Onyx Co's post-acquisition profit for the year, in $, before any group adjustments?",
-          "correct": 60000,
-          "explanation": "$120,000 x 6/12 = $60,000."
         },
         {
           "id": "FA-M08-B1-9",
@@ -638,98 +618,73 @@
     {
       "id": "FA-M08-B2",
       "area": "F",
-      "title": "Juniper Co",
-      "scenario": "Juniper Co prepares its financial statements to 30 April 20X9. The following trial balance was extracted from its general ledger at that date:\n\n| Account | Dr $000 | Cr $000 |\n| --- | ---: | ---: |\n| Revenue |  | 1,020 |\n| Inventory at 1 May 20X8 | 48 |  |\n| Purchases | 610 |  |\n| Distribution costs | 70 |  |\n| Administrative expenses | 125 |  |\n| Buildings at cost | 700 |  |\n| Buildings: accumulated depreciation at 1 May 20X8 |  | 140 |\n| Plant at cost | 240 |  |\n| Plant: accumulated depreciation at 1 May 20X8 |  | 90 |\n| Trade receivables | 62 |  |\n| Allowance for receivables at 1 May 20X8 |  | 2 |\n| Cash at bank | 248 |  |\n| Trade payables |  | 55 |\n| 10% loan notes, repayable 20Y7 |  | 180 |\n| Loan note interest paid | 9 |  |\n| Equity shares of $1 |  | 400 |\n| Share premium |  | 75 |\n| Retained earnings at 1 May 20X8 |  | 150 |\n| **Total** | **2,112** | **2,112** |\n\nThe following additional information is available:\n\n1. The inventory count at 30 April 20X9 valued inventory at a cost of $60,000. This includes items costing $5,000 that can now be sold for only $1,000.\n2. Buildings are depreciated at 2% a year on cost. Plant is depreciated at 20% a year on the reducing balance basis. Depreciation is charged to cost of sales.\n3. Administrative expenses include insurance of $10,000 paid in advance for the period to 30 April 20Y0.\n4. A customer owing $2,000 has gone into liquidation; the debt is to be written off as irrecoverable (an administrative expense).\n5. The allowance for receivables is to be 5% of trade receivables. The change is charged to administrative expenses.\n6. A full year's interest is due on the loan notes.\n7. Income tax for the year is estimated at $35,000.",
+      "title": "Mira",
+      "scenario": "Mira runs a small shop as a sole trader and does not keep full accounting records. At 1 May 20X8 the business had: inventory $30,000, trade receivables $26,000, trade payables $21,000, cash at bank $8,000, equipment at a carrying amount of $80,000 and accrued expenses of $2,000.\n\nA summary of the business bank account for the year ended 30 April 20X9:\n\n| | $000 |\n| --- | ---: |\n| Receipts from credit customers | 403 |\n| Payments to suppliers | 290 |\n| Expenses paid | 56 |\n| Drawings by Mira | 36 |\n\nAdditional information:\n\n1. At 30 April 20X9 trade receivables were $31,000, trade payables were $17,000 and accrued expenses were $5,000.\n2. All sales and purchases are on credit. Mira sells goods at a mark-up of 50% on cost. Inventory was not counted at 30 April 20X9.\n3. Equipment is depreciated at 25% a year on the reducing balance basis. No equipment was bought or sold in the year.",
       "parts": [
         {
-          "id": "FA-M08-B2-6",
+          "id": "FA-M08-B2-7",
           "type": "proforma",
           "marks": 15,
-          "prompt": "Prepare the statement of profit or loss for the year ended 30 April 20X9 and the statement of financial position of Juniper Co at 30 April 20X9. Give each figure in $000.",
-          "explanation": "Workings ($000):\n\n- **Closing inventory** = 60 − (5 − 1) = 56\n- Depreciation: buildings 700 × 2% = 14; plant (240 − 90) × 20% = 30; total 44\n- **Cost of sales** = 48 + 610 − 56 + depreciation 44 = **646**\n- Irrecoverable debt written off 2: receivables 62 − 2 = 60\n- Allowance: 5% × 60 = 3; change = 3 − 2 = 1\n- **Administrative expenses** = 125 + allowance change 1 + irrecoverable debt 2 − prepaid insurance 10 = **118**\n- **Finance costs** = 180 × 10% = **18** (9 paid, 9 accrued)\n- Profit before tax = 1,020 − 646 − 70 − 118 − 18 = 168; **profit for the year** = 168 − 35 = **133**\n- **Property, plant and equipment** = (700 − 140 − 14) + (240 − 90 − 30) = **666**\n- **Trade and other receivables** = 60 − 3 + prepayment 10 = **67**\n- **Retained earnings** = 150 + 133 = **283**\n- **Trade and other payables** = 55 + accrued interest 9 = **64**\n- Check: assets 666 + 56 + 67 + 248 = 1,037 = equity and liabilities 400 + 75 + 283 + 180 + 64 + 35",
+          "prompt": "Prepare the following figures for Mira's statement of profit or loss for the year ended 30 April 20X9 and the capital account at that date. Give each figure in $000.",
+          "explanation": "Workings ($000):\n\n- **Sales** = receipts 403 + closing receivables 31 − opening receivables 26 = **408**\n- **Purchases** = payments 290 + closing payables 17 − opening payables 21 = **286**\n- **Cost of sales** = 408 × 100/150 = **272**; **gross profit** = 408 − 272 = **136**\n- **Closing inventory** = 30 + 286 − 272 = **44**\n- **Expenses** = 56 + 5 − 2 = **59**; **depreciation** = 80 × 25% = **20**\n- **Net profit** = 136 − 59 − 20 = **57**\n- **Cash at bank** = 8 + 403 − 290 − 56 − 36 = **29**\n- Opening capital = 30 + 26 + 8 + 80 − 21 − 2 = 121; **closing capital** = 121 + 57 − 36 = **142**",
           "statements": [
             {
-              "title": "Juniper Co: statement of profit or loss for the year ended 30 April 20X9 ($000)",
+              "title": "Mira: statement of profit or loss for the year ended 30 April 20X9 ($000)",
               "lines": [
                 {
-                  "label": "Revenue",
-                  "answer": 1020,
-                  "marks": 1
+                  "label": "Sales",
+                  "answer": 408,
+                  "marks": 2
+                },
+                {
+                  "label": "Purchases",
+                  "answer": 286,
+                  "marks": 2
+                },
+                {
+                  "label": "Closing inventory",
+                  "answer": 44,
+                  "marks": 2
                 },
                 {
                   "label": "Cost of sales",
-                  "answer": 646,
+                  "answer": 272,
                   "marks": 1
                 },
                 {
-                  "label": "Distribution costs",
-                  "answer": 70,
+                  "label": "Gross profit",
+                  "answer": 136,
                   "marks": 1
                 },
                 {
-                  "label": "Administrative expenses",
-                  "answer": 118,
+                  "label": "Expenses",
+                  "answer": 59,
                   "marks": 1
                 },
                 {
-                  "label": "Finance costs",
-                  "answer": 18,
+                  "label": "Depreciation",
+                  "answer": 20,
                   "marks": 1
                 },
                 {
-                  "label": "Income tax expense",
-                  "answer": 35,
-                  "marks": 1
-                },
-                {
-                  "label": "Profit for the year",
-                  "answer": 133,
+                  "label": "Net profit for the year",
+                  "answer": 57,
                   "marks": 1
                 }
               ]
             },
             {
-              "title": "Juniper Co: statement of financial position at 30 April 20X9 ($000)",
+              "title": "Mira: statement of financial position at 30 April 20X9 — extract ($000)",
               "lines": [
                 {
-                  "label": "Property, plant and equipment",
-                  "answer": 666,
-                  "marks": 1
+                  "label": "Cash at bank",
+                  "answer": 29,
+                  "marks": 2
                 },
                 {
-                  "label": "Inventory",
-                  "answer": 56,
-                  "marks": 1
-                },
-                {
-                  "label": "Trade and other receivables",
-                  "answer": 67,
-                  "marks": 1
-                },
-                {
-                  "label": "Retained earnings",
-                  "answer": 283,
-                  "marks": 1
-                },
-                {
-                  "label": "Non-current liabilities: 10% loan notes",
-                  "answer": 180,
-                  "marks": 1
-                },
-                {
-                  "label": "Trade and other payables",
-                  "answer": 64,
-                  "marks": 1
-                },
-                {
-                  "label": "Income tax payable",
-                  "answer": 35,
-                  "marks": 1
-                },
-                {
-                  "label": "Total equity and liabilities",
-                  "answer": 1037,
-                  "marks": 1
+                  "label": "Capital at 30 April 20X9",
+                  "answer": 142,
+                  "marks": 2
                 }
               ]
             }

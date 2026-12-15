@@ -379,26 +379,6 @@
         "Bu yerda koeffitsiyent teskari olingan — zaxira suratda bo‘lishi kerak."
       ]
     },
-    "FA-M02-B1-7": {
-      "prompt": "Nazorat qilmaydigan ulush haqqoniy qiymatda o‘lchanganda, gudvill qadrsizlanishi konsolidatsiyalangan foyda yoki zarar hisobotida qanday aks ettiriladi?",
-      "options": [
-        "U to‘liq bosh kompaniyaning foyda ulushiga olinadi",
-        "U guruh foydasiga olinadi va bosh kompaniya hamda nazorat qilmaydigan ulush o‘rtasida egalik nisbatida taqsimlanadi",
-        "U boshqa umumlashgan daromadga olinadi",
-        "U sho‘ba korxona sotilmaguncha tan olinmaydi"
-      ],
-      "explanation": "Nazorat qilmaydigan ulush haqqoniy qiymatda bo‘lsa, gudvill uning ulushini ham o‘z ichiga oladi, shuning uchun qadrsizlanish xarajatga olinadi va 80% bosh kompaniyaga, 20% nazorat qilmaydigan ulushga taqsimlanadi.",
-      "optionNotes": [
-        "Nazorat qilmaydigan ulush haqqoniy qiymatda bo‘lsa, gudvill uning ulushini o‘z ichiga oladi, shuning uchun u qadrsizlanishning o‘z qismini ko‘taradi.",
-        null,
-        "Gudvill qadrsizlanishi boshqa umumlashgan daromadda emas, foyda yoki zararda xarajat.",
-        "Gudvill har yili tekshiriladi va qadrsizlanish yuzaga kelganda tan olinadi."
-      ]
-    },
-    "FA-M02-B1-8": {
-      "prompt": "20X6 yil 31 dekabr holatiga amalga oshmagan foyda bo‘yicha rezerv, $ da, qancha?",
-      "explanation": "Sotuvdan foyda = $60,000 x 50/150 = $20,000. 40% i hali sotilmagan: $20,000 x 40% = $8,000."
-    },
     "FA-M02-B1-6": {
       "prompt": "Pine Co guruhi uchun quyidagi ko‘rsatkichlarni hisoblang: 20X6 yil 31 dekabr da tugagan yil uchun konsolidatsiyalangan foyda yoki zarar hisoboti (ko‘chirma, $). Har bir summani $ da kiriting.",
       "explanation": "Hisob-kitoblar ($):\n\n- Ash Co 9 oy sho‘ba kompaniya: tushum 480,000 × 9/12 = 360,000; tannarx 300,000 × 9/12 = 225,000; operatsion xarajatlar 60,000 × 9/12 = 45,000; foyda 90,000\n- **Tushum** = 900,000 + 360,000 − 60,000 guruh ichidagi = **1,200,000**\n- Amalga oshmagan foyda = 60,000 × 50/150 × 40% = 8,000 (tovarni Ash Co sotgan)\n- **Sotish tannarxi** = 540,000 + 225,000 − 60,000 + 8,000 = **713,000**\n- **Operatsion xarajatlar** = 160,000 + 45,000 + qadrsizlanish 10,000 = **215,000**\n- **Yil foydasi** = 1,200,000 − 713,000 − 215,000 = **272,000**\n- **Nazorat qilmaydigan ulush** = 20% × (90,000 − 8,000 − 10,000) = **14,400**\n- **Pine Co egalari** = 272,000 − 14,400 = **257,600**",
@@ -434,30 +414,27 @@
         "Gudvil qadrsizlanishi konsolidatsiyalangan foyda yoki zarar hisobotidagi xarajatdir."
       ]
     },
-    "FA-M02-B2-6": {
-      "prompt": "Cedar Co ning 20X8 yil 30 sentyabr da tugagan yil uchun foyda yoki zarar hisobotini va 20X8 yil 30 sentyabr holatiga moliyaviy holat hisobotini tuzing. Har bir summani $000 da kiriting.",
-      "explanation": "Hisob-kitoblar ($000):\n\n- **Yakuniy zaxira** = 85 − (10 − 6) = 81\n- Amortizatsiya: binolar 500 × 2% = 10; uskunalar (200 − 80) × 25% = 30; jami 40\n- **Sotish tannarxi** = 70 + 540 − 81 + amortizatsiya 40 = **569**\n- Zaxira: 5% × 120 = 6; o‘zgarish = 6 − 4 = 2\n- **Ma’muriy xarajatlar** = 112 + zaxira o‘zgarishi 2 − oldindan to‘langan ijara 4 = **110**\n- **Moliyaviy xarajatlar** = 150 × 6% = **9** (4 to‘langan, 5 hisoblangan)\n- Soliqdan oldingi foyda = 960 − 569 − 64 − 110 − 9 = 208; **yil foydasi** = 208 − 30 = **178**\n- **Asosiy vositalar** = (500 − 100 − 10) + (200 − 80 − 30) = **480**\n- **Savdo va boshqa debitorlik qarzlari** = 120 − 6 + oldindan to‘lov 4 = **118**\n- **Taqsimlanmagan foyda** = 60 + 178 = **238**\n- **Savdo va boshqa kreditorlik qarzlari** = 66 + hisoblangan foiz 5 = **71**\n- Tekshiruv: aktivlar 480 + 81 + 118 + 120 = 799 = kapital va majburiyatlar 250 + 60 + 238 + 150 + 71 + 30",
+    "FA-M02-B2-7": {
+      "prompt": "Cedar Co ning 20X8 yil 30 sentyabr da tugagan yil uchun pul oqimlari hisobotining quyidagi ko‘rsatkichlarini bilvosita usulda hisoblang. Har bir summani $000 da kiriting (qavs va belgilar muhim emas).",
+      "explanation": "Hisob-kitoblar ($000):\n\n- **Operatsiyalardan pul** = 210 + moliyaviy xarajatlar 16 + amortizatsiya 90 − 12 − 25 + 10 + 18 = **307**\n- **To‘langan soliq** = 35 + 48 − 42 = **41**\n- **Operatsion faoliyatdan sof pul** = 307 − 16 − 41 = **250**\n- **Asosiy vositalar xaridi** = 920 − 820 + 90 + 40 = **230**\n- **Aksiya chiqarishdan tushum** = (500 − 400) + (130 − 80) = **150**\n- **Obligatsiyalarni so‘ndirish** = 200 − 120 = **80**\n- **To‘langan dividendlar** = 300 + 162 − 402 = **60**\n- Tekshiruv: puldagi o‘zgarish = 250 − 230 + 52 + 150 − 80 − 60 = 82 = 117 − 35",
       "statements": {
-        "titles": [
-          "Cedar Co: 20X8 yil 30 sentyabr da tugagan yil uchun foyda yoki zarar hisoboti ($000)",
-          "Cedar Co: 20X8 yil 30 sentyabr holatiga moliyaviy holat hisoboti ($000)"
-        ],
+        "titles": ["Cedar Co: 20X8 yil 30 sentyabr da tugagan yil uchun pul oqimlari hisoboti ($000)"],
         "labels": [
-          "Tushum",
-          "Sotish tannarxi",
-          "Tijorat xarajatlari",
-          "Ma’muriy xarajatlar",
-          "Moliyaviy xarajatlar",
-          "Foyda solig‘i xarajati",
-          "Yil foydasi",
-          "Asosiy vositalar",
-          "Zaxiralar",
-          "Savdo va boshqa debitorlik qarzlari",
-          "Taqsimlanmagan foyda",
-          "Uzoq muddatli majburiyatlar: 6% li obligatsiyalar",
-          "Savdo va boshqa kreditorlik qarzlari",
-          "To‘lanadigan foyda solig‘i",
-          "Jami kapital va majburiyatlar"
+          "Soliqdan oldingi foyda",
+          "Amortizatsiya",
+          "Uskunani sotishdan foyda",
+          "Zaxiralarning (oshishi)/kamayishi",
+          "Savdo debitorlik qarzlarining (oshishi)/kamayishi",
+          "Savdo kreditorlik qarzlarining oshishi/(kamayishi)",
+          "Operatsiyalardan pul",
+          "To‘langan foizlar",
+          "To‘langan foyda solig‘i",
+          "Operatsion faoliyatdan sof pul",
+          "Asosiy vositalar xaridi",
+          "Uskunani sotishdan tushum",
+          "Aksiya chiqarishdan tushum",
+          "Obligatsiyalarni so‘ndirish",
+          "To‘langan dividendlar"
         ]
       }
     }
@@ -469,7 +446,7 @@
     },
     "FA-M02-B2": {
       "title": "Cedar Co",
-      "scenario": "Cedar Co moliyaviy hisobotini 20X8 yil 30 sentyabr holatiga tuzadi. Shu sanada bosh daftardan quyidagi sinov balansi tuzilgan:\n\n| Hisob | Dt $000 | Kt $000 |\n| --- | ---: | ---: |\n| Tushum |  | 960 |\n| 20X7 yil 1 oktyabr dagi zaxiralar | 70 |  |\n| Xaridlar | 540 |  |\n| Tijorat xarajatlari | 64 |  |\n| Ma’muriy xarajatlar | 112 |  |\n| Binolar qiymati | 500 |  |\n| Binolar: 20X7 yil 1 oktyabr dagi jamg‘arilgan amortizatsiya |  | 100 |\n| Uskunalar qiymati | 200 |  |\n| Uskunalar: 20X7 yil 1 oktyabr dagi jamg‘arilgan amortizatsiya |  | 80 |\n| Savdo debitorlik qarzlari | 120 |  |\n| 20X7 yil 1 oktyabr dagi shubhali qarzlar zaxirasi |  | 4 |\n| Bankdagi pul | 120 |  |\n| Savdo kreditorlik qarzlari |  | 66 |\n| 6% li obligatsiyalar, 20Y4 da so‘ndiriladi |  | 150 |\n| Obligatsiyalar bo‘yicha to‘langan foizlar | 4 |  |\n| Har biri $1 lik oddiy aksiyalar |  | 250 |\n| Emissiya daromadi |  | 60 |\n| 20X7 yil 1 oktyabr dagi taqsimlanmagan foyda |  | 60 |\n| **Jami** | **1,730** | **1,730** |\n\nQo‘shimcha ma’lumot:\n\n1. 20X8 yil 30 sentyabr dagi inventarizatsiya zaxiralarni $85,000 tannarxda baholadi. Bunga tannarxi $10,000 bo‘lgan, endi faqat $6,000 ga sotish mumkin bo‘lgan tovarlar kiradi.\n2. Binolar yiliga qiymatning 2% i miqdorida amortizatsiya qilinadi. Uskunalar yiliga 25% kamayib boruvchi qoldiq usulida amortizatsiya qilinadi. Amortizatsiya sotish tannarxiga yoziladi.\n3. Ma’muriy xarajatlarga 20X9 yil 30 sentyabr gacha bo‘lgan davr uchun oldindan to‘langan $4,000 lik ijara kiradi.\n4. Shubhali qarzlar zaxirasi savdo debitorlik qarzlarining 5% i bo‘lishi kerak. O‘zgarish ma’muriy xarajatlarga yoziladi.\n5. Obligatsiyalar bo‘yicha to‘liq yil uchun foiz to‘lanishi kerak.\n6. Yil uchun foyda solig‘i $30,000 ga baholangan."
+      "scenario": "Cedar Co ning 20X8 yil 30 sentyabr va 20X7 yil 30 sentyabr holatiga moliyaviy holat hisobotlari:\n\n| | 20X8 yil 30 sentyabr $000 | 20X7 yil 30 sentyabr $000 |\n| --- | ---: | ---: |\n| Asosiy vositalar | 920 | 820 |\n| Zaxiralar | 165 | 140 |\n| Savdo debitorlik qarzlari | 105 | 115 |\n| Pul mablag‘lari va ekvivalentlari | 117 | 35 |\n| **Jami aktivlar** | **1,307** | **1,110** |\n| Har biri $1 lik oddiy aksiyalar | 500 | 400 |\n| Emissiya daromadi | 130 | 80 |\n| Taqsimlanmagan foyda | 402 | 300 |\n| Obligatsiyalar | 120 | 200 |\n| Savdo kreditorlik qarzlari | 113 | 95 |\n| To‘lanadigan foyda solig‘i | 42 | 35 |\n| **Jami kapital va majburiyatlar** | **1,307** | **1,110** |\n\n20X8 yil 30 sentyabr da tugagan yil uchun qo‘shimcha ma’lumot:\n\n1. Soliqdan oldingi foyda $16,000 moliyaviy xarajatlar (hammasi yil ichida to‘langan) va $90,000 amortizatsiyadan keyin $210,000 bo‘ldi. Foyda solig‘i xarajati $48,000.\n2. Balans qiymati $40,000 bo‘lgan uskuna $52,000 ga sotildi. Boshqa chiqib ketishlar bo‘lmagan.\n3. $60,000 dividend to‘landi. Yil davomida pulga aksiyalar chiqarildi va obligatsiyalar so‘ndirildi."
     }
   }
 }

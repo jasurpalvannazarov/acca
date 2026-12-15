@@ -390,22 +390,6 @@
         ]
       }
     },
-    "FA-M08-B1-7": {
-      "prompt": "Onyx Co natijalari konsolidatsiyalangan foyda yoki zarar hisobotiga qaysi sanadan kiritiladi?",
-      "options": [
-        "20X7 yil 1 oktyabrdan — Quartz Co nazoratni olgan sanadan",
-        "20X7 yil 1 apreldan — moliya yili boshidan",
-        "20X8 yil 31 martdan — yil oxiridan",
-        "Ikki kompaniya orasidagi birinchi sotuv sanasidan"
-      ],
-      "explanation": "Sho‘ba kompaniya nazorat olingan sanadan konsolidatsiya qilinadi — 20X7 yil 1 oktyabr, shuning uchun Onyx Co ning 6 oylik natijalari kiritiladi.",
-      "optionNotes": [
-        null,
-        "20X7 yil 1 oktyabrgacha Onyx Co sho‘ba emas edi, shuning uchun avvalgi natijalari konsolidatsiya qilinmaydi.",
-        "Yil oxiridan emas: sotib olish sanasidan yil oxirigacha bo‘lgan natijalar kiritiladi.",
-        "Konsolidatsiya kompaniyalar savdosi boshlanganda emas, nazorat olinganda boshlanadi."
-      ]
-    },
     "FA-M08-B1-9": {
       "prompt": "Nazorat qilmaydigan ulushning foydadagi ulushi haqidagi qaysi IKKITA fikr to‘g‘ri?",
       "options": [
@@ -424,30 +408,25 @@
         "Ulush ona kompaniyaga tegishli bo‘lmagan aksiyalarga ega; 75% da ulush 25%."
       ]
     },
-    "FA-M08-B2-6": {
-      "prompt": "Juniper Co ning 20X9 yil 30 aprel da tugagan yil uchun foyda yoki zarar hisobotini va 20X9 yil 30 aprel holatiga moliyaviy holat hisobotini tuzing. Har bir summani $000 da kiriting.",
-      "explanation": "Hisob-kitoblar ($000):\n\n- **Yakuniy zaxira** = 60 − (5 − 1) = 56\n- Amortizatsiya: binolar 700 × 2% = 14; uskunalar (240 − 90) × 20% = 30; jami 44\n- **Sotish tannarxi** = 48 + 610 − 56 + amortizatsiya 44 = **646**\n- Umidsiz qarz hisobdan chiqarildi 2: debitorlar 62 − 2 = 60\n- Zaxira: 5% × 60 = 3; o‘zgarish = 3 − 2 = 1\n- **Ma’muriy xarajatlar** = 125 + zaxira o‘zgarishi 1 + umidsiz qarz 2 − oldindan to‘langan sug‘urta 10 = **118**\n- **Moliyaviy xarajatlar** = 180 × 10% = **18** (9 to‘langan, 9 hisoblangan)\n- Soliqdan oldingi foyda = 1,020 − 646 − 70 − 118 − 18 = 168; **yil foydasi** = 168 − 35 = **133**\n- **Asosiy vositalar** = (700 − 140 − 14) + (240 − 90 − 30) = **666**\n- **Savdo va boshqa debitorlik qarzlari** = 60 − 3 + oldindan to‘lov 10 = **67**\n- **Taqsimlanmagan foyda** = 150 + 133 = **283**\n- **Savdo va boshqa kreditorlik qarzlari** = 55 + hisoblangan foiz 9 = **64**\n- Tekshiruv: aktivlar 666 + 56 + 67 + 248 = 1,037 = kapital va majburiyatlar 400 + 75 + 283 + 180 + 64 + 35",
+    "FA-M08-B2-7": {
+      "prompt": "Mira ning 20X9 yil 30 aprel da tugagan yil uchun foyda yoki zarar hisobotining va shu sanadagi kapital hisobining quyidagi ko‘rsatkichlarini hisoblang. Har bir summani $000 da kiriting.",
+      "explanation": "Hisob-kitoblar ($000):\n\n- **Sotuvlar** = tushumlar 403 + yakuniy debitorlar 31 − boshlang‘ich debitorlar 26 = **408**\n- **Xaridlar** = to‘lovlar 290 + yakuniy kreditorlar 17 − boshlang‘ich kreditorlar 21 = **286**\n- **Sotish tannarxi** = 408 × 100/150 = **272**; **yalpi foyda** = 408 − 272 = **136**\n- **Yakuniy zaxira** = 30 + 286 − 272 = **44**\n- **Xarajatlar** = 56 + 5 − 2 = **59**; **amortizatsiya** = 80 × 25% = **20**\n- **Sof foyda** = 136 − 59 − 20 = **57**\n- **Bankdagi pul** = 8 + 403 − 290 − 56 − 36 = **29**\n- Boshlang‘ich kapital = 30 + 26 + 8 + 80 − 21 − 2 = 121; **yakuniy kapital** = 121 + 57 − 36 = **142**",
       "statements": {
         "titles": [
-          "Juniper Co: 20X9 yil 30 aprel da tugagan yil uchun foyda yoki zarar hisoboti ($000)",
-          "Juniper Co: 20X9 yil 30 aprel holatiga moliyaviy holat hisoboti ($000)"
+          "Mira: 20X9 yil 30 aprel da tugagan yil uchun foyda yoki zarar hisoboti ($000)",
+          "Mira: 20X9 yil 30 aprel holatiga moliyaviy holat hisoboti — ko‘chirma ($000)"
         ],
         "labels": [
-          "Tushum",
+          "Sotuvlar",
+          "Xaridlar",
+          "Yakuniy zaxira",
           "Sotish tannarxi",
-          "Tijorat xarajatlari",
-          "Ma’muriy xarajatlar",
-          "Moliyaviy xarajatlar",
-          "Foyda solig‘i xarajati",
-          "Yil foydasi",
-          "Asosiy vositalar",
-          "Zaxiralar",
-          "Savdo va boshqa debitorlik qarzlari",
-          "Taqsimlanmagan foyda",
-          "Uzoq muddatli majburiyatlar: 10% li obligatsiyalar",
-          "Savdo va boshqa kreditorlik qarzlari",
-          "To‘lanadigan foyda solig‘i",
-          "Jami kapital va majburiyatlar"
+          "Yalpi foyda",
+          "Xarajatlar",
+          "Amortizatsiya",
+          "Yil uchun sof foyda",
+          "Bankdagi pul",
+          "20X9 yil 30 aprel dagi kapital"
         ]
       }
     }
@@ -458,8 +437,8 @@
       "scenario": "20X7 yil 1 oktyabrda Quartz Co Onyx Co oddiy aksiyalarining 75% ini sotib oldi. Nazorat qilmaydigan ulush haqqoniy qiymatda o‘lchanadi. 20X8 yil 31 martda tugagan yil uchun foyda yoki zarar hisobotlari:\n\n| | Quartz Co $ | Onyx Co $ |\n| --- | ---: | ---: |\n| Tushum | 1,500,000 | 600,000 |\n| Sotuv tannarxi | (900,000) | (360,000) |\n| Operatsion xarajatlar | (250,000) | (90,000) |\n| Foyda solig‘i | (70,000) | (30,000) |\n| Yillik foyda | 280,000 | 120,000 |\n\nIzohlar:\n\n1. Onyx Co natijalari yil davomida bir tekis yuzaga keladi.\n2. Sotib olishdan keyin Onyx Co Quartz Co ga 25% yalpi marja bilan $80,000 lik tovar sotdi. 20X8 yil 31 martda Quartz Co da bu tovarlarning 30% i qolgan edi.\n3. 20X8 yil 31 martda gudvill $8,000 ga qadrsizlandi. Qadrsizlanish operatsion xarajatlarga olinadi."
     },
     "FA-M08-B2": {
-      "title": "Juniper Co",
-      "scenario": "Juniper Co moliyaviy hisobotini 20X9 yil 30 aprel holatiga tuzadi. Shu sanada bosh daftardan quyidagi sinov balansi tuzilgan:\n\n| Hisob | Dt $000 | Kt $000 |\n| --- | ---: | ---: |\n| Tushum |  | 1,020 |\n| 20X8 yil 1 may dagi zaxiralar | 48 |  |\n| Xaridlar | 610 |  |\n| Tijorat xarajatlari | 70 |  |\n| Ma’muriy xarajatlar | 125 |  |\n| Binolar qiymati | 700 |  |\n| Binolar: 20X8 yil 1 may dagi jamg‘arilgan amortizatsiya |  | 140 |\n| Uskunalar qiymati | 240 |  |\n| Uskunalar: 20X8 yil 1 may dagi jamg‘arilgan amortizatsiya |  | 90 |\n| Savdo debitorlik qarzlari | 62 |  |\n| 20X8 yil 1 may dagi shubhali qarzlar zaxirasi |  | 2 |\n| Bankdagi pul | 248 |  |\n| Savdo kreditorlik qarzlari |  | 55 |\n| 10% li obligatsiyalar, 20Y7 da so‘ndiriladi |  | 180 |\n| Obligatsiyalar bo‘yicha to‘langan foizlar | 9 |  |\n| Har biri $1 lik oddiy aksiyalar |  | 400 |\n| Emissiya daromadi |  | 75 |\n| 20X8 yil 1 may dagi taqsimlanmagan foyda |  | 150 |\n| **Jami** | **2,112** | **2,112** |\n\nQo‘shimcha ma’lumot:\n\n1. 20X9 yil 30 aprel dagi inventarizatsiya zaxiralarni $60,000 tannarxda baholadi. Bunga tannarxi $5,000 bo‘lgan, endi faqat $1,000 ga sotish mumkin bo‘lgan tovarlar kiradi.\n2. Binolar yiliga qiymatning 2% i miqdorida amortizatsiya qilinadi. Uskunalar yiliga 20% kamayib boruvchi qoldiq usulida amortizatsiya qilinadi. Amortizatsiya sotish tannarxiga yoziladi.\n3. Ma’muriy xarajatlarga 20Y0 yil 30 aprel gacha bo‘lgan davr uchun oldindan to‘langan $10,000 lik sug‘urta kiradi.\n4. $2,000 qarzdor xaridor tugatildi; qarz umidsiz sifatida hisobdan chiqariladi (ma’muriy xarajat).\n5. Shubhali qarzlar zaxirasi savdo debitorlik qarzlarining 5% i bo‘lishi kerak. O‘zgarish ma’muriy xarajatlarga yoziladi.\n6. Obligatsiyalar bo‘yicha to‘liq yil uchun foiz to‘lanishi kerak.\n7. Yil uchun foyda solig‘i $35,000 ga baholangan."
+      "title": "Mira",
+      "scenario": "Mira yakka tadbirkor sifatida kichik do‘kon yuritadi va to‘liq hisob yuritmaydi. 20X8 yil 1 may holatiga biznesda: zaxiralar $30,000, savdo debitorlik qarzlari $26,000, savdo kreditorlik qarzlari $21,000, bankdagi pul $8,000, balans qiymati $80,000 bo‘lgan uskuna va $2,000 hisoblangan xarajatlar bor edi.\n\n20X9 yil 30 aprel da tugagan yil uchun biznes bank hisobining qisqacha ko‘rinishi:\n\n| | $000 |\n| --- | ---: |\n| Kreditga xaridorlardan tushumlar | 403 |\n| Yetkazib beruvchilarga to‘lovlar | 290 |\n| To‘langan xarajatlar | 56 |\n| Mira tomonidan olib qo‘yishlar | 36 |\n\nQo‘shimcha ma’lumot:\n\n1. 20X9 yil 30 aprel holatiga savdo debitorlik qarzlari $31,000, savdo kreditorlik qarzlari $17,000, hisoblangan xarajatlar $5,000 edi.\n2. Barcha sotuv va xaridlar kreditga. Mira tovarlarni tannarxga 50% ustama bilan sotadi. 20X9 yil 30 aprel da inventarizatsiya o‘tkazilmagan.\n3. Uskuna yiliga 25% kamayib boruvchi qoldiq usulida amortizatsiya qilinadi. Yil davomida uskuna sotib olinmagan va sotilmagan."
     }
   }
 }

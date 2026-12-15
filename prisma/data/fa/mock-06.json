@@ -534,7 +534,7 @@
         {
           "id": "FA-M06-B1-6",
           "type": "proforma",
-          "marks": 7,
+          "marks": 11,
           "prompt": "Prepare the following figures for the Lime Co group consolidated statement of financial position at 31 December 20X6 (extract, $). Give each figure in $.",
           "explanation": "Workings ($):\n\n- **Property, plant and equipment** = 900,000 + 520,000 = **1,420,000**\n- Goodwill = 640,000 + 150,000 − (300,000 + 260,000) = 230,000; **after impairment** = 230,000 − 12,000 = **218,000**\n- Unrealised profit = 30,000 × 50/150 = 10,000 (Kiwi Co sold the goods)\n- **Inventory** = 180,000 + 95,000 − 10,000 = **265,000**\n- **Trade receivables** = 120,000 + 70,000 − intra-group 8,000 = **182,000**\n- Post-acquisition profit = 360,000 − 260,000 − 10,000 = 90,000\n- **Retained earnings** = 680,000 + 80% × 90,000 − 80% × 12,000 = **742,400**\n- **Non-controlling interest** = 150,000 + 20% × 90,000 − 20% × 12,000 = **165,600**\n- **Current liabilities** = 200,000 + 50,000 − 8,000 = **242,000**",
           "statements": [
@@ -549,22 +549,22 @@
                 {
                   "label": "Goodwill",
                   "answer": 218000,
-                  "marks": 1
+                  "marks": 2
                 },
                 {
                   "label": "Inventory",
                   "answer": 265000,
-                  "marks": 1
+                  "marks": 2
                 },
                 {
                   "label": "Trade receivables",
                   "answer": 182000,
-                  "marks": 1
+                  "marks": 2
                 },
                 {
                   "label": "Retained earnings",
                   "answer": 742400,
-                  "marks": 1
+                  "marks": 2
                 },
                 {
                   "label": "Non-controlling interest",
@@ -579,34 +579,6 @@
               ]
             }
           ]
-        },
-        {
-          "id": "FA-M06-B1-7",
-          "type": "single",
-          "marks": 2,
-          "prompt": "The non-controlling interest in Kiwi Co is measured at fair value. How is the goodwill impairment of $12,000 dealt with?",
-          "options": [
-            "80% is charged to group retained earnings and 20% to the non-controlling interest",
-            "All of it is charged to group retained earnings",
-            "All of it is charged to the non-controlling interest",
-            "It is not recognised until Kiwi Co is sold"
-          ],
-          "correct": [0],
-          "optionNotes": [
-            null,
-            "That applies when the NCI is measured at its share of net assets; here the NCI is at fair value, so it bears its share.",
-            "The parent owns 80%, so most of the impairment falls on the group, not on the NCI.",
-            "An impairment is recognised as soon as it occurs, not when the subsidiary is sold."
-          ],
-          "explanation": "With the NCI at fair value, goodwill includes the NCI's share, so the impairment is split 80% group / 20% NCI: $9,600 and $2,400."
-        },
-        {
-          "id": "FA-M06-B1-8",
-          "type": "number",
-          "marks": 2,
-          "prompt": "What is the provision for unrealised profit, in $, at 31 December 20X6?",
-          "correct": 10000,
-          "explanation": "Kiwi Co sold goods for $30,000 at a mark-up of 50% on cost, and all are still held: $30,000 × 50/150 = $10,000."
         },
         {
           "id": "FA-M06-B1-9",
@@ -636,96 +608,91 @@
       "id": "FA-M06-B2",
       "area": "F",
       "title": "Poplar Co",
-      "scenario": "Poplar Co prepares its financial statements to 31 December 20X9. The following trial balance was extracted from its general ledger at that date:\n\n| Account | Dr $000 | Cr $000 |\n| --- | ---: | ---: |\n| Revenue |  | 760 |\n| Inventory at 1 January 20X9 | 52 |  |\n| Purchases | 430 |  |\n| Distribution costs | 46 |  |\n| Administrative expenses | 98 |  |\n| Buildings at cost | 300 |  |\n| Buildings: accumulated depreciation at 1 January 20X9 |  | 60 |\n| Plant at cost | 180 |  |\n| Plant: accumulated depreciation at 1 January 20X9 |  | 80 |\n| Trade receivables | 100 |  |\n| Allowance for receivables at 1 January 20X9 |  | 5 |\n| Cash at bank | 215 |  |\n| Trade payables |  | 49 |\n| 5% loan notes, repayable 20Y6 |  | 120 |\n| Loan note interest paid | 3 |  |\n| Equity shares of $1 |  | 200 |\n| Share premium |  | 30 |\n| Retained earnings at 1 January 20X9 |  | 120 |\n| **Total** | **1,424** | **1,424** |\n\nThe following additional information is available:\n\n1. The inventory count at 31 December 20X9 valued inventory at a cost of $58,000. This includes items costing $6,000 that can now be sold for only $2,000.\n2. Buildings are depreciated at 4% a year on cost. Plant is depreciated at 25% a year on the reducing balance basis. Depreciation is charged to cost of sales.\n3. Administrative expenses include rent of $8,000 paid in advance for the period to 30 June 20Y0.\n4. The allowance for receivables is to be 4% of trade receivables. The change is charged to administrative expenses.\n5. A full year's interest is due on the loan notes.\n6. Income tax for the year is estimated at $20,000.",
+      "scenario": "The statements of financial position of Poplar Co at 31 December 20X9 and 31 December 20X8 were as follows:\n\n| | 31 December 20X9 $000 | 31 December 20X8 $000 |\n| --- | ---: | ---: |\n| Property, plant and equipment | 730 | 650 |\n| Inventories | 95 | 110 |\n| Trade receivables | 110 | 90 |\n| Cash and cash equivalents | 49 | 20 |\n| **Total assets** | **984** | **870** |\n| Equity shares of $1 | 350 | 300 |\n| Share premium | 65 | 40 |\n| Retained earnings | 365 | 270 |\n| Loan notes | 100 | 150 |\n| Trade payables | 68 | 80 |\n| Income tax payable | 36 | 30 |\n| **Total equity and liabilities** | **984** | **870** |\n\nAdditional information for the year ended 31 December 20X9:\n\n1. Profit before tax was $180,000, after charging finance costs of $12,000 (all paid in the year) and depreciation of $75,000. The income tax charge was $40,000.\n2. Plant with a carrying amount of $35,000 was sold for $27,000. There were no other disposals.\n3. Dividends of $45,000 were paid. Equity shares were issued for cash during the year, and loan notes were repaid.",
       "parts": [
         {
-          "id": "FA-M06-B2-6",
+          "id": "FA-M06-B2-7",
           "type": "proforma",
           "marks": 15,
-          "prompt": "Prepare the statement of profit or loss for the year ended 31 December 20X9 and the statement of financial position of Poplar Co at 31 December 20X9. Give each figure in $000.",
-          "explanation": "Workings ($000):\n\n- **Closing inventory** = 58 − (6 − 2) = 54\n- Depreciation: buildings 300 × 4% = 12; plant (180 − 80) × 25% = 25; total 37\n- **Cost of sales** = 52 + 430 − 54 + depreciation 37 = **465**\n- Allowance: 4% × 100 = 4; change = 4 − 5 = -1\n- **Administrative expenses** = 98 − allowance change 1 − prepaid rent 8 = **89**\n- **Finance costs** = 120 × 5% = **6** (3 paid, 3 accrued)\n- Profit before tax = 760 − 465 − 46 − 89 − 6 = 154; **profit for the year** = 154 − 20 = **134**\n- **Property, plant and equipment** = (300 − 60 − 12) + (180 − 80 − 25) = **303**\n- **Trade and other receivables** = 100 − 4 + prepayment 8 = **104**\n- **Retained earnings** = 120 + 134 = **254**\n- **Trade and other payables** = 49 + accrued interest 3 = **52**\n- Check: assets 303 + 54 + 104 + 215 = 676 = equity and liabilities 200 + 30 + 254 + 120 + 52 + 20",
+          "prompt": "Prepare the following figures for Poplar Co's statement of cash flows for the year ended 31 December 20X9, using the indirect method. Give each figure in $000 (ignore brackets and signs).",
+          "explanation": "Workings ($000):\n\n- **Cash generated from operations** = 180 + finance costs 12 + depreciation 75 + 8 + 15 − 20 − 12 = **258**\n- **Income tax paid** = 30 + 40 − 36 = **34**\n- **Net cash from operating activities** = 258 − 12 − 34 = **212**\n- **Purchase of PPE** = 730 − 650 + 75 + 35 = **190**\n- **Proceeds from issue of shares** = (350 − 300) + (65 − 40) = **75**\n- **Repayment of loan notes** = 150 − 100 = **50**\n- **Dividends paid** = 270 + 140 − 365 = **45**\n- Check: net change in cash = 212 − 190 + 27 + 75 − 50 − 45 = 29 = 49 − 20",
           "statements": [
             {
-              "title": "Poplar Co: statement of profit or loss for the year ended 31 December 20X9 ($000)",
+              "title": "Poplar Co: statement of cash flows for the year ended 31 December 20X9 ($000)",
               "lines": [
                 {
-                  "label": "Revenue",
-                  "answer": 760,
+                  "label": "Profit before tax",
+                  "answer": 180,
                   "marks": 1
                 },
                 {
-                  "label": "Cost of sales",
-                  "answer": 465,
+                  "label": "Depreciation",
+                  "answer": 75,
                   "marks": 1
                 },
                 {
-                  "label": "Distribution costs",
-                  "answer": 46,
+                  "label": "Loss on disposal of plant",
+                  "answer": 8,
                   "marks": 1
                 },
                 {
-                  "label": "Administrative expenses",
-                  "answer": 89,
+                  "label": "(Increase)/decrease in inventories",
+                  "answer": 15,
                   "marks": 1
                 },
                 {
-                  "label": "Finance costs",
-                  "answer": 6,
-                  "marks": 1
-                },
-                {
-                  "label": "Income tax expense",
+                  "label": "(Increase)/decrease in trade receivables",
                   "answer": 20,
                   "marks": 1
                 },
                 {
-                  "label": "Profit for the year",
-                  "answer": 134,
-                  "marks": 1
-                }
-              ]
-            },
-            {
-              "title": "Poplar Co: statement of financial position at 31 December 20X9 ($000)",
-              "lines": [
-                {
-                  "label": "Property, plant and equipment",
-                  "answer": 303,
+                  "label": "Increase/(decrease) in trade payables",
+                  "answer": 12,
                   "marks": 1
                 },
                 {
-                  "label": "Inventory",
-                  "answer": 54,
+                  "label": "Cash generated from operations",
+                  "answer": 258,
                   "marks": 1
                 },
                 {
-                  "label": "Trade and other receivables",
-                  "answer": 104,
+                  "label": "Interest paid",
+                  "answer": 12,
                   "marks": 1
                 },
                 {
-                  "label": "Retained earnings",
-                  "answer": 254,
+                  "label": "Income tax paid",
+                  "answer": 34,
                   "marks": 1
                 },
                 {
-                  "label": "Non-current liabilities: 5% loan notes",
-                  "answer": 120,
+                  "label": "Net cash from operating activities",
+                  "answer": 212,
                   "marks": 1
                 },
                 {
-                  "label": "Trade and other payables",
-                  "answer": 52,
+                  "label": "Purchase of property, plant and equipment",
+                  "answer": 190,
                   "marks": 1
                 },
                 {
-                  "label": "Income tax payable",
-                  "answer": 20,
+                  "label": "Proceeds from sale of plant",
+                  "answer": 27,
                   "marks": 1
                 },
                 {
-                  "label": "Total equity and liabilities",
-                  "answer": 676,
+                  "label": "Proceeds from issue of shares",
+                  "answer": 75,
+                  "marks": 1
+                },
+                {
+                  "label": "Repayment of loan notes",
+                  "answer": 50,
+                  "marks": 1
+                },
+                {
+                  "label": "Dividends paid",
+                  "answer": 45,
                   "marks": 1
                 }
               ]

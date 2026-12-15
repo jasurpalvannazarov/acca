@@ -400,30 +400,22 @@
         "Ona kompaniyaning o‘z dividendlari guruhdan tashqaridagi egalarga to‘lanadi va kapitaldagi o‘zgarishlar hisobotida ko‘rsatiladi."
       ]
     },
-    "FA-M05-B2-6": {
-      "prompt": "Alder Co ning 20X8 yil 30 iyun da tugagan yil uchun foyda yoki zarar hisobotini va 20X8 yil 30 iyun holatiga moliyaviy holat hisobotini tuzing. Har bir summani $000 da kiriting.",
-      "explanation": "Hisob-kitoblar ($000):\n\n- **Yakuniy zaxira** = 96 − (12 − 7) = 91\n- Amortizatsiya: binolar 800 × 2% = 16; uskunalar (250 − 90) × 20% = 32; jami 48\n- **Sotish tannarxi** = 88 + 650 − 91 = **647**\n- Umidsiz qarz hisobdan chiqarildi 6: debitorlar 146 − 6 = 140\n- Zaxira: 5% × 140 = 7; o‘zgarish = 7 − 8 = -1\n- **Ma’muriy xarajatlar** = 130 + amortizatsiya 48 − zaxira o‘zgarishi 1 + umidsiz qarz 6 + hisoblangan elektr energiyasi 9 = **192**\n- **Moliyaviy xarajatlar** = 250 × 8% = **20** (10 to‘langan, 10 hisoblangan)\n- Soliqdan oldingi foyda = 1,100 − 647 − 72 − 192 − 20 = 169; **yil foydasi** = 169 − 38 = **131**\n- **Asosiy vositalar** = (800 − 160 − 16) + (250 − 90 − 32) = **752**\n- **Savdo va boshqa debitorlik qarzlari** = 140 − 7 = **133**\n- **Taqsimlanmagan foyda** = 105 + 131 = **236**\n- **Savdo va boshqa kreditorlik qarzlari** = 75 + hisoblangan foiz 10 + hisoblangan elektr energiyasi 9 = **94**\n- Tekshiruv: aktivlar 752 + 91 + 133 + 222 = 1,198 = kapital va majburiyatlar 500 + 80 + 236 + 250 + 94 + 38",
+    "FA-M05-B2-7": {
+      "prompt": "Oraliq hisob qoldig‘ini va tuzatilgan yil foydasini hisoblang hamda Alder Co ning 20X8 yil 30 iyun da tugagan yil uchun kapitaldagi o‘zgarishlar hisobotining yakuniy qoldiqlarini tuzing. Har bir summani $000 da kiriting.",
+      "explanation": "Hisob-kitoblar ($000):\n\n- 1-xato: tushum tushib qolgan — debetlar kreditlardan 18 ga ko‘p; tuzatish Dt Oraliq hisob 18, Kt Tushum 18; foyda + 18\n- 2-xato: ijara 51 − 15 = 36 ga kam debetlangan; tuzatish Dt Ijara 36, Kt Oraliq hisob 36; foyda − 36\n- 3-xato: ta’mir kapitallashtirilgan — oraliq hisobga ta’sir yo‘q; tuzatish Dt Ta’mir 9, Kt Asosiy vositalar 9; foyda − 9\n- **Oraliq hisob qoldig‘i**: debet 36 (2-xato) va kredit 18 (1-xato) = **18** (debet qoldiq)\n- **Tuzatilgan foyda** = 142 + 18 − 36 − 9 = **115**\n- Aksiya chiqarish: 100 aksiya × $1.50 = 150: aksiyadorlik kapitali + 100, emissiya daromadi + 50\n- Bonus chiqarilishi = (400 + 100) ÷ 5 = 100, emissiya daromadidan\n- **Oddiy aksiyalar** = 400 + 100 + 100 = **600**; **emissiya daromadi** = 60 + 50 − 100 = **10**\n- **Qayta baholash zaxirasi** = 50 + 40 − 6 = **84**\n- **Taqsimlanmagan foyda** = 210 + 115 − 55 + 6 = **276**; **jami kapital** = **970**",
       "statements": {
         "titles": [
-          "Alder Co: 20X8 yil 30 iyun da tugagan yil uchun foyda yoki zarar hisoboti ($000)",
-          "Alder Co: 20X8 yil 30 iyun holatiga moliyaviy holat hisoboti ($000)"
+          "Alder Co: xatolar va tuzatilgan foyda ($000)",
+          "Alder Co: kapitaldagi o‘zgarishlar hisoboti — 20X8 yil 30 iyun dagi qoldiqlar ($000)"
         ],
         "labels": [
-          "Tushum",
-          "Sotish tannarxi",
-          "Tijorat xarajatlari",
-          "Ma’muriy xarajatlar",
-          "Moliyaviy xarajatlar",
-          "Foyda solig‘i xarajati",
-          "Yil foydasi",
-          "Asosiy vositalar",
-          "Zaxiralar",
-          "Savdo va boshqa debitorlik qarzlari",
+          "Tuzatishlardan oldingi oraliq hisob qoldig‘i",
+          "Tuzatilgan yil foydasi",
+          "Oddiy aksiyalar",
+          "Emissiya daromadi",
+          "Qayta baholash zaxirasi",
           "Taqsimlanmagan foyda",
-          "Uzoq muddatli majburiyatlar: 8% li obligatsiyalar",
-          "Savdo va boshqa kreditorlik qarzlari",
-          "To‘lanadigan foyda solig‘i",
-          "Jami kapital va majburiyatlar"
+          "Jami kapital"
         ]
       }
     }
@@ -435,7 +427,7 @@
     },
     "FA-M05-B2": {
       "title": "Alder Co",
-      "scenario": "Alder Co moliyaviy hisobotini 20X8 yil 30 iyun holatiga tuzadi. Shu sanada bosh daftardan quyidagi sinov balansi tuzilgan:\n\n| Hisob | Dt $000 | Kt $000 |\n| --- | ---: | ---: |\n| Tushum |  | 1,100 |\n| 20X7 yil 1 iyul dagi zaxiralar | 88 |  |\n| Xaridlar | 650 |  |\n| Tijorat xarajatlari | 72 |  |\n| Ma’muriy xarajatlar | 130 |  |\n| Binolar qiymati | 800 |  |\n| Binolar: 20X7 yil 1 iyul dagi jamg‘arilgan amortizatsiya |  | 160 |\n| Uskunalar qiymati | 250 |  |\n| Uskunalar: 20X7 yil 1 iyul dagi jamg‘arilgan amortizatsiya |  | 90 |\n| Savdo debitorlik qarzlari | 146 |  |\n| 20X7 yil 1 iyul dagi shubhali qarzlar zaxirasi |  | 8 |\n| Bankdagi pul | 222 |  |\n| Savdo kreditorlik qarzlari |  | 75 |\n| 8% li obligatsiyalar, 20Y5 da so‘ndiriladi |  | 250 |\n| Obligatsiyalar bo‘yicha to‘langan foizlar | 10 |  |\n| Har biri $1 lik oddiy aksiyalar |  | 500 |\n| Emissiya daromadi |  | 80 |\n| 20X7 yil 1 iyul dagi taqsimlanmagan foyda |  | 105 |\n| **Jami** | **2,368** | **2,368** |\n\nQo‘shimcha ma’lumot:\n\n1. 20X8 yil 30 iyun dagi inventarizatsiya zaxiralarni $96,000 tannarxda baholadi. Bunga tannarxi $12,000 bo‘lgan, endi faqat $7,000 ga sotish mumkin bo‘lgan tovarlar kiradi.\n2. Binolar yiliga qiymatning 2% i miqdorida amortizatsiya qilinadi. Uskunalar yiliga 20% kamayib boruvchi qoldiq usulida amortizatsiya qilinadi. Amortizatsiya ma’muriy xarajatlarga yoziladi.\n3. Yilning oxirgi oylari uchun $9,000 lik elektr energiyasi xarajatlari hali hisob-faktura qilinmagan va yozilmagan. Bular ma’muriy xarajatlar.\n4. $6,000 qarzdor xaridor tugatildi; qarz umidsiz sifatida hisobdan chiqariladi (ma’muriy xarajat).\n5. Shubhali qarzlar zaxirasi savdo debitorlik qarzlarining 5% i bo‘lishi kerak. O‘zgarish ma’muriy xarajatlarga yoziladi.\n6. Obligatsiyalar bo‘yicha to‘liq yil uchun foiz to‘lanishi kerak.\n7. Yil uchun foyda solig‘i $38,000 ga baholangan."
+      "scenario": "Alder Co ning 20X8 yil 30 iyun da tugagan yil uchun dastlabki foydasi $142,000 bo‘ldi. Sinov balansi mos kelmadi va farq oraliq hisobga yozildi. Keyin quyidagi xatolar topildi:\n\n1. $18,000 lik kreditga sotuv savdo debitorlik qarzlarida to‘g‘ri yozilgan, lekin tushumda tushib qolgan.\n2. To‘langan $51,000 ijara bank hisobida to‘g‘ri yozilgan, lekin ijara hisobining debetiga $15,000 deb yozilgan.\n3. $9,000 lik uskuna ta’miri asosiy vositalar debetiga yozilgan. Bu summaga amortizatsiya hisoblanmagan.\n\n20X7 yil 1 iyul holatiga Alder Co kapitali: har biri $1 lik oddiy aksiyalar $400,000, emissiya daromadi $60,000, qayta baholash zaxirasi $50,000 va taqsimlanmagan foyda $210,000. Yil davomida:\n\n- Alder Co har biri $1 lik 100,000 oddiy aksiyani pulga $1.50 dan chiqardi.\n- Shu chiqarishdan keyin emissiya daromadi hisobidan 1 ga 5 bonus chiqarilishi o‘tkazildi.\n- Yer $40,000 ga oshirib qayta baholandi va $6,000 ortiqcha amortizatsiya qayta baholash zaxirasidan taqsimlanmagan foydaga o‘tkazildi.\n- $55,000 dividend to‘landi."
     }
   }
 }

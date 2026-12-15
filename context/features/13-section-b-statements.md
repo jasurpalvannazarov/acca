@@ -31,6 +31,7 @@ balance (15 marks). Statements are answered in a pro forma, one figure per line,
 - Decided 2026-12-15 (developer): mock 1 first, shown to the developer, then mocks 2–10. Marking per line (recommended option; the developer skipped the question, standing instruction "всё по рекомендациям").
 - 2026-12-15 (developer): no "old version" is kept — an attempted seeded mock whose questions changed is deleted with its attempts and seeded fresh; earlier "(old version)" copies are removed (`removeOldVersions`).
 - Mocks 2–10: Q36 keeps each case's scenario and verified figures (a = statement extract 7, b/c reuse checked parts or new ones, d = new "which TWO" 4); Q37 is generated from parameters (trial balance, 6–7 adjustments) with all figures computed and the balance checked; every Q37 case is in topic Ch15.
+- Changed 2026-12-15 (developer): Section B varies between mocks, as in the real exam. Q36 structures: 7+2+2+4 (mocks 1, 5, 9), statement 11 + multi 4 (2, 6, 10), statement 9 + single 2 + number 4 (3, 7), number 3 + statement 8 + multi 4 (4, 8). Q37 types: accounts from a trial balance (1, 4, 7, topic Ch15), statement of cash flows (2, 6, 10, Ch17), incomplete records of a sole trader (3, 8, Ch16), errors / suspense and statement of changes in equity (5, 9, Ch14). Every figure is computed by a generator and the statements are checked to balance.
 - Figures are entered in the units the question states (usually $000), without brackets; the sign is ignored.
 
 ## Implementation home
@@ -40,6 +41,9 @@ balance (15 marks). Statements are answered in a pro forma, one figure per line,
 ## Check log
 
 <!-- Written by /review. Leave empty. -->
+
+### 2026-12-15 — build: Section B varied (developer request)
+- 4 Q36 structures and 4 Q37 task types across the 10 FA mocks, ru/uz checked by the translation data test; e2e 42 ✓; vitest 215 ✓
 
 ### 2026-12-15 — build: 5/5 available, 0 open bugs
 - [x] FA mocks 2–10 Section B in the specimen format with ru/uz (translation data test: same numbers per field); e2e 42 ✓ (FA mock 1 100 / 100, statement marking); old versions removed by the seed

@@ -350,26 +350,6 @@
         "Foizlarni qoplash foiz to‘lash qobiliyatini o‘lchaydi."
       ]
     },
-    "FA-M10-B1-7": {
-      "prompt": "20X9 yil 31 dekabr holatiga konsolidatsiyalangan moliyaviy holat hisobotida Ruby Co ning sotib olish sanasidagi zaxirasi bo‘yicha qanday haqqoniy qiymat tuzatishi qoladi?",
-      "options": [
-        "Hech qanday, chunki zaxira sotilgan",
-        "Zaxiraga $20,000 qo‘shiladi",
-        "Zaxiraga $16,000 qo‘shiladi",
-        "Gudvillga $20,000 qo‘shiladi"
-      ],
-      "explanation": "Oshirish 20X8 da sotilgan zaxiraga tegishli edi, shuning uchun u allaqachon sotuv tannarxi orqali o‘tgan va tuzatish qolmaydi.",
-      "optionNotes": [
-        null,
-        "Zaxira sotilgan, shuning uchun uning oshirilishi allaqachon sotuv tannarxi orqali o‘tgan.",
-        "Oshirishdan hech narsa qolmaydi — barcha zaxira sotilgan.",
-        "Zaxira bo‘yicha haqqoniy qiymat tuzatishlari keyinchalik hech qachon gudvillga aylanmaydi."
-      ]
-    },
-    "FA-M10-B1-8": {
-      "prompt": "20X9 yil 31 dekabrgacha konsolidatsiya maqsadida Ruby Co ning sotib olishdan keyingi foydasi, $ da, qancha?",
-      "explanation": "$680,000 - $500,000 - $20,000 (zaxiraning haqqoniy qiymatga oshirilishi zaxira sotilganda sotuv tannarxiga olinadi) = $160,000."
-    },
     "FA-M10-B1-6": {
       "prompt": "Sapphire Co guruhi uchun quyidagi ko‘rsatkichlarni hisoblang: 20X9 yil 31 dekabr holatiga konsolidatsiyalangan moliyaviy holat hisoboti (ko‘chirma, $). Har bir summani $ da kiriting.",
       "explanation": "Hisob-kitoblar ($):\n\n- Gudvil = 1,000,000 + 240,000 − (400,000 + 500,000 + 20,000) = 320,000; **qadrsizlanishdan keyin** = 320,000 − 15,000 = **305,000**\n- Sotib olishdan keyingi foyda = 680,000 − 500,000 − sotilgan zaxira oshirilishi 20,000 = 160,000\n- **Amalga oshmagan foyda** = 60,000 × 20/120 × 1/2 = **5,000** (tovarni Sapphire Co sotgan)\n- **Nazorat qilmaydigan ulush** = 240,000 + 20% × 160,000 − 20% × 15,000 = **269,000**\n- **Taqsimlanmagan foyda** = 1,900,000 + 80% × 160,000 − 5,000 − 80% × 15,000 = **2,011,000**",
@@ -403,30 +383,27 @@
         "Yer amortizatsiya qilinmaydi, shuning uchun uning oshirilishi o‘zgarmaydi."
       ]
     },
-    "FA-M10-B2-6": {
-      "prompt": "Linden Co ning 20X9 yil 30 iyun da tugagan yil uchun foyda yoki zarar hisobotini va 20X9 yil 30 iyun holatiga moliyaviy holat hisobotini tuzing. Har bir summani $000 da kiriting.",
-      "explanation": "Hisob-kitoblar ($000):\n\n- **Yakuniy zaxira** = 128 − (16 − 10) = 122\n- Amortizatsiya: binolar 1,000 × 2% = 20; uskunalar (350 − 150) × 20% = 40; jami 60\n- **Sotish tannarxi** = 110 + 860 − 122 + amortizatsiya 60 = **908**\n- Zaxira: 5% × 180 = 9; o‘zgarish = 9 − 12 = -3\n- **Ma’muriy xarajatlar** = 160 − zaxira o‘zgarishi 3 − oldindan to‘langan ijara 12 = **145**\n- **Moliyaviy xarajatlar** = 250 × 8% = **20** (10 to‘langan, 10 hisoblangan)\n- Soliqdan oldingi foyda = 1,480 − 908 − 95 − 145 − 20 = 312; **yil foydasi** = 312 − 55 = **257**\n- **Asosiy vositalar** = (1,000 − 200 − 20) + (350 − 150 − 40) = **940**\n- **Savdo va boshqa debitorlik qarzlari** = 180 − 9 + oldindan to‘lov 12 = **183**\n- **Taqsimlanmagan foyda** = 180 + 257 = **437**\n- **Savdo va boshqa kreditorlik qarzlari** = 104 + hisoblangan foiz 10 = **114**\n- Tekshiruv: aktivlar 940 + 122 + 183 + 411 = 1,656 = kapital va majburiyatlar 700 + 100 + 437 + 250 + 114 + 55",
+    "FA-M10-B2-7": {
+      "prompt": "Linden Co ning 20X9 yil 30 iyun da tugagan yil uchun pul oqimlari hisobotining quyidagi ko‘rsatkichlarini bilvosita usulda hisoblang. Har bir summani $000 da kiriting (qavs va belgilar muhim emas).",
+      "explanation": "Hisob-kitoblar ($000):\n\n- **Operatsiyalardan pul** = 320 + moliyaviy xarajatlar 20 + amortizatsiya 130 − 15 − 30 − 25 + 22 = **422**\n- **To‘langan soliq** = 50 + 70 − 64 = **56**\n- **Operatsion faoliyatdan sof pul** = 422 − 20 − 56 = **346**\n- **Asosiy vositalar xaridi** = 1,370 − 1,250 + 130 + 60 = **310**\n- **Aksiya chiqarishdan tushum** = (850 − 700) + (210 − 120) = **240**\n- **Obligatsiyalarni so‘ndirish** = 250 − 150 = **100**\n- **To‘langan dividendlar** = 400 + 250 − 540 = **110**\n- Tekshiruv: puldagi o‘zgarish = 346 − 310 + 75 + 240 − 100 − 110 = 141 = 201 − 60",
       "statements": {
-        "titles": [
-          "Linden Co: 20X9 yil 30 iyun da tugagan yil uchun foyda yoki zarar hisoboti ($000)",
-          "Linden Co: 20X9 yil 30 iyun holatiga moliyaviy holat hisoboti ($000)"
-        ],
+        "titles": ["Linden Co: 20X9 yil 30 iyun da tugagan yil uchun pul oqimlari hisoboti ($000)"],
         "labels": [
-          "Tushum",
-          "Sotish tannarxi",
-          "Tijorat xarajatlari",
-          "Ma’muriy xarajatlar",
-          "Moliyaviy xarajatlar",
-          "Foyda solig‘i xarajati",
-          "Yil foydasi",
-          "Asosiy vositalar",
-          "Zaxiralar",
-          "Savdo va boshqa debitorlik qarzlari",
-          "Taqsimlanmagan foyda",
-          "Uzoq muddatli majburiyatlar: 8% li obligatsiyalar",
-          "Savdo va boshqa kreditorlik qarzlari",
-          "To‘lanadigan foyda solig‘i",
-          "Jami kapital va majburiyatlar"
+          "Soliqdan oldingi foyda",
+          "Amortizatsiya",
+          "Uskunani sotishdan foyda",
+          "Zaxiralarning (oshishi)/kamayishi",
+          "Savdo debitorlik qarzlarining (oshishi)/kamayishi",
+          "Savdo kreditorlik qarzlarining oshishi/(kamayishi)",
+          "Operatsiyalardan pul",
+          "To‘langan foizlar",
+          "To‘langan foyda solig‘i",
+          "Operatsion faoliyatdan sof pul",
+          "Asosiy vositalar xaridi",
+          "Uskunani sotishdan tushum",
+          "Aksiya chiqarishdan tushum",
+          "Obligatsiyalarni so‘ndirish",
+          "To‘langan dividendlar"
         ]
       }
     }
@@ -438,7 +415,7 @@
     },
     "FA-M10-B2": {
       "title": "Linden Co",
-      "scenario": "Linden Co moliyaviy hisobotini 20X9 yil 30 iyun holatiga tuzadi. Shu sanada bosh daftardan quyidagi sinov balansi tuzilgan:\n\n| Hisob | Dt $000 | Kt $000 |\n| --- | ---: | ---: |\n| Tushum |  | 1,480 |\n| 20X8 yil 1 iyul dagi zaxiralar | 110 |  |\n| Xaridlar | 860 |  |\n| Tijorat xarajatlari | 95 |  |\n| Ma’muriy xarajatlar | 160 |  |\n| Binolar qiymati | 1,000 |  |\n| Binolar: 20X8 yil 1 iyul dagi jamg‘arilgan amortizatsiya |  | 200 |\n| Uskunalar qiymati | 350 |  |\n| Uskunalar: 20X8 yil 1 iyul dagi jamg‘arilgan amortizatsiya |  | 150 |\n| Savdo debitorlik qarzlari | 180 |  |\n| 20X8 yil 1 iyul dagi shubhali qarzlar zaxirasi |  | 12 |\n| Bankdagi pul | 411 |  |\n| Savdo kreditorlik qarzlari |  | 104 |\n| 8% li obligatsiyalar, 20Y4 da so‘ndiriladi |  | 250 |\n| Obligatsiyalar bo‘yicha to‘langan foizlar | 10 |  |\n| Har biri $1 lik oddiy aksiyalar |  | 700 |\n| Emissiya daromadi |  | 100 |\n| 20X8 yil 1 iyul dagi taqsimlanmagan foyda |  | 180 |\n| **Jami** | **3,176** | **3,176** |\n\nQo‘shimcha ma’lumot:\n\n1. 20X9 yil 30 iyun dagi inventarizatsiya zaxiralarni $128,000 tannarxda baholadi. Bunga tannarxi $16,000 bo‘lgan, endi faqat $10,000 ga sotish mumkin bo‘lgan tovarlar kiradi.\n2. Binolar yiliga qiymatning 2% i miqdorida amortizatsiya qilinadi. Uskunalar yiliga 20% kamayib boruvchi qoldiq usulida amortizatsiya qilinadi. Amortizatsiya sotish tannarxiga yoziladi.\n3. Ma’muriy xarajatlarga 20X9 yil 30 sentyabr gacha bo‘lgan davr uchun oldindan to‘langan $12,000 lik ijara kiradi.\n4. Shubhali qarzlar zaxirasi savdo debitorlik qarzlarining 5% i bo‘lishi kerak. O‘zgarish ma’muriy xarajatlarga yoziladi.\n5. Obligatsiyalar bo‘yicha to‘liq yil uchun foiz to‘lanishi kerak.\n6. Yil uchun foyda solig‘i $55,000 ga baholangan."
+      "scenario": "Linden Co ning 20X9 yil 30 iyun va 20X8 yil 30 iyun holatiga moliyaviy holat hisobotlari:\n\n| | 20X9 yil 30 iyun $000 | 20X8 yil 30 iyun $000 |\n| --- | ---: | ---: |\n| Asosiy vositalar | 1,370 | 1,250 |\n| Zaxiralar | 210 | 180 |\n| Savdo debitorlik qarzlari | 185 | 160 |\n| Pul mablag‘lari va ekvivalentlari | 201 | 60 |\n| **Jami aktivlar** | **1,966** | **1,650** |\n| Har biri $1 lik oddiy aksiyalar | 850 | 700 |\n| Emissiya daromadi | 210 | 120 |\n| Taqsimlanmagan foyda | 540 | 400 |\n| Obligatsiyalar | 150 | 250 |\n| Savdo kreditorlik qarzlari | 152 | 130 |\n| To‘lanadigan foyda solig‘i | 64 | 50 |\n| **Jami kapital va majburiyatlar** | **1,966** | **1,650** |\n\n20X9 yil 30 iyun da tugagan yil uchun qo‘shimcha ma’lumot:\n\n1. Soliqdan oldingi foyda $20,000 moliyaviy xarajatlar (hammasi yil ichida to‘langan) va $130,000 amortizatsiyadan keyin $320,000 bo‘ldi. Foyda solig‘i xarajati $70,000.\n2. Balans qiymati $60,000 bo‘lgan uskuna $75,000 ga sotildi. Boshqa chiqib ketishlar bo‘lmagan.\n3. $110,000 dividend to‘landi. Yil davomida pulga aksiyalar chiqarildi va obligatsiyalar so‘ndirildi."
     }
   }
 }

@@ -426,30 +426,22 @@
         "Guruh o‘ziga qarzdor bo‘la olmaydi, shuning uchun qoldiqlar faqat ochib berilmaydi, chiqariladi."
       ]
     },
-    "FA-M09-B2-6": {
-      "prompt": "Sycamore Co ning 20X9 yil 31 mart da tugagan yil uchun foyda yoki zarar hisobotini va 20X9 yil 31 mart holatiga moliyaviy holat hisobotini tuzing. Har bir summani $000 da kiriting.",
-      "explanation": "Hisob-kitoblar ($000):\n\n- **Yakuniy zaxira** = 118 − (14 − 8) = 112\n- Amortizatsiya: binolar 900 × 2% = 18; uskunalar (320 − 120) × 25% = 50; jami 68\n- **Sotish tannarxi** = 105 + 790 − 112 = **783**\n- Umidsiz qarz hisobdan chiqarildi 10: debitorlar 170 − 10 = 160\n- Zaxira: 5% × 160 = 8; o‘zgarish = 8 − 10 = -2\n- **Ma’muriy xarajatlar** = 150 + amortizatsiya 68 − zaxira o‘zgarishi 2 + umidsiz qarz 10 + hisoblangan energiya 18 = **244**\n- **Moliyaviy xarajatlar** = 300 × 6% = **18** (9 to‘langan, 9 hisoblangan)\n- Soliqdan oldingi foyda = 1,340 − 783 − 92 − 244 − 18 = 203; **yil foydasi** = 203 − 50 = **153**\n- **Asosiy vositalar** = (900 − 180 − 18) + (320 − 120 − 50) = **852**\n- **Savdo va boshqa debitorlik qarzlari** = 160 − 8 = **152**\n- **Taqsimlanmagan foyda** = 165 + 153 = **318**\n- **Savdo va boshqa kreditorlik qarzlari** = 96 + hisoblangan foiz 9 + hisoblangan energiya 18 = **123**\n- Tekshiruv: aktivlar 852 + 112 + 152 + 395 = 1,511 = kapital va majburiyatlar 600 + 120 + 318 + 300 + 123 + 50",
+    "FA-M09-B2-7": {
+      "prompt": "Oraliq hisob qoldig‘ini va tuzatilgan yil foydasini hisoblang hamda Sycamore Co ning 20X9 yil 31 mart da tugagan yil uchun kapitaldagi o‘zgarishlar hisobotining yakuniy qoldiqlarini tuzing. Har bir summani $000 da kiriting.",
+      "explanation": "Hisob-kitoblar ($000):\n\n- 1-xato: tushum tushib qolgan — debetlar kreditlardan 24 ga ko‘p; tuzatish Dt Oraliq hisob 24, Kt Tushum 24; foyda + 24\n- 2-xato: ijara 63 − 36 = 27 ga kam debetlangan; tuzatish Dt Ijara 27, Kt Oraliq hisob 27; foyda − 27\n- 3-xato: ta’mir kapitallashtirilgan — oraliq hisobga ta’sir yo‘q; tuzatish Dt Ta’mir 14, Kt Asosiy vositalar 14; foyda − 14\n- **Oraliq hisob qoldig‘i**: debet 27 (2-xato) va kredit 24 (1-xato) = **3** (debet qoldiq)\n- **Tuzatilgan foyda** = 260 + 24 − 27 − 14 = **243**\n- Aksiya chiqarish: 200 aksiya × $1.75 = 350: aksiyadorlik kapitali + 200, emissiya daromadi + 150\n- Bonus chiqarilishi = (600 + 200) ÷ 4 = 200, emissiya daromadidan\n- **Oddiy aksiyalar** = 600 + 200 + 200 = **1,000**; **emissiya daromadi** = 150 + 150 − 200 = **100**\n- **Qayta baholash zaxirasi** = 80 + 60 − 8 = **132**\n- **Taqsimlanmagan foyda** = 390 + 243 − 90 + 8 = **551**; **jami kapital** = **1,783**",
       "statements": {
         "titles": [
-          "Sycamore Co: 20X9 yil 31 mart da tugagan yil uchun foyda yoki zarar hisoboti ($000)",
-          "Sycamore Co: 20X9 yil 31 mart holatiga moliyaviy holat hisoboti ($000)"
+          "Sycamore Co: xatolar va tuzatilgan foyda ($000)",
+          "Sycamore Co: kapitaldagi o‘zgarishlar hisoboti — 20X9 yil 31 mart dagi qoldiqlar ($000)"
         ],
         "labels": [
-          "Tushum",
-          "Sotish tannarxi",
-          "Tijorat xarajatlari",
-          "Ma’muriy xarajatlar",
-          "Moliyaviy xarajatlar",
-          "Foyda solig‘i xarajati",
-          "Yil foydasi",
-          "Asosiy vositalar",
-          "Zaxiralar",
-          "Savdo va boshqa debitorlik qarzlari",
+          "Tuzatishlardan oldingi oraliq hisob qoldig‘i",
+          "Tuzatilgan yil foydasi",
+          "Oddiy aksiyalar",
+          "Emissiya daromadi",
+          "Qayta baholash zaxirasi",
           "Taqsimlanmagan foyda",
-          "Uzoq muddatli majburiyatlar: 6% li obligatsiyalar",
-          "Savdo va boshqa kreditorlik qarzlari",
-          "To‘lanadigan foyda solig‘i",
-          "Jami kapital va majburiyatlar"
+          "Jami kapital"
         ]
       }
     }
@@ -461,7 +453,7 @@
     },
     "FA-M09-B2": {
       "title": "Sycamore Co",
-      "scenario": "Sycamore Co moliyaviy hisobotini 20X9 yil 31 mart holatiga tuzadi. Shu sanada bosh daftardan quyidagi sinov balansi tuzilgan:\n\n| Hisob | Dt $000 | Kt $000 |\n| --- | ---: | ---: |\n| Tushum |  | 1,340 |\n| 20X8 yil 1 aprel dagi zaxiralar | 105 |  |\n| Xaridlar | 790 |  |\n| Tijorat xarajatlari | 92 |  |\n| Ma’muriy xarajatlar | 150 |  |\n| Binolar qiymati | 900 |  |\n| Binolar: 20X8 yil 1 aprel dagi jamg‘arilgan amortizatsiya |  | 180 |\n| Uskunalar qiymati | 320 |  |\n| Uskunalar: 20X8 yil 1 aprel dagi jamg‘arilgan amortizatsiya |  | 120 |\n| Savdo debitorlik qarzlari | 170 |  |\n| 20X8 yil 1 aprel dagi shubhali qarzlar zaxirasi |  | 10 |\n| Bankdagi pul | 395 |  |\n| Savdo kreditorlik qarzlari |  | 96 |\n| 6% li obligatsiyalar, 20Y8 da so‘ndiriladi |  | 300 |\n| Obligatsiyalar bo‘yicha to‘langan foizlar | 9 |  |\n| Har biri $1 lik oddiy aksiyalar |  | 600 |\n| Emissiya daromadi |  | 120 |\n| 20X8 yil 1 aprel dagi taqsimlanmagan foyda |  | 165 |\n| **Jami** | **2,931** | **2,931** |\n\nQo‘shimcha ma’lumot:\n\n1. 20X9 yil 31 mart dagi inventarizatsiya zaxiralarni $118,000 tannarxda baholadi. Bunga tannarxi $14,000 bo‘lgan, endi faqat $8,000 ga sotish mumkin bo‘lgan tovarlar kiradi.\n2. Binolar yiliga qiymatning 2% i miqdorida amortizatsiya qilinadi. Uskunalar yiliga 25% kamayib boruvchi qoldiq usulida amortizatsiya qilinadi. Amortizatsiya ma’muriy xarajatlarga yoziladi.\n3. Yilning oxirgi oylari uchun $18,000 lik energiya xarajatlari hali hisob-faktura qilinmagan va yozilmagan. Bular ma’muriy xarajatlar.\n4. $10,000 qarzdor xaridor tugatildi; qarz umidsiz sifatida hisobdan chiqariladi (ma’muriy xarajat).\n5. Shubhali qarzlar zaxirasi savdo debitorlik qarzlarining 5% i bo‘lishi kerak. O‘zgarish ma’muriy xarajatlarga yoziladi.\n6. Obligatsiyalar bo‘yicha to‘liq yil uchun foiz to‘lanishi kerak.\n7. Yil uchun foyda solig‘i $50,000 ga baholangan."
+      "scenario": "Sycamore Co ning 20X9 yil 31 mart da tugagan yil uchun dastlabki foydasi $260,000 bo‘ldi. Sinov balansi mos kelmadi va farq oraliq hisobga yozildi. Keyin quyidagi xatolar topildi:\n\n1. $24,000 lik kreditga sotuv savdo debitorlik qarzlarida to‘g‘ri yozilgan, lekin tushumda tushib qolgan.\n2. To‘langan $63,000 ijara bank hisobida to‘g‘ri yozilgan, lekin ijara hisobining debetiga $36,000 deb yozilgan.\n3. $14,000 lik uskuna ta’miri asosiy vositalar debetiga yozilgan. Bu summaga amortizatsiya hisoblanmagan.\n\n20X8 yil 1 aprel holatiga Sycamore Co kapitali: har biri $1 lik oddiy aksiyalar $600,000, emissiya daromadi $150,000, qayta baholash zaxirasi $80,000 va taqsimlanmagan foyda $390,000. Yil davomida:\n\n- Sycamore Co har biri $1 lik 200,000 oddiy aksiyani pulga $1.75 dan chiqardi.\n- Shu chiqarishdan keyin emissiya daromadi hisobidan 1 ga 4 bonus chiqarilishi o‘tkazildi.\n- Yer $60,000 ga oshirib qayta baholandi va $8,000 ortiqcha amortizatsiya qayta baholash zaxirasidan taqsimlanmagan foydaga o‘tkazildi.\n- $90,000 dividend to‘landi."
     }
   }
 }

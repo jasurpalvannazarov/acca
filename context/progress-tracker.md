@@ -9,7 +9,7 @@ before finishing. Sessions resume from this file, not from chat history.
 
 > The single next action. Every stage updates this line as its last step.
 
-- `/review 13` (FA mocks 1–10 Section B released 2026-12-15) — exam on 2026-12-29.
+- Release the varied Section B when the developer says "push to main"; then `/review 13` — exam on 2026-12-29.
 
 ---
 
@@ -41,6 +41,8 @@ Statuses: `todo` · `in-progress` · `done` (derived from the capability checkbo
 Append-only, newest first. One dated line per significant event (build, review, solve,
 scope change), with the gates that ran.
 
+- 2026-12-15: FEAT-13 change — Section B varies between mocks: 4 Q36 structures, 4 Q37 types (TB accounts, cash flows,
+  incomplete records, errors + SOCIE). Gates: lint ✓ typecheck ✓ vitest 215 ✓ playwright 42 ✓.
 - 2026-12-15: build FEAT-13 — FA mocks 2–10 Section B in the specimen format (Q36 7+2+2+4, Q37 accounts from a TB),
   old mock versions removed. Gates: lint ✓ typecheck ✓ vitest 215 ✓ playwright 42 ✓.
 - 2026-12-15: build FEAT-13 (part) — statement (pro forma) questions marked per line; FA mock 1 Section B rewritten

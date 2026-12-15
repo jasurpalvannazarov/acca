@@ -533,7 +533,7 @@
         {
           "id": "FA-M07-B1-6",
           "type": "proforma",
-          "marks": 7,
+          "marks": 9,
           "prompt": "Prepare the following figures for the Cobalt Co group consolidated statement of financial position at 31 December 20X7 (extract, $). Give each figure in $.",
           "explanation": "Workings ($):\n\n- **Goodwill** = 960,000 + 600,000 − (500,000 + 400,000) = **660,000**\n- Nickel Co post-acquisition profit = 520,000 − 400,000 = 120,000\n- **Investment in associate** = 240,000 + 30% × (420,000 − 300,000) = **276,000**\n- **Non-controlling interest** = 600,000 + 40% × 120,000 = **648,000**\n- **Retained earnings** = 2,000,000 + 60% × 120,000 + 30% × 120,000 = **2,108,000**",
           "statements": [
@@ -543,7 +543,7 @@
                 {
                   "label": "Goodwill",
                   "answer": 660000,
-                  "marks": 2
+                  "marks": 3
                 },
                 {
                   "label": "Investment in associate",
@@ -553,7 +553,7 @@
                 {
                   "label": "Non-controlling interest",
                   "answer": 648000,
-                  "marks": 1
+                  "marks": 2
                 },
                 {
                   "label": "Retained earnings",
@@ -587,32 +587,10 @@
         {
           "id": "FA-M07-B1-8",
           "type": "number",
-          "marks": 2,
+          "marks": 4,
           "prompt": "What is Nickel Co's post-acquisition profit, in $, to 31 December 20X7?",
           "correct": 120000,
           "explanation": "Retained earnings at 31 December 20X7 of $520,000 less $400,000 at acquisition = $120,000."
-        },
-        {
-          "id": "FA-M07-B1-9",
-          "type": "multi",
-          "marks": 4,
-          "prompt": "Which TWO statements about an associate such as Zinc Co are correct?",
-          "options": [
-            "It is an entity over which the investor has significant influence, usually with 20–50% of the votes",
-            "It is shown as one line at cost plus the group's share of post-acquisition profits",
-            "Its assets and liabilities are added line by line to the group's",
-            "A non-controlling interest is recognised for the other 70% of its shares",
-            "Its revenue is added to consolidated revenue"
-          ],
-          "correct": [0, 1],
-          "optionNotes": [
-            null,
-            null,
-            "Only subsidiaries are consolidated line by line; an associate uses the equity method.",
-            "There is no NCI for an associate: only the group's share is included.",
-            "Only the group's share of the associate's profit after tax is shown, as one line."
-          ],
-          "explanation": "An associate (significant influence, usually 20–50%) is not consolidated. It is shown at cost plus the group's share of post-acquisition profits, and only that share of profit appears in profit or loss."
         }
       ]
     },

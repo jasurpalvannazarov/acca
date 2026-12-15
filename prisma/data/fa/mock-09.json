@@ -651,97 +651,57 @@
       "id": "FA-M09-B2",
       "area": "F",
       "title": "Sycamore Co",
-      "scenario": "Sycamore Co prepares its financial statements to 31 March 20X9. The following trial balance was extracted from its general ledger at that date:\n\n| Account | Dr $000 | Cr $000 |\n| --- | ---: | ---: |\n| Revenue |  | 1,340 |\n| Inventory at 1 April 20X8 | 105 |  |\n| Purchases | 790 |  |\n| Distribution costs | 92 |  |\n| Administrative expenses | 150 |  |\n| Buildings at cost | 900 |  |\n| Buildings: accumulated depreciation at 1 April 20X8 |  | 180 |\n| Plant at cost | 320 |  |\n| Plant: accumulated depreciation at 1 April 20X8 |  | 120 |\n| Trade receivables | 170 |  |\n| Allowance for receivables at 1 April 20X8 |  | 10 |\n| Cash at bank | 395 |  |\n| Trade payables |  | 96 |\n| 6% loan notes, repayable 20Y8 |  | 300 |\n| Loan note interest paid | 9 |  |\n| Equity shares of $1 |  | 600 |\n| Share premium |  | 120 |\n| Retained earnings at 1 April 20X8 |  | 165 |\n| **Total** | **2,931** | **2,931** |\n\nThe following additional information is available:\n\n1. The inventory count at 31 March 20X9 valued inventory at a cost of $118,000. This includes items costing $14,000 that can now be sold for only $8,000.\n2. Buildings are depreciated at 2% a year on cost. Plant is depreciated at 25% a year on the reducing balance basis. Depreciation is charged to administrative expenses.\n3. Energy costs of $18,000 for the last months of the year have not yet been invoiced or recorded. They are administrative expenses.\n4. A customer owing $10,000 has gone into liquidation; the debt is to be written off as irrecoverable (an administrative expense).\n5. The allowance for receivables is to be 5% of trade receivables. The change is charged to administrative expenses.\n6. A full year's interest is due on the loan notes.\n7. Income tax for the year is estimated at $50,000.",
+      "scenario": "Sycamore Co's draft profit for the year ended 31 March 20X9 was $260,000. The trial balance did not agree, and the difference was put to a suspense account. The following errors were then found:\n\n1. A credit sale of $24,000 was correctly recorded in trade receivables but was omitted from revenue.\n2. Rent paid of $63,000 was correctly recorded in the bank account but was debited to the rent account as $36,000.\n3. Repairs to machinery of $14,000 were debited to property, plant and equipment. No depreciation has been charged on this amount.\n\nAt 1 April 20X8 Sycamore Co's equity was: equity shares of $1 $600,000, share premium $150,000, revaluation surplus $80,000 and retained earnings $390,000. During the year:\n\n- Sycamore Co issued 200,000 equity shares of $1 for cash at $1.75 each.\n- After that issue it made a 1 for 4 bonus issue, funded from the share premium account.\n- Land was revalued upwards by $60,000, and $8,000 of excess depreciation was transferred from the revaluation surplus to retained earnings.\n- Dividends of $90,000 were paid.",
       "parts": [
         {
-          "id": "FA-M09-B2-6",
+          "id": "FA-M09-B2-7",
           "type": "proforma",
           "marks": 15,
-          "prompt": "Prepare the statement of profit or loss for the year ended 31 March 20X9 and the statement of financial position of Sycamore Co at 31 March 20X9. Give each figure in $000.",
-          "explanation": "Workings ($000):\n\n- **Closing inventory** = 118 − (14 − 8) = 112\n- Depreciation: buildings 900 × 2% = 18; plant (320 − 120) × 25% = 50; total 68\n- **Cost of sales** = 105 + 790 − 112 = **783**\n- Irrecoverable debt written off 10: receivables 170 − 10 = 160\n- Allowance: 5% × 160 = 8; change = 8 − 10 = -2\n- **Administrative expenses** = 150 + depreciation 68 − allowance change 2 + irrecoverable debt 10 + accrued energy 18 = **244**\n- **Finance costs** = 300 × 6% = **18** (9 paid, 9 accrued)\n- Profit before tax = 1,340 − 783 − 92 − 244 − 18 = 203; **profit for the year** = 203 − 50 = **153**\n- **Property, plant and equipment** = (900 − 180 − 18) + (320 − 120 − 50) = **852**\n- **Trade and other receivables** = 160 − 8 = **152**\n- **Retained earnings** = 165 + 153 = **318**\n- **Trade and other payables** = 96 + accrued interest 9 + accrued energy 18 = **123**\n- Check: assets 852 + 112 + 152 + 395 = 1,511 = equity and liabilities 600 + 120 + 318 + 300 + 123 + 50",
+          "prompt": "Calculate the suspense account balance and the corrected profit for the year, and prepare the closing balances of Sycamore Co's statement of changes in equity for the year ended 31 March 20X9. Give each figure in $000.",
+          "explanation": "Workings ($000):\n\n- Error 1: revenue omitted — debits exceed credits by 24; correction Dr Suspense 24, Cr Revenue 24; profit + 24\n- Error 2: rent under-debited by 63 − 36 = 27; correction Dr Rent 27, Cr Suspense 27; profit − 27\n- Error 3: repairs capitalised — no suspense effect; correction Dr Repairs 14, Cr PPE 14; profit − 14\n- **Suspense balance**: debit 27 (error 2) against credit 24 (error 1) = **3** (debit balance)\n- **Corrected profit** = 260 + 24 − 27 − 14 = **243**\n- Share issue: 200 shares × $1.75 = 350: share capital + 200, share premium + 150\n- Bonus issue = (600 + 200) ÷ 4 = 200, from share premium\n- **Equity shares** = 600 + 200 + 200 = **1,000**; **share premium** = 150 + 150 − 200 = **100**\n- **Revaluation surplus** = 80 + 60 − 8 = **132**\n- **Retained earnings** = 390 + 243 − 90 + 8 = **551**; **total equity** = **1,783**",
           "statements": [
             {
-              "title": "Sycamore Co: statement of profit or loss for the year ended 31 March 20X9 ($000)",
+              "title": "Sycamore Co: errors and corrected profit ($000)",
               "lines": [
                 {
-                  "label": "Revenue",
-                  "answer": 1340,
-                  "marks": 1
+                  "label": "Balance on the suspense account before the corrections",
+                  "answer": 3,
+                  "marks": 2
                 },
                 {
-                  "label": "Cost of sales",
-                  "answer": 783,
-                  "marks": 1
-                },
-                {
-                  "label": "Distribution costs",
-                  "answer": 92,
-                  "marks": 1
-                },
-                {
-                  "label": "Administrative expenses",
-                  "answer": 244,
-                  "marks": 1
-                },
-                {
-                  "label": "Finance costs",
-                  "answer": 18,
-                  "marks": 1
-                },
-                {
-                  "label": "Income tax expense",
-                  "answer": 50,
-                  "marks": 1
-                },
-                {
-                  "label": "Profit for the year",
-                  "answer": 153,
-                  "marks": 1
+                  "label": "Corrected profit for the year",
+                  "answer": 243,
+                  "marks": 3
                 }
               ]
             },
             {
-              "title": "Sycamore Co: statement of financial position at 31 March 20X9 ($000)",
+              "title": "Sycamore Co: statement of changes in equity — balances at 31 March 20X9 ($000)",
               "lines": [
                 {
-                  "label": "Property, plant and equipment",
-                  "answer": 852,
-                  "marks": 1
+                  "label": "Equity shares",
+                  "answer": 1000,
+                  "marks": 2
                 },
                 {
-                  "label": "Inventory",
-                  "answer": 112,
-                  "marks": 1
+                  "label": "Share premium",
+                  "answer": 100,
+                  "marks": 2
                 },
                 {
-                  "label": "Trade and other receivables",
-                  "answer": 152,
-                  "marks": 1
+                  "label": "Revaluation surplus",
+                  "answer": 132,
+                  "marks": 2
                 },
                 {
                   "label": "Retained earnings",
-                  "answer": 318,
-                  "marks": 1
+                  "answer": 551,
+                  "marks": 2
                 },
                 {
-                  "label": "Non-current liabilities: 6% loan notes",
-                  "answer": 300,
-                  "marks": 1
-                },
-                {
-                  "label": "Trade and other payables",
-                  "answer": 123,
-                  "marks": 1
-                },
-                {
-                  "label": "Income tax payable",
-                  "answer": 50,
-                  "marks": 1
-                },
-                {
-                  "label": "Total equity and liabilities",
-                  "answer": 1511,
-                  "marks": 1
+                  "label": "Total equity",
+                  "answer": 1783,
+                  "marks": 2
                 }
               ]
             }
