@@ -1,7 +1,7 @@
 # Feature 13 — FA Section B as in the real exam: statement questions
 
 - Feature ID: FEAT-13
-- Status: in-progress
+- Status: done
 - Depends on: FEAT-12
 - App: `acca`
 - Out of scope: FR question banks (FR keeps its format); half marks
@@ -19,7 +19,7 @@ balance (15 marks). Statements are answered in a pro forma, one figure per line,
 - [x] Exam screen: the statement is a table with one number box per line (English label with its translation underneath); answers are saved like other answers
 - [x] Marking: each line is correct when the typed figure equals the answer (sign ignored, commas allowed); points = sum of the marks of correct lines; results show your figure, the correct figure and a tick per line, with the workings
 - [x] FA mock 1 Section B rewritten in the specimen format (consolidation 7+2+2+4; accounts from a trial balance 15), with ru/uz translations
-- [ ] FA mocks 2–10 Section B rewritten in the same format, with ru/uz translations; replaced seeded parts that no exam uses are removed
+- [x] FA mocks 2–10 Section B rewritten in the same format, with ru/uz translations; replaced seeded parts that no exam uses are removed
 
 ## Contract
 
@@ -29,6 +29,8 @@ balance (15 marks). Statements are answered in a pro forma, one figure per line,
 ## Notes
 
 - Decided 2026-12-15 (developer): mock 1 first, shown to the developer, then mocks 2–10. Marking per line (recommended option; the developer skipped the question, standing instruction "всё по рекомендациям").
+- 2026-12-15 (developer): no "old version" is kept — an attempted seeded mock whose questions changed is deleted with its attempts and seeded fresh; earlier "(old version)" copies are removed (`removeOldVersions`).
+- Mocks 2–10: Q36 keeps each case's scenario and verified figures (a = statement extract 7, b/c reuse checked parts or new ones, d = new "which TWO" 4); Q37 is generated from parameters (trial balance, 6–7 adjustments) with all figures computed and the balance checked; every Q37 case is in topic Ch15.
 - Figures are entered in the units the question states (usually $000), without brackets; the sign is ignored.
 
 ## Implementation home
@@ -38,6 +40,10 @@ balance (15 marks). Statements are answered in a pro forma, one figure per line,
 ## Check log
 
 <!-- Written by /review. Leave empty. -->
+
+### 2026-12-15 — build: 5/5 available, 0 open bugs
+- [x] FA mocks 2–10 Section B in the specimen format with ru/uz (translation data test: same numbers per field); e2e 42 ✓ (FA mock 1 100 / 100, statement marking); old versions removed by the seed
+- Gates: lint ✓ typecheck ✓ vitest 215 ✓ playwright 42 ✓
 
 ### 2026-12-15 — build: 4/5 available, 0 open bugs
 - [x] Statement part type — `statementPartSchema`, `PROFORMA`, `src/lib/statements.ts`; `test/lib/statements.spec.ts`, schema spec (lines' marks add up; full marks with the answers)

@@ -379,23 +379,7 @@
         "Bu yerda koeffitsiyent teskari olingan — zaxira suratda bo‘lishi kerak."
       ]
     },
-    "FA-M02-B1-1": {
-      "prompt": "20X6 yil 31 dekabrda tugagan yil uchun konsolidatsiyalangan tushum, $ da, qancha?",
-      "explanation": "Ash Co 9 oy uchun kiritiladi: $480,000 x 9/12 = $360,000. Tushum = $900,000 + $360,000 - guruh ichidagi sotuvlar $60,000 = $1,200,000."
-    },
-    "FA-M02-B1-2": {
-      "prompt": "20X6 yil 31 dekabr holatiga amalga oshmagan foyda bo‘yicha rezerv, $ da, qancha?",
-      "explanation": "Sotuvdan foyda = $60,000 x 50/150 = $20,000. 40% i hali sotilmagan: $20,000 x 40% = $8,000."
-    },
-    "FA-M02-B1-3": {
-      "prompt": "Yil uchun konsolidatsiyalangan sotuv tannarxi, $ da, qancha?",
-      "explanation": "$540,000 + $300,000 x 9/12 ($225,000) - guruh ichidagi xaridlar $60,000 + amalga oshmagan foyda $8,000 = $713,000."
-    },
-    "FA-M02-B1-4": {
-      "prompt": "Nazorat qilmaydigan ulushga tegishli yillik foyda, $ da, qancha?",
-      "explanation": "Ash Co ning sotib olishdan keyingi foydasi = $120,000 x 9/12 = $90,000, minus amalga oshmagan foyda $8,000 (sotuvchi Ash Co edi) va gudvill qadrsizlanishi $10,000 (nazorat qilmaydigan ulush haqqoniy qiymatda) = $72,000. Nazorat qilmaydigan ulush = 20% x $72,000 = $14,400."
-    },
-    "FA-M02-B1-5": {
+    "FA-M02-B1-7": {
       "prompt": "Nazorat qilmaydigan ulush haqqoniy qiymatda o‘lchanganda, gudvill qadrsizlanishi konsolidatsiyalangan foyda yoki zarar hisobotida qanday aks ettiriladi?",
       "options": [
         "U to‘liq bosh kompaniyaning foyda ulushiga olinadi",
@@ -411,32 +395,71 @@
         "Gudvill har yili tekshiriladi va qadrsizlanish yuzaga kelganda tan olinadi."
       ]
     },
-    "FA-M02-B2-1": {
-      "prompt": "Tuzatishlardan keyin Cedar Co ning yillik foydasi, $ da, qancha?",
-      "explanation": "Amortizatsiya = $600,000 x 2% = $12,000. Foyda = $95,000 - $12,000 - $3,500 = $79,500. Aksiya emissiyasi va qayta baholash foydaga ta’sir qilmaydi."
+    "FA-M02-B1-8": {
+      "prompt": "20X6 yil 31 dekabr holatiga amalga oshmagan foyda bo‘yicha rezerv, $ da, qancha?",
+      "explanation": "Sotuvdan foyda = $60,000 x 50/150 = $20,000. 40% i hali sotilmagan: $20,000 x 40% = $8,000."
     },
-    "FA-M02-B2-2": {
-      "prompt": "20X8 yil 30 sentyabr holatiga qayta baholash zaxirasi, $ da, qancha?",
-      "explanation": "Balans qiymati = $600,000 - $120,000 - $12,000 = $468,000. Ortiqcha = $700,000 - $468,000 = $232,000."
+    "FA-M02-B1-6": {
+      "prompt": "Pine Co guruhi uchun quyidagi ko‘rsatkichlarni hisoblang: 20X6 yil 31 dekabr da tugagan yil uchun konsolidatsiyalangan foyda yoki zarar hisoboti (ko‘chirma, $). Har bir summani $ da kiriting.",
+      "explanation": "Hisob-kitoblar ($):\n\n- Ash Co 9 oy sho‘ba kompaniya: tushum 480,000 × 9/12 = 360,000; tannarx 300,000 × 9/12 = 225,000; operatsion xarajatlar 60,000 × 9/12 = 45,000; foyda 90,000\n- **Tushum** = 900,000 + 360,000 − 60,000 guruh ichidagi = **1,200,000**\n- Amalga oshmagan foyda = 60,000 × 50/150 × 40% = 8,000 (tovarni Ash Co sotgan)\n- **Sotish tannarxi** = 540,000 + 225,000 − 60,000 + 8,000 = **713,000**\n- **Operatsion xarajatlar** = 160,000 + 45,000 + qadrsizlanish 10,000 = **215,000**\n- **Yil foydasi** = 1,200,000 − 713,000 − 215,000 = **272,000**\n- **Nazorat qilmaydigan ulush** = 20% × (90,000 − 8,000 − 10,000) = **14,400**\n- **Pine Co egalari** = 272,000 − 14,400 = **257,600**",
+      "statements": {
+        "titles": [
+          "Pine Co guruhi: 20X6 yil 31 dekabr da tugagan yil uchun konsolidatsiyalangan foyda yoki zarar hisoboti (ko‘chirma, $)"
+        ],
+        "labels": [
+          "Tushum",
+          "Sotish tannarxi",
+          "Operatsion xarajatlar",
+          "Yil foydasi",
+          "Nazorat qilmaydigan ulushga tegishli foyda",
+          "Ona kompaniya egalariga tegishli foyda"
+        ]
+      }
     },
-    "FA-M02-B2-3": {
-      "prompt": "20X8 yil 30 sentyabr holatiga emissiya daromadi, $ da, qancha?",
-      "explanation": "Yangi aksiyalar bo‘yicha emissiya daromadi = 100,000 x ($1.40 - $1.00) = $40,000. Emissiya daromadi = $50,000 + $40,000 = $90,000."
-    },
-    "FA-M02-B2-4": {
-      "prompt": "20X8 yil 30 sentyabr holatiga taqsimlanmagan foyda, $ da, qancha?",
-      "explanation": "$180,000 + foyda $79,500 - dividendlar $30,000 = $229,500."
-    },
-    "FA-M02-B2-5": {
-      "prompt": "20X8 yil 30 sentyabr holatiga Cedar Co ning jami kapitali qancha?",
-      "options": ["$951,500", "$719,500", "$911,500", "$981,500"],
-      "explanation": "Ustav kapitali $400,000 + emissiya daromadi $90,000 + qayta baholash zaxirasi $232,000 + taqsimlanmagan foyda $229,500 = $951,500.",
+    "FA-M02-B1-9": {
+      "prompt": "Yil davomida sotib olingan sho‘ba kompaniyani konsolidatsiya qilish haqidagi qaysi IKKITA fikr to‘g‘ri?",
+      "options": [
+        "Faqat sotib olish sanasidan keyingi sho‘ba kompaniya daromad va xarajatlari konsolidatsiya qilinadi",
+        "Sho‘ba kompaniyaning butun yil natijalari konsolidatsiya qilinadi, sotib olishgacha bo‘lgan qismi esa nazorat qilmaydigan ulush sifatida ko‘rsatiladi",
+        "Guruh ichidagi sotuvlar tushumdan ham, sotish tannarxidan ham chiqariladi",
+        "Amalga oshmagan foyda konsolidatsiyalangan tushumdan ayiriladi",
+        "Gudvil qadrsizlanishi hech qachon foyda yoki zararga yozilmaydi"
+      ],
+      "explanation": "Faqat sotib olishdan keyingi natijalar konsolidatsiya qilinadi, guruh ichidagi sotuvlar esa tushumdan ham, tannarxdan ham chiqariladi. Amalga oshmagan foyda tannarxni oshiradi, gudvil qadrsizlanishi — xarajat.",
       "optionNotes": [
         null,
-        "Bu yerda $232,000 lik qayta baholash zaxirasi tushirib qoldirilgan.",
-        "Bu yerda $40,000 yetishmaydi — har bir zaxira yil oxiridagi summada olinganini tekshiring.",
-        "Bu yerda $30,000 ortiqcha — yil moddalarini qayta qo‘shmasdan, yakuniy qoldiqlardan foydalaning."
+        "Sotib olishgacha bo‘lgan natijalar umuman konsolidatsiya qilinmaydi: ular nazorat qilmaydigan ulushga emas, sotib olingan sof aktivlarga kiradi.",
+        null,
+        "Amalga oshmagan foyda tannarxga qo‘shiladi (yakuniy zaxira kamroq); tushum faqat guruh ichidagi sotuvga kamayadi.",
+        "Gudvil qadrsizlanishi konsolidatsiyalangan foyda yoki zarar hisobotidagi xarajatdir."
       ]
+    },
+    "FA-M02-B2-6": {
+      "prompt": "Cedar Co ning 20X8 yil 30 sentyabr da tugagan yil uchun foyda yoki zarar hisobotini va 20X8 yil 30 sentyabr holatiga moliyaviy holat hisobotini tuzing. Har bir summani $000 da kiriting.",
+      "explanation": "Hisob-kitoblar ($000):\n\n- **Yakuniy zaxira** = 85 − (10 − 6) = 81\n- Amortizatsiya: binolar 500 × 2% = 10; uskunalar (200 − 80) × 25% = 30; jami 40\n- **Sotish tannarxi** = 70 + 540 − 81 + amortizatsiya 40 = **569**\n- Zaxira: 5% × 120 = 6; o‘zgarish = 6 − 4 = 2\n- **Ma’muriy xarajatlar** = 112 + zaxira o‘zgarishi 2 − oldindan to‘langan ijara 4 = **110**\n- **Moliyaviy xarajatlar** = 150 × 6% = **9** (4 to‘langan, 5 hisoblangan)\n- Soliqdan oldingi foyda = 960 − 569 − 64 − 110 − 9 = 208; **yil foydasi** = 208 − 30 = **178**\n- **Asosiy vositalar** = (500 − 100 − 10) + (200 − 80 − 30) = **480**\n- **Savdo va boshqa debitorlik qarzlari** = 120 − 6 + oldindan to‘lov 4 = **118**\n- **Taqsimlanmagan foyda** = 60 + 178 = **238**\n- **Savdo va boshqa kreditorlik qarzlari** = 66 + hisoblangan foiz 5 = **71**\n- Tekshiruv: aktivlar 480 + 81 + 118 + 120 = 799 = kapital va majburiyatlar 250 + 60 + 238 + 150 + 71 + 30",
+      "statements": {
+        "titles": [
+          "Cedar Co: 20X8 yil 30 sentyabr da tugagan yil uchun foyda yoki zarar hisoboti ($000)",
+          "Cedar Co: 20X8 yil 30 sentyabr holatiga moliyaviy holat hisoboti ($000)"
+        ],
+        "labels": [
+          "Tushum",
+          "Sotish tannarxi",
+          "Tijorat xarajatlari",
+          "Ma’muriy xarajatlar",
+          "Moliyaviy xarajatlar",
+          "Foyda solig‘i xarajati",
+          "Yil foydasi",
+          "Asosiy vositalar",
+          "Zaxiralar",
+          "Savdo va boshqa debitorlik qarzlari",
+          "Taqsimlanmagan foyda",
+          "Uzoq muddatli majburiyatlar: 6% li obligatsiyalar",
+          "Savdo va boshqa kreditorlik qarzlari",
+          "To‘lanadigan foyda solig‘i",
+          "Jami kapital va majburiyatlar"
+        ]
+      }
     }
   },
   "cases": {
@@ -446,7 +469,7 @@
     },
     "FA-M02-B2": {
       "title": "Cedar Co",
-      "scenario": "Cedar Co ning 20X8 yil 30 sentyabrda tugagan yil uchun dastlabki foydasi $95,000. O‘sha sanadagi sinov balansidan ko‘chirma:\n\n| | $ |\n| --- | ---: |\n| Har biri $1 lik oddiy aksiyalar | 300,000 |\n| Emissiya daromadi | 50,000 |\n| 20X7 yil 1 oktyabr holatiga taqsimlanmagan foyda | 180,000 |\n| Ko‘chmas mulk boshlang‘ich qiymatda | 600,000 |\n| Ko‘chmas mulk: 20X7 yil 1 oktyabr holatiga to‘plangan amortizatsiya | 120,000 |\n| To‘langan dividendlar | 30,000 |\n| Suspense hisobi (kredit) | 140,000 |\n\nQuyidagilar hali hisobga olinmagan:\n\n1. Ko‘chmas mulkning yillik amortizatsiyasi, boshlang‘ich qiymatdan yiliga 2% (to‘g‘ri chiziqli).\n2. 20X8 yil sentyabr uchun $3,500 ish haqi to‘lanmagan va hisoblanmagan.\n3. 20X8 yil 1 sentyabrda Cedar Co har biri $1 lik 100,000 oddiy aksiyani bir aksiyasi $1.40 dan chiqardi. Olingan pul suspense hisobining kreditiga yozilgan.\n4. 20X8 yil 30 sentyabrda, yillik amortizatsiya hisoblangandan keyin, ko‘chmas mulk $700,000 ga qayta baholandi."
+      "scenario": "Cedar Co moliyaviy hisobotini 20X8 yil 30 sentyabr holatiga tuzadi. Shu sanada bosh daftardan quyidagi sinov balansi tuzilgan:\n\n| Hisob | Dt $000 | Kt $000 |\n| --- | ---: | ---: |\n| Tushum |  | 960 |\n| 20X7 yil 1 oktyabr dagi zaxiralar | 70 |  |\n| Xaridlar | 540 |  |\n| Tijorat xarajatlari | 64 |  |\n| Ma’muriy xarajatlar | 112 |  |\n| Binolar qiymati | 500 |  |\n| Binolar: 20X7 yil 1 oktyabr dagi jamg‘arilgan amortizatsiya |  | 100 |\n| Uskunalar qiymati | 200 |  |\n| Uskunalar: 20X7 yil 1 oktyabr dagi jamg‘arilgan amortizatsiya |  | 80 |\n| Savdo debitorlik qarzlari | 120 |  |\n| 20X7 yil 1 oktyabr dagi shubhali qarzlar zaxirasi |  | 4 |\n| Bankdagi pul | 120 |  |\n| Savdo kreditorlik qarzlari |  | 66 |\n| 6% li obligatsiyalar, 20Y4 da so‘ndiriladi |  | 150 |\n| Obligatsiyalar bo‘yicha to‘langan foizlar | 4 |  |\n| Har biri $1 lik oddiy aksiyalar |  | 250 |\n| Emissiya daromadi |  | 60 |\n| 20X7 yil 1 oktyabr dagi taqsimlanmagan foyda |  | 60 |\n| **Jami** | **1,730** | **1,730** |\n\nQo‘shimcha ma’lumot:\n\n1. 20X8 yil 30 sentyabr dagi inventarizatsiya zaxiralarni $85,000 tannarxda baholadi. Bunga tannarxi $10,000 bo‘lgan, endi faqat $6,000 ga sotish mumkin bo‘lgan tovarlar kiradi.\n2. Binolar yiliga qiymatning 2% i miqdorida amortizatsiya qilinadi. Uskunalar yiliga 25% kamayib boruvchi qoldiq usulida amortizatsiya qilinadi. Amortizatsiya sotish tannarxiga yoziladi.\n3. Ma’muriy xarajatlarga 20X9 yil 30 sentyabr gacha bo‘lgan davr uchun oldindan to‘langan $4,000 lik ijara kiradi.\n4. Shubhali qarzlar zaxirasi savdo debitorlik qarzlarining 5% i bo‘lishi kerak. O‘zgarish ma’muriy xarajatlarga yoziladi.\n5. Obligatsiyalar bo‘yicha to‘liq yil uchun foiz to‘lanishi kerak.\n6. Yil uchun foyda solig‘i $30,000 ga baholangan."
     }
   }
 }

@@ -349,23 +349,7 @@
         "Uzoq muddatli kreditni pul sifatida saqlash joriy aktivlarni oshiradi, koeffitsiyent oshardi."
       ]
     },
-    "FA-M04-B1-1": {
-      "prompt": "Hazel Co ni sotib olishda qancha gudvill, $ da, yuzaga keladi?",
-      "explanation": "Sotib olish sanasidagi sof aktivlar = $1,000,000 + $900,000 + $200,000 = $2,100,000. Gudvill = $2,000,000 + $780,000 - $2,100,000 = $680,000."
-    },
-    "FA-M04-B1-2": {
-      "prompt": "20X8 yil 30 sentyabr holatiga konsolidatsiyalangan asosiy vositalar, $ da, qancha?",
-      "explanation": "Haqqoniy qiymatga oshirish bo‘yicha qo‘shimcha amortizatsiya = $200,000 / 5 = yiliga $40,000 x 2 yil = $80,000. Asosiy vositalar = $2,500,000 + $1,600,000 + $200,000 - $80,000 = $4,220,000."
-    },
-    "FA-M04-B1-3": {
-      "prompt": "20X8 yil 30 sentyabr holatiga nazorat qilmaydigan ulush, $ da, qancha?",
-      "explanation": "Sotib olishdan keyingi foyda = $1,250,000 - $900,000 - qo‘shimcha amortizatsiya $80,000 = $270,000. Nazorat qilmaydigan ulush = $780,000 + 30% x $270,000 = $861,000."
-    },
-    "FA-M04-B1-4": {
-      "prompt": "20X8 yil 30 sentyabr holatiga konsolidatsiyalangan taqsimlanmagan foyda, $ da, qancha?",
-      "explanation": "$3,400,000 + 70% x $270,000 = $3,400,000 + $189,000 = $3,589,000."
-    },
-    "FA-M04-B1-5": {
+    "FA-M04-B1-7": {
       "prompt": "Agar Rowan Co nazorat qilmaydigan ulushni Hazel Co sof aktivlaridagi mutanosib ulushi bo‘yicha o‘lchaganda, gudvill qancha bo‘lardi?",
       "options": ["$530,000", "$680,000", "$780,000", "$150,000"],
       "explanation": "Nazorat qilmaydigan ulush = 30% x $2,100,000 = $630,000. Gudvill = $2,000,000 + $630,000 - $2,100,000 = $530,000.",
@@ -376,37 +360,64 @@
         "$150,000 — ulushning ikki o‘lchovi orasidagi farq, gudvill emas."
       ]
     },
-    "FA-M04-B2-1": {
-      "prompt": "Yil uchun operatsiyalardan olingan pul mablag‘lari, $ da, qancha?",
-      "explanation": "$210,000 + moliyaviy xarajatlar $12,000 + amortizatsiya $45,000 - sotuvdan foyda $6,000 - zaxiralar oshishi $15,000 + debitorlik kamayishi $6,000 + kreditorlik oshishi $9,000 = $261,000."
+    "FA-M04-B1-6": {
+      "prompt": "Rowan Co guruhi uchun quyidagi ko‘rsatkichlarni hisoblang: 20X8 yil 30 sentyabr holatiga konsolidatsiyalangan moliyaviy holat hisoboti (ko‘chirma, $). Har bir summani $ da kiriting.",
+      "explanation": "Hisob-kitoblar ($):\n\n- **Gudvil** = 2,000,000 + 780,000 − (1,000,000 + 900,000 + 200,000) = **680,000**\n- Uskunani oshirish bo‘yicha qo‘shimcha amortizatsiya = 200,000 ÷ 5 × 2 yil = 80,000\n- **Asosiy vositalar** = 2,500,000 + 1,600,000 + 200,000 − 80,000 = **4,220,000**\n- Sotib olishdan keyingi foyda = 1,250,000 − 900,000 − 80,000 = 270,000\n- **Nazorat qilmaydigan ulush** = 780,000 + 30% × 270,000 = **861,000**\n- **Taqsimlanmagan foyda** = 3,400,000 + 70% × 270,000 = **3,589,000**",
+      "statements": {
+        "titles": [
+          "Rowan Co guruhi: 20X8 yil 30 sentyabr holatiga konsolidatsiyalangan moliyaviy holat hisoboti (ko‘chirma, $)"
+        ],
+        "labels": ["Gudvil", "Asosiy vositalar", "Nazorat qilmaydigan ulush", "Taqsimlanmagan foyda"]
+      }
     },
-    "FA-M04-B2-2": {
-      "prompt": "Yil davomida qancha foyda solig‘i, $ da, to‘langan?",
-      "explanation": "$38,000 + $47,000 - $44,000 = $41,000."
+    "FA-M04-B1-8": {
+      "prompt": "Sotib olish sanasidan 20X8 yil 30 sentyabrgacha adolatli qiymatga tuzatish bo‘yicha jami qo‘shimcha amortizatsiya, $ da, qancha?",
+      "explanation": "$200,000 lik oshirish 5 yil davomida amortizatsiya qilinadi: yiliga $40,000. 20X6 yil 1 oktyabrdan 20X8 yil 30 sentyabrgacha — 2 yil: $40,000 × 2 = $80,000."
     },
-    "FA-M04-B2-3": {
-      "prompt": "Asosiy vositalarni sotib olish uchun qancha pul, $ da, to‘langan?",
-      "explanation": "$480,000 - amortizatsiya $45,000 - chiqib ketish $22,000 + kirimlar = $560,000, demak kirimlar = $147,000."
-    },
-    "FA-M04-B2-4": {
-      "prompt": "Moliyaviy faoliyatdan sof pul chiqimi, $ da, qancha?",
-      "explanation": "Aksiya emissiyasi +$80,000, kredit qaytarildi -$50,000, to‘langan dividendlar -$40,000 = -$10,000, ya’ni $10,000 sof chiqim."
-    },
-    "FA-M04-B2-5": {
-      "prompt": "Uskunani sotish pul oqimlari hisobotida qanday ko‘rsatiladi?",
+    "FA-M04-B1-9": {
+      "prompt": "Quyidagilardan qaysi IKKITASI sotib olish sanasida adolatli qiymatda baholanadi?",
       "options": [
-        "$28,000 lik investitsion kirim",
-        "$6,000 lik operatsion kirim",
-        "$22,000 lik investitsion kirim",
-        "$28,000 lik moliyaviy kirim"
+        "Sho‘ba kompaniyaning aniqlanadigan sof aktivlari",
+        "Ona kompaniyaning o‘z asosiy vositalari",
+        "Adolatli qiymat usuli tanlanganda nazorat qilmaydigan ulush",
+        "Gudvil",
+        "Ona kompaniyaning taqsimlanmagan foydasi"
       ],
-      "explanation": "Tushum = balans qiymati $22,000 + foyda $6,000 = $28,000, investitsion faoliyatda ko‘rsatiladi. $6,000 foyda operatsion bo‘limda ayiriladi.",
+      "explanation": "IFRS 3 bo‘yicha sho‘baning aniqlanadigan sof aktivlari sotib olish sanasida adolatli qiymatda baholanadi, adolatli qiymat usuli tanlansa nazorat qilmaydigan ulush ham. Gudvil — qoldiq.",
       "optionNotes": [
         null,
-        "Foyda pul oqimi emas; u operatsion bo‘limda foydadan ayiriladi.",
-        "$22,000 — balans qiymati; olingan pul $6,000 foydani ham o‘z ichiga oladi.",
-        "Uskunani sotish moliyaviy emas, investitsion faoliyat."
+        "Sotib olishda ona kompaniyaning o‘z aktivlari qayta baholanmaydi — faqat sho‘baning sof aktivlari.",
+        null,
+        "Gudvil — qoldiq: to‘lov plyus nazorat qilmaydigan ulush minus sof aktivlar, adolatli qiymat emas.",
+        "Ona kompaniyaning taqsimlanmagan foydasi qayta baholanmaydi; faqat sho‘baning sotib olishdan keyingi ulushi qo‘shiladi."
       ]
+    },
+    "FA-M04-B2-6": {
+      "prompt": "Larch Co ning 20X7 yil 31 dekabr da tugagan yil uchun foyda yoki zarar hisobotini va 20X7 yil 31 dekabr holatiga moliyaviy holat hisobotini tuzing. Har bir summani $000 da kiriting.",
+      "explanation": "Hisob-kitoblar ($000):\n\n- **Yakuniy zaxira** = 74 − (9 − 4) = 69\n- Amortizatsiya: binolar 400 × 4% = 16; uskunalar (160 − 60) × 20% = 20; jami 36\n- **Sotish tannarxi** = 60 + 500 − 69 + amortizatsiya 36 = **527**\n- Zaxira: 3% × 100 = 3; o‘zgarish = 3 − 5 = -2\n- **Ma’muriy xarajatlar** = 105 − zaxira o‘zgarishi 2 − oldindan to‘langan sug‘urta 6 = **97**\n- **Moliyaviy xarajatlar** = 100 × 10% = **10** (5 to‘langan, 5 hisoblangan)\n- Soliqdan oldingi foyda = 880 − 527 − 50 − 97 − 10 = 196; **yil foydasi** = 196 − 25 = **171**\n- **Asosiy vositalar** = (400 − 80 − 16) + (160 − 60 − 20) = **384**\n- **Savdo va boshqa debitorlik qarzlari** = 100 − 3 + oldindan to‘lov 6 = **103**\n- **Taqsimlanmagan foyda** = 90 + 171 = **261**\n- **Savdo va boshqa kreditorlik qarzlari** = 58 + hisoblangan foiz 5 = **63**\n- Tekshiruv: aktivlar 384 + 69 + 103 + 133 = 689 = kapital va majburiyatlar 200 + 40 + 261 + 100 + 63 + 25",
+      "statements": {
+        "titles": [
+          "Larch Co: 20X7 yil 31 dekabr da tugagan yil uchun foyda yoki zarar hisoboti ($000)",
+          "Larch Co: 20X7 yil 31 dekabr holatiga moliyaviy holat hisoboti ($000)"
+        ],
+        "labels": [
+          "Tushum",
+          "Sotish tannarxi",
+          "Tijorat xarajatlari",
+          "Ma’muriy xarajatlar",
+          "Moliyaviy xarajatlar",
+          "Foyda solig‘i xarajati",
+          "Yil foydasi",
+          "Asosiy vositalar",
+          "Zaxiralar",
+          "Savdo va boshqa debitorlik qarzlari",
+          "Taqsimlanmagan foyda",
+          "Uzoq muddatli majburiyatlar: 10% li obligatsiyalar",
+          "Savdo va boshqa kreditorlik qarzlari",
+          "To‘lanadigan foyda solig‘i",
+          "Jami kapital va majburiyatlar"
+        ]
+      }
     }
   },
   "cases": {
@@ -416,7 +427,7 @@
     },
     "FA-M04-B2": {
       "title": "Larch Co",
-      "scenario": "Larch Co 20X7 yil 31 dekabrda tugagan yil uchun pul oqimlari hisobotini bilvosita usulda tayyorlamoqda.\n\nSoliqqa tortishgacha foyda $12,000 moliyaviy xarajatlar va $45,000 amortizatsiya olingandan keyin hamda $6,000 uskuna sotishdan foydadan keyin $210,000 ni tashkil etdi. Sotilgan uskunaning balans qiymati $22,000 edi. Yillik foyda solig‘i xarajati $47,000. Barcha moliyaviy xarajatlar yil ichida to‘langan. Larch Co to‘langan dividendlarni moliyaviy faoliyatga kiritadi; $40,000 dividend to‘langan.\n\n| | 31 dek 20X7 $ | 31 dek 20X6 $ |\n| --- | ---: | ---: |\n| Asosiy vositalar | 560,000 | 480,000 |\n| Zaxiralar | 110,000 | 95,000 |\n| Savdo debitorlik qarzlari | 64,000 | 70,000 |\n| Savdo kreditorlik qarzlari | 61,000 | 52,000 |\n| To‘lanadigan foyda solig‘i | 44,000 | 38,000 |\n| Oddiy aksiyalar va emissiya daromadi | 380,000 | 300,000 |\n| Bank krediti | 100,000 | 150,000 |\n\nAsosiy vositalar qayta baholanmagan."
+      "scenario": "Larch Co moliyaviy hisobotini 20X7 yil 31 dekabr holatiga tuzadi. Shu sanada bosh daftardan quyidagi sinov balansi tuzilgan:\n\n| Hisob | Dt $000 | Kt $000 |\n| --- | ---: | ---: |\n| Tushum |  | 880 |\n| 20X7 yil 1 yanvar dagi zaxiralar | 60 |  |\n| Xaridlar | 500 |  |\n| Tijorat xarajatlari | 50 |  |\n| Ma’muriy xarajatlar | 105 |  |\n| Binolar qiymati | 400 |  |\n| Binolar: 20X7 yil 1 yanvar dagi jamg‘arilgan amortizatsiya |  | 80 |\n| Uskunalar qiymati | 160 |  |\n| Uskunalar: 20X7 yil 1 yanvar dagi jamg‘arilgan amortizatsiya |  | 60 |\n| Savdo debitorlik qarzlari | 100 |  |\n| 20X7 yil 1 yanvar dagi shubhali qarzlar zaxirasi |  | 5 |\n| Bankdagi pul | 133 |  |\n| Savdo kreditorlik qarzlari |  | 58 |\n| 10% li obligatsiyalar, 20Y3 da so‘ndiriladi |  | 100 |\n| Obligatsiyalar bo‘yicha to‘langan foizlar | 5 |  |\n| Har biri $1 lik oddiy aksiyalar |  | 200 |\n| Emissiya daromadi |  | 40 |\n| 20X7 yil 1 yanvar dagi taqsimlanmagan foyda |  | 90 |\n| **Jami** | **1,513** | **1,513** |\n\nQo‘shimcha ma’lumot:\n\n1. 20X7 yil 31 dekabr dagi inventarizatsiya zaxiralarni $74,000 tannarxda baholadi. Bunga tannarxi $9,000 bo‘lgan, endi faqat $4,000 ga sotish mumkin bo‘lgan tovarlar kiradi.\n2. Binolar yiliga qiymatning 4% i miqdorida amortizatsiya qilinadi. Uskunalar yiliga 20% kamayib boruvchi qoldiq usulida amortizatsiya qilinadi. Amortizatsiya sotish tannarxiga yoziladi.\n3. Ma’muriy xarajatlarga 20X8 yil 31 mart gacha bo‘lgan davr uchun oldindan to‘langan $6,000 lik sug‘urta kiradi.\n4. Shubhali qarzlar zaxirasi savdo debitorlik qarzlarining 3% i bo‘lishi kerak. O‘zgarish ma’muriy xarajatlarga yoziladi.\n5. Obligatsiyalar bo‘yicha to‘liq yil uchun foiz to‘lanishi kerak.\n6. Yil uchun foyda solig‘i $25,000 ga baholangan."
     }
   }
 }

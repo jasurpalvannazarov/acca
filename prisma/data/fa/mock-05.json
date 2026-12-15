@@ -4,241 +4,732 @@
   "durationMinutes": 120,
   "passPercent": 50,
   "sectionA": [
-    { "id": "FA-M05-A01", "area": "A", "type": "single", "marks": 2,
+    {
+      "id": "FA-M05-A01",
+      "area": "A",
+      "type": "single",
+      "marks": 2,
       "prompt": "Financial statements help users assess management's stewardship. What does this mean?",
-      "options": ["Assessing how efficiently and effectively management has used the entity's resources", "Calculating the tax the entity must pay", "Preparing next year's budget", "Setting the entity's share price"],
+      "options": [
+        "Assessing how efficiently and effectively management has used the entity's resources",
+        "Calculating the tax the entity must pay",
+        "Preparing next year's budget",
+        "Setting the entity's share price"
+      ],
       "correct": [0],
-      "optionNotes": [null, "Tax is calculated under tax law; stewardship is about how management used the resources.", "Budgets are management accounting, not stewardship reporting.", "The market sets the share price; financial statements do not."],
-      "explanation": "Stewardship information helps users judge how well management has discharged its responsibility for the entity's economic resources." },
-    { "id": "FA-M05-A02", "area": "A", "type": "truefalse", "marks": 2,
+      "optionNotes": [
+        null,
+        "Tax is calculated under tax law; stewardship is about how management used the resources.",
+        "Budgets are management accounting, not stewardship reporting.",
+        "The market sets the share price; financial statements do not."
+      ],
+      "explanation": "Stewardship information helps users judge how well management has discharged its responsibility for the entity's economic resources."
+    },
+    {
+      "id": "FA-M05-A02",
+      "area": "A",
+      "type": "truefalse",
+      "marks": 2,
       "prompt": "Under the business entity concept, a company's financial statements treat the business as separate from its owners.",
       "options": ["True", "False"],
       "correct": [0],
-      "optionNotes": [null, "The business entity concept is exactly this separation — the owner's private affairs are excluded."],
-      "explanation": "True. Only the business's own transactions are recorded; the owners' private affairs are kept out." },
-    { "id": "FA-M05-A03", "area": "B", "type": "single", "marks": 2,
+      "optionNotes": [
+        null,
+        "The business entity concept is exactly this separation — the owner's private affairs are excluded."
+      ],
+      "explanation": "True. Only the business's own transactions are recorded; the owners' private affairs are kept out."
+    },
+    {
+      "id": "FA-M05-A03",
+      "area": "B",
+      "type": "single",
+      "marks": 2,
       "prompt": "Which measurement basis records an asset at the amount paid to acquire it?",
       "options": ["Historical cost", "Current value", "Fair value", "Value in use"],
       "correct": [0],
-      "optionNotes": [null, "Current value bases (fair value, value in use, current cost) use today's values, not the price paid.", "Fair value is an exit price at the measurement date, not the amount originally paid.", "Value in use is the present value of future cash flows from using the asset."],
-      "explanation": "Historical cost is based on the price of the transaction that created the asset." },
-    { "id": "FA-M05-A04", "area": "B", "type": "single", "marks": 2,
+      "optionNotes": [
+        null,
+        "Current value bases (fair value, value in use, current cost) use today's values, not the price paid.",
+        "Fair value is an exit price at the measurement date, not the amount originally paid.",
+        "Value in use is the present value of future cash flows from using the asset."
+      ],
+      "explanation": "Historical cost is based on the price of the transaction that created the asset."
+    },
+    {
+      "id": "FA-M05-A04",
+      "area": "B",
+      "type": "single",
+      "marks": 2,
       "prompt": "How does the Conceptual Framework define income?",
-      "options": ["Increases in assets or decreases in liabilities that result in increases in equity, other than contributions from holders of equity claims", "Cash received from customers", "Any increase in assets", "Revenue less cost of sales"],
+      "options": [
+        "Increases in assets or decreases in liabilities that result in increases in equity, other than contributions from holders of equity claims",
+        "Cash received from customers",
+        "Any increase in assets",
+        "Revenue less cost of sales"
+      ],
       "correct": [0],
-      "optionNotes": [null, "Income is not limited to cash; credit sales are income before any cash is received.", "An asset increase from a loan or an owner's contribution is not income.", "Revenue less cost of sales is gross profit, not the definition of income."],
-      "explanation": "Income is defined through changes in assets and liabilities that increase equity, excluding contributions from owners." },
-    { "id": "FA-M05-A05", "area": "C", "type": "single", "marks": 2,
+      "optionNotes": [
+        null,
+        "Income is not limited to cash; credit sales are income before any cash is received.",
+        "An asset increase from a loan or an owner's contribution is not income.",
+        "Revenue less cost of sales is gross profit, not the definition of income."
+      ],
+      "explanation": "Income is defined through changes in assets and liabilities that increase equity, excluding contributions from owners."
+    },
+    {
+      "id": "FA-M05-A05",
+      "area": "C",
+      "type": "single",
+      "marks": 2,
       "prompt": "In which book of prime entry would a business record the purchase of a delivery van on credit?",
       "options": ["The journal", "The purchase day book", "The cash book", "The sales day book"],
       "correct": [0],
-      "optionNotes": [null, "The purchase day book is only for credit purchases of goods for resale.", "No cash moves on a credit purchase, so it is not in the cash book.", "The sales day book records credit sales, not purchases."],
-      "explanation": "The purchase day book is for credit purchases of goods for resale. Unusual items such as non-current assets bought on credit go through the journal." },
-    { "id": "FA-M05-A06", "area": "C", "type": "number", "marks": 2,
+      "optionNotes": [
+        null,
+        "The purchase day book is only for credit purchases of goods for resale.",
+        "No cash moves on a credit purchase, so it is not in the cash book.",
+        "The sales day book records credit sales, not purchases."
+      ],
+      "explanation": "The purchase day book is for credit purchases of goods for resale. Unusual items such as non-current assets bought on credit go through the journal."
+    },
+    {
+      "id": "FA-M05-A06",
+      "area": "C",
+      "type": "number",
+      "marks": 2,
       "prompt": "At the year end Pia's business has assets of $145,000 and liabilities of $38,000. During the year her profit was $25,000 and her drawings were $12,000. No capital was introduced. What was her capital, in $, at the start of the year?",
       "correct": 94000,
-      "explanation": "Closing capital = $145,000 - $38,000 = $107,000 = opening capital + $25,000 - $12,000. Opening capital = $94,000." },
-    { "id": "FA-M05-A07", "area": "D", "type": "number", "marks": 2,
+      "explanation": "Closing capital = $145,000 - $38,000 = $107,000 = opening capital + $25,000 - $12,000. Opening capital = $94,000."
+    },
+    {
+      "id": "FA-M05-A07",
+      "area": "D",
+      "type": "number",
+      "marks": 2,
       "prompt": "Goods with a list price of $2,000 are sold with a trade discount of 10%. Sales tax at 20% is charged on the net amount. What is the invoice total, in $?",
       "correct": 2160,
-      "explanation": "Net of trade discount = $2,000 x 90% = $1,800. Sales tax = $360. Invoice total = $2,160." },
-    { "id": "FA-M05-A08", "area": "D", "type": "single", "marks": 2,
+      "explanation": "Net of trade discount = $2,000 x 90% = $1,800. Sales tax = $360. Invoice total = $2,160."
+    },
+    {
+      "id": "FA-M05-A08",
+      "area": "D",
+      "type": "single",
+      "marks": 2,
       "prompt": "Which inventory cost formula is NOT permitted by IAS 2?",
-      "options": ["First in, first out (FIFO)", "Weighted average cost", "Last in, first out (LIFO)", "Specific identification of individual costs"],
+      "options": [
+        "First in, first out (FIFO)",
+        "Weighted average cost",
+        "Last in, first out (LIFO)",
+        "Specific identification of individual costs"
+      ],
       "correct": [2],
-      "optionNotes": ["FIFO is permitted by IAS 2.", "Weighted average cost is permitted by IAS 2.", null, "Specific identification is required for items that are not interchangeable."],
-      "explanation": "IAS 2 permits FIFO, weighted average and, for items that are not interchangeable, specific identification. LIFO is prohibited." },
-    { "id": "FA-M05-A09", "area": "D", "type": "number", "marks": 2,
+      "optionNotes": [
+        "FIFO is permitted by IAS 2.",
+        "Weighted average cost is permitted by IAS 2.",
+        null,
+        "Specific identification is required for items that are not interchangeable."
+      ],
+      "explanation": "IAS 2 permits FIFO, weighted average and, for items that are not interchangeable, specific identification. LIFO is prohibited."
+    },
+    {
+      "id": "FA-M05-A09",
+      "area": "D",
+      "type": "number",
+      "marks": 2,
       "prompt": "Rina Co holds three products: X (cost $4,000, NRV $5,500), Y (cost $6,000, NRV $4,800) and Z (cost $3,000, NRV $3,200). At what total value, in $, should inventory be stated?",
       "correct": 11800,
-      "explanation": "Each item is valued separately at the lower of cost and NRV: X $4,000 + Y $4,800 + Z $3,000 = $11,800." },
-    { "id": "FA-M05-A10", "area": "D", "type": "number", "marks": 2,
+      "explanation": "Each item is valued separately at the lower of cost and NRV: X $4,000 + Y $4,800 + Z $3,000 = $11,800."
+    },
+    {
+      "id": "FA-M05-A10",
+      "area": "D",
+      "type": "number",
+      "marks": 2,
       "prompt": "Equipment was bought on 1 October 20X5 for $32,000. It is depreciated at 25% a year on the reducing balance basis, time-apportioned in the year of purchase. The year end is 31 December. What is its carrying amount, in $, at 31 December 20X6?",
       "correct": 22500,
-      "explanation": "20X5: $32,000 x 25% x 3/12 = $2,000, leaving $30,000. 20X6: $30,000 x 25% = $7,500, leaving $22,500." },
-    { "id": "FA-M05-A11", "area": "D", "type": "single", "marks": 2,
+      "explanation": "20X5: $32,000 x 25% x 3/12 = $2,000, leaving $30,000. 20X6: $30,000 x 25% = $7,500, leaving $22,500."
+    },
+    {
+      "id": "FA-M05-A11",
+      "area": "D",
+      "type": "single",
+      "marks": 2,
       "prompt": "A machine that cost $45,000, with accumulated depreciation of $30,000, was sold for $18,000. What is the result on disposal?",
       "options": ["Profit of $3,000", "Loss of $3,000", "Profit of $18,000", "Loss of $15,000"],
       "correct": [0],
-      "optionNotes": [null, "Proceeds ($18,000) are above the carrying amount ($15,000), so it is a profit, not a loss.", "$18,000 is the proceeds; the profit is only the excess over the carrying amount.", "$15,000 is the carrying amount, not the result."],
-      "explanation": "Carrying amount = $15,000. Proceeds of $18,000 exceed it by $3,000, a profit." },
-    { "id": "FA-M05-A12", "area": "D", "type": "single", "marks": 2,
+      "optionNotes": [
+        null,
+        "Proceeds ($18,000) are above the carrying amount ($15,000), so it is a profit, not a loss.",
+        "$18,000 is the proceeds; the profit is only the excess over the carrying amount.",
+        "$15,000 is the carrying amount, not the result."
+      ],
+      "explanation": "Carrying amount = $15,000. Proceeds of $18,000 exceed it by $3,000, a profit."
+    },
+    {
+      "id": "FA-M05-A12",
+      "area": "D",
+      "type": "single",
+      "marks": 2,
       "prompt": "Under IAS 16, if one item of property, plant and equipment is revalued, what else must be revalued?",
-      "options": ["The entire class of assets to which it belongs", "Nothing else", "All property, plant and equipment of the entity", "All non-current assets, including intangibles"],
+      "options": [
+        "The entire class of assets to which it belongs",
+        "Nothing else",
+        "All property, plant and equipment of the entity",
+        "All non-current assets, including intangibles"
+      ],
       "correct": [0],
-      "optionNotes": [null, "Revaluing one item alone would allow selective revaluation, which IAS 16 forbids.", "Only the class of the asset (e.g. all land and buildings) is revalued, not all PPE.", "Intangibles follow IAS 38; IAS 16 only requires the class of PPE to be revalued."],
-      "explanation": "IAS 16 requires the whole class of assets to be revalued, to avoid selective revaluation." },
-    { "id": "FA-M05-A13", "area": "D", "type": "multi", "marks": 2,
+      "optionNotes": [
+        null,
+        "Revaluing one item alone would allow selective revaluation, which IAS 16 forbids.",
+        "Only the class of the asset (e.g. all land and buildings) is revalued, not all PPE.",
+        "Intangibles follow IAS 38; IAS 16 only requires the class of PPE to be revalued."
+      ],
+      "explanation": "IAS 16 requires the whole class of assets to be revalued, to avoid selective revaluation."
+    },
+    {
+      "id": "FA-M05-A13",
+      "area": "D",
+      "type": "multi",
+      "marks": 2,
       "prompt": "Which TWO of the following are always recognised as expenses rather than as intangible assets?",
-      "options": ["Research expenditure", "A purchased patent", "Internally generated goodwill", "Development costs meeting the IAS 38 criteria", "A purchased software licence"],
+      "options": [
+        "Research expenditure",
+        "A purchased patent",
+        "Internally generated goodwill",
+        "Development costs meeting the IAS 38 criteria",
+        "A purchased software licence"
+      ],
       "correct": [0, 2],
-      "optionNotes": [null, "A purchased patent has a reliable cost and is recognised as an intangible asset.", null, "Development costs meeting all the criteria must be capitalised.", "A purchased software licence is an intangible asset."],
-      "explanation": "Research costs and internally generated goodwill can never be capitalised. Purchased patents and licences, and qualifying development costs, are intangible assets." },
-    { "id": "FA-M05-A14", "area": "D", "type": "number", "marks": 2,
+      "optionNotes": [
+        null,
+        "A purchased patent has a reliable cost and is recognised as an intangible asset.",
+        null,
+        "Development costs meeting all the criteria must be capitalised.",
+        "A purchased software licence is an intangible asset."
+      ],
+      "explanation": "Research costs and internally generated goodwill can never be capitalised. Purchased patents and licences, and qualifying development costs, are intangible assets."
+    },
+    {
+      "id": "FA-M05-A14",
+      "area": "D",
+      "type": "number",
+      "marks": 2,
       "prompt": "Sela Co's year end is 31 December. At 1 January 20X6 property tax of $2,100 was prepaid for January to March 20X6. On 1 April 20X6 it paid $9,600 for the year to 31 March 20X7. What is the property tax expense, in $, for 20X6?",
       "correct": 9300,
-      "explanation": "Opening prepayment $2,100 + $9,600 x 9/12 ($7,200) = $9,300." },
-    { "id": "FA-M05-A15", "area": "D", "type": "single", "marks": 2,
+      "explanation": "Opening prepayment $2,100 + $9,600 x 9/12 ($7,200) = $9,300."
+    },
+    {
+      "id": "FA-M05-A15",
+      "area": "D",
+      "type": "single",
+      "marks": 2,
       "prompt": "How is the allowance for receivables presented in the statement of financial position?",
-      "options": ["Deducted from trade receivables within current assets", "As a current liability", "As a non-current liability", "Within equity"],
+      "options": [
+        "Deducted from trade receivables within current assets",
+        "As a current liability",
+        "As a non-current liability",
+        "Within equity"
+      ],
       "correct": [0],
-      "optionNotes": [null, "The allowance is not an amount owed to anyone — it reduces an asset.", "The allowance is not a liability at all.", "The allowance reduces receivables; it is not part of equity."],
-      "explanation": "The allowance reduces receivables to the amount expected to be collected, so it is deducted from trade receivables." },
-    { "id": "FA-M05-A16", "area": "D", "type": "number", "marks": 2,
+      "optionNotes": [
+        null,
+        "The allowance is not an amount owed to anyone — it reduces an asset.",
+        "The allowance is not a liability at all.",
+        "The allowance reduces receivables; it is not part of equity."
+      ],
+      "explanation": "The allowance reduces receivables to the amount expected to be collected, so it is deducted from trade receivables."
+    },
+    {
+      "id": "FA-M05-A16",
+      "area": "D",
+      "type": "number",
+      "marks": 2,
       "prompt": "Tavo Co's warranty provision was $24,000 at the start of the year. Claims of $9,000 were paid during the year and charged against the provision. At the year end the provision needs to be $31,000. What is the charge, in $, to profit or loss for the year?",
       "correct": 16000,
-      "explanation": "Balance after claims = $24,000 - $9,000 = $15,000. Increase needed = $31,000 - $15,000 = $16,000." },
-    { "id": "FA-M05-A17", "area": "D", "type": "single", "marks": 2,
+      "explanation": "Balance after claims = $24,000 - $9,000 = $15,000. Increase needed = $31,000 - $15,000 = $16,000."
+    },
+    {
+      "id": "FA-M05-A17",
+      "area": "D",
+      "type": "single",
+      "marks": 2,
       "prompt": "What is the effect of a bonus issue of shares on a company's total equity?",
-      "options": ["No change", "Increase by the nominal value of the shares issued", "Decrease by the nominal value of the shares issued", "Increase by the market value of the shares issued"],
+      "options": [
+        "No change",
+        "Increase by the nominal value of the shares issued",
+        "Decrease by the nominal value of the shares issued",
+        "Increase by the market value of the shares issued"
+      ],
       "correct": [0],
-      "optionNotes": [null, "No cash comes in — reserves are only reclassified as share capital.", "Equity does not fall; one reserve moves into share capital.", "Market value is irrelevant and no resources are received."],
-      "explanation": "A bonus issue moves amounts from reserves into share capital. No cash is received, so total equity does not change." },
-    { "id": "FA-M05-A18", "area": "D", "type": "number", "marks": 2,
+      "optionNotes": [
+        null,
+        "No cash comes in — reserves are only reclassified as share capital.",
+        "Equity does not fall; one reserve moves into share capital.",
+        "Market value is irrelevant and no resources are received."
+      ],
+      "explanation": "A bonus issue moves amounts from reserves into share capital. No cash is received, so total equity does not change."
+    },
+    {
+      "id": "FA-M05-A18",
+      "area": "D",
+      "type": "number",
+      "marks": 2,
       "prompt": "Uma Co has 800,000 equity shares of $0.50 each. It makes a 1 for 4 bonus issue, followed by a 1 for 5 rights issue at $0.80 per share (based on the shares after the bonus issue), which is fully taken up. What is its share capital, in $, after both issues?",
       "correct": 600000,
-      "explanation": "After the bonus issue: 1,000,000 shares. Rights issue: 200,000 shares. Total 1,200,000 x $0.50 = $600,000." },
-    { "id": "FA-M05-A19", "area": "D", "type": "single", "marks": 2,
+      "explanation": "After the bonus issue: 1,000,000 shares. Rights issue: 200,000 shares. Total 1,200,000 x $0.50 = $600,000."
+    },
+    {
+      "id": "FA-M05-A19",
+      "area": "D",
+      "type": "single",
+      "marks": 2,
       "prompt": "Which of the following is presented as a finance cost in the statement of profit or loss?",
-      "options": ["Interest on loan notes", "Dividends paid on equity shares", "Repayment of loan principal", "Depreciation of equipment"],
+      "options": [
+        "Interest on loan notes",
+        "Dividends paid on equity shares",
+        "Repayment of loan principal",
+        "Depreciation of equipment"
+      ],
       "correct": [0],
-      "optionNotes": [null, "Equity dividends are distributions to owners in the statement of changes in equity.", "Repaying principal reduces the liability; it is not an expense.", "Depreciation is an operating expense, not a finance cost."],
-      "explanation": "Loan interest is a finance cost. Equity dividends go to the statement of changes in equity, loan repayments are not expenses, and depreciation is an operating expense." },
-    { "id": "FA-M05-A20", "area": "D", "type": "number", "marks": 2,
+      "optionNotes": [
+        null,
+        "Equity dividends are distributions to owners in the statement of changes in equity.",
+        "Repaying principal reduces the liability; it is not an expense.",
+        "Depreciation is an operating expense, not a finance cost."
+      ],
+      "explanation": "Loan interest is a finance cost. Equity dividends go to the statement of changes in equity, loan repayments are not expenses, and depreciation is an operating expense."
+    },
+    {
+      "id": "FA-M05-A20",
+      "area": "D",
+      "type": "number",
+      "marks": 2,
       "prompt": "Vina Co's income tax payable brought forward was $55,000 and was settled for $52,000. The estimate for the current year is $61,000. What is the income tax expense, in $, for the current year?",
       "correct": 58000,
-      "explanation": "Current estimate $61,000 less last year's over-provision of $3,000 = $58,000." },
-    { "id": "FA-M05-A21", "area": "E", "type": "single", "marks": 2,
+      "explanation": "Current estimate $61,000 less last year's over-provision of $3,000 = $58,000."
+    },
+    {
+      "id": "FA-M05-A21",
+      "area": "E",
+      "type": "single",
+      "marks": 2,
       "prompt": "A customer is also a supplier, and the balances are set off against each other. How is the contra entry recorded in the control accounts?",
-      "options": ["Dr Payables control, Cr Receivables control", "Dr Receivables control, Cr Payables control", "Dr Bank, Cr Receivables control", "Dr Payables control, Cr Bank"],
+      "options": [
+        "Dr Payables control, Cr Receivables control",
+        "Dr Receivables control, Cr Payables control",
+        "Dr Bank, Cr Receivables control",
+        "Dr Payables control, Cr Bank"
+      ],
       "correct": [0],
-      "optionNotes": [null, "This reverses the contra: both balances must fall, so payables are debited and receivables credited.", "No cash changes hands in a contra.", "No cash changes hands in a contra."],
-      "explanation": "The amount owed to the supplier is reduced (Dr Payables) and the amount owed by the customer is reduced by the same amount (Cr Receivables)." },
-    { "id": "FA-M05-A22", "area": "E", "type": "number", "marks": 2,
+      "optionNotes": [
+        null,
+        "This reverses the contra: both balances must fall, so payables are debited and receivables credited.",
+        "No cash changes hands in a contra.",
+        "No cash changes hands in a contra."
+      ],
+      "explanation": "The amount owed to the supplier is reduced (Dr Payables) and the amount owed by the customer is reduced by the same amount (Cr Receivables)."
+    },
+    {
+      "id": "FA-M05-A22",
+      "area": "E",
+      "type": "number",
+      "marks": 2,
       "prompt": "The list of customer balances totals $47,300 and does not agree with the receivables control account. An invoice of $900 was posted twice to the customer's account (the control account is correct), and a customer's balance of $300 was left out of the list. What is the corrected total of the list, in $?",
       "correct": 46700,
-      "explanation": "$47,300 - $900 duplicated invoice + $300 omitted balance = $46,700." },
-    { "id": "FA-M05-A23", "area": "E", "type": "single", "marks": 2,
+      "explanation": "$47,300 - $900 duplicated invoice + $300 omitted balance = $46,700."
+    },
+    {
+      "id": "FA-M05-A23",
+      "area": "E",
+      "type": "single",
+      "marks": 2,
       "prompt": "A cheque for $750 received from a customer was dishonoured by the bank. How is this recorded?",
-      "options": ["Dr Receivables $750, Cr Bank $750", "Dr Bank $750, Cr Receivables $750", "Dr Irrecoverable debts $750, Cr Bank $750", "No entry until the customer pays again"],
+      "options": [
+        "Dr Receivables $750, Cr Bank $750",
+        "Dr Bank $750, Cr Receivables $750",
+        "Dr Irrecoverable debts $750, Cr Bank $750",
+        "No entry until the customer pays again"
+      ],
       "correct": [0],
-      "optionNotes": [null, "This repeats the original receipt; a dishonoured cheque reverses it.", "The customer still owes the money; it is not written off yet.", "The bank has already removed the money, so the books must be updated now."],
-      "explanation": "The original receipt is reversed: the bank balance falls and the customer owes the money again." },
-    { "id": "FA-M05-A24", "area": "E", "type": "single", "marks": 2,
+      "optionNotes": [
+        null,
+        "This repeats the original receipt; a dishonoured cheque reverses it.",
+        "The customer still owes the money; it is not written off yet.",
+        "The bank has already removed the money, so the books must be updated now."
+      ],
+      "explanation": "The original receipt is reversed: the bank balance falls and the customer owes the money again."
+    },
+    {
+      "id": "FA-M05-A24",
+      "area": "E",
+      "type": "single",
+      "marks": 2,
       "prompt": "A credit purchase of $2,400 was debited to the purchases account and also debited to the payables control account. What balance arises in the suspense account?",
-      "options": ["A credit balance of $4,800", "A debit balance of $4,800", "A credit balance of $2,400", "A debit balance of $2,400"],
+      "options": [
+        "A credit balance of $4,800",
+        "A debit balance of $4,800",
+        "A credit balance of $2,400",
+        "A debit balance of $2,400"
+      ],
       "correct": [0],
-      "optionNotes": [null, "Debits exceed credits, so suspense needs a credit, not a debit.", "The difference is double: $2,400 extra debit plus $2,400 missing credit.", "Debits exceed credits, so suspense needs a credit — and the difference is $4,800."],
-      "explanation": "Debits are overstated by $2,400 and credits understated by $2,400, so debits exceed credits by $4,800. A credit of $4,800 goes to suspense." },
-    { "id": "FA-M05-A25", "area": "F", "type": "number", "marks": 2,
+      "optionNotes": [
+        null,
+        "Debits exceed credits, so suspense needs a credit, not a debit.",
+        "The difference is double: $2,400 extra debit plus $2,400 missing credit.",
+        "Debits exceed credits, so suspense needs a credit — and the difference is $4,800."
+      ],
+      "explanation": "Debits are overstated by $2,400 and credits understated by $2,400, so debits exceed credits by $4,800. A credit of $4,800 goes to suspense."
+    },
+    {
+      "id": "FA-M05-A25",
+      "area": "F",
+      "type": "number",
+      "marks": 2,
       "prompt": "Wim's trade payables were $9,000 at the start of the year and $11,500 at the end. He paid suppliers $64,000 and received discounts of $1,000. What were his credit purchases, in $?",
       "correct": 67500,
-      "explanation": "Credit purchases = closing $11,500 + payments $64,000 + discounts $1,000 - opening $9,000 = $67,500." },
-    { "id": "FA-M05-A26", "area": "F", "type": "number", "marks": 2,
+      "explanation": "Credit purchases = closing $11,500 + payments $64,000 + discounts $1,000 - opening $9,000 = $67,500."
+    },
+    {
+      "id": "FA-M05-A26",
+      "area": "F",
+      "type": "number",
+      "marks": 2,
       "prompt": "All of Xia's sales, totalling $90,000, are for cash. She banked $70,500, paid expenses of $12,000 from the takings and took drawings of $3,500 from the till. The cash float was $500 at both the start and the end of the year. Some cash was stolen. How much cash, in $, was stolen?",
       "correct": 4000,
-      "explanation": "$90,000 - $70,500 - $12,000 - $3,500 = $4,000 unaccounted for (the float is unchanged)." },
-    { "id": "FA-M05-A27", "area": "F", "type": "single", "marks": 2,
+      "explanation": "$90,000 - $70,500 - $12,000 - $3,500 = $4,000 unaccounted for (the float is unchanged)."
+    },
+    {
+      "id": "FA-M05-A27",
+      "area": "F",
+      "type": "single",
+      "marks": 2,
       "prompt": "A dividend was declared before the year end but not paid until after it. How is it shown in the statement of financial position?",
-      "options": ["As a current liability", "As a non-current liability", "It is not shown, only disclosed", "As a deduction from share capital"],
+      "options": [
+        "As a current liability",
+        "As a non-current liability",
+        "It is not shown, only disclosed",
+        "As a deduction from share capital"
+      ],
       "correct": [0],
-      "optionNotes": [null, "It is payable soon after the year end, so it is current.", "A dividend declared before the year end is an obligation and must be recognised.", "Dividends reduce retained earnings, not share capital."],
-      "explanation": "Once declared, the dividend is an obligation at the year end, so it is a current liability (and deducted from retained earnings)." },
-    { "id": "FA-M05-A28", "area": "F", "type": "multi", "marks": 2,
+      "optionNotes": [
+        null,
+        "It is payable soon after the year end, so it is current.",
+        "A dividend declared before the year end is an obligation and must be recognised.",
+        "Dividends reduce retained earnings, not share capital."
+      ],
+      "explanation": "Once declared, the dividend is an obligation at the year end, so it is a current liability (and deducted from retained earnings)."
+    },
+    {
+      "id": "FA-M05-A28",
+      "area": "F",
+      "type": "multi",
+      "marks": 2,
       "prompt": "Which TWO of the following appear in the statement of changes in equity?",
       "options": ["An issue of shares", "Dividends paid", "Depreciation", "Revenue", "Interest paid"],
       "correct": [0, 1],
-      "optionNotes": [null, null, "Depreciation is an expense in profit or loss.", "Revenue is in profit or loss.", "Interest paid is a finance cost in profit or loss."],
-      "explanation": "Share issues and dividends are transactions with owners. The others are in profit or loss." },
-    { "id": "FA-M05-A29", "area": "F", "type": "number", "marks": 2,
+      "optionNotes": [
+        null,
+        null,
+        "Depreciation is an expense in profit or loss.",
+        "Revenue is in profit or loss.",
+        "Interest paid is a finance cost in profit or loss."
+      ],
+      "explanation": "Share issues and dividends are transactions with owners. The others are in profit or loss."
+    },
+    {
+      "id": "FA-M05-A29",
+      "area": "F",
+      "type": "number",
+      "marks": 2,
       "prompt": "Retained earnings were $400,000 at the start of the year and $470,000 at the end. Profit for the year was $110,000 and there were no other movements apart from dividends. How much was paid in dividends, in $?",
       "correct": 40000,
-      "explanation": "$400,000 + $110,000 - dividends = $470,000, so dividends = $40,000." },
-    { "id": "FA-M05-A30", "area": "F", "type": "single", "marks": 2,
+      "explanation": "$400,000 + $110,000 - dividends = $470,000, so dividends = $40,000."
+    },
+    {
+      "id": "FA-M05-A30",
+      "area": "F",
+      "type": "single",
+      "marks": 2,
       "prompt": "Under IAS 7, which of the following is included in cash and cash equivalents?",
-      "options": ["A short-term deposit maturing in three months or less", "Trade receivables", "Inventory", "An investment in another company's shares"],
+      "options": [
+        "A short-term deposit maturing in three months or less",
+        "Trade receivables",
+        "Inventory",
+        "An investment in another company's shares"
+      ],
       "correct": [0],
-      "optionNotes": [null, "Trade receivables are not cash equivalents — they are not highly liquid investments.", "Inventory is not cash or a cash equivalent.", "Shares have uncertain values, so they are not cash equivalents."],
-      "explanation": "Cash equivalents are short-term, highly liquid investments, usually with a maturity of three months or less from acquisition." },
-    { "id": "FA-M05-A31", "area": "G", "type": "single", "marks": 2,
+      "optionNotes": [
+        null,
+        "Trade receivables are not cash equivalents — they are not highly liquid investments.",
+        "Inventory is not cash or a cash equivalent.",
+        "Shares have uncertain values, so they are not cash equivalents."
+      ],
+      "explanation": "Cash equivalents are short-term, highly liquid investments, usually with a maturity of three months or less from acquisition."
+    },
+    {
+      "id": "FA-M05-A31",
+      "area": "G",
+      "type": "single",
+      "marks": 2,
       "prompt": "Which of the following on its own does NOT indicate that one company controls another?",
-      "options": ["Holding a majority of the voting rights", "The power to appoint or remove most of the board", "Holding 25% of the shares with no other rights", "The power to govern its financial and operating policies"],
+      "options": [
+        "Holding a majority of the voting rights",
+        "The power to appoint or remove most of the board",
+        "Holding 25% of the shares with no other rights",
+        "The power to govern its financial and operating policies"
+      ],
       "correct": [2],
-      "optionNotes": ["A majority of voting rights normally gives control.", "Power to appoint or remove most of the board gives control.", null, "Power to govern financial and operating policies is control."],
-      "explanation": "A 25% holding with no other rights suggests significant influence at most, not control." },
-    { "id": "FA-M05-A32", "area": "G", "type": "number", "marks": 2,
+      "optionNotes": [
+        "A majority of voting rights normally gives control.",
+        "Power to appoint or remove most of the board gives control.",
+        null,
+        "Power to govern financial and operating policies is control."
+      ],
+      "explanation": "A 25% holding with no other rights suggests significant influence at most, not control."
+    },
+    {
+      "id": "FA-M05-A32",
+      "area": "G",
+      "type": "number",
+      "marks": 2,
       "prompt": "A parent's trade payables are $54,000 and its subsidiary's are $33,000. The parent owes the subsidiary $7,000, and both have recorded this. What are consolidated trade payables, in $?",
       "correct": 80000,
-      "explanation": "$54,000 + $33,000 - $7,000 intra-group balance = $80,000." },
-    { "id": "FA-M05-A33", "area": "G", "type": "number", "marks": 2,
+      "explanation": "$54,000 + $33,000 - $7,000 intra-group balance = $80,000."
+    },
+    {
+      "id": "FA-M05-A33",
+      "area": "G",
+      "type": "number",
+      "marks": 2,
       "prompt": "A parent sold goods to its subsidiary for $72,000 at a gross profit margin of 25%. At the year end the subsidiary still held a quarter of these goods. What is the provision for unrealised profit, in $?",
       "correct": 4500,
-      "explanation": "Profit on the sale = $72,000 x 25% = $18,000. A quarter is unsold: $18,000 / 4 = $4,500." },
-    { "id": "FA-M05-A34", "area": "H", "type": "number", "marks": 2,
+      "explanation": "Profit on the sale = $72,000 x 25% = $18,000. A quarter is unsold: $18,000 / 4 = $4,500."
+    },
+    {
+      "id": "FA-M05-A34",
+      "area": "H",
+      "type": "number",
+      "marks": 2,
       "prompt": "Yoli Co's revenue is $1,800,000 and its capital employed is $600,000. What is its asset turnover (times)?",
       "correct": 3,
-      "explanation": "Asset turnover = revenue / capital employed = $1,800,000 / $600,000 = 3 times." },
-    { "id": "FA-M05-A35", "area": "H", "type": "single", "marks": 2,
+      "explanation": "Asset turnover = revenue / capital employed = $1,800,000 / $600,000 = 3 times."
+    },
+    {
+      "id": "FA-M05-A35",
+      "area": "H",
+      "type": "single",
+      "marks": 2,
       "prompt": "Which ratio measures a company's ability to meet its interest payments out of its profits?",
       "options": ["Interest cover", "Gearing", "Current ratio", "Return on capital employed"],
       "correct": [0],
-      "optionNotes": [null, "Gearing compares debt with equity — it does not measure ability to pay interest from profits.", "The current ratio measures liquidity, not interest cover.", "ROCE measures return on capital, not ability to pay interest."],
-      "explanation": "Interest cover = profit before interest and tax / finance costs." }
+      "optionNotes": [
+        null,
+        "Gearing compares debt with equity — it does not measure ability to pay interest from profits.",
+        "The current ratio measures liquidity, not interest cover.",
+        "ROCE measures return on capital, not ability to pay interest."
+      ],
+      "explanation": "Interest cover = profit before interest and tax / finance costs."
+    }
   ],
   "sectionB": [
-    { "id": "FA-M05-B1", "area": "G", "title": "Fir Co group",
+    {
+      "id": "FA-M05-B1",
+      "area": "G",
+      "title": "Fir Co group",
       "scenario": "Fir Co acquired 90% of Yew Co's equity shares on 1 January 20X3. The non-controlling interest is measured at its proportionate share of net assets. Statements of profit or loss for the year ended 31 December 20X8:\n\n| | Fir Co $ | Yew Co $ |\n| --- | ---: | ---: |\n| Revenue | 2,400,000 | 1,100,000 |\n| Cost of sales | (1,500,000) | (700,000) |\n| Operating expenses | (380,000) | (210,000) |\n| Finance income | 12,000 | - |\n| Finance costs | - | (12,000) |\n| Income tax | (120,000) | (40,000) |\n| Profit for the year | 412,000 | 138,000 |\n\nNotes:\n\n1. Fir Co lent Yew Co $200,000 at 6% a year. All finance income and finance costs relate to this loan.\n2. During the year Fir Co sold goods to Yew Co for $150,000 at a mark-up of 25% on cost. At 31 December 20X8 Yew Co still held 40% of these goods.\n3. There has been no impairment of goodwill.",
       "parts": [
-        { "id": "FA-M05-B1-1", "type": "number", "marks": 3,
-          "prompt": "What is the consolidated revenue, in $, for the year ended 31 December 20X8?",
-          "correct": 3350000,
-          "explanation": "$2,400,000 + $1,100,000 - intra-group sales $150,000 = $3,350,000." },
-        { "id": "FA-M05-B1-2", "type": "number", "marks": 3,
-          "prompt": "What is the consolidated cost of sales, in $, for the year?",
-          "correct": 2062000,
-          "explanation": "Unrealised profit = $150,000 x 25/125 x 40% = $12,000. Cost of sales = $1,500,000 + $700,000 - $150,000 + $12,000 = $2,062,000." },
-        { "id": "FA-M05-B1-3", "type": "single", "marks": 3,
+        {
+          "id": "FA-M05-B1-6",
+          "type": "proforma",
+          "marks": 7,
+          "prompt": "Prepare the following figures for the Fir Co group consolidated statement of profit or loss for the year ended 31 December 20X8 (extract, $). Give each figure in $.",
+          "explanation": "Workings ($):\n\n- **Revenue** = 2,400,000 + 1,100,000 − 150,000 intra-group = **3,350,000**\n- Unrealised profit = 150,000 × 25/125 × 40% = 12,000 (Fir Co sold the goods)\n- **Cost of sales** = 1,500,000 + 700,000 − 150,000 + 12,000 = **2,062,000**\n- **Operating expenses** = 380,000 + 210,000 = **590,000**\n- Intra-group finance income and costs of 12,000 cancel\n- **Income tax** = 120,000 + 40,000 = **160,000**\n- **Profit for the year** = 3,350,000 − 2,062,000 − 590,000 − 160,000 = **538,000**\n- **Non-controlling interest** = 10% × 138,000 = **13,800**",
+          "statements": [
+            {
+              "title": "Fir Co group: consolidated statement of profit or loss for the year ended 31 December 20X8 (extract, $)",
+              "lines": [
+                {
+                  "label": "Revenue",
+                  "answer": 3350000,
+                  "marks": 1
+                },
+                {
+                  "label": "Cost of sales",
+                  "answer": 2062000,
+                  "marks": 2
+                },
+                {
+                  "label": "Operating expenses",
+                  "answer": 590000,
+                  "marks": 1
+                },
+                {
+                  "label": "Income tax expense",
+                  "answer": 160000,
+                  "marks": 1
+                },
+                {
+                  "label": "Profit for the year",
+                  "answer": 538000,
+                  "marks": 1
+                },
+                {
+                  "label": "Profit attributable to: non-controlling interest",
+                  "answer": 13800,
+                  "marks": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FA-M05-B1-7",
+          "type": "single",
+          "marks": 2,
           "prompt": "What are the consolidated finance costs for the year?",
           "options": ["$0", "$12,000", "$24,000", "$6,000"],
           "correct": [0],
-          "optionNotes": [null, "This keeps the intra-group interest, which cancels on consolidation.", "This doubles the intra-group interest instead of eliminating it.", "Intra-group interest is removed in full, not halved."],
-          "explanation": "The only finance cost is interest on the intra-group loan. It cancels against Fir Co's finance income, so consolidated finance costs are $0." },
-        { "id": "FA-M05-B1-4", "type": "number", "marks": 3,
-          "prompt": "What is the profit for the year, in $, attributable to the non-controlling interest?",
-          "correct": 13800,
-          "explanation": "NCI = 10% x Yew Co's profit $138,000 = $13,800. The unrealised profit is on Fir Co's sale, so it does not affect the NCI." },
-        { "id": "FA-M05-B1-5", "type": "number", "marks": 3,
+          "optionNotes": [
+            null,
+            "This keeps the intra-group interest, which cancels on consolidation.",
+            "This doubles the intra-group interest instead of eliminating it.",
+            "Intra-group interest is removed in full, not halved."
+          ],
+          "explanation": "The only finance cost is interest on the intra-group loan. It cancels against Fir Co's finance income, so consolidated finance costs are $0."
+        },
+        {
+          "id": "FA-M05-B1-8",
+          "type": "number",
+          "marks": 2,
           "prompt": "What is the profit for the year, in $, attributable to the owners of Fir Co?",
           "correct": 524200,
-          "explanation": "Group profit = $412,000 + $138,000 - unrealised profit $12,000 = $538,000 (the intra-group interest cancels out). Owners of Fir Co: $538,000 - NCI $13,800 = $524,200." }
-      ] },
-    { "id": "FA-M05-B2", "area": "F", "title": "Alder Co",
-      "scenario": "Alder Co's draft profit for the year ended 30 June 20X8 is $142,000. Its trial balance did not agree, and a suspense account with a debit balance of $1,800 was opened. Draft current assets at 30 June 20X8:\n\n| | $ |\n| --- | ---: |\n| Inventory | 64,000 |\n| Trade receivables | 41,200 |\n| Cash at bank | 9,800 |\n\nThe following errors were then found:\n\n1. June's sales day book total of $28,600 was posted to the receivables control account as $26,800. The sales account was posted correctly.\n2. Inventory includes goods costing $5,000 that had already been sold and invoiced to a customer before the year end and were awaiting collection.\n3. Insurance of $2,400 paid in June 20X8 for the year to 30 June 20X9 was charged to expenses.\n4. A computer costing $3,000, bought on 1 July 20X7, was charged to administrative expenses. Computers are depreciated at 25% a year on cost.\n5. An electricity bill of $1,100 for May and June 20X8 has not been accrued.",
+          "explanation": "Group profit = $412,000 + $138,000 - unrealised profit $12,000 = $538,000 (the intra-group interest cancels out). Owners of Fir Co: $538,000 - NCI $13,800 = $524,200."
+        },
+        {
+          "id": "FA-M05-B1-9",
+          "type": "multi",
+          "marks": 4,
+          "prompt": "Which TWO of the following are eliminated on consolidation?",
+          "options": [
+            "A loan from the parent to its subsidiary and the matching loan receivable",
+            "Interest charged by the parent on that intra-group loan",
+            "The subsidiary's income tax expense",
+            "The subsidiary's sales to customers outside the group",
+            "Dividends paid by the parent to its own shareholders"
+          ],
+          "correct": [0, 1],
+          "optionNotes": [
+            null,
+            null,
+            "The subsidiary's tax is a real cost of the group and is consolidated in full.",
+            "Sales outside the group are genuine group revenue and stay in consolidated revenue.",
+            "The parent's own dividends go to owners outside the group and are shown in the statement of changes in equity."
+          ],
+          "explanation": "Balances and income or expenses between group companies are eliminated: the intra-group loan and its interest cancel out. Items with parties outside the group stay."
+        }
+      ]
+    },
+    {
+      "id": "FA-M05-B2",
+      "area": "F",
+      "title": "Alder Co",
+      "scenario": "Alder Co prepares its financial statements to 30 June 20X8. The following trial balance was extracted from its general ledger at that date:\n\n| Account | Dr $000 | Cr $000 |\n| --- | ---: | ---: |\n| Revenue |  | 1,100 |\n| Inventory at 1 July 20X7 | 88 |  |\n| Purchases | 650 |  |\n| Distribution costs | 72 |  |\n| Administrative expenses | 130 |  |\n| Buildings at cost | 800 |  |\n| Buildings: accumulated depreciation at 1 July 20X7 |  | 160 |\n| Plant at cost | 250 |  |\n| Plant: accumulated depreciation at 1 July 20X7 |  | 90 |\n| Trade receivables | 146 |  |\n| Allowance for receivables at 1 July 20X7 |  | 8 |\n| Cash at bank | 222 |  |\n| Trade payables |  | 75 |\n| 8% loan notes, repayable 20Y5 |  | 250 |\n| Loan note interest paid | 10 |  |\n| Equity shares of $1 |  | 500 |\n| Share premium |  | 80 |\n| Retained earnings at 1 July 20X7 |  | 105 |\n| **Total** | **2,368** | **2,368** |\n\nThe following additional information is available:\n\n1. The inventory count at 30 June 20X8 valued inventory at a cost of $96,000. This includes items costing $12,000 that can now be sold for only $7,000.\n2. Buildings are depreciated at 2% a year on cost. Plant is depreciated at 20% a year on the reducing balance basis. Depreciation is charged to administrative expenses.\n3. Electricity costs of $9,000 for the last months of the year have not yet been invoiced or recorded. They are administrative expenses.\n4. A customer owing $6,000 has gone into liquidation; the debt is to be written off as irrecoverable (an administrative expense).\n5. The allowance for receivables is to be 5% of trade receivables. The change is charged to administrative expenses.\n6. A full year's interest is due on the loan notes.\n7. Income tax for the year is estimated at $38,000.",
       "parts": [
-        { "id": "FA-M05-B2-1", "type": "single", "marks": 3,
-          "prompt": "What journal corrects error 1?",
-          "options": ["Dr Receivables control $1,800, Cr Suspense $1,800", "Dr Suspense $1,800, Cr Receivables control $1,800", "Dr Receivables control $1,800, Cr Sales $1,800", "Dr Sales $1,800, Cr Suspense $1,800"],
-          "correct": [0],
-          "optionNotes": [null, "This reverses the correction: the control account is understated, so it must be debited.", "Sales were recorded correctly; the other side of the correction is suspense.", "Sales are correct — debiting sales would create a new error."],
-          "explanation": "The control account was debited $1,800 too little. Debit it with $1,800 and clear the suspense debit balance with a credit." },
-        { "id": "FA-M05-B2-2", "type": "number", "marks": 3,
-          "prompt": "What is Alder Co's corrected profit, in $, for the year?",
-          "correct": 140550,
-          "explanation": "$142,000 - inventory $5,000 + prepayment $2,400 + computer $3,000 - depreciation $750 - electricity $1,100 = $140,550. Error 1 has no effect on profit." },
-        { "id": "FA-M05-B2-3", "type": "number", "marks": 3,
-          "prompt": "What is the corrected inventory, in $, at 30 June 20X8?",
-          "correct": 59000,
-          "explanation": "The sold goods belong to the customer: $64,000 - $5,000 = $59,000." },
-        { "id": "FA-M05-B2-4", "type": "number", "marks": 3,
-          "prompt": "What are Alder Co's total current assets, in $, at 30 June 20X8 after the corrections?",
-          "correct": 114200,
-          "explanation": "Inventory $59,000 + receivables $41,200 + $1,800 = $43,000 + prepayment $2,400 + cash $9,800 = $114,200." },
-        { "id": "FA-M05-B2-5", "type": "multi", "marks": 3,
-          "prompt": "Which TWO of the following errors did NOT cause the trial balance to disagree?",
-          "options": ["Error 1 (sales posted to the receivables control account)", "Error 3 (insurance prepayment)", "Error 4 (computer charged to expenses)", "Error 1 and error 3 together cancel out"],
-          "correct": [1, 2],
-          "optionNotes": ["Error 1 is the one-sided posting that caused the $1,800 difference.", null, null, "Errors 1 and 3 do not cancel out — only error 1 affected the totals."],
-          "explanation": "Errors 3 and 4 were recorded with equal debits and credits, so they did not affect the totals. Only error 1 created the $1,800 difference." }
-      ] }
+        {
+          "id": "FA-M05-B2-6",
+          "type": "proforma",
+          "marks": 15,
+          "prompt": "Prepare the statement of profit or loss for the year ended 30 June 20X8 and the statement of financial position of Alder Co at 30 June 20X8. Give each figure in $000.",
+          "explanation": "Workings ($000):\n\n- **Closing inventory** = 96 − (12 − 7) = 91\n- Depreciation: buildings 800 × 2% = 16; plant (250 − 90) × 20% = 32; total 48\n- **Cost of sales** = 88 + 650 − 91 = **647**\n- Irrecoverable debt written off 6: receivables 146 − 6 = 140\n- Allowance: 5% × 140 = 7; change = 7 − 8 = -1\n- **Administrative expenses** = 130 + depreciation 48 − allowance change 1 + irrecoverable debt 6 + accrued electricity 9 = **192**\n- **Finance costs** = 250 × 8% = **20** (10 paid, 10 accrued)\n- Profit before tax = 1,100 − 647 − 72 − 192 − 20 = 169; **profit for the year** = 169 − 38 = **131**\n- **Property, plant and equipment** = (800 − 160 − 16) + (250 − 90 − 32) = **752**\n- **Trade and other receivables** = 140 − 7 = **133**\n- **Retained earnings** = 105 + 131 = **236**\n- **Trade and other payables** = 75 + accrued interest 10 + accrued electricity 9 = **94**\n- Check: assets 752 + 91 + 133 + 222 = 1,198 = equity and liabilities 500 + 80 + 236 + 250 + 94 + 38",
+          "statements": [
+            {
+              "title": "Alder Co: statement of profit or loss for the year ended 30 June 20X8 ($000)",
+              "lines": [
+                {
+                  "label": "Revenue",
+                  "answer": 1100,
+                  "marks": 1
+                },
+                {
+                  "label": "Cost of sales",
+                  "answer": 647,
+                  "marks": 1
+                },
+                {
+                  "label": "Distribution costs",
+                  "answer": 72,
+                  "marks": 1
+                },
+                {
+                  "label": "Administrative expenses",
+                  "answer": 192,
+                  "marks": 1
+                },
+                {
+                  "label": "Finance costs",
+                  "answer": 20,
+                  "marks": 1
+                },
+                {
+                  "label": "Income tax expense",
+                  "answer": 38,
+                  "marks": 1
+                },
+                {
+                  "label": "Profit for the year",
+                  "answer": 131,
+                  "marks": 1
+                }
+              ]
+            },
+            {
+              "title": "Alder Co: statement of financial position at 30 June 20X8 ($000)",
+              "lines": [
+                {
+                  "label": "Property, plant and equipment",
+                  "answer": 752,
+                  "marks": 1
+                },
+                {
+                  "label": "Inventory",
+                  "answer": 91,
+                  "marks": 1
+                },
+                {
+                  "label": "Trade and other receivables",
+                  "answer": 133,
+                  "marks": 1
+                },
+                {
+                  "label": "Retained earnings",
+                  "answer": 236,
+                  "marks": 1
+                },
+                {
+                  "label": "Non-current liabilities: 8% loan notes",
+                  "answer": 250,
+                  "marks": 1
+                },
+                {
+                  "label": "Trade and other payables",
+                  "answer": 94,
+                  "marks": 1
+                },
+                {
+                  "label": "Income tax payable",
+                  "answer": 38,
+                  "marks": 1
+                },
+                {
+                  "label": "Total equity and liabilities",
+                  "answer": 1198,
+                  "marks": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
   ]
 }

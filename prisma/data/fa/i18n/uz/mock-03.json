@@ -358,11 +358,7 @@
         "Bir dona tannarxining pasayishi yalpi marjani kamaytirmaydi, oshiradi."
       ]
     },
-    "FA-M03-B1-1": {
-      "prompt": "Willow Co ni sotib olishda (qadrsizlanishdan oldin) qancha gudvill, $ da, yuzaga keladi?",
-      "explanation": "Sotib olingan aksiyalar = 240,000; chiqarilgan Maple Co aksiyalari = 240,000 x 2/5 = 96,000 x $3.50 = $336,000. To‘lov = $336,000 + $100,000 = $436,000. Nazorat qilmaydigan ulush = 40% x ($400,000 + $120,000) = $208,000. Gudvill = $436,000 + $208,000 - $520,000 = $124,000."
-    },
-    "FA-M03-B1-2": {
+    "FA-M03-B1-7": {
       "prompt": "Maple Co aksiya emissiyasini o‘z moliyaviy hisobotida qanday qayd etadi?",
       "options": [
         "Dt Investitsiya $336,000, Kt Ustav kapitali $96,000, Kt Emissiya daromadi $240,000",
@@ -378,15 +374,11 @@
         "Aksiyalar hozir to‘lov sifatida chiqariladi, shuning uchun investitsiya hozir qayd etiladi."
       ]
     },
-    "FA-M03-B1-3": {
-      "prompt": "20X5 yil 31 dekabr holatiga nazorat qilmaydigan ulush, $ da, qancha?",
-      "explanation": "Amalga oshmagan foyda = $50,000 x 30% x 1/2 = $7,500; sotuvchi Willow Co edi, shuning uchun u Willow Co sof aktivlarini kamaytiradi. Nazorat qilmaydigan ulush = 40% x ($400,000 + $210,000 - $7,500) = 40% x $602,500 = $241,000."
+    "FA-M03-B1-8": {
+      "prompt": "Willow Co ni sotib olishda (qadrsizlanishdan oldin) qancha gudvill, $ da, yuzaga keladi?",
+      "explanation": "Sotib olingan aksiyalar = 240,000; chiqarilgan Maple Co aksiyalari = 240,000 x 2/5 = 96,000 x $3.50 = $336,000. To‘lov = $336,000 + $100,000 = $436,000. Nazorat qilmaydigan ulush = 40% x ($400,000 + $120,000) = $208,000. Gudvill = $436,000 + $208,000 - $520,000 = $124,000."
     },
-    "FA-M03-B1-4": {
-      "prompt": "20X5 yil 31 dekabr holatiga konsolidatsiyalangan taqsimlanmagan foyda, $ da, qancha?",
-      "explanation": "Willow Co ning tuzatilgan sotib olishdan keyingi foydasi = $210,000 - $120,000 - $7,500 = $82,500; guruh ulushi 60% = $49,500. Taqsimlanmagan foyda = $980,000 + $49,500 - qadrsizlanish $20,000 = $1,009,500 (mutanosib nazorat qilmaydigan ulushda butun qadrsizlanish bosh kompaniyaga tushadi)."
-    },
-    "FA-M03-B1-5": {
+    "FA-M03-B1-9": {
       "prompt": "Nazorat qilmaydigan ulush sof aktivlardagi mutanosib ulushi bo‘yicha o‘lchanganda qaysi IKKI fikr to‘g‘ri?",
       "options": [
         "Gudvill qadrsizlanishi to‘liq bosh kompaniya ulushiga olinadi",
@@ -402,25 +394,47 @@
         "Nazorat qilmaydigan ulush majburiyat emas, kapitalning bir qismi."
       ]
     },
-    "FA-M03-B2-1": {
-      "prompt": "20X7 yil 31 dekabrda tugagan yil uchun Spruce Co ning tushumi, $ da, qancha?",
-      "explanation": "$12,000 lik sotuv 20X8 ga tegishli, chunki tovarlar jo‘natilmagan edi: $1,250,000 - $12,000 = $1,238,000."
+    "FA-M03-B1-6": {
+      "prompt": "Maple Co guruhi uchun quyidagi ko‘rsatkichlarni hisoblang: 20X5 yil 31 dekabr holatiga konsolidatsiyalangan moliyaviy holat hisoboti (ko‘chirma, $). Har bir summani $ da kiriting.",
+      "explanation": "Hisob-kitoblar ($):\n\n- To‘lov = pul 100,000 + aksiyalar (240,000 × 2/5 = 96,000 × 3.50 = 336,000) = 436,000\n- Sotib olish sanasidagi sof aktivlar = 400,000 + 120,000 = 520,000; nazorat qilmaydigan ulush = 40% × 520,000 = 208,000\n- Gudvil = 436,000 + 208,000 − 520,000 = 124,000; **qadrsizlanishdan keyingi gudvil** = 124,000 − 20,000 = **104,000**\n- **Amalga oshmagan foyda** = 50,000 × 30% × 1/2 = **7,500** (tovarni Willow Co sotgan)\n- Sotib olishdan keyingi foyda = 210,000 − 120,000 − 7,500 = 82,500\n- **Nazorat qilmaydigan ulush** = 208,000 + 40% × 82,500 = **241,000**\n- **Taqsimlanmagan foyda** = 980,000 + 60% × 82,500 − 20,000 = **1,009,500**",
+      "statements": {
+        "titles": [
+          "Maple Co guruhi: 20X5 yil 31 dekabr holatiga konsolidatsiyalangan moliyaviy holat hisoboti (ko‘chirma, $)"
+        ],
+        "labels": [
+          "Gudvil",
+          "Taqsimlanmagan foyda",
+          "Nazorat qilmaydigan ulush",
+          "Zaxiralardan ayirilgan amalga oshmagan foyda"
+        ]
+      }
     },
-    "FA-M03-B2-2": {
-      "prompt": "Yil uchun yalpi foyda, $ da, qancha?",
-      "explanation": "Sotuv tannarxi = $95,000 + $780,000 - $110,000 = $765,000. Yalpi foyda = $1,238,000 - $765,000 = $473,000."
-    },
-    "FA-M03-B2-3": {
-      "prompt": "Yil uchun tarqatish xarajatlari, $ da, qancha?",
-      "explanation": "Ish haqi 30% x $160,000 = $48,000 + amortizatsiya ($120,000 - $50,000) x 25% = $17,500. Jami = $65,500."
-    },
-    "FA-M03-B2-4": {
-      "prompt": "Yil uchun ma’muriy xarajatlar, $ da, qancha?",
-      "explanation": "Ish haqi 70% x $160,000 = $112,000 + ijara $48,000 x 12/15 = $38,400 + boshqa $62,000 + umidsiz qarz $3,000 = $215,400."
-    },
-    "FA-M03-B2-5": {
-      "prompt": "Yil uchun Spruce Co ning soliqqa tortishgacha foydasi, $ da, qancha?",
-      "explanation": "Moliyaviy xarajat = $150,000 x 10% x 6/12 = $7,500. Soliqqa tortishgacha foyda = $473,000 - $65,500 - $215,400 - $7,500 = $184,600."
+    "FA-M03-B2-6": {
+      "prompt": "Spruce Co ning 20X7 yil 31 dekabr da tugagan yil uchun foyda yoki zarar hisobotini va 20X7 yil 31 dekabr holatiga moliyaviy holat hisobotini tuzing. Har bir summani $000 da kiriting.",
+      "explanation": "Hisob-kitoblar ($000):\n\n- **Yakuniy zaxira** = 110 − (8 − 5) = 107\n- Amortizatsiya: binolar 600 × 5% = 30; uskunalar (300 − 100) × 20% = 40; jami 70\n- **Sotish tannarxi** = 95 + 720 − 107 = **708**\n- Umidsiz qarz hisobdan chiqarildi 10: debitorlar 160 − 10 = 150\n- Zaxira: 4% × 150 = 6; o‘zgarish = 6 − 5 = 1\n- **Ma’muriy xarajatlar** = 140 + amortizatsiya 70 + zaxira o‘zgarishi 1 + umidsiz qarz 10 + hisoblangan energiya 12 = **233**\n- **Moliyaviy xarajatlar** = 200 × 5% = **10** (5 to‘langan, 5 hisoblangan)\n- Soliqdan oldingi foyda = 1,250 − 708 − 85 − 233 − 10 = 214; **yil foydasi** = 214 − 45 = **169**\n- **Asosiy vositalar** = (600 − 150 − 30) + (300 − 100 − 40) = **580**\n- **Savdo va boshqa debitorlik qarzlari** = 150 − 6 = **144**\n- **Taqsimlanmagan foyda** = 75 + 169 = **244**\n- **Savdo va boshqa kreditorlik qarzlari** = 90 + hisoblangan foiz 5 + hisoblangan energiya 12 = **107**\n- Tekshiruv: aktivlar 580 + 107 + 144 + 265 = 1,096 = kapital va majburiyatlar 400 + 100 + 244 + 200 + 107 + 45",
+      "statements": {
+        "titles": [
+          "Spruce Co: 20X7 yil 31 dekabr da tugagan yil uchun foyda yoki zarar hisoboti ($000)",
+          "Spruce Co: 20X7 yil 31 dekabr holatiga moliyaviy holat hisoboti ($000)"
+        ],
+        "labels": [
+          "Tushum",
+          "Sotish tannarxi",
+          "Tijorat xarajatlari",
+          "Ma’muriy xarajatlar",
+          "Moliyaviy xarajatlar",
+          "Foyda solig‘i xarajati",
+          "Yil foydasi",
+          "Asosiy vositalar",
+          "Zaxiralar",
+          "Savdo va boshqa debitorlik qarzlari",
+          "Taqsimlanmagan foyda",
+          "Uzoq muddatli majburiyatlar: 5% li obligatsiyalar",
+          "Savdo va boshqa kreditorlik qarzlari",
+          "To‘lanadigan foyda solig‘i",
+          "Jami kapital va majburiyatlar"
+        ]
+      }
     }
   },
   "cases": {
@@ -430,7 +444,7 @@
     },
     "FA-M03-B2": {
       "title": "Spruce Co",
-      "scenario": "Spruce Co ning 20X7 yil 31 dekabr holatidagi sinov balansidan ko‘chirma:\n\n| | $ |\n| --- | ---: |\n| Tushum | 1,250,000 |\n| 20X7 yil 1 yanvar holatiga zaxiralar | 95,000 |\n| Xaridlar | 780,000 |\n| Ish haqi | 160,000 |\n| Ijara | 48,000 |\n| Boshqa ma’muriy xarajatlar | 62,000 |\n| Yetkazib berish transporti boshlang‘ich qiymatda | 120,000 |\n| Yetkazib berish transporti: 20X7 yil 1 yanvar holatiga to‘plangan amortizatsiya | 50,000 |\n| 10% bank krediti, 20X7 yil 1 iyulda olingan | 150,000 |\n\nQo‘shimcha ma’lumot:\n\n1. Tushum xaridorga faqat 20X8 yil 3 yanvarda jo‘natilgan tovarlar uchun $12,000 ni o‘z ichiga oladi. Tovarlar inventarizatsiyada hisobga olingan.\n2. 20X7 yil 31 dekabrdagi yakuniy zaxira $110,000.\n3. Ish haqi 70% ma’muriy va 30% tarqatish xarajatlariga bo‘linadi.\n4. Ijara 20X8 yil 31 martgacha bo‘lgan 15 oyni qoplaydi va ma’muriy xarajat hisoblanadi.\n5. Yetkazib berish transporti kamayuvchi qoldiq usulida yiliga 25% amortizatsiya qilinadi (tarqatish xarajatlari).\n6. $3,000 lik qarz umidsiz va hisobdan chiqarilishi kerak (ma’muriy xarajatlar).\n7. Bank krediti bo‘yicha foiz to‘lanmagan va hisoblanmagan."
+      "scenario": "Spruce Co moliyaviy hisobotini 20X7 yil 31 dekabr holatiga tuzadi. Shu sanada bosh daftardan quyidagi sinov balansi tuzilgan:\n\n| Hisob | Dt $000 | Kt $000 |\n| --- | ---: | ---: |\n| Tushum |  | 1,250 |\n| 20X7 yil 1 yanvar dagi zaxiralar | 95 |  |\n| Xaridlar | 720 |  |\n| Tijorat xarajatlari | 85 |  |\n| Ma’muriy xarajatlar | 140 |  |\n| Binolar qiymati | 600 |  |\n| Binolar: 20X7 yil 1 yanvar dagi jamg‘arilgan amortizatsiya |  | 150 |\n| Uskunalar qiymati | 300 |  |\n| Uskunalar: 20X7 yil 1 yanvar dagi jamg‘arilgan amortizatsiya |  | 100 |\n| Savdo debitorlik qarzlari | 160 |  |\n| 20X7 yil 1 yanvar dagi shubhali qarzlar zaxirasi |  | 5 |\n| Bankdagi pul | 265 |  |\n| Savdo kreditorlik qarzlari |  | 90 |\n| 5% li obligatsiyalar, 20Y2 da so‘ndiriladi |  | 200 |\n| Obligatsiyalar bo‘yicha to‘langan foizlar | 5 |  |\n| Har biri $1 lik oddiy aksiyalar |  | 400 |\n| Emissiya daromadi |  | 100 |\n| 20X7 yil 1 yanvar dagi taqsimlanmagan foyda |  | 75 |\n| **Jami** | **2,370** | **2,370** |\n\nQo‘shimcha ma’lumot:\n\n1. 20X7 yil 31 dekabr dagi inventarizatsiya zaxiralarni $110,000 tannarxda baholadi. Bunga tannarxi $8,000 bo‘lgan, endi faqat $5,000 ga sotish mumkin bo‘lgan tovarlar kiradi.\n2. Binolar yiliga qiymatning 5% i miqdorida amortizatsiya qilinadi. Uskunalar yiliga 20% kamayib boruvchi qoldiq usulida amortizatsiya qilinadi. Amortizatsiya ma’muriy xarajatlarga yoziladi.\n3. Yilning oxirgi oylari uchun $12,000 lik energiya xarajatlari hali hisob-faktura qilinmagan va yozilmagan. Bular ma’muriy xarajatlar.\n4. $10,000 qarzdor xaridor tugatildi; qarz umidsiz sifatida hisobdan chiqariladi (ma’muriy xarajat).\n5. Shubhali qarzlar zaxirasi savdo debitorlik qarzlarining 4% i bo‘lishi kerak. O‘zgarish ma’muriy xarajatlarga yoziladi.\n6. Obligatsiyalar bo‘yicha to‘liq yil uchun foiz to‘lanishi kerak.\n7. Yil uchun foyda solig‘i $45,000 ga baholangan."
     }
   }
 }

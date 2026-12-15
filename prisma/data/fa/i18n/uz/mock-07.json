@@ -362,23 +362,7 @@
         "Qayta baholash foydasi kapitalni oshiradi, shuning uchun dastak pasayardi."
       ]
     },
-    "FA-M07-B1-1": {
-      "prompt": "Nickel Co ni sotib olishda qancha gudvill, $ da, yuzaga keladi?",
-      "explanation": "$960,000 + nazorat qilmaydigan ulush $600,000 - sof aktivlar ($500,000 + $400,000) = $660,000."
-    },
-    "FA-M07-B1-2": {
-      "prompt": "20X7 yil 31 dekabr holatiga konsolidatsiyalangan moliyaviy holat hisobotida Zinc Co ga investitsiya qancha summada, $ da, ko‘rsatiladi?",
-      "explanation": "Ulushli qatnashish usuli: tannarx $240,000 + 30% x sotib olishdan keyingi foyda ($420,000 - $300,000 = $120,000) = $240,000 + $36,000 = $276,000."
-    },
-    "FA-M07-B1-3": {
-      "prompt": "20X7 yil 31 dekabr holatiga nazorat qilmaydigan ulush, $ da, qancha?",
-      "explanation": "$600,000 + 40% x Nickel Co ning sotib olishdan keyingi foydasi ($520,000 - $400,000 = $120,000) = $600,000 + $48,000 = $648,000."
-    },
-    "FA-M07-B1-4": {
-      "prompt": "20X7 yil 31 dekabr holatiga konsolidatsiyalangan taqsimlanmagan foyda, $ da, qancha?",
-      "explanation": "$2,000,000 + 60% x $120,000 (Nickel Co) $72,000 + 30% x $120,000 (Zinc Co) $36,000 = $2,108,000."
-    },
-    "FA-M07-B1-5": {
+    "FA-M07-B1-7": {
       "prompt": "Zinc Co natijalari konsolidatsiyalangan foyda yoki zarar hisobotida qanday ko‘rsatiladi?",
       "options": [
         "Bitta qatorda: assotsiatsiyalangan korxona foydasidagi ulush",
@@ -394,25 +378,69 @@
         "Ulushli qatnashish usulida assotsiatsiyalangan korxona natijalari har yili kiritiladi."
       ]
     },
-    "FA-M07-B2-1": {
-      "prompt": "Tuzatilgan sotuv tannarxi, $ da, qancha?",
-      "explanation": "Shikastlangan tovarlar $3,000 - $800 = $2,200 ga kamaytiriladi, bu yakuniy zaxirani kamaytiradi va sotuv tannarxini oshiradi: $610,000 + $2,200 = $612,200."
+    "FA-M07-B1-6": {
+      "prompt": "Cobalt Co guruhi uchun quyidagi ko‘rsatkichlarni hisoblang: 20X7 yil 31 dekabr holatiga konsolidatsiyalangan moliyaviy holat hisoboti (ko‘chirma, $). Har bir summani $ da kiriting.",
+      "explanation": "Hisob-kitoblar ($):\n\n- **Gudvil** = 960,000 + 600,000 − (500,000 + 400,000) = **660,000**\n- Nickel Co ning sotib olishdan keyingi foydasi = 520,000 − 400,000 = 120,000\n- **Assotsiatsiyalangan kompaniyaga investitsiya** = 240,000 + 30% × (420,000 − 300,000) = **276,000**\n- **Nazorat qilmaydigan ulush** = 600,000 + 40% × 120,000 = **648,000**\n- **Taqsimlanmagan foyda** = 2,000,000 + 60% × 120,000 + 30% × 120,000 = **2,108,000**",
+      "statements": {
+        "titles": [
+          "Cobalt Co guruhi: 20X7 yil 31 dekabr holatiga konsolidatsiyalangan moliyaviy holat hisoboti (ko‘chirma, $)"
+        ],
+        "labels": [
+          "Gudvil",
+          "Assotsiatsiyalangan kompaniyaga investitsiya",
+          "Nazorat qilmaydigan ulush",
+          "Taqsimlanmagan foyda"
+        ]
+      }
     },
-    "FA-M07-B2-2": {
-      "prompt": "Tuzatilgan ma’muriy xarajatlar, $ da, qancha?",
-      "explanation": "$140,000 - oldindan to‘langan reklama $9,000 + hisobdan chiqarish $4,000 + rezerv oshishi $820 (2% x $116,000 = $2,320 minus $1,500) + da’vo rezervi $15,000 = $150,820."
+    "FA-M07-B1-8": {
+      "prompt": "Nickel Co ning 20X7 yil 31 dekabrgacha sotib olishdan keyingi foydasi, $ da, qancha?",
+      "explanation": "20X7 yil 31 dekabrdagi taqsimlanmagan foyda $520,000 minus sotib olish sanasidagi $400,000 = $120,000."
     },
-    "FA-M07-B2-3": {
-      "prompt": "Hawthorn Co ning soliqqa tortishgacha foydasi, $ da, qancha?",
-      "explanation": "$960,000 - $612,200 - $150,820 - $85,000 = $111,980."
+    "FA-M07-B1-9": {
+      "prompt": "Zinc Co kabi assotsiatsiyalangan kompaniya haqidagi qaysi IKKITA fikr to‘g‘ri?",
+      "options": [
+        "Bu investor sezilarli ta’sirga ega bo‘lgan tashkilot, odatda ovozlarning 20–50% i bilan",
+        "U bitta qator bilan ko‘rsatiladi: qiymat plyus guruhning sotib olishdan keyingi foydadagi ulushi",
+        "Uning aktiv va majburiyatlari guruhnikiga qatorma-qator qo‘shiladi",
+        "Uning qolgan 70% aksiyalari uchun nazorat qilmaydigan ulush tan olinadi",
+        "Uning tushumi konsolidatsiyalangan tushumga qo‘shiladi"
+      ],
+      "explanation": "Assotsiatsiyalangan kompaniya (sezilarli ta’sir, odatda 20–50%) konsolidatsiya qilinmaydi. U qiymat plyus guruhning sotib olishdan keyingi foydadagi ulushida ko‘rsatiladi va foyda yoki zararda faqat shu ulush aks etadi.",
+      "optionNotes": [
+        null,
+        null,
+        "Faqat sho‘ba kompaniyalar qatorma-qator konsolidatsiya qilinadi; assotsiatsiyalanganida ulushli ishtirok usuli.",
+        "Assotsiatsiyalangan kompaniyada nazorat qilmaydigan ulush yo‘q: faqat guruh ulushi kiritiladi.",
+        "Faqat guruhning soliqdan keyingi foydadagi ulushi bitta qator bilan ko‘rsatiladi."
+      ]
     },
-    "FA-M07-B2-4": {
-      "prompt": "Yil uchun foyda solig‘i xarajati, $ da, qancha?",
-      "explanation": "Joriy baho $38,000 minus o‘tgan yilning ortiqcha hisoblangan $2,000 = $36,000."
-    },
-    "FA-M07-B2-5": {
-      "prompt": "20X0 yil 31 dekabr holatiga moliyaviy holat hisobotida savdo debitorlik qarzlari qancha summada, $ da, ko‘rsatiladi?",
-      "explanation": "$120,000 - hisobdan chiqarish $4,000 = $116,000, minus $2,320 rezerv = $113,680."
+    "FA-M07-B2-6": {
+      "prompt": "Hawthorn Co ning 20X0 yil 31 dekabr da tugagan yil uchun foyda yoki zarar hisobotini va 20X0 yil 31 dekabr holatiga moliyaviy holat hisobotini tuzing. Har bir summani $000 da kiriting.",
+      "explanation": "Hisob-kitoblar ($000):\n\n- **Yakuniy zaxira** = 82 − (7 − 3) = 78\n- Amortizatsiya: binolar 450 × 2% = 9; uskunalar (220 − 70) × 20% = 30; jami 39\n- **Sotish tannarxi** = 75 + 560 − 78 = **557**\n- Umidsiz qarz hisobdan chiqarildi 5: debitorlar 130 − 5 = 125\n- Zaxira: 4% × 125 = 5; o‘zgarish = 5 − 3 = 2\n- **Ma’muriy xarajatlar** = 118 + amortizatsiya 39 + zaxira o‘zgarishi 2 + umidsiz qarz 5 + hisoblangan energiya 15 = **179**\n- **Moliyaviy xarajatlar** = 160 × 5% = **8** (4 to‘langan, 4 hisoblangan)\n- Soliqdan oldingi foyda = 960 − 557 − 60 − 179 − 8 = 156; **yil foydasi** = 156 − 28 = **128**\n- **Asosiy vositalar** = (450 − 90 − 9) + (220 − 70 − 30) = **471**\n- **Savdo va boshqa debitorlik qarzlari** = 125 − 5 = **120**\n- **Taqsimlanmagan foyda** = 135 + 128 = **263**\n- **Savdo va boshqa kreditorlik qarzlari** = 70 + hisoblangan foiz 4 + hisoblangan energiya 15 = **89**\n- Tekshiruv: aktivlar 471 + 78 + 120 + 221 = 890 = kapital va majburiyatlar 300 + 50 + 263 + 160 + 89 + 28",
+      "statements": {
+        "titles": [
+          "Hawthorn Co: 20X0 yil 31 dekabr da tugagan yil uchun foyda yoki zarar hisoboti ($000)",
+          "Hawthorn Co: 20X0 yil 31 dekabr holatiga moliyaviy holat hisoboti ($000)"
+        ],
+        "labels": [
+          "Tushum",
+          "Sotish tannarxi",
+          "Tijorat xarajatlari",
+          "Ma’muriy xarajatlar",
+          "Moliyaviy xarajatlar",
+          "Foyda solig‘i xarajati",
+          "Yil foydasi",
+          "Asosiy vositalar",
+          "Zaxiralar",
+          "Savdo va boshqa debitorlik qarzlari",
+          "Taqsimlanmagan foyda",
+          "Uzoq muddatli majburiyatlar: 5% li obligatsiyalar",
+          "Savdo va boshqa kreditorlik qarzlari",
+          "To‘lanadigan foyda solig‘i",
+          "Jami kapital va majburiyatlar"
+        ]
+      }
     }
   },
   "cases": {
@@ -422,7 +450,7 @@
     },
     "FA-M07-B2": {
       "title": "Hawthorn Co",
-      "scenario": "Hawthorn Co ning 20X0 yil 31 dekabrda tugagan yil uchun dastlabki ko‘rsatkichlari:\n\n| | $ |\n| --- | ---: |\n| Tushum | 960,000 |\n| Sotuv tannarxi ($75,000 yakuniy zaxiradan keyin) | 610,000 |\n| Ma’muriy xarajatlar | 140,000 |\n| Tarqatish xarajatlari | 85,000 |\n| Savdo debitorlik qarzlari | 120,000 |\n| 20X0 yil 1 yanvar holatiga debitorlik qarzlari bo‘yicha rezerv | 1,500 |\n\nQuyidagilar hali tuzatilmagan:\n\n1. Yakuniy zaxiraga $3,000 tannarxli, faqat $800 ga sotilishi mumkin bo‘lgan shikastlangan tovarlar kiradi.\n2. Ma’muriy xarajatlar 20X0 yil dekabrda 20X1 yil yanvar–mart oylarida o‘tadigan reklama kampaniyasi uchun to‘langan $9,000 ni o‘z ichiga oladi.\n3. $4,000 lik debitorlik qarzi umidsiz va hisobdan chiqarilishi kerak. Keyin debitorlik qarzlari bo‘yicha rezerv qolgan qarzlarning 2% i bo‘lishi kerak. Ikkalasi ham ma’muriy xarajatlar.\n4. Xaridor Hawthorn Co ga qarshi sudga da’vo qildi. Yuristlar Hawthorn Co ehtimol $15,000 to‘lashi kerakligini aytishmoqda. Bu ma’muriy xarajat.\n5. Yil uchun foyda solig‘i $38,000 deb baholanadi. O‘tgan yilgi soliq $2,000 ga ortiqcha hisoblangan."
+      "scenario": "Hawthorn Co moliyaviy hisobotini 20X0 yil 31 dekabr holatiga tuzadi. Shu sanada bosh daftardan quyidagi sinov balansi tuzilgan:\n\n| Hisob | Dt $000 | Kt $000 |\n| --- | ---: | ---: |\n| Tushum |  | 960 |\n| 20X0 yil 1 yanvar dagi zaxiralar | 75 |  |\n| Xaridlar | 560 |  |\n| Tijorat xarajatlari | 60 |  |\n| Ma’muriy xarajatlar | 118 |  |\n| Binolar qiymati | 450 |  |\n| Binolar: 20X0 yil 1 yanvar dagi jamg‘arilgan amortizatsiya |  | 90 |\n| Uskunalar qiymati | 220 |  |\n| Uskunalar: 20X0 yil 1 yanvar dagi jamg‘arilgan amortizatsiya |  | 70 |\n| Savdo debitorlik qarzlari | 130 |  |\n| 20X0 yil 1 yanvar dagi shubhali qarzlar zaxirasi |  | 3 |\n| Bankdagi pul | 221 |  |\n| Savdo kreditorlik qarzlari |  | 70 |\n| 5% li obligatsiyalar, 20X8 da so‘ndiriladi |  | 160 |\n| Obligatsiyalar bo‘yicha to‘langan foizlar | 4 |  |\n| Har biri $1 lik oddiy aksiyalar |  | 300 |\n| Emissiya daromadi |  | 50 |\n| 20X0 yil 1 yanvar dagi taqsimlanmagan foyda |  | 135 |\n| **Jami** | **1,838** | **1,838** |\n\nQo‘shimcha ma’lumot:\n\n1. 20X0 yil 31 dekabr dagi inventarizatsiya zaxiralarni $82,000 tannarxda baholadi. Bunga tannarxi $7,000 bo‘lgan, endi faqat $3,000 ga sotish mumkin bo‘lgan tovarlar kiradi.\n2. Binolar yiliga qiymatning 2% i miqdorida amortizatsiya qilinadi. Uskunalar yiliga 20% kamayib boruvchi qoldiq usulida amortizatsiya qilinadi. Amortizatsiya ma’muriy xarajatlarga yoziladi.\n3. Yilning oxirgi oylari uchun $15,000 lik energiya xarajatlari hali hisob-faktura qilinmagan va yozilmagan. Bular ma’muriy xarajatlar.\n4. $5,000 qarzdor xaridor tugatildi; qarz umidsiz sifatida hisobdan chiqariladi (ma’muriy xarajat).\n5. Shubhali qarzlar zaxirasi savdo debitorlik qarzlarining 4% i bo‘lishi kerak. O‘zgarish ma’muriy xarajatlarga yoziladi.\n6. Obligatsiyalar bo‘yicha to‘liq yil uchun foiz to‘lanishi kerak.\n7. Yil uchun foyda solig‘i $28,000 ga baholangan."
     }
   }
 }

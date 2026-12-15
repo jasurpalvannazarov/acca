@@ -350,23 +350,7 @@
         "Foizlarni qoplash foiz to‘lash qobiliyatini o‘lchaydi."
       ]
     },
-    "FA-M10-B1-1": {
-      "prompt": "Ruby Co ni sotib olishda (qadrsizlanishdan oldin) qancha gudvill, $ da, yuzaga keladi?",
-      "explanation": "Sotib olish sanasidagi sof aktivlar = $400,000 + $500,000 + $20,000 = $920,000. Gudvill = $1,000,000 + $240,000 - $920,000 = $320,000."
-    },
-    "FA-M10-B1-2": {
-      "prompt": "20X9 yil 31 dekabrgacha konsolidatsiya maqsadida Ruby Co ning sotib olishdan keyingi foydasi, $ da, qancha?",
-      "explanation": "$680,000 - $500,000 - $20,000 (zaxiraning haqqoniy qiymatga oshirilishi zaxira sotilganda sotuv tannarxiga olinadi) = $160,000."
-    },
-    "FA-M10-B1-3": {
-      "prompt": "20X9 yil 31 dekabr holatiga nazorat qilmaydigan ulush, $ da, qancha?",
-      "explanation": "$240,000 + 20% x $160,000 - 20% x qadrsizlanish $15,000 = $240,000 + $32,000 - $3,000 = $269,000. Amalga oshmagan foyda bosh kompaniya sotuvida yuzaga kelgan, shuning uchun nazorat qilmaydigan ulushga ta’sir qilmaydi."
-    },
-    "FA-M10-B1-4": {
-      "prompt": "20X9 yil 31 dekabr holatiga konsolidatsiyalangan taqsimlanmagan foyda, $ da, qancha?",
-      "explanation": "Amalga oshmagan foyda = $60,000 x 20/120 x 50% = $5,000. Taqsimlanmagan foyda = $1,900,000 - $5,000 + 80% x $160,000 ($128,000) - 80% x $15,000 ($12,000) = $2,011,000."
-    },
-    "FA-M10-B1-5": {
+    "FA-M10-B1-7": {
       "prompt": "20X9 yil 31 dekabr holatiga konsolidatsiyalangan moliyaviy holat hisobotida Ruby Co ning sotib olish sanasidagi zaxirasi bo‘yicha qanday haqqoniy qiymat tuzatishi qoladi?",
       "options": [
         "Hech qanday, chunki zaxira sotilgan",
@@ -382,37 +366,69 @@
         "Zaxira bo‘yicha haqqoniy qiymat tuzatishlari keyinchalik hech qachon gudvillga aylanmaydi."
       ]
     },
-    "FA-M10-B2-1": {
-      "prompt": "20X9 yil 30 iyunda tugagan yil uchun Linden Co ning tushumi, $ da, qancha?",
-      "explanation": "Depozit hali yetkazilmagan tovarlar uchun, shuning uchun u hali tushum emas: $1,480,000 - $30,000 = $1,450,000."
+    "FA-M10-B1-8": {
+      "prompt": "20X9 yil 31 dekabrgacha konsolidatsiya maqsadida Ruby Co ning sotib olishdan keyingi foydasi, $ da, qancha?",
+      "explanation": "$680,000 - $500,000 - $20,000 (zaxiraning haqqoniy qiymatga oshirilishi zaxira sotilganda sotuv tannarxiga olinadi) = $160,000."
     },
-    "FA-M10-B2-2": {
-      "prompt": "Tuzatishlardan keyin sotuv tannarxi, $ da, qancha?",
-      "explanation": "Tushib qolgan zaxirani qo‘shish yakuniy zaxirani oshiradi va sotuv tannarxini kamaytiradi: $920,000 - $14,000 = $906,000."
+    "FA-M10-B1-6": {
+      "prompt": "Sapphire Co guruhi uchun quyidagi ko‘rsatkichlarni hisoblang: 20X9 yil 31 dekabr holatiga konsolidatsiyalangan moliyaviy holat hisoboti (ko‘chirma, $). Har bir summani $ da kiriting.",
+      "explanation": "Hisob-kitoblar ($):\n\n- Gudvil = 1,000,000 + 240,000 − (400,000 + 500,000 + 20,000) = 320,000; **qadrsizlanishdan keyin** = 320,000 − 15,000 = **305,000**\n- Sotib olishdan keyingi foyda = 680,000 − 500,000 − sotilgan zaxira oshirilishi 20,000 = 160,000\n- **Amalga oshmagan foyda** = 60,000 × 20/120 × 1/2 = **5,000** (tovarni Sapphire Co sotgan)\n- **Nazorat qilmaydigan ulush** = 240,000 + 20% × 160,000 − 20% × 15,000 = **269,000**\n- **Taqsimlanmagan foyda** = 1,900,000 + 80% × 160,000 − 5,000 − 80% × 15,000 = **2,011,000**",
+      "statements": {
+        "titles": [
+          "Sapphire Co guruhi: 20X9 yil 31 dekabr holatiga konsolidatsiyalangan moliyaviy holat hisoboti (ko‘chirma, $)"
+        ],
+        "labels": [
+          "Gudvil",
+          "Nazorat qilmaydigan ulush",
+          "Taqsimlanmagan foyda",
+          "Zaxiralardan ayirilgan amalga oshmagan foyda"
+        ]
+      }
     },
-    "FA-M10-B2-3": {
-      "prompt": "Tuzatishlardan keyin Linden Co ning soliqqa tortishgacha foydasi, $ da, qancha?",
-      "explanation": "Amortizatsiya = ($300,000 - $120,000) x 20% = $36,000. Moliyaviy xarajat = $400,000 x 5% x 6/12 = $10,000. Soliqqa tortishgacha foyda = $1,450,000 - $906,000 - $140,000 - ($210,000 + $36,000) - $10,000 = $148,000."
-    },
-    "FA-M10-B2-4": {
-      "prompt": "Yil uchun foyda solig‘i xarajati, $ da, qancha?",
-      "explanation": "$41,000 + kam hisoblangan $1,500 = $42,500."
-    },
-    "FA-M10-B2-5": {
-      "prompt": "$30,000 lik depozit 20X9 yil 30 iyun holatiga moliyaviy holat hisobotida qanday ko‘rsatiladi?",
+    "FA-M10-B1-9": {
+      "prompt": "Sotib olishdagi adolatli qiymatga tuzatishlar haqidagi qaysi IKKITA fikr to‘g‘ri?",
       "options": [
-        "Qisqa muddatli majburiyat sifatida (hali yetkazilmagan tovarlar bo‘yicha shartnoma majburiyati)",
-        "Kapital tarkibida tushum sifatida",
-        "Savdo debitorlik qarzlarining kamayishi sifatida",
-        "Uzoq muddatli majburiyat sifatida"
+        "Ular sotib olish sanasidagi sof aktivlarni oshiradi va shu bilan gudvilni kamaytiradi",
+        "Keyin sotilgan zaxiralarni oshirish sotib olishdan keyingi foydani kamaytiradi",
+        "Ular sho‘ba kompaniyaning o‘z hisobotida yoziladi",
+        "Ular gudvilni oshiradi",
+        "Yerni oshirish yerning xizmat muddati davomida amortizatsiya qilinadi"
       ],
-      "explanation": "Linden Co hali tovarlarni yetkazishi kerak, shuning uchun depozit 12 oy ichida so‘ndiriladigan majburiyat: qisqa muddatli majburiyat.",
+      "explanation": "Adolatli qiymatga oshirishlar sotib olishdagi sof aktivlarni oshiradi, shuning uchun gudvil kamayadi. Oshirilgan aktivlar ishlatilgan yoki sotilgan sari (zaxira sotilgan, uskuna amortizatsiya qilingan) qo‘shimcha xarajat sotib olishdan keyingi foydani kamaytiradi; yer amortizatsiya qilinmaydi.",
       "optionNotes": [
         null,
-        "Tovarlar yetkazilmaguncha tushum tan olinmaydi, tushum esa hech qachon kapitalda ko‘rsatilmaydi.",
-        "Depozit — oldindan olingan pul: bu debitorlikning kamayishi emas, majburiyat.",
-        "Yetkazish 12 oy ichida kutilmoqda, shuning uchun u qisqa muddatli."
+        null,
+        "Bular faqat konsolidatsiya tuzatishlari; sho‘baning o‘z hisobi o‘zgarmaydi.",
+        "Sotib olishdagi ko‘proq sof aktivlar gudvilni kamaytiradi, oshirmaydi.",
+        "Yer amortizatsiya qilinmaydi, shuning uchun uning oshirilishi o‘zgarmaydi."
       ]
+    },
+    "FA-M10-B2-6": {
+      "prompt": "Linden Co ning 20X9 yil 30 iyun da tugagan yil uchun foyda yoki zarar hisobotini va 20X9 yil 30 iyun holatiga moliyaviy holat hisobotini tuzing. Har bir summani $000 da kiriting.",
+      "explanation": "Hisob-kitoblar ($000):\n\n- **Yakuniy zaxira** = 128 − (16 − 10) = 122\n- Amortizatsiya: binolar 1,000 × 2% = 20; uskunalar (350 − 150) × 20% = 40; jami 60\n- **Sotish tannarxi** = 110 + 860 − 122 + amortizatsiya 60 = **908**\n- Zaxira: 5% × 180 = 9; o‘zgarish = 9 − 12 = -3\n- **Ma’muriy xarajatlar** = 160 − zaxira o‘zgarishi 3 − oldindan to‘langan ijara 12 = **145**\n- **Moliyaviy xarajatlar** = 250 × 8% = **20** (10 to‘langan, 10 hisoblangan)\n- Soliqdan oldingi foyda = 1,480 − 908 − 95 − 145 − 20 = 312; **yil foydasi** = 312 − 55 = **257**\n- **Asosiy vositalar** = (1,000 − 200 − 20) + (350 − 150 − 40) = **940**\n- **Savdo va boshqa debitorlik qarzlari** = 180 − 9 + oldindan to‘lov 12 = **183**\n- **Taqsimlanmagan foyda** = 180 + 257 = **437**\n- **Savdo va boshqa kreditorlik qarzlari** = 104 + hisoblangan foiz 10 = **114**\n- Tekshiruv: aktivlar 940 + 122 + 183 + 411 = 1,656 = kapital va majburiyatlar 700 + 100 + 437 + 250 + 114 + 55",
+      "statements": {
+        "titles": [
+          "Linden Co: 20X9 yil 30 iyun da tugagan yil uchun foyda yoki zarar hisoboti ($000)",
+          "Linden Co: 20X9 yil 30 iyun holatiga moliyaviy holat hisoboti ($000)"
+        ],
+        "labels": [
+          "Tushum",
+          "Sotish tannarxi",
+          "Tijorat xarajatlari",
+          "Ma’muriy xarajatlar",
+          "Moliyaviy xarajatlar",
+          "Foyda solig‘i xarajati",
+          "Yil foydasi",
+          "Asosiy vositalar",
+          "Zaxiralar",
+          "Savdo va boshqa debitorlik qarzlari",
+          "Taqsimlanmagan foyda",
+          "Uzoq muddatli majburiyatlar: 8% li obligatsiyalar",
+          "Savdo va boshqa kreditorlik qarzlari",
+          "To‘lanadigan foyda solig‘i",
+          "Jami kapital va majburiyatlar"
+        ]
+      }
     }
   },
   "cases": {
@@ -422,7 +438,7 @@
     },
     "FA-M10-B2": {
       "title": "Linden Co",
-      "scenario": "Linden Co ning 20X9 yil 30 iyunda tugagan yil uchun dastlabki foyda yoki zarar hisoboti:\n\n| | $ |\n| --- | ---: |\n| Tushum | 1,480,000 |\n| Sotuv tannarxi | (920,000) |\n| Yalpi foyda | 560,000 |\n| Tarqatish xarajatlari | (140,000) |\n| Ma’muriy xarajatlar | (210,000) |\n| Soliqqa tortishgacha foyda | 210,000 |\n\nQuyidagilar hali tuzatilmagan:\n\n1. Tushum 20X9 yil iyunda xaridorga 20X9 yil avgustda yetkaziladigan tovarlar uchun olingan $30,000 depozitni o‘z ichiga oladi.\n2. $14,000 tannarxli zaxira partiyasi (NRV tannarxdan yuqori) yakuniy zaxiradan tushib qolgan.\n3. 20X9 yil 1 yanvarda Linden Co 5% li $400,000 bank krediti oldi. Foiz to‘lanmagan va qayd etilmagan.\n4. Qiymati $300,000 va 20X8 yil 1 iyul holatiga to‘plangan amortizatsiyasi $120,000 bo‘lgan uskunaga amortizatsiya hisoblanmagan. Uskuna kamayuvchi qoldiq usulida yiliga 20% amortizatsiya qilinadi, amortizatsiya ma’muriy xarajat.\n5. Yil uchun foyda solig‘i $41,000 deb baholanadi. O‘tgan yilgi soliq $1,500 ga kam hisoblangan."
+      "scenario": "Linden Co moliyaviy hisobotini 20X9 yil 30 iyun holatiga tuzadi. Shu sanada bosh daftardan quyidagi sinov balansi tuzilgan:\n\n| Hisob | Dt $000 | Kt $000 |\n| --- | ---: | ---: |\n| Tushum |  | 1,480 |\n| 20X8 yil 1 iyul dagi zaxiralar | 110 |  |\n| Xaridlar | 860 |  |\n| Tijorat xarajatlari | 95 |  |\n| Ma’muriy xarajatlar | 160 |  |\n| Binolar qiymati | 1,000 |  |\n| Binolar: 20X8 yil 1 iyul dagi jamg‘arilgan amortizatsiya |  | 200 |\n| Uskunalar qiymati | 350 |  |\n| Uskunalar: 20X8 yil 1 iyul dagi jamg‘arilgan amortizatsiya |  | 150 |\n| Savdo debitorlik qarzlari | 180 |  |\n| 20X8 yil 1 iyul dagi shubhali qarzlar zaxirasi |  | 12 |\n| Bankdagi pul | 411 |  |\n| Savdo kreditorlik qarzlari |  | 104 |\n| 8% li obligatsiyalar, 20Y4 da so‘ndiriladi |  | 250 |\n| Obligatsiyalar bo‘yicha to‘langan foizlar | 10 |  |\n| Har biri $1 lik oddiy aksiyalar |  | 700 |\n| Emissiya daromadi |  | 100 |\n| 20X8 yil 1 iyul dagi taqsimlanmagan foyda |  | 180 |\n| **Jami** | **3,176** | **3,176** |\n\nQo‘shimcha ma’lumot:\n\n1. 20X9 yil 30 iyun dagi inventarizatsiya zaxiralarni $128,000 tannarxda baholadi. Bunga tannarxi $16,000 bo‘lgan, endi faqat $10,000 ga sotish mumkin bo‘lgan tovarlar kiradi.\n2. Binolar yiliga qiymatning 2% i miqdorida amortizatsiya qilinadi. Uskunalar yiliga 20% kamayib boruvchi qoldiq usulida amortizatsiya qilinadi. Amortizatsiya sotish tannarxiga yoziladi.\n3. Ma’muriy xarajatlarga 20X9 yil 30 sentyabr gacha bo‘lgan davr uchun oldindan to‘langan $12,000 lik ijara kiradi.\n4. Shubhali qarzlar zaxirasi savdo debitorlik qarzlarining 5% i bo‘lishi kerak. O‘zgarish ma’muriy xarajatlarga yoziladi.\n5. Obligatsiyalar bo‘yicha to‘liq yil uchun foiz to‘lanishi kerak.\n6. Yil uchun foyda solig‘i $55,000 ga baholangan."
     }
   }
 }

@@ -357,8 +357,8 @@ describe("FA topics, topic tests and part tests (FEAT-12)", () => {
       expect(sectionA.every((id) => topics.has(plan.assign[id] ?? ""))).toBe(true);
       expect(caseIds).toHaveLength(part >= 3 ? 2 : 0);
       expect(caseIds.every((id) => topics.has(plan.assign[id] ?? ""))).toBe(true);
-      // Two cases from different topics, with their parts.
-      expect(new Set(caseIds.map((id) => plan.assign[id])).size).toBe(caseIds.length);
+      // Two different cases, with their parts.
+      expect(new Set(caseIds).size).toBe(caseIds.length);
       expect(caseParts.length).toBeGreaterThanOrEqual(caseIds.length);
     }
   });

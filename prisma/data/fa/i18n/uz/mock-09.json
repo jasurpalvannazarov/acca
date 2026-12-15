@@ -373,23 +373,7 @@
         "Overdraft qisqa muddatli majburiyatlarni oshiradi, zaxira esa tezkor aktivlarga kirmaydi."
       ]
     },
-    "FA-M09-B1-1": {
-      "prompt": "Marble Co ni sotib olishda qancha gudvill, $ da, yuzaga keladi?",
-      "explanation": "Sotib olish sanasidagi sof aktivlar = $800,000 + $650,000 + $120,000 = $1,570,000. Nazorat qilmaydigan ulush = 15% x $1,570,000 = $235,500. Gudvill = $1,700,000 + $235,500 - $1,570,000 = $365,500."
-    },
-    "FA-M09-B1-2": {
-      "prompt": "Sotib olishdan 20X9 yil 31 martgacha haqqoniy qiymat tuzatishi bo‘yicha jami qo‘shimcha amortizatsiya, $ da, qancha?",
-      "explanation": "$120,000 / 20 = yiliga $6,000 x 3 yil = $18,000."
-    },
-    "FA-M09-B1-3": {
-      "prompt": "20X9 yil 31 mart holatiga nazorat qilmaydigan ulush, $ da, qancha?",
-      "explanation": "Marble Co ning haqqoniy qiymatdagi sof aktivlari = $800,000 + $890,000 + $120,000 - $18,000 = $1,792,000. Nazorat qilmaydigan ulush = 15% x $1,792,000 = $268,800."
-    },
-    "FA-M09-B1-4": {
-      "prompt": "20X9 yil 31 mart holatiga konsolidatsiyalangan taqsimlanmagan foyda, $ da, qancha?",
-      "explanation": "Marble Co ning sotib olishdan keyingi foydasi = $890,000 - $650,000 - $18,000 = $222,000. Guruh ulushi 85% = $188,700. Jami = $3,250,000 + $188,700 = $3,438,700."
-    },
-    "FA-M09-B1-5": {
+    "FA-M09-B1-7": {
       "prompt": "Guruh ichidagi qoldiqlar konsolidatsiyalangan moliyaviy holat hisobotida qanday hisobga olinishi kerak?",
       "options": [
         "Yo‘ldagi $7,000 pulni guruh puliga qo‘shish, so‘ng $18,000 lik guruh ichidagi qoldiqlarni chiqarish",
@@ -405,25 +389,69 @@
         "Qoldiqlar avval solishtiriladi, keyin chiqariladi — ular hech qachon guruh ko‘rsatkichlarida qoldirilmaydi."
       ]
     },
-    "FA-M09-B2-1": {
-      "prompt": "Sycamore Co ning tuzatilgan soliqqa tortishgacha foydasi, $ da, qancha?",
-      "explanation": "Qayta baholangan summadan amortizatsiya = $750,000 / 25 = $30,000, ya’ni yana $6,000. Yetishmayotgan foiz = $200,000 x 10% / 2 = $10,000. $260,000 - $6,000 - $10,000 = $244,000."
+    "FA-M09-B1-8": {
+      "prompt": "Sotib olishdan 20X9 yil 31 martgacha haqqoniy qiymat tuzatishi bo‘yicha jami qo‘shimcha amortizatsiya, $ da, qancha?",
+      "explanation": "$120,000 / 20 = yiliga $6,000 x 3 yil = $18,000."
     },
-    "FA-M09-B2-2": {
-      "prompt": "Yillik foyda, $ da, qancha?",
-      "explanation": "$244,000 - soliq $55,000 = $189,000."
+    "FA-M09-B1-6": {
+      "prompt": "Granite Co guruhi uchun quyidagi ko‘rsatkichlarni hisoblang: 20X9 yil 31 mart holatiga konsolidatsiyalangan moliyaviy holat hisoboti (ko‘chirma, $). Har bir summani $ da kiriting.",
+      "explanation": "Hisob-kitoblar ($):\n\n- Sotib olish sanasidagi sof aktivlar = 800,000 + 650,000 + 120,000 = 1,570,000; nazorat qilmaydigan ulush = 15% × 1,570,000 = 235,500\n- **Gudvil** = 1,700,000 + 235,500 − 1,570,000 = **365,500**\n- Qo‘shimcha amortizatsiya = 120,000 ÷ 20 × 3 yil = 18,000\n- Sotib olishdan keyingi foyda = 890,000 − 650,000 − 18,000 = 222,000\n- **Nazorat qilmaydigan ulush** = 235,500 + 15% × 222,000 = **268,800**\n- **Taqsimlanmagan foyda** = 3,250,000 + 85% × 222,000 = **3,438,700**\n- **Yo‘ldagi pul** = 25,000 − 18,000 = **7,000**, guruh puliga qo‘shiladi; keyin 25,000 debitorlik va kreditorlikdan chiqariladi",
+      "statements": {
+        "titles": [
+          "Granite Co guruhi: 20X9 yil 31 mart holatiga konsolidatsiyalangan moliyaviy holat hisoboti (ko‘chirma, $)"
+        ],
+        "labels": [
+          "Gudvil",
+          "Nazorat qilmaydigan ulush",
+          "Taqsimlanmagan foyda",
+          "Guruh pul mablag‘lariga qo‘shilgan yo‘ldagi pul"
+        ]
+      }
     },
-    "FA-M09-B2-3": {
-      "prompt": "Yil uchun jami umumlashgan daromad, $ da, qancha?",
-      "explanation": "Foyda $189,000 + boshqa umumlashgan daromaddagi qayta baholash foydasi $150,000 ($750,000 - $600,000) = $339,000."
+    "FA-M09-B1-9": {
+      "prompt": "Granite Co va Marble Co orasidagi guruh ichidagi qoldiqlar haqidagi qaysi IKKITA fikr to‘g‘ri?",
+      "options": [
+        "Qoldiqlar chiqarilishidan oldin yo‘ldagi pul guruh puliga qo‘shiladi",
+        "Shu tuzatishdan keyin debitorlik va kreditorlik to‘liq chiqariladi",
+        "Qoldiqlarning faqat Granite Co ga tegishli 85% i chiqariladi",
+        "$7,000 lik farq foyda yoki zararga hisobdan chiqariladi",
+        "Guruh ichidagi qoldiqlar izohda ochib beriladi, lekin tuzatilmaydi"
+      ],
+      "explanation": "Avval $7,000 lik yo‘ldagi pulni yozing (guruh puliga qo‘shing), shunda ikkala qoldiq $25,000 bo‘ladi. Keyin debitorlik va kreditorlikni to‘liq chiqaring.",
+      "optionNotes": [
+        null,
+        null,
+        "Guruh ichidagi qoldiqlar egalik ulushidan qat’i nazar to‘liq chiqariladi.",
+        "Farq — yo‘ldagi pul, zarar emas: u hali ham guruh puli.",
+        "Guruh o‘ziga qarzdor bo‘la olmaydi, shuning uchun qoldiqlar faqat ochib berilmaydi, chiqariladi."
+      ]
     },
-    "FA-M09-B2-4": {
-      "prompt": "20X9 yil 31 mart holatiga qayta baholash zaxirasi, $ da, qancha?",
-      "explanation": "Foyda $150,000 - o‘tkazilgan ortiqcha amortizatsiya $6,000 ($30,000 - $24,000) = $144,000."
-    },
-    "FA-M09-B2-5": {
-      "prompt": "20X9 yil 31 mart holatiga taqsimlanmagan foyda, $ da, qancha?",
-      "explanation": "$410,000 + foyda $189,000 - dividendlar $70,000 + qayta baholash zaxirasidan o‘tkazma $6,000 = $535,000."
+    "FA-M09-B2-6": {
+      "prompt": "Sycamore Co ning 20X9 yil 31 mart da tugagan yil uchun foyda yoki zarar hisobotini va 20X9 yil 31 mart holatiga moliyaviy holat hisobotini tuzing. Har bir summani $000 da kiriting.",
+      "explanation": "Hisob-kitoblar ($000):\n\n- **Yakuniy zaxira** = 118 − (14 − 8) = 112\n- Amortizatsiya: binolar 900 × 2% = 18; uskunalar (320 − 120) × 25% = 50; jami 68\n- **Sotish tannarxi** = 105 + 790 − 112 = **783**\n- Umidsiz qarz hisobdan chiqarildi 10: debitorlar 170 − 10 = 160\n- Zaxira: 5% × 160 = 8; o‘zgarish = 8 − 10 = -2\n- **Ma’muriy xarajatlar** = 150 + amortizatsiya 68 − zaxira o‘zgarishi 2 + umidsiz qarz 10 + hisoblangan energiya 18 = **244**\n- **Moliyaviy xarajatlar** = 300 × 6% = **18** (9 to‘langan, 9 hisoblangan)\n- Soliqdan oldingi foyda = 1,340 − 783 − 92 − 244 − 18 = 203; **yil foydasi** = 203 − 50 = **153**\n- **Asosiy vositalar** = (900 − 180 − 18) + (320 − 120 − 50) = **852**\n- **Savdo va boshqa debitorlik qarzlari** = 160 − 8 = **152**\n- **Taqsimlanmagan foyda** = 165 + 153 = **318**\n- **Savdo va boshqa kreditorlik qarzlari** = 96 + hisoblangan foiz 9 + hisoblangan energiya 18 = **123**\n- Tekshiruv: aktivlar 852 + 112 + 152 + 395 = 1,511 = kapital va majburiyatlar 600 + 120 + 318 + 300 + 123 + 50",
+      "statements": {
+        "titles": [
+          "Sycamore Co: 20X9 yil 31 mart da tugagan yil uchun foyda yoki zarar hisoboti ($000)",
+          "Sycamore Co: 20X9 yil 31 mart holatiga moliyaviy holat hisoboti ($000)"
+        ],
+        "labels": [
+          "Tushum",
+          "Sotish tannarxi",
+          "Tijorat xarajatlari",
+          "Ma’muriy xarajatlar",
+          "Moliyaviy xarajatlar",
+          "Foyda solig‘i xarajati",
+          "Yil foydasi",
+          "Asosiy vositalar",
+          "Zaxiralar",
+          "Savdo va boshqa debitorlik qarzlari",
+          "Taqsimlanmagan foyda",
+          "Uzoq muddatli majburiyatlar: 6% li obligatsiyalar",
+          "Savdo va boshqa kreditorlik qarzlari",
+          "To‘lanadigan foyda solig‘i",
+          "Jami kapital va majburiyatlar"
+        ]
+      }
     }
   },
   "cases": {
@@ -433,7 +461,7 @@
     },
     "FA-M09-B2": {
       "title": "Sycamore Co",
-      "scenario": "Sycamore Co ning 20X9 yil 31 martda tugagan yil uchun dastlabki soliqqa tortishgacha foydasi $260,000.\n\n20X8 yil 1 aprelda balans qiymati $600,000 bo‘lgan bosh ofis binosi $750,000 ga qayta baholandi. O‘sha sanada qolgan foydali xizmat muddati 25 yil edi. Qayta baholash qayd etilgan, lekin $24,000 lik dastlabki amortizatsiya eski balans qiymatidan hisoblangan. Sycamore Co har yili ortiqcha amortizatsiyani qayta baholash zaxirasidan taqsimlanmagan foydaga o‘tkazadi. Bu qayta baholashdan oldin qayta baholash zaxirasi yo‘q edi.\n\nBoshqa ma’lumotlar:\n\n1. Sycamore Co da butun yil davomida $200,000 lik 10% obligatsiyalar muomalada. Yillik foizning faqat yarmi qayd etilgan.\n2. Yil uchun foyda solig‘i $55,000 deb baholanadi.\n3. 20X8 yil 1 aprel holatiga taqsimlanmagan foyda $410,000. Yil davomida $70,000 dividend to‘langan."
+      "scenario": "Sycamore Co moliyaviy hisobotini 20X9 yil 31 mart holatiga tuzadi. Shu sanada bosh daftardan quyidagi sinov balansi tuzilgan:\n\n| Hisob | Dt $000 | Kt $000 |\n| --- | ---: | ---: |\n| Tushum |  | 1,340 |\n| 20X8 yil 1 aprel dagi zaxiralar | 105 |  |\n| Xaridlar | 790 |  |\n| Tijorat xarajatlari | 92 |  |\n| Ma’muriy xarajatlar | 150 |  |\n| Binolar qiymati | 900 |  |\n| Binolar: 20X8 yil 1 aprel dagi jamg‘arilgan amortizatsiya |  | 180 |\n| Uskunalar qiymati | 320 |  |\n| Uskunalar: 20X8 yil 1 aprel dagi jamg‘arilgan amortizatsiya |  | 120 |\n| Savdo debitorlik qarzlari | 170 |  |\n| 20X8 yil 1 aprel dagi shubhali qarzlar zaxirasi |  | 10 |\n| Bankdagi pul | 395 |  |\n| Savdo kreditorlik qarzlari |  | 96 |\n| 6% li obligatsiyalar, 20Y8 da so‘ndiriladi |  | 300 |\n| Obligatsiyalar bo‘yicha to‘langan foizlar | 9 |  |\n| Har biri $1 lik oddiy aksiyalar |  | 600 |\n| Emissiya daromadi |  | 120 |\n| 20X8 yil 1 aprel dagi taqsimlanmagan foyda |  | 165 |\n| **Jami** | **2,931** | **2,931** |\n\nQo‘shimcha ma’lumot:\n\n1. 20X9 yil 31 mart dagi inventarizatsiya zaxiralarni $118,000 tannarxda baholadi. Bunga tannarxi $14,000 bo‘lgan, endi faqat $8,000 ga sotish mumkin bo‘lgan tovarlar kiradi.\n2. Binolar yiliga qiymatning 2% i miqdorida amortizatsiya qilinadi. Uskunalar yiliga 25% kamayib boruvchi qoldiq usulida amortizatsiya qilinadi. Amortizatsiya ma’muriy xarajatlarga yoziladi.\n3. Yilning oxirgi oylari uchun $18,000 lik energiya xarajatlari hali hisob-faktura qilinmagan va yozilmagan. Bular ma’muriy xarajatlar.\n4. $10,000 qarzdor xaridor tugatildi; qarz umidsiz sifatida hisobdan chiqariladi (ma’muriy xarajat).\n5. Shubhali qarzlar zaxirasi savdo debitorlik qarzlarining 5% i bo‘lishi kerak. O‘zgarish ma’muriy xarajatlarga yoziladi.\n6. Obligatsiyalar bo‘yicha to‘liq yil uchun foiz to‘lanishi kerak.\n7. Yil uchun foyda solig‘i $50,000 ga baholangan."
     }
   }
 }

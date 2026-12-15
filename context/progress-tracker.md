@@ -9,7 +9,7 @@ before finishing. Sessions resume from this file, not from chat history.
 
 > The single next action. Every stage updates this line as its last step.
 
-- Developer checks FA mock 1 Section B on production (released 2026-12-15); then rewrite mocks 2–10 the same way — exam on 2026-12-29.
+- Release FA mocks 2–10 Section B when the developer says "push to main"; then `/review 13` — exam on 2026-12-29.
 
 ---
 
@@ -31,7 +31,7 @@ Statuses: `todo` · `in-progress` · `done` (derived from the capability checkbo
 | FEAT-10 | Mistake explanations | done | 4/4 | 0 | 2026-12-09 |
 | FEAT-11 | Question bank in Uzbek and Russian | done | 6/6 | 0 | 2026-12-12 |
 | FEAT-12 | FA by chapter: parts, topics, topic tests and part tests | done | 5/5 | 0 | 2026-12-14 |
-| FEAT-13 | FA Section B as in the real exam: statement questions | in-progress | 4/5 | 0 | 2026-12-15 |
+| FEAT-13 | FA Section B as in the real exam: statement questions | done | 5/5 | 0 | 2026-12-15 |
 
 
 ---
@@ -41,6 +41,8 @@ Statuses: `todo` · `in-progress` · `done` (derived from the capability checkbo
 Append-only, newest first. One dated line per significant event (build, review, solve,
 scope change), with the gates that ran.
 
+- 2026-12-15: build FEAT-13 — FA mocks 2–10 Section B in the specimen format (Q36 7+2+2+4, Q37 accounts from a TB),
+  old mock versions removed. Gates: lint ✓ typecheck ✓ vitest 215 ✓ playwright 42 ✓.
 - 2026-12-15: build FEAT-13 (part) — statement (pro forma) questions marked per line; FA mock 1 Section B rewritten
   to the specimen (Q36 consolidation 7+2+2+4, Q37 accounts from a TB 15). BUG-12-a fix released. Gates: lint ✓
   typecheck ✓ vitest ✓ playwright 42 ✓ design lint 0.

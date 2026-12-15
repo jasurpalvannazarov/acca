@@ -350,15 +350,7 @@
         "ROCE foiz to‘lash qobiliyatini emas, kapital rentabelligini o‘lchaydi."
       ]
     },
-    "FA-M05-B1-1": {
-      "prompt": "20X8 yil 31 dekabrda tugagan yil uchun konsolidatsiyalangan tushum, $ da, qancha?",
-      "explanation": "$2,400,000 + $1,100,000 - guruh ichidagi sotuvlar $150,000 = $3,350,000."
-    },
-    "FA-M05-B1-2": {
-      "prompt": "Yil uchun konsolidatsiyalangan sotuv tannarxi, $ da, qancha?",
-      "explanation": "Amalga oshmagan foyda = $150,000 x 25/125 x 40% = $12,000. Sotuv tannarxi = $1,500,000 + $700,000 - $150,000 + $12,000 = $2,062,000."
-    },
-    "FA-M05-B1-3": {
+    "FA-M05-B1-7": {
       "prompt": "Yil uchun konsolidatsiyalangan moliyaviy xarajatlar qancha?",
       "options": ["$0", "$12,000", "$24,000", "$6,000"],
       "explanation": "Yagona moliyaviy xarajat — guruh ichidagi kredit bo‘yicha foiz. U Fir Co ning moliyaviy daromadi bilan o‘zaro chiqariladi, shuning uchun konsolidatsiyalangan moliyaviy xarajatlar $0.",
@@ -369,57 +361,71 @@
         "Guruh ichidagi foiz yarmi emas, to‘liq chiqariladi."
       ]
     },
-    "FA-M05-B1-4": {
-      "prompt": "Nazorat qilmaydigan ulushga tegishli yillik foyda, $ da, qancha?",
-      "explanation": "Nazorat qilmaydigan ulush = 10% x Yew Co foydasi $138,000 = $13,800. Amalga oshmagan foyda Fir Co ning sotuvida yuzaga kelgan, shuning uchun u nazorat qilmaydigan ulushga ta’sir qilmaydi."
-    },
-    "FA-M05-B1-5": {
+    "FA-M05-B1-8": {
       "prompt": "Fir Co egalariga tegishli yillik foyda, $ da, qancha?",
       "explanation": "Guruh foydasi = $412,000 + $138,000 - amalga oshmagan foyda $12,000 = $538,000 (guruh ichidagi foiz o‘zaro chiqariladi). Fir Co egalariga: $538,000 - nazorat qilmaydigan ulush $13,800 = $524,200."
     },
-    "FA-M05-B2-1": {
-      "prompt": "1-xatoni qaysi yozuv tuzatadi?",
+    "FA-M05-B1-6": {
+      "prompt": "Fir Co guruhi uchun quyidagi ko‘rsatkichlarni hisoblang: 20X8 yil 31 dekabr da tugagan yil uchun konsolidatsiyalangan foyda yoki zarar hisoboti (ko‘chirma, $). Har bir summani $ da kiriting.",
+      "explanation": "Hisob-kitoblar ($):\n\n- **Tushum** = 2,400,000 + 1,100,000 − 150,000 guruh ichidagi = **3,350,000**\n- Amalga oshmagan foyda = 150,000 × 25/125 × 40% = 12,000 (tovarni Fir Co sotgan)\n- **Sotish tannarxi** = 1,500,000 + 700,000 − 150,000 + 12,000 = **2,062,000**\n- **Operatsion xarajatlar** = 380,000 + 210,000 = **590,000**\n- 12,000 lik guruh ichidagi moliyaviy daromad va xarajatlar o‘zaro chiqariladi\n- **Foyda solig‘i** = 120,000 + 40,000 = **160,000**\n- **Yil foydasi** = 3,350,000 − 2,062,000 − 590,000 − 160,000 = **538,000**\n- **Nazorat qilmaydigan ulush** = 10% × 138,000 = **13,800**",
+      "statements": {
+        "titles": [
+          "Fir Co guruhi: 20X8 yil 31 dekabr da tugagan yil uchun konsolidatsiyalangan foyda yoki zarar hisoboti (ko‘chirma, $)"
+        ],
+        "labels": [
+          "Tushum",
+          "Sotish tannarxi",
+          "Operatsion xarajatlar",
+          "Foyda solig‘i xarajati",
+          "Yil foydasi",
+          "Nazorat qilmaydigan ulushga tegishli foyda"
+        ]
+      }
+    },
+    "FA-M05-B1-9": {
+      "prompt": "Quyidagilardan qaysi IKKITASI konsolidatsiyada chiqarib tashlanadi?",
       "options": [
-        "Dt Debitorlar nazorat hisobi $1,800, Kt Suspense $1,800",
-        "Dt Suspense $1,800, Kt Debitorlar nazorat hisobi $1,800",
-        "Dt Debitorlar nazorat hisobi $1,800, Kt Sotuvlar $1,800",
-        "Dt Sotuvlar $1,800, Kt Suspense $1,800"
+        "Ona kompaniyaning sho‘baga bergan qarzi va unga mos qarz debitorligi",
+        "Ona kompaniya shu guruh ichidagi qarz bo‘yicha hisoblagan foiz",
+        "Sho‘ba kompaniyaning foyda solig‘i xarajati",
+        "Sho‘ba kompaniyaning guruhdan tashqari xaridorlarga sotuvlari",
+        "Ona kompaniyaning o‘z aksiyadorlariga to‘lagan dividendlari"
       ],
-      "explanation": "Nazorat hisobi $1,800 ga kam debetlangan. Uni $1,800 ga debetlash va suspense debet qoldig‘ini kredit bilan yopish kerak.",
+      "explanation": "Guruh kompaniyalari orasidagi qoldiqlar, daromad va xarajatlar chiqariladi: guruh ichidagi qarz va uning foizi o‘zaro qoplanadi. Tashqi tomonlar bilan operatsiyalar qoladi.",
       "optionNotes": [
         null,
-        "Bu teskari tuzatish: nazorat hisobi kam ko‘rsatilgan, shuning uchun u debetlanishi kerak.",
-        "Sotuvlar to‘g‘ri qayd etilgan; tuzatishning ikkinchi tomoni — suspense.",
-        "Sotuvlar to‘g‘ri — ularni debetlash yangi xato yaratadi."
+        null,
+        "Sho‘baning solig‘i guruhning haqiqiy xarajati bo‘lib, to‘liq konsolidatsiya qilinadi.",
+        "Guruhdan tashqari sotuvlar guruhning haqiqiy tushumi bo‘lib, konsolidatsiyalangan tushumda qoladi.",
+        "Ona kompaniyaning o‘z dividendlari guruhdan tashqaridagi egalarga to‘lanadi va kapitaldagi o‘zgarishlar hisobotida ko‘rsatiladi."
       ]
     },
-    "FA-M05-B2-2": {
-      "prompt": "Alder Co ning tuzatilgan yillik foydasi, $ da, qancha?",
-      "explanation": "$142,000 - zaxiralar $5,000 + oldindan to‘lov $2,400 + kompyuter $3,000 - amortizatsiya $750 - elektr energiyasi $1,100 = $140,550. 1-xato foydaga ta’sir qilmaydi."
-    },
-    "FA-M05-B2-3": {
-      "prompt": "20X8 yil 30 iyun holatiga tuzatilgan zaxiralar, $ da, qancha?",
-      "explanation": "Sotilgan tovarlar xaridorga tegishli: $64,000 - $5,000 = $59,000."
-    },
-    "FA-M05-B2-4": {
-      "prompt": "Tuzatishlardan keyin 20X8 yil 30 iyun holatiga Alder Co ning jami joriy aktivlari, $ da, qancha?",
-      "explanation": "Zaxiralar $59,000 + debitorlik $41,200 + $1,800 = $43,000 + oldindan to‘lov $2,400 + pul $9,800 = $114,200."
-    },
-    "FA-M05-B2-5": {
-      "prompt": "Quyidagi xatolardan qaysi IKKITASI sinov balansining mos kelmasligiga sabab BO‘LMAGAN?",
-      "options": [
-        "1-xato (sotuvlar debitorlar nazorat hisobiga o‘tkazilgan)",
-        "3-xato (sug‘urta bo‘yicha oldindan to‘lov)",
-        "4-xato (kompyuter xarajatga olingan)",
-        "1-xato va 3-xato birgalikda bir-birini qoplaydi"
-      ],
-      "explanation": "3 va 4-xatolar teng debet va kredit bilan qayd etilgan, shuning uchun jamlarga ta’sir qilmagan. $1,800 lik farqni faqat 1-xato yaratgan.",
-      "optionNotes": [
-        "1-xato — $1,800 lik farqni keltirib chiqargan bir tomonlama yozuv.",
-        null,
-        null,
-        "1 va 3-xatolar bir-birini qoplamaydi — jamlarga faqat 1-xato ta’sir qilgan."
-      ]
+    "FA-M05-B2-6": {
+      "prompt": "Alder Co ning 20X8 yil 30 iyun da tugagan yil uchun foyda yoki zarar hisobotini va 20X8 yil 30 iyun holatiga moliyaviy holat hisobotini tuzing. Har bir summani $000 da kiriting.",
+      "explanation": "Hisob-kitoblar ($000):\n\n- **Yakuniy zaxira** = 96 − (12 − 7) = 91\n- Amortizatsiya: binolar 800 × 2% = 16; uskunalar (250 − 90) × 20% = 32; jami 48\n- **Sotish tannarxi** = 88 + 650 − 91 = **647**\n- Umidsiz qarz hisobdan chiqarildi 6: debitorlar 146 − 6 = 140\n- Zaxira: 5% × 140 = 7; o‘zgarish = 7 − 8 = -1\n- **Ma’muriy xarajatlar** = 130 + amortizatsiya 48 − zaxira o‘zgarishi 1 + umidsiz qarz 6 + hisoblangan elektr energiyasi 9 = **192**\n- **Moliyaviy xarajatlar** = 250 × 8% = **20** (10 to‘langan, 10 hisoblangan)\n- Soliqdan oldingi foyda = 1,100 − 647 − 72 − 192 − 20 = 169; **yil foydasi** = 169 − 38 = **131**\n- **Asosiy vositalar** = (800 − 160 − 16) + (250 − 90 − 32) = **752**\n- **Savdo va boshqa debitorlik qarzlari** = 140 − 7 = **133**\n- **Taqsimlanmagan foyda** = 105 + 131 = **236**\n- **Savdo va boshqa kreditorlik qarzlari** = 75 + hisoblangan foiz 10 + hisoblangan elektr energiyasi 9 = **94**\n- Tekshiruv: aktivlar 752 + 91 + 133 + 222 = 1,198 = kapital va majburiyatlar 500 + 80 + 236 + 250 + 94 + 38",
+      "statements": {
+        "titles": [
+          "Alder Co: 20X8 yil 30 iyun da tugagan yil uchun foyda yoki zarar hisoboti ($000)",
+          "Alder Co: 20X8 yil 30 iyun holatiga moliyaviy holat hisoboti ($000)"
+        ],
+        "labels": [
+          "Tushum",
+          "Sotish tannarxi",
+          "Tijorat xarajatlari",
+          "Ma’muriy xarajatlar",
+          "Moliyaviy xarajatlar",
+          "Foyda solig‘i xarajati",
+          "Yil foydasi",
+          "Asosiy vositalar",
+          "Zaxiralar",
+          "Savdo va boshqa debitorlik qarzlari",
+          "Taqsimlanmagan foyda",
+          "Uzoq muddatli majburiyatlar: 8% li obligatsiyalar",
+          "Savdo va boshqa kreditorlik qarzlari",
+          "To‘lanadigan foyda solig‘i",
+          "Jami kapital va majburiyatlar"
+        ]
+      }
     }
   },
   "cases": {
@@ -429,7 +435,7 @@
     },
     "FA-M05-B2": {
       "title": "Alder Co",
-      "scenario": "Alder Co ning 20X8 yil 30 iyunda tugagan yil uchun dastlabki foydasi $142,000. Sinov balansi mos kelmadi va $1,800 debet qoldiqli suspense hisobi ochildi. 20X8 yil 30 iyun holatiga dastlabki joriy aktivlar:\n\n| | $ |\n| --- | ---: |\n| Zaxiralar | 64,000 |\n| Savdo debitorlik qarzlari | 41,200 |\n| Bankdagi pul | 9,800 |\n\nKeyin quyidagi xatolar aniqlandi:\n\n1. Iyun oyi sotuvlar jurnalining $28,600 lik jami debitorlar nazorat hisobiga $26,800 deb o‘tkazilgan. Sotuvlar hisobi to‘g‘ri o‘tkazilgan.\n2. Zaxiralarga yil oxiridan oldin xaridorga allaqachon sotilgan va hisob-faktura berilgan, olib ketilishini kutayotgan $5,000 tannarxli tovarlar kiritilgan.\n3. 20X8 yil iyunda 20X9 yil 30 iyungacha bo‘lgan yil uchun to‘langan $2,400 sug‘urta xarajatga olingan.\n4. 20X7 yil 1 iyulda sotib olingan $3,000 lik kompyuter ma’muriy xarajatlarga olingan. Kompyuterlar qiymatdan yiliga 25% amortizatsiya qilinadi.\n5. 20X8 yil may va iyun uchun $1,100 lik elektr energiyasi hisobi hisoblanmagan."
+      "scenario": "Alder Co moliyaviy hisobotini 20X8 yil 30 iyun holatiga tuzadi. Shu sanada bosh daftardan quyidagi sinov balansi tuzilgan:\n\n| Hisob | Dt $000 | Kt $000 |\n| --- | ---: | ---: |\n| Tushum |  | 1,100 |\n| 20X7 yil 1 iyul dagi zaxiralar | 88 |  |\n| Xaridlar | 650 |  |\n| Tijorat xarajatlari | 72 |  |\n| Ma’muriy xarajatlar | 130 |  |\n| Binolar qiymati | 800 |  |\n| Binolar: 20X7 yil 1 iyul dagi jamg‘arilgan amortizatsiya |  | 160 |\n| Uskunalar qiymati | 250 |  |\n| Uskunalar: 20X7 yil 1 iyul dagi jamg‘arilgan amortizatsiya |  | 90 |\n| Savdo debitorlik qarzlari | 146 |  |\n| 20X7 yil 1 iyul dagi shubhali qarzlar zaxirasi |  | 8 |\n| Bankdagi pul | 222 |  |\n| Savdo kreditorlik qarzlari |  | 75 |\n| 8% li obligatsiyalar, 20Y5 da so‘ndiriladi |  | 250 |\n| Obligatsiyalar bo‘yicha to‘langan foizlar | 10 |  |\n| Har biri $1 lik oddiy aksiyalar |  | 500 |\n| Emissiya daromadi |  | 80 |\n| 20X7 yil 1 iyul dagi taqsimlanmagan foyda |  | 105 |\n| **Jami** | **2,368** | **2,368** |\n\nQo‘shimcha ma’lumot:\n\n1. 20X8 yil 30 iyun dagi inventarizatsiya zaxiralarni $96,000 tannarxda baholadi. Bunga tannarxi $12,000 bo‘lgan, endi faqat $7,000 ga sotish mumkin bo‘lgan tovarlar kiradi.\n2. Binolar yiliga qiymatning 2% i miqdorida amortizatsiya qilinadi. Uskunalar yiliga 20% kamayib boruvchi qoldiq usulida amortizatsiya qilinadi. Amortizatsiya ma’muriy xarajatlarga yoziladi.\n3. Yilning oxirgi oylari uchun $9,000 lik elektr energiyasi xarajatlari hali hisob-faktura qilinmagan va yozilmagan. Bular ma’muriy xarajatlar.\n4. $6,000 qarzdor xaridor tugatildi; qarz umidsiz sifatida hisobdan chiqariladi (ma’muriy xarajat).\n5. Shubhali qarzlar zaxirasi savdo debitorlik qarzlarining 5% i bo‘lishi kerak. O‘zgarish ma’muriy xarajatlarga yoziladi.\n6. Obligatsiyalar bo‘yicha to‘liq yil uchun foiz to‘lanishi kerak.\n7. Yil uchun foyda solig‘i $38,000 ga baholangan."
     }
   }
 }

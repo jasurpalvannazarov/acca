@@ -324,22 +324,9 @@ async function upsertMocks(
         locked += 1;
         continue;
       }
-      // FEAT-13: the bank changed (e.g. Section B rewritten). The attempted exam is kept under a new name with its
-      // questions and results, and a fresh exam takes the externalId.
-      await db.mockExam.update({
-        where: { id: existing.id },
-        data: {
-          externalId: `${mock.id}-V${Date.now()}`,
-          title: `${mock.title} (old version)`,
-          titleI18n: Object.fromEntries(
-            Object.entries(examTitleI18n(paper, "MOCK", mockNumber(mock.title))).map(([locale, title]) => [
-              locale,
-              `${title} (${locale === "ru" ? "старая версия" : "eski versiya"})`,
-            ]),
-          ),
-        },
-      });
-      locked += 1;
+      // FEAT-13: the bank changed (e.g. Section B rewritten). By the developer's decision (2026-12-15) the old
+      // exam is removed with its attempts, and a fresh exam is seeded below — no "old version" is kept.
+      await db.mockExam.delete({ where: { id: existing.id } });
     }
     const exam = await db.mockExam.upsert({
       where: { externalId: mock.id },
@@ -363,6 +350,11 @@ async function upsertMocks(
     );
   }
   return locked;
+}
+
+/** FEAT-13: removes the "(old version)" copies an earlier seed kept (externalId "<mock id>-V<timestamp>"). */
+async function removeOldVersions(paper: Paper): Promise<void> {
+  await db.mockExam.deleteMany({ where: { externalId: { startsWith: `${paper}-M`, contains: "-V" } } });
 }
 
 /**
@@ -713,6 +705,7 @@ export async function seedPaper(
   const caseIds = await upsertCases(layout.cases);
   const questionIds = await upsertQuestions(layout.questions, caseIds);
   if (topics) await finishTopicLayout(paper, course);
+  await removeOldVersions(paper);
   const lockedMocks = await upsertMocks(userId, courseId, paper, mocks, questionIds);
   const sectionTests = topics
     ? await upsertTopicAndPartTests(userId, courseId, paper, topics.plan, bank, questionIds)

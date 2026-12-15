@@ -369,45 +369,87 @@
         "Yaxshiroq yalpi marja ROCE ni pasaytirmaydi, oshirishga moyil."
       ]
     },
-    "FA-M08-B1-1": {
-      "prompt": "20X8 yil 31 martda tugagan yil uchun konsolidatsiyalangan tushum, $ da, qancha?",
-      "explanation": "Onyx Co 6 oy uchun kiritiladi: $600,000 x 6/12 = $300,000. Tushum = $1,500,000 + $300,000 - $80,000 = $1,720,000."
-    },
-    "FA-M08-B1-2": {
-      "prompt": "Konsolidatsiyalangan sotuv tannarxi, $ da, qancha?",
-      "explanation": "Amalga oshmagan foyda = $80,000 x 25% x 30% = $6,000. Sotuv tannarxi = $900,000 + $180,000 - $80,000 + $6,000 = $1,006,000."
-    },
-    "FA-M08-B1-3": {
+    "FA-M08-B1-8": {
       "prompt": "Guruh tuzatishlaridan oldin Onyx Co ning yil uchun sotib olishdan keyingi foydasi, $ da, qancha?",
       "explanation": "$120,000 x 6/12 = $60,000."
     },
-    "FA-M08-B1-4": {
-      "prompt": "Nazorat qilmaydigan ulushga tegishli yillik foyda, $ da, qancha?",
-      "explanation": "Onyx Co ning tuzatilgan foydasi = $60,000 - amalga oshmagan foyda $6,000 (sotuvchi Onyx Co edi) - qadrsizlanish $8,000 (ulush haqqoniy qiymatda) = $46,000. Nazorat qilmaydigan ulush = 25% x $46,000 = $11,500."
+    "FA-M08-B1-6": {
+      "prompt": "Quartz Co guruhi uchun quyidagi ko‘rsatkichlarni hisoblang: 20X8 yil 31 mart da tugagan yil uchun konsolidatsiyalangan foyda yoki zarar hisoboti (ko‘chirma, $). Har bir summani $ da kiriting.",
+      "explanation": "Hisob-kitoblar ($):\n\n- Onyx Co 6 oy uchun: tushum 300,000; tannarx 180,000; operatsion xarajatlar 45,000; soliq 15,000; foyda 60,000\n- **Tushum** = 1,500,000 + 300,000 − 80,000 guruh ichidagi = **1,720,000**\n- Amalga oshmagan foyda = 80,000 × 25% × 30% = 6,000 (tovarni Onyx Co sotgan)\n- **Sotish tannarxi** = 900,000 + 180,000 − 80,000 + 6,000 = **1,006,000**\n- **Operatsion xarajatlar** = 250,000 + 45,000 + qadrsizlanish 8,000 = **303,000**\n- **Foyda solig‘i** = 70,000 + 15,000 = **85,000**\n- **Yil foydasi** = 1,720,000 − 1,006,000 − 303,000 − 85,000 = **326,000**\n- **Nazorat qilmaydigan ulush** = 25% × (60,000 − 6,000 − 8,000) = **11,500**",
+      "statements": {
+        "titles": [
+          "Quartz Co guruhi: 20X8 yil 31 mart da tugagan yil uchun konsolidatsiyalangan foyda yoki zarar hisoboti (ko‘chirma, $)"
+        ],
+        "labels": [
+          "Tushum",
+          "Sotish tannarxi",
+          "Operatsion xarajatlar",
+          "Foyda solig‘i xarajati",
+          "Yil foydasi",
+          "Nazorat qilmaydigan ulushga tegishli foyda"
+        ]
+      }
     },
-    "FA-M08-B1-5": {
-      "prompt": "Quartz Co egalariga tegishli yillik foyda, $ da, qancha?",
-      "explanation": "Guruh foydasi = $280,000 + $60,000 - $6,000 - $8,000 = $326,000. Quartz Co egalariga = $326,000 - $11,500 = $314,500."
+    "FA-M08-B1-7": {
+      "prompt": "Onyx Co natijalari konsolidatsiyalangan foyda yoki zarar hisobotiga qaysi sanadan kiritiladi?",
+      "options": [
+        "20X7 yil 1 oktyabrdan — Quartz Co nazoratni olgan sanadan",
+        "20X7 yil 1 apreldan — moliya yili boshidan",
+        "20X8 yil 31 martdan — yil oxiridan",
+        "Ikki kompaniya orasidagi birinchi sotuv sanasidan"
+      ],
+      "explanation": "Sho‘ba kompaniya nazorat olingan sanadan konsolidatsiya qilinadi — 20X7 yil 1 oktyabr, shuning uchun Onyx Co ning 6 oylik natijalari kiritiladi.",
+      "optionNotes": [
+        null,
+        "20X7 yil 1 oktyabrgacha Onyx Co sho‘ba emas edi, shuning uchun avvalgi natijalari konsolidatsiya qilinmaydi.",
+        "Yil oxiridan emas: sotib olish sanasidan yil oxirigacha bo‘lgan natijalar kiritiladi.",
+        "Konsolidatsiya kompaniyalar savdosi boshlanganda emas, nazorat olinganda boshlanadi."
+      ]
     },
-    "FA-M08-B2-1": {
-      "prompt": "20X9 yil 30 aprel holatiga zaxiralar qancha summada, $ da, ko‘rsatilishi kerak?",
-      "explanation": "Tovarlar yil oxiridan keyin kelgan va keyingi davrga tegishli: $48,000 - $2,000 = $46,000."
+    "FA-M08-B1-9": {
+      "prompt": "Nazorat qilmaydigan ulushning foydadagi ulushi haqidagi qaysi IKKITA fikr to‘g‘ri?",
+      "options": [
+        "U sho‘baning sotib olishdan keyingi soliqdan keyingi foydasidan hisoblanadi",
+        "Sho‘ba ona kompaniyaga sotgan tovarlardagi amalga oshmagan foyda uni kamaytiradi",
+        "U yil foydasidan oldin xarajat sifatida ayiriladi",
+        "U sho‘baning sotib olish sanasigacha bo‘lgan foydasini o‘z ichiga oladi",
+        "Ona kompaniya 50% dan ko‘pga ega bo‘lsa, u nolga teng"
+      ],
+      "explanation": "Ulush — sho‘baning sotib olishdan keyingi soliqdan keyingi foydasidagi foizi, sotuvchi sho‘ba bo‘lsa amalga oshmagan foyda ayirilgan holda (adolatli qiymatda bo‘lsa, qadrsizlanishdagi ulushi bilan).",
+      "optionNotes": [
+        null,
+        null,
+        "Nazorat qilmaydigan ulush ulushi — yil foydasining taqsimoti, undan keyin ko‘rsatiladi, xarajat emas.",
+        "Faqat sotib olishdan keyingi foyda konsolidatsiya qilinadi, shuning uchun ulush faqat unda ishtirok etadi.",
+        "Ulush ona kompaniyaga tegishli bo‘lmagan aksiyalarga ega; 75% da ulush 25%."
+      ]
     },
-    "FA-M08-B2-2": {
-      "prompt": "20X9 yil 30 aprel holatiga obligatsiyalar bo‘yicha qancha hisoblangan foiz, $ da, kerak?",
-      "explanation": "Noyabr–aprel (6 oy) uchun foiz to‘lanmagan: $150,000 x 6% x 6/12 = $4,500."
-    },
-    "FA-M08-B2-3": {
-      "prompt": "20X9 yil 30 aprel holatiga Juniper Co ning jami qisqa muddatli majburiyatlari, $ da, qancha?",
-      "explanation": "Overdraft $7,800 + kreditorlar $41,000 + hisoblangan xarajatlar ($5,600 + $1,400 + $4,500 = $11,500) + soliq $19,000 + dividend $12,000 = $91,300."
-    },
-    "FA-M08-B2-4": {
-      "prompt": "20X9 yil 30 aprel holatiga Juniper Co ning jami joriy aktivlari, $ da, qancha?",
-      "explanation": "Zaxiralar $46,000 + sof debitorlik ($62,000 - $2,500 = $59,500) + oldindan to‘lovlar $3,200 = $108,700."
-    },
-    "FA-M08-B2-5": {
-      "prompt": "20X9 yil 30 aprel holatiga Juniper Co ning sof joriy aktivlari, $ da, qancha?",
-      "explanation": "$108,700 - $91,300 = $17,400. Obligatsiyalar 20Y4 da qaytariladi, shuning uchun ular uzoq muddatli."
+    "FA-M08-B2-6": {
+      "prompt": "Juniper Co ning 20X9 yil 30 aprel da tugagan yil uchun foyda yoki zarar hisobotini va 20X9 yil 30 aprel holatiga moliyaviy holat hisobotini tuzing. Har bir summani $000 da kiriting.",
+      "explanation": "Hisob-kitoblar ($000):\n\n- **Yakuniy zaxira** = 60 − (5 − 1) = 56\n- Amortizatsiya: binolar 700 × 2% = 14; uskunalar (240 − 90) × 20% = 30; jami 44\n- **Sotish tannarxi** = 48 + 610 − 56 + amortizatsiya 44 = **646**\n- Umidsiz qarz hisobdan chiqarildi 2: debitorlar 62 − 2 = 60\n- Zaxira: 5% × 60 = 3; o‘zgarish = 3 − 2 = 1\n- **Ma’muriy xarajatlar** = 125 + zaxira o‘zgarishi 1 + umidsiz qarz 2 − oldindan to‘langan sug‘urta 10 = **118**\n- **Moliyaviy xarajatlar** = 180 × 10% = **18** (9 to‘langan, 9 hisoblangan)\n- Soliqdan oldingi foyda = 1,020 − 646 − 70 − 118 − 18 = 168; **yil foydasi** = 168 − 35 = **133**\n- **Asosiy vositalar** = (700 − 140 − 14) + (240 − 90 − 30) = **666**\n- **Savdo va boshqa debitorlik qarzlari** = 60 − 3 + oldindan to‘lov 10 = **67**\n- **Taqsimlanmagan foyda** = 150 + 133 = **283**\n- **Savdo va boshqa kreditorlik qarzlari** = 55 + hisoblangan foiz 9 = **64**\n- Tekshiruv: aktivlar 666 + 56 + 67 + 248 = 1,037 = kapital va majburiyatlar 400 + 75 + 283 + 180 + 64 + 35",
+      "statements": {
+        "titles": [
+          "Juniper Co: 20X9 yil 30 aprel da tugagan yil uchun foyda yoki zarar hisoboti ($000)",
+          "Juniper Co: 20X9 yil 30 aprel holatiga moliyaviy holat hisoboti ($000)"
+        ],
+        "labels": [
+          "Tushum",
+          "Sotish tannarxi",
+          "Tijorat xarajatlari",
+          "Ma’muriy xarajatlar",
+          "Moliyaviy xarajatlar",
+          "Foyda solig‘i xarajati",
+          "Yil foydasi",
+          "Asosiy vositalar",
+          "Zaxiralar",
+          "Savdo va boshqa debitorlik qarzlari",
+          "Taqsimlanmagan foyda",
+          "Uzoq muddatli majburiyatlar: 10% li obligatsiyalar",
+          "Savdo va boshqa kreditorlik qarzlari",
+          "To‘lanadigan foyda solig‘i",
+          "Jami kapital va majburiyatlar"
+        ]
+      }
     }
   },
   "cases": {
@@ -417,7 +459,7 @@
     },
     "FA-M08-B2": {
       "title": "Juniper Co",
-      "scenario": "Juniper Co ning 20X9 yil 30 aprel holatidagi dastlabki qoldiqlari:\n\n| | $ |\n| --- | ---: |\n| Zaxiralar | 48,000 |\n| Savdo debitorlik qarzlari | 62,000 |\n| Debitorlik qarzlari bo‘yicha rezerv | 2,500 |\n| Oldindan to‘lovlar | 3,200 |\n| Bank overdrafti | 7,800 |\n| Savdo kreditorlik qarzlari | 41,000 |\n| Hisoblangan xarajatlar | 5,600 |\n| To‘lanadigan foyda solig‘i | 19,000 |\n| 6% obligatsiyalar, 20Y4 yil 30 aprelda qaytariladi | 150,000 |\n\nQuyidagilar hali qayd etilmagan:\n\n1. Yetkazib beruvchidan 20X9 yil 2 mayda olingan $2,000 tannarxli tovarlar xato bilan inventarizatsiyaga kiritilgan. Yetkazib beruvchi hisob-fakturasi 20X9 yil may sanasi bilan.\n2. $1,400 elektr energiyasi xarajatini hisoblash kerak.\n3. Obligatsiyalar bo‘yicha foiz faqat 20X8 yil 31 oktyabrgacha to‘langan.\n4. 20X9 yil 20 aprelda direktorlar 20X9 yil iyunda to‘lanadigan $12,000 dividend e’lon qildi."
+      "scenario": "Juniper Co moliyaviy hisobotini 20X9 yil 30 aprel holatiga tuzadi. Shu sanada bosh daftardan quyidagi sinov balansi tuzilgan:\n\n| Hisob | Dt $000 | Kt $000 |\n| --- | ---: | ---: |\n| Tushum |  | 1,020 |\n| 20X8 yil 1 may dagi zaxiralar | 48 |  |\n| Xaridlar | 610 |  |\n| Tijorat xarajatlari | 70 |  |\n| Ma’muriy xarajatlar | 125 |  |\n| Binolar qiymati | 700 |  |\n| Binolar: 20X8 yil 1 may dagi jamg‘arilgan amortizatsiya |  | 140 |\n| Uskunalar qiymati | 240 |  |\n| Uskunalar: 20X8 yil 1 may dagi jamg‘arilgan amortizatsiya |  | 90 |\n| Savdo debitorlik qarzlari | 62 |  |\n| 20X8 yil 1 may dagi shubhali qarzlar zaxirasi |  | 2 |\n| Bankdagi pul | 248 |  |\n| Savdo kreditorlik qarzlari |  | 55 |\n| 10% li obligatsiyalar, 20Y7 da so‘ndiriladi |  | 180 |\n| Obligatsiyalar bo‘yicha to‘langan foizlar | 9 |  |\n| Har biri $1 lik oddiy aksiyalar |  | 400 |\n| Emissiya daromadi |  | 75 |\n| 20X8 yil 1 may dagi taqsimlanmagan foyda |  | 150 |\n| **Jami** | **2,112** | **2,112** |\n\nQo‘shimcha ma’lumot:\n\n1. 20X9 yil 30 aprel dagi inventarizatsiya zaxiralarni $60,000 tannarxda baholadi. Bunga tannarxi $5,000 bo‘lgan, endi faqat $1,000 ga sotish mumkin bo‘lgan tovarlar kiradi.\n2. Binolar yiliga qiymatning 2% i miqdorida amortizatsiya qilinadi. Uskunalar yiliga 20% kamayib boruvchi qoldiq usulida amortizatsiya qilinadi. Amortizatsiya sotish tannarxiga yoziladi.\n3. Ma’muriy xarajatlarga 20Y0 yil 30 aprel gacha bo‘lgan davr uchun oldindan to‘langan $10,000 lik sug‘urta kiradi.\n4. $2,000 qarzdor xaridor tugatildi; qarz umidsiz sifatida hisobdan chiqariladi (ma’muriy xarajat).\n5. Shubhali qarzlar zaxirasi savdo debitorlik qarzlarining 5% i bo‘lishi kerak. O‘zgarish ma’muriy xarajatlarga yoziladi.\n6. Obligatsiyalar bo‘yicha to‘liq yil uchun foiz to‘lanishi kerak.\n7. Yil uchun foyda solig‘i $35,000 ga baholangan."
     }
   }
 }
