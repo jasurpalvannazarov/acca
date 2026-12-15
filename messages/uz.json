@@ -447,7 +447,8 @@
       "attemptClosed": "Vaqt tugadi — bu javob saqlanmadi.",
       "noQuestions": "Bu imtihon uchun savollar yo‘q.",
       "generic": "Nimadir xato ketdi. Qayta urinib ko‘ring.",
-      "readOnly": "Mavzu testini tahrirlab bo‘lmaydi."
+      "readOnly": "Mavzu testini tahrirlab bo‘lmaydi.",
+      "seeded": "Savollar bankidagi imtihonlarni o‘chirib bo‘lmaydi. Ularning urinishlarini o‘chirish mumkin."
     },
     "validation": {
       "titleRequired": "Nomini kiriting.",
@@ -462,6 +463,10 @@
     "sectionTests": "Oraliq imtihonlar",
     "fullMocks": "To‘liq sinov imtihonlari",
     "noTimeLimit": "Vaqt cheklanmagan",
-    "topicTests": "Mavzu testlari"
+    "topicTests": "Mavzu testlari",
+    "deleteAttempt": "{when} dagi urinishni o‘chirish",
+    "deleteAttemptTitle": "Bu urinish o‘chirilsinmi?",
+    "deleteAttemptText": "Urinish va uning javoblari o‘chiriladi. Imtihonning o‘zi qoladi, uni qayta topshirish mumkin.",
+    "attemptDeleted": "Urinish o‘chirildi"
   }
 }

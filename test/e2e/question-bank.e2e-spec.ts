@@ -321,3 +321,22 @@ test("a topic test has no edit button and its edit page leads back to the test (
   await page.goto(`${testUrl}/edit`);
   await expect(page).toHaveURL(new RegExp(`${testUrl}$`));
 });
+
+test("a bank mock cannot be deleted, but its attempts can; mocks are listed 1 to 10", async () => {
+  await page.goto("/mock-exams");
+  await expect(page.getByRole("link", { name: "FA mock 10", exact: true })).toBeVisible();
+  const titles = await page.getByRole("link", { name: /^FA mock \d+$/ }).allInnerTexts();
+  expect(titles).toEqual(Array.from({ length: 10 }, (_, i) => `FA mock ${i + 1}`));
+  await expect(page.getByRole("button", { name: "Delete “FA mock 1”" })).toHaveCount(0);
+  await page.getByRole("link", { name: "FA mock 1", exact: true }).click();
+  await expect(page.getByRole("button", { name: "Delete “FA mock 1”" })).toHaveCount(0);
+  const attempts = page.getByRole("button", { name: /^Delete the attempt of/ });
+  await expect(attempts.first()).toBeVisible();
+  const before = await attempts.count();
+  expect(before).toBeGreaterThan(0);
+  await attempts.first().click();
+  await page.getByRole("button", { name: "Delete", exact: true }).click();
+  await expect(page.getByText("Attempt deleted")).toBeVisible();
+  await expect(attempts).toHaveCount(before - 1);
+  await expect(page.getByRole("heading", { level: 1, name: /FA mock 1/ })).toBeVisible();
+});

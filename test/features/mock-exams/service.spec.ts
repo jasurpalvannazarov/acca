@@ -6,7 +6,15 @@ const db = vi.hoisted(() => {
     course: { findFirst: fn() },
     mockExam: { findFirst: fn(), findUniqueOrThrow: fn(), create: fn(), update: fn(), delete: fn() },
     mockExamQuestion: { findMany: fn(), findFirst: fn(), deleteMany: fn() },
-    examAttempt: { findFirst: fn(), findMany: fn(), findUniqueOrThrow: fn(), create: fn(), update: fn(), count: fn() },
+    examAttempt: {
+      findFirst: fn(),
+      findMany: fn(),
+      findUniqueOrThrow: fn(),
+      create: fn(),
+      update: fn(),
+      count: fn(),
+      delete: fn(),
+    },
     examAnswer: { findMany: fn(), findUnique: fn(), upsert: fn(), update: fn() },
     $transaction: fn(),
   };
@@ -100,6 +108,26 @@ describe("mock exam CRUD", () => {
     await expect(service.updateMockExam("u1", "e1", input)).rejects.toBeInstanceOf(service.ReadOnlyExamError);
     await expect(service.getMockExamForEdit("u1", "e1")).rejects.toBeInstanceOf(service.ReadOnlyExamError);
     expect(db.mockExam.update).not.toHaveBeenCalled();
+  });
+
+  it("keeps an exam from the question bank: it cannot be deleted, only its attempts", async () => {
+    db.mockExam.findFirst.mockResolvedValue({ id: "e1", courseId: "c1", kind: "MOCK", externalId: "FA-M01" });
+    await expect(service.deleteMockExam("u1", "e1")).rejects.toBeInstanceOf(service.SeededExamError);
+    expect(db.mockExam.delete).not.toHaveBeenCalled();
+    db.examAttempt.findFirst.mockResolvedValue({ id: "a1", mockExamId: "e1" });
+    expect(await service.deleteAttempt("u1", "a1")).toEqual({ examId: "e1" });
+    expect(db.examAttempt.delete).toHaveBeenCalledWith({ where: { id: "a1" } });
+  });
+
+  it("refuses to delete another user's attempt", async () => {
+    db.examAttempt.findFirst.mockResolvedValue(null);
+    await expect(service.deleteAttempt("u2", "a1")).rejects.toBeInstanceOf(service.NotFoundError);
+    expect(db.examAttempt.delete).not.toHaveBeenCalled();
+  });
+
+  it("orders exams by the number in their title: FA mock 2 before FA mock 10", () => {
+    const sorted = [{ title: "FA mock 10" }, { title: "FA mock 2" }, { title: "FA mock 1" }].sort(service.byTitle);
+    expect(sorted.map((e) => e.title)).toEqual(["FA mock 1", "FA mock 2", "FA mock 10"]);
   });
 
   it("refuses to delete another user's exam", async () => {

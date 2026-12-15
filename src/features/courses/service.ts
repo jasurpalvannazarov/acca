@@ -299,17 +299,20 @@ export async function getLearningPath(userId: string, courseId: string, locale: 
         part: m.part,
       };
     }),
-    exams: exams.map((e) => {
-      const scored = e.attempts.filter((a) => a.score !== null);
-      return {
-        id: e.id,
-        title: e.title,
-        titleTr: titleTranslation(e.titleI18n, locale),
-        kind: e.kind,
-        bestPercent: scored.length > 0 ? Math.max(...scored.map((a) => percentOf(a.score ?? 0, a.total))) : null,
-        passed: scored.some((a) => isPassed(a.score ?? 0, a.total, e.passPercent)),
-        moduleIds: [...new Set(e.questions.map((q) => q.question.moduleId))],
-      };
-    }),
+    // FA mock 1 … FA mock 10 in number order (titles compared with their numbers as numbers).
+    exams: [...exams]
+      .sort((a, b) => a.title.localeCompare(b.title, "en", { numeric: true }))
+      .map((e) => {
+        const scored = e.attempts.filter((a) => a.score !== null);
+        return {
+          id: e.id,
+          title: e.title,
+          titleTr: titleTranslation(e.titleI18n, locale),
+          kind: e.kind,
+          bestPercent: scored.length > 0 ? Math.max(...scored.map((a) => percentOf(a.score ?? 0, a.total))) : null,
+          passed: scored.some((a) => isPassed(a.score ?? 0, a.total, e.passPercent)),
+          moduleIds: [...new Set(e.questions.map((q) => q.question.moduleId))],
+        };
+      }),
   });
 }

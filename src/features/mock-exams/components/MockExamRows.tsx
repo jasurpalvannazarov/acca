@@ -34,7 +34,7 @@ export async function MockExamRows({ exams }: { exams: MockExamSummary[] }): Pro
                 </Link>
               </Button>
             )}
-            <DeleteMockExamButton exam={exam} />
+            {exam.seeded ? null : <DeleteMockExamButton exam={exam} />}
           </div>
         </li>
       ))}

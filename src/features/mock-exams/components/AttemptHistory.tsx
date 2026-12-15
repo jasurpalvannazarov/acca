@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getFormatter, getTranslations } from "next-intl/server";
 import { Badge } from "@/components/ui/badge";
+import { DeleteAttemptButton } from "@/features/mock-exams/components/DeleteAttemptButton";
 import { PassBadge } from "@/features/mock-exams/components/PassBadge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { formatClock, type AttemptRow } from "@/features/mock-exams/schema";
@@ -29,11 +30,10 @@ export async function AttemptHistory({ examId, attempts }: Props): Promise<React
         <TableBody>
           {attempts.map((attempt) => {
             const href = `/mock-exams/${examId}/attempts/${attempt.id}`;
+            const when = format.dateTime(new Date(attempt.startedAt), { dateStyle: "medium", timeStyle: "short" });
             return (
               <TableRow key={attempt.id}>
-                <TableCell>
-                  {format.dateTime(new Date(attempt.startedAt), { dateStyle: "medium", timeStyle: "short" })}
-                </TableCell>
+                <TableCell>{when}</TableCell>
                 <TableCell className="tabular-nums">
                   {attempt.score === null ? "—" : `${attempt.score} / ${attempt.total} · ${attempt.percent ?? 0}%`}
                 </TableCell>
@@ -54,12 +54,15 @@ export async function AttemptHistory({ examId, attempts }: Props): Promise<React
                   ) : null}
                 </TableCell>
                 <TableCell className="text-right">
-                  <Link
-                    href={attempt.inProgress ? href : `${href}/results`}
-                    className="inline-flex min-h-11 items-center font-medium text-primary hover:underline"
-                  >
-                    {attempt.inProgress ? t("detail.continue") : t("detail.view")}
-                  </Link>
+                  <div className="flex items-center justify-end gap-2">
+                    <Link
+                      href={attempt.inProgress ? href : `${href}/results`}
+                      className="inline-flex min-h-11 items-center font-medium text-primary hover:underline"
+                    >
+                      {attempt.inProgress ? t("detail.continue") : t("detail.view")}
+                    </Link>
+                    <DeleteAttemptButton attemptId={attempt.id} when={when} />
+                  </div>
                 </TableCell>
               </TableRow>
             );

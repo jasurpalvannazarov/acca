@@ -154,6 +154,8 @@ export type ExamKind = "MOCK" | "SECTION_TEST" | "TOPIC_TEST";
 export type MockExamSummary = {
   id: string;
   kind: ExamKind;
+  /** From the question bank: cannot be deleted (only its attempts). */
+  seeded: boolean;
   title: string;
   /** FEAT-11: translation shown under the English title. */
   titleTr: string | null;
@@ -206,6 +208,8 @@ export type MockExamDetail = {
   durationMinutes: number;
   /** FEAT-12: topic tests have no time limit (the stored duration is only a safety cap). */
   untimed: boolean;
+  /** From the question bank: cannot be deleted (only its attempts). */
+  seeded: boolean;
   passPercent: number;
   questionCount: number;
   totalMarks: number;

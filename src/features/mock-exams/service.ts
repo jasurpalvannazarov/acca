@@ -54,10 +54,15 @@ const PROMPT_PREVIEW = 160;
 async function ownedExam(
   userId: string,
   examId: string,
-): Promise<{ id: string; courseId: string; kind?: "MOCK" | "SECTION_TEST" | "TOPIC_TEST" }> {
+): Promise<{
+  id: string;
+  courseId: string;
+  kind?: "MOCK" | "SECTION_TEST" | "TOPIC_TEST";
+  externalId?: string | null;
+}> {
   const exam = await db.mockExam.findFirst({
     where: { id: examId, userId },
-    select: { id: true, courseId: true, kind: true },
+    select: { id: true, courseId: true, kind: true, externalId: true },
   });
   if (!exam) throw new NotFoundError();
   return exam;
@@ -93,6 +98,7 @@ export async function listMockExams(userId: string, locale: string = "en"): Prom
     select: {
       id: true,
       kind: true,
+      externalId: true,
       title: true,
       titleI18n: true,
       durationMinutes: true,
@@ -101,9 +107,10 @@ export async function listMockExams(userId: string, locale: string = "en"): Prom
       attempts: { select: { score: true, total: true, submittedAt: true } },
     },
   });
-  return exams.map((exam) => ({
+  return [...exams].sort(byTitle).map((exam) => ({
     id: exam.id,
     kind: exam.kind,
+    seeded: exam.externalId !== null,
     title: exam.title,
     titleTr: titleTranslation(exam.titleI18n, locale),
     courseTitle: exam.course.title,
@@ -320,10 +327,30 @@ export async function updateMockExam(
   ]);
 }
 
+/** An exam from the question bank (FA/FR mocks, part and topic tests) is kept; only its attempts can be deleted. */
+export class SeededExamError extends Error {
+  constructor() {
+    super("Exams from the question bank cannot be deleted");
+    this.name = "SeededExamError";
+  }
+}
+
 export async function deleteMockExam(userId: string, examId: string): Promise<void> {
-  await ownedExam(userId, examId);
+  const exam = await ownedExam(userId, examId);
+  if (exam.externalId) throw new SeededExamError();
   await db.mockExam.delete({ where: { id: examId } });
 }
+
+/** Deletes one attempt (with its answers); the exam stays. Returns the exam id. */
+export async function deleteAttempt(userId: string, attemptId: string): Promise<{ examId: string }> {
+  const attempt = await ownedAttempt(userId, attemptId);
+  await db.examAttempt.delete({ where: { id: attempt.id } });
+  return { examId: attempt.mockExamId };
+}
+
+/** "FA mock 2" before "FA mock 10": titles compared with their numbers as numbers. */
+export const byTitle = (a: { title: string }, b: { title: string }): number =>
+  a.title.localeCompare(b.title, "en", { numeric: true });
 
 type AttemptRecord = {
   id: string;
@@ -372,6 +399,7 @@ export async function getMockExam(userId: string, examId: string, locale: string
       title: true,
       titleI18n: true,
       kind: true,
+      externalId: true,
       durationMinutes: true,
       passPercent: true,
       course: { select: { id: true, title: true, titleI18n: true } },
@@ -403,6 +431,7 @@ export async function getMockExam(userId: string, examId: string, locale: string
     courseTitle: exam.course.title,
     durationMinutes: exam.durationMinutes,
     untimed: exam.kind === "TOPIC_TEST",
+    seeded: exam.externalId !== null,
     passPercent: exam.passPercent,
     questionCount: questionCountOf(exam.questions.map((q) => q.question)),
     totalMarks: exam.questions.reduce((sum, q) => sum + q.question.marks, 0),

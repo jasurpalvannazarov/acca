@@ -13,6 +13,7 @@ function handleError(operation: string, error: unknown): Result<never> {
   if (error instanceof service.AttemptClosedError) return fail("attemptClosed");
   if (error instanceof service.EmptyExamError) return fail("noQuestions");
   if (error instanceof service.ReadOnlyExamError) return fail("readOnly");
+  if (error instanceof service.SeededExamError) return fail("seeded");
   console.error(`[mock-exams/${operation}]`, error instanceof Error ? error.message : error);
   return fail("generic");
 }
@@ -58,6 +59,19 @@ export async function deleteMockExamAction(examId: unknown): Promise<Result<null
     return ok(null);
   } catch (error) {
     return handleError("deleteMockExam", error);
+  }
+}
+
+export async function deleteAttemptAction(attemptId: unknown): Promise<Result<null>> {
+  const id = idSchema.safeParse(attemptId);
+  if (!id.success) return fail("validation");
+  try {
+    const user = await requireUser();
+    await service.deleteAttempt(user.id, id.data);
+    revalidateExams();
+    return ok(null);
+  } catch (error) {
+    return handleError("deleteAttempt", error);
   }
 }
 

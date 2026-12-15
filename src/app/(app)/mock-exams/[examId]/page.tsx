@@ -58,7 +58,7 @@ export default async function MockExamPage({ params }: { params: Params }): Prom
               </Link>
             </Button>
           )}
-          <DeleteMockExamButton exam={exam} redirectTo="/mock-exams" />
+          {exam.seeded ? null : <DeleteMockExamButton exam={exam} redirectTo="/mock-exams" />}
         </div>
       </div>
       <section className="flex flex-col gap-3">

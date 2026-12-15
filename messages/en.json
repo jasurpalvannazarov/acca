@@ -447,7 +447,8 @@
       "attemptClosed": "The time is up — this answer was not saved.",
       "noQuestions": "There are no questions to put in this exam.",
       "generic": "Something went wrong. Try again.",
-      "readOnly": "A topic test cannot be edited."
+      "readOnly": "A topic test cannot be edited.",
+      "seeded": "Exams from the question bank cannot be deleted. You can delete their attempts."
     },
     "validation": {
       "titleRequired": "Enter a title.",
@@ -462,6 +463,10 @@
     "sectionTests": "Section tests",
     "fullMocks": "Full mock exams",
     "noTimeLimit": "No time limit",
-    "topicTests": "Topic tests"
+    "topicTests": "Topic tests",
+    "deleteAttempt": "Delete the attempt of {when}",
+    "deleteAttemptTitle": "Delete this attempt?",
+    "deleteAttemptText": "The attempt and its answers are deleted. The exam stays, and you can sit it again.",
+    "attemptDeleted": "Attempt deleted"
   }
 }
