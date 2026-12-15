@@ -1,7 +1,7 @@
 # Feature 14 — Admin and student accounts: a shared question bank
 
 - Feature ID: FEAT-14
-- Status: done
+- Status: in-progress
 - Depends on: FEAT-01, FEAT-13
 - App: `acca`
 - Out of scope: self sign-up for students; a student changing their own password; blocking or deleting accounts; email (invitations, password reset by email); students creating their own courses, questions or mocks
@@ -19,9 +19,9 @@ attempts and progress. The admin resets a forgotten password and sees every stud
 - [x] Roles: every account is `admin` or `student`; the existing (first) account becomes the admin by migration, every account the admin creates is a student; self sign-up stays closed once an account exists
 - [x] Admin creates a student account at `/admin/users` (name, email, password ≥ 8 characters); a taken email is refused; the student signs in with it and sees the interface in their own saved language
 - [x] Admin resets a student's password: sets a new one, and every session of that student ends (the old password no longer signs in)
-- [x] Shared bank: a student sees the seeded FA and FR courses, modules, lessons, mock exams and section, part and topic tests read-only; their practice answers, completions, exam attempts, results, dashboard and settings are their own and never visible to another student
-- [x] A student cannot change content: no create, edit, delete or import buttons, and the server refuses such actions (403); admin pages and actions refuse a student
-- [x] Admin sees the list of students and each student's mock and test results (exam, date, score, pass/fail), opening any result read-only
+- [ ] Shared bank: a student sees the seeded FA and FR courses, modules, lessons, mock exams and section, part and topic tests read-only; their practice answers, completions, exam attempts, results, dashboard and settings are their own and never visible to another student
+- [ ] A student cannot change content: no create, edit, delete or import buttons, and the server refuses such actions (403); admin pages and actions refuse a student
+- [ ] Admin sees the list of students and each student's mock and test results (exam, date, score, pass/fail), opening any result read-only
 
 ## Contract
 
@@ -47,6 +47,15 @@ tests mirrored in `test/`.
 ## Check log
 
 <!-- Written by /review. Leave empty. -->
+
+### 2026-12-15 — /review: 3/6 available, 3 bugs
+- [x] Roles — `getCurrentUser` reads the role from the DB, `requireAdmin` 403, `promoteFirstAccount`; `test/lib/auth.spec.ts`, auth service spec pass; migration sets the oldest account to admin
+- [x] Create a student — admin schema/service/actions specs; e2e `students.e2e-spec.ts` 1/4 passes (login shown once, taken email refused, student starts in Uzbek)
+- [x] Reset password — e2e 4/4: sessions end, old password 401, new 200; the server refuses a reset for the admin (not a student)
+- [ ] Shared bank — works (readable filters, per-user sub-selects, e2e 2–3/4), unticked for BUG-14-a (re-seeding a changed bank mock deletes every student's attempts at it)
+- [ ] Student cannot change content — content actions/pages refuse a student (specs, e2e), unticked for BUG-14-b (import template route open to a student)
+- [ ] Admin sees results — list, student page and read-only result work (e2e 3/4), unticked for BUG-14-c (students list shows "Failed" while written answers are unmarked)
+- Gates: lint ✓ typecheck ✓ vitest 244 ✓ playwright students 4/4 ✓ (full run at build 47/47) design lint 0
 
 ### 2026-12-15 — build: 6/6 available, 0 open bugs
 - [x] Roles — `Role` enum + migration, `getCurrentUser` role from the DB, `requireAdmin`/`requirePageAdmin`, `promoteFirstAccount`; `test/lib/auth.spec.ts`, `test/features/auth/service.spec.ts`

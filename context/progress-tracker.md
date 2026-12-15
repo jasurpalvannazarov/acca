@@ -9,7 +9,7 @@ before finishing. Sessions resume from this file, not from chat history.
 
 > The single next action. Every stage updates this line as its last step.
 
-- `/review 14`; then release when the developer says "push to main" (also carries the BUG-13-a fix) — exam on 2026-12-29.
+- Run `/solve 14` (BUG-14-a important — needs the developer's decision on attempts when a bank mock changes; BUG-14-b, BUG-14-c minor) — exam on 2026-12-29.
 
 ---
 
@@ -32,7 +32,7 @@ Statuses: `todo` · `in-progress` · `done` (derived from the capability checkbo
 | FEAT-11 | Question bank in Uzbek and Russian | done | 6/6 | 0 | 2026-12-12 |
 | FEAT-12 | FA by chapter: parts, topics, topic tests and part tests | done | 5/5 | 0 | 2026-12-14 |
 | FEAT-13 | FA Section B as in the real exam: statement questions | done | 5/5 | 0 | 2026-12-15 |
-| FEAT-14 | Admin and student accounts: a shared question bank | done | 6/6 | 0 | 2026-12-15 |
+| FEAT-14 | Admin and student accounts: a shared question bank | in-progress | 3/6 | 3 | 2026-12-15 |
 
 
 ---
@@ -44,6 +44,7 @@ scope change), with the gates that ran.
 
 - 2026-12-15: varied Section B released. Bank mocks can no longer be deleted (only their attempts, one by one); mocks
   listed FA mock 1 … 10. Gates: lint ✓ typecheck ✓ vitest 218 ✓ playwright 43 ✓ design lint 0.
+- 2026-12-15: /review 14 — 3/6; BUG-14-a (bank mock re-seed deletes students' attempts), BUG-14-b (import template open to students), BUG-14-c (students list ignores unmarked written answers).
 - 2026-12-15: build FEAT-14 — admin + students: roles, shared bank (`courses.shared`), student accounts and password reset, results for the admin; 6/6, e2e 47 ✓.
 - 2026-12-15: FEAT-14 planned — admin + student accounts on a shared bank (developer's decisions in the feature Notes).
 - 2026-12-15: /solve 13 — BUG-13-a (finance-costs line in the cash-flow pro forma of mocks 2, 6, 10; "Cash generated" removed) and BUG-13-b solved.

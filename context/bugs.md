@@ -5,6 +5,9 @@ Every bug for this app. `/review` adds bugs, `/solve` fixes them, the developer 
 
 | Bug | Feature | Severity | Status |
 | --- | --- | --- | --- |
+| BUG-14-c | FEAT-14 | minor | open |
+| BUG-14-b | FEAT-14 | minor | open |
+| BUG-14-a | FEAT-14 | important | open |
 | BUG-13-b | FEAT-13 | minor | solved |
 | BUG-13-a | FEAT-13 | important | solved |
 | BUG-12-a | FEAT-12 | important | solved |
@@ -34,6 +37,36 @@ Every bug for this app. `/review` adds bugs, `/solve` fixes them, the developer 
 | BUG-01-a | FEAT-01 | minor | wont-fix |
 
 <!-- Bug blocks go below this line, newest first. -->
+
+### BUG-14-c — The students list shows "Failed" for a result whose written answers are not marked yet
+
+- Feature: FEAT-14 · Capability: Admin sees the list of students and each student's mock and test results (exam, date, score, pass/fail), opening any result read-only
+- Severity: minor
+- Status: open
+- Found: 2026-12-15 by /review
+- Where: `src/features/admin/service.ts` (`listStudents`, the `last` attempt) and `src/features/admin/components/StudentList.tsx` ("Last result")
+- Expected: like the student's results table (`StudentResultsTable`, "Written answers not marked"), an FR attempt with written answers still to self-mark is shown as pending, not as passed or failed
+- Actual: `listStudents` does not select unmarked answers, so "Last result" shows the provisional score with "Failed" (written parts count 0 until marked), while the student's own page says "Written answers not marked"
+
+### BUG-14-b — A student can still download the question import template
+
+- Feature: FEAT-14 · Capability: A student cannot change content: no create, edit, delete or import buttons, and the server refuses such actions (403); admin pages and actions refuse a student
+- Severity: minor
+- Status: open
+- Found: 2026-12-15 by /review
+- Where: `src/app/api/questions/import-template/route.ts` (`requireUser()`)
+- Expected: the template belongs to question import, an admin-only tool: a student gets 403 like the import actions
+- Actual: any signed-in account, a student included, gets the .xlsx (200). Nothing leaks (the template holds no data), but the rule "admin tools refuse a student" is not kept here
+
+### BUG-14-a — Re-seeding a changed bank exam deletes every student's attempts at it
+
+- Feature: FEAT-14 · Capability: Shared bank: a student sees the seeded FA and FR courses, modules, lessons, mock exams and section, part and topic tests read-only; their practice answers, completions, exam attempts, results, dashboard and settings are their own and never visible to another student
+- Severity: important
+- Status: open
+- Found: 2026-12-15 by /review
+- Where: `src/features/question-bank/service.ts` (`upsertMocks`): an attempted bank mock whose question set changed is `db.mockExam.delete`d and seeded fresh (section, part and topic tests with attempts are left alone by `upsertExam`)
+- Expected: a student's attempts and results stay theirs; changing the bank (e.g. a fix like BUG-13-a that swaps questions) does not silently erase other people's history
+- Actual: the rule was decided on 2026-12-15 (FEAT-13) for the single owner: "no old version is kept — the exam is removed with its attempts". With students, one bank change to a mock deletes every student's attempts and results at that mock on the next deploy, with no warning to them or to the admin. The developer must decide again now that the attempts are not only theirs (e.g. keep the old exam for students who sat it, or keep attempts and re-point them)
 
 ### BUG-13-b — Lint warning: unused import `pairNotes` in the mock-exams service
 
