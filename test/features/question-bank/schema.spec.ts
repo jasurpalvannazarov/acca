@@ -137,6 +137,24 @@ describe("every answer in the files is accepted by the shared marking", () => {
   );
 });
 
+describe("FA cash-flow statements (BUG-13-a)", () => {
+  it("add back finance costs on their own line, so the lines reach net cash from operating activities", () => {
+    const { mocks } = validateBank("FA", loadFiles("FA"));
+    const cashFlows = mocks
+      .flatMap((m) => m.sectionB.flatMap((c) => c.parts))
+      .flatMap((p) => (p.type === "proforma" ? p.statements : []))
+      .filter((s) => /statement of cash flows/i.test(s.title));
+    expect(cashFlows.length).toBeGreaterThanOrEqual(3);
+    const labels = cashFlows.map((s) => s.lines.map((l) => l.label));
+    for (const lines of labels) {
+      const finance = lines.indexOf("Finance costs");
+      expect(finance, lines.join(" | ")).toBe(lines.indexOf("Profit before tax") + 1);
+      expect(lines).not.toContain("Cash generated from operations");
+      expect(lines.indexOf("Interest paid")).toBeLessThan(lines.indexOf("Net cash from operating activities"));
+    }
+  });
+});
+
 describe("FR section B format", () => {
   it("needs five 2-mark parts per case", () => {
     const fr = mockFileSchema.parse(loadFiles("FR")[0]?.content);

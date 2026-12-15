@@ -1,7 +1,7 @@
 # Feature 13 — FA Section B as in the real exam: statement questions
 
 - Feature ID: FEAT-13
-- Status: in-progress
+- Status: done
 - Depends on: FEAT-12
 - App: `acca`
 - Out of scope: FR question banks (FR keeps its format); half marks
@@ -17,9 +17,9 @@ balance (15 marks). Statements are answered in a pro forma, one figure per line,
 
 - [x] A new question part type "statement" (pro forma): titled statements with lines (label, answer, marks); the data test checks the lines' marks add up to the part's marks; stored with the question and loaded by the seed
 - [x] Exam screen: the statement is a table with one number box per line (English label with its translation underneath); answers are saved like other answers
-- [ ] Marking: each line is correct when the typed figure equals the answer (sign ignored, commas allowed); points = sum of the marks of correct lines; results show your figure, the correct figure and a tick per line, with the workings
+- [x] Marking: each line is correct when the typed figure equals the answer (sign ignored, commas allowed); points = sum of the marks of correct lines; results show your figure, the correct figure and a tick per line, with the workings
 - [x] FA mock 1 Section B rewritten in the specimen format (consolidation 7+2+2+4; accounts from a trial balance 15), with ru/uz translations
-- [ ] FA mocks 2–10 Section B rewritten in the same format, with ru/uz translations; replaced seeded parts that no exam uses are removed
+- [x] FA mocks 2–10 Section B rewritten in the same format, with ru/uz translations; replaced seeded parts that no exam uses are removed
 
 ## Contract
 
@@ -42,6 +42,11 @@ balance (15 marks). Statements are answered in a pro forma, one figure per line,
 ## Check log
 
 <!-- Written by /review. Leave empty. -->
+
+### 2026-12-15 — /solve: BUG-13-a, BUG-13-b solved
+- BUG-13-a: the cash-flow pro forma of mocks 2, 6 and 10 now has a "Finance costs" line, and the "Cash generated from operations" line is removed (developer's choice); schema spec "FA cash-flow statements (BUG-13-a)"
+- BUG-13-b: unused import removed; lint 0 problems
+- Gates: lint ✓ typecheck ✓ vitest 86 (related) ✓ playwright question-bank 12/12 ✓
 
 ### 2026-12-15 — /review: 3/5 available, 2 bugs
 - [x] Statement part type — `statementPartSchema` (lines' marks add up), `PROFORMA`; `test/lib/statements.spec.ts`, question-bank schema spec pass; an independent check of all 10 FA mocks agrees: every pro forma's line marks equal the part's marks, Section A 70 + Section B 30, every part translated in ru/uz

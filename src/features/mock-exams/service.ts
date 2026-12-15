@@ -2,7 +2,7 @@ import "server-only";
 import type { Prisma } from "@/generated/prisma/client";
 import { db } from "@/lib/db";
 import { markAnswer, parseNumberAnswer, type MarkableType } from "@/lib/marking";
-import { inLocale, localizeQuestion, pairNotes, titleTranslation, translationOf } from "@/lib/content-locale";
+import { inLocale, localizeQuestion, titleTranslation, translationOf } from "@/lib/content-locale";
 import { bilingualMistakes } from "@/lib/mistakes";
 import { lineCorrect, linesOf, markStatements, readStatements, readStatementTranslation } from "@/lib/statements";
 import {

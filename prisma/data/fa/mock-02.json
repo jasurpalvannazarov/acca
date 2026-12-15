@@ -703,6 +703,11 @@
                   "marks": 1
                 },
                 {
+                  "label": "Finance costs",
+                  "answer": 16,
+                  "marks": 1
+                },
+                {
                   "label": "Depreciation",
                   "answer": 90,
                   "marks": 1
@@ -725,11 +730,6 @@
                 {
                   "label": "Increase/(decrease) in trade payables",
                   "answer": 18,
-                  "marks": 1
-                },
-                {
-                  "label": "Cash generated from operations",
-                  "answer": 307,
                   "marks": 1
                 },
                 {
