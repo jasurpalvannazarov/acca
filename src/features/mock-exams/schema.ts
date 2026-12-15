@@ -210,6 +210,8 @@ export type MockExamDetail = {
   untimed: boolean;
   /** From the question bank: cannot be deleted (only its attempts). */
   seeded: boolean;
+  /** BUG-14-a: a bank mock replaced by a changed version — its history stays, no new attempts. */
+  archived: boolean;
   passPercent: number;
   questionCount: number;
   totalMarks: number;
@@ -347,6 +349,8 @@ export type AttemptResult = {
   examId: string;
   examTitle: string;
   examTitleTr: string | null;
+  /** BUG-14-a: the exam was replaced by a changed version (no "sit again"). */
+  archived: boolean;
   passPercent: number;
   startedAt: string;
   durationSeconds: number;

@@ -325,9 +325,13 @@ async function upsertMocks(
         locked += 1;
         continue;
       }
-      // FEAT-13: the bank changed (e.g. Section B rewritten). By the developer's decision (2026-12-15) the old
-      // exam is removed with its attempts, and a fresh exam is seeded below — no "old version" is kept.
-      await db.mockExam.delete({ where: { id: existing.id } });
+      // The bank changed (e.g. Section B rewritten). BUG-14-a (developer, 2026-12-15): the old exam is archived —
+      // hidden from every list, its externalId freed for the fresh exam seeded below — so the students' attempts
+      // and results stay. (No "-V" in the id: removeOldVersions must not pick it up.)
+      await db.mockExam.update({
+        where: { id: existing.id },
+        data: { archivedAt: new Date(), externalId: `${mock.id}#archived-${Date.now()}` },
+      });
     }
     const exam = await db.mockExam.upsert({
       where: { externalId: mock.id },
@@ -360,7 +364,7 @@ async function removeOldVersions(paper: Paper): Promise<void> {
 
 /**
  * FEAT-13: seeded questions of the course that are no longer in the bank (e.g. replaced Section B parts) are removed,
- * unless an exam still uses them (an old version kept with its results).
+ * unless an exam still uses them (an archived mock kept with its results, BUG-14-a).
  */
 async function removeRetiredQuestions(courseId: string, bankIds: Set<string>): Promise<void> {
   const seeded = await db.question.findMany({

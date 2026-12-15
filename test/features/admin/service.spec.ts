@@ -29,7 +29,9 @@ describe("admin service (FEAT-14)", () => {
         email: "aziza@example.com",
         createdAt: NOW,
         _count: { examAttempts: 3 },
-        examAttempts: [{ score: 99, total: 200, submittedAt: NOW, mockExam: { title: "FA mock 2", passPercent: 50 } }],
+        examAttempts: [
+          { score: 99, total: 200, submittedAt: NOW, mockExam: { title: "FA mock 2", passPercent: 50 }, answers: [] },
+        ],
       },
       {
         id: "s2",
@@ -47,11 +49,36 @@ describe("admin service (FEAT-14)", () => {
         email: "aziza@example.com",
         createdAt: NOW.toISOString(),
         finished: 3,
-        last: { title: "FA mock 2", percent: 50, passed: false, submittedAt: NOW.toISOString() },
+        last: { title: "FA mock 2", percent: 50, passed: false, pending: false, submittedAt: NOW.toISOString() },
       },
       { id: "s2", name: "Bek", email: "bek@example.com", createdAt: NOW.toISOString(), finished: 0, last: null },
     ]);
     expect(db.user.findMany.mock.calls[0]?.[0].where).toEqual({ role: "student" });
+  });
+
+  it("marks the newest result pending while written answers are not marked, like the results page (BUG-14-c)", async () => {
+    db.user.findMany.mockResolvedValue([
+      {
+        id: "s1",
+        name: "Aziza",
+        email: "aziza@example.com",
+        createdAt: NOW,
+        _count: { examAttempts: 1 },
+        examAttempts: [
+          {
+            score: 40,
+            total: 100,
+            submittedAt: NOW,
+            mockExam: { title: "FR mock 1", passPercent: 50 },
+            answers: [{ id: "x" }],
+          },
+        ],
+      },
+    ]);
+    const [row] = await service.listStudents();
+    expect(row?.last).toMatchObject({ percent: 40, pending: true });
+    const select = db.user.findMany.mock.calls[0]?.[0].select.examAttempts.select;
+    expect(select.answers).toEqual({ where: { marked: false }, select: { id: true }, take: 1 });
   });
 
   it("shows a student's finished results, newest first", async () => {

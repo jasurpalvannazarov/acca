@@ -164,7 +164,8 @@ Better Auth tables (`user`, `session`, `account`, `verification`) — generated 
 | MockExam | durationMinutes | Int | no | — | 1–300 |
 | MockExam | passPercent | Int | no | 50 | |
 | MockExam | kind | enum ExamKind (`MOCK`, `SECTION_TEST`, `TOPIC_TEST`) | no | `MOCK` | FEAT-09: section tests per group of modules; FEAT-12: `SECTION_TEST` = FA part tests, `TOPIC_TEST` = untimed test after a topic (duration 1440 = safety cap) |
-| MockExam | externalId | String | yes | null | e.g. `FA-M01`; unique per user |
+| MockExam | externalId | String | yes | null | e.g. `FA-M01`; unique per user; `<id>#archived-<time>` once archived |
+| MockExam | archivedAt | DateTime | yes | null | BUG-14-a: a replaced bank mock — hidden from lists, no new attempts, attempts kept |
 | MockExamQuestion | mockExamId, questionId | String | no | — | unique pair; FK cascade |
 | MockExamQuestion | position | Int | no | — | |
 | MockExamQuestion | section | enum ExamSection (`A`, `B`, `C`) | no | `A` | case parts are in `B` or `C` |
@@ -225,6 +226,7 @@ Better Auth tables (`user`, `session`, `account`, `verification`) — generated 
 
 Dated, newest first: what changed and which feature asked for it.
 
+- 2026-12-15 `20261215150401_archived_mocks` — `mock_exams.archived_at` (timestamptz, null): a replaced bank mock, hidden but keeping its attempts — BUG-14-a
 - 2026-12-15 `20261215142723_admin_and_students` — enum `Role`, `user.role` (default `student`; the oldest account set to `admin`), `courses.shared` (Boolean; set for seeded courses, kept by the seed) — FEAT-14
 - 2026-12-15 `20261215054844_statement_questions` — `QuestionType` value `PROFORMA`, `questions.proforma` (Json), `question_translations.proforma` (Json), `exam_answers.row_answers` (text[]) — FEAT-13
 - 2026-12-12 `20261212062342_topics_and_topic_tests` — `modules.part` (Int, null), `ExamKind` value `TOPIC_TEST` — FEAT-12
@@ -266,7 +268,7 @@ one (reuse over duplicate).
 | Server Action | `createQuestionAction`, `updateQuestionAction`, `deleteQuestionAction` (`src/features/practice/actions.ts`) | admin (403 student, FEAT-14) | FEAT-03 | question CRUD (four types) |
 | Server Action | `answerQuestionAction` | owner | FEAT-03 | mark on the server, save PracticeAttempt, return feedback |
 | Server Action | `previewImportAction`, `confirmImportAction` (FormData: moduleId, file ≤ 2 MB) | admin (403 student, FEAT-14) | FEAT-03 | question import preview / all-or-nothing save |
-| Route Handler | `GET /api/questions/import-template` | owner (401 otherwise) | FEAT-03 | .xlsx import template |
+| Route Handler | `GET /api/questions/import-template` | admin (401 signed out, 403 student — BUG-14-b) | FEAT-03 | .xlsx import template |
 | Server Action | `createMockExamAction`, `updateMockExamAction`, `deleteMockExamAction` (`src/features/mock-exams/actions.ts`) | admin (403 student, FEAT-14) | FEAT-04 | mock exam CRUD (questions only from the exam's course; question set locked once attempts exist) |
 | Server Action | `startAttemptAction` | owner | FEAT-04 | resume the running attempt or start one with a server-side `endsAt` |
 | Server Action | `saveAnswerAction` | owner; rejected after `endsAt` (`attemptClosed`) | FEAT-04 | save one answer during an attempt |

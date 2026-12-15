@@ -40,7 +40,7 @@ export default async function ResultsPage({ params }: { params: Params }): Promi
           <Translation text={result.examTitleTr} className="text-base" />
         </h1>
         <div className="flex flex-wrap gap-2">
-          <StartAttemptButton examId={examId} resume={false} />
+          {result.archived ? null : <StartAttemptButton examId={examId} resume={false} />}
           <Button asChild variant="outline" className="h-11 px-5">
             <Link href={`/mock-exams/${examId}`}>{t("results.backToExam")}</Link>
           </Button>

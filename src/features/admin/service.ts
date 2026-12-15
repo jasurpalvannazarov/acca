@@ -37,6 +37,8 @@ export async function listStudents(): Promise<StudentRow[]> {
           total: true,
           submittedAt: true,
           mockExam: { select: { title: true, passPercent: true } },
+          // BUG-14-c: written answers still to self-mark make the result pending, as on the results page.
+          answers: { where: { marked: false }, select: { id: true }, take: 1 },
         },
       },
     },
@@ -54,6 +56,7 @@ export async function listStudents(): Promise<StudentRow[]> {
             title: last.mockExam.title,
             percent: percentOf(last.score ?? 0, last.total),
             passed: isPassed(last.score ?? 0, last.total, last.mockExam.passPercent),
+            pending: last.answers.length > 0,
             submittedAt: (last.submittedAt ?? new Date(0)).toISOString(),
           }
         : null,

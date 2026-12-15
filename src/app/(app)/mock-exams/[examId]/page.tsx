@@ -46,13 +46,14 @@ export default async function MockExamPage({ params }: { params: Params }): Prom
               pass: exam.passPercent,
             })}
           </p>
+          {exam.archived ? <p className="mt-2 max-w-prose">{t("detail.archived")}</p> : null}
           <p className="text-sm text-muted-foreground">
             {exam.sections.map((s) => t("detail.sectionCount", { section: s.section, count: s.count })).join(" · ")}
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <StartAttemptButton examId={exam.id} resume={running} />
-          {!canEdit || exam.untimed ? null : (
+          {exam.archived ? null : <StartAttemptButton examId={exam.id} resume={running} />}
+          {!canEdit || exam.untimed || exam.archived ? null : (
             <Button asChild variant="outline" size="icon" className="size-11">
               <Link href={`/mock-exams/${exam.id}/edit`} aria-label={t("editItem", { title: exam.title })}>
                 <PencilIcon aria-hidden="true" />

@@ -70,8 +70,9 @@ async function ownedExam(
 }
 
 /** FEAT-14: the user may sit the exam — their own, or a bank exam of the shared course. */
-async function readableExamById(userId: string, examId: string): Promise<void> {
-  const readable = await db.mockExam.count({ where: { AND: [{ id: examId }, readableExam(userId)] } });
+async function readableExamById(userId: string, examId: string, { live = false } = {}): Promise<void> {
+  const where = { AND: [{ id: examId }, readableExam(userId), ...(live ? [{ archivedAt: null }] : [])] };
+  const readable = await db.mockExam.count({ where });
   if (readable === 0) throw new NotFoundError();
 }
 
@@ -100,7 +101,7 @@ function bestPercent(attempts: { score: number | null; total: number; submittedA
 
 export async function listMockExams(userId: string, locale: string = "en"): Promise<MockExamSummary[]> {
   const exams = await db.mockExam.findMany({
-    where: readableExam(userId),
+    where: { AND: [readableExam(userId), { archivedAt: null }] },
     orderBy: [{ createdAt: "asc" }, { title: "asc" }],
     select: {
       id: true,
@@ -407,6 +408,7 @@ export async function getMockExam(userId: string, examId: string, locale: string
       titleI18n: true,
       kind: true,
       externalId: true,
+      archivedAt: true,
       durationMinutes: true,
       passPercent: true,
       course: { select: { id: true, title: true, titleI18n: true } },
@@ -440,6 +442,7 @@ export async function getMockExam(userId: string, examId: string, locale: string
     durationMinutes: exam.durationMinutes,
     untimed: exam.kind === "TOPIC_TEST",
     seeded: exam.externalId !== null,
+    archived: exam.archivedAt !== null,
     passPercent: exam.passPercent,
     questionCount: questionCountOf(exam.questions.map((q) => q.question)),
     totalMarks: exam.questions.reduce((sum, q) => sum + q.question.marks, 0),
@@ -475,7 +478,8 @@ async function ownedAttempt(userId: string, attemptId: string): Promise<OwnedAtt
 
 /** Resumes the running attempt, or submits expired ones and starts a new one with a server-side end time. */
 export async function startAttempt(userId: string, examId: string, now: Date = new Date()): Promise<{ id: string }> {
-  await readableExamById(userId, examId);
+  // BUG-14-a: an archived (replaced) mock keeps its history but takes no new attempts.
+  await readableExamById(userId, examId, { live: true });
   const open = await db.examAttempt.findMany({
     where: { mockExamId: examId, userId, submittedAt: null },
     select: { id: true, endsAt: true },
@@ -960,7 +964,7 @@ export async function getAttemptResult(
       submittedAt: true,
       score: true,
       total: true,
-      mockExam: { select: { id: true, title: true, titleI18n: true, passPercent: true } },
+      mockExam: { select: { id: true, title: true, titleI18n: true, passPercent: true, archivedAt: true } },
       answers: { select: RESULT_ANSWER_SELECT },
     },
   });
@@ -981,6 +985,7 @@ export async function getAttemptResult(
     examId: attempt.mockExam.id,
     examTitle: attempt.mockExam.title,
     examTitleTr: titleTranslation(attempt.mockExam.titleI18n, locale),
+    archived: attempt.mockExam.archivedAt !== null,
     passPercent: attempt.mockExam.passPercent,
     startedAt: attempt.startedAt.toISOString(),
     durationSeconds: Math.round((submittedAt.getTime() - attempt.startedAt.getTime()) / 1000),

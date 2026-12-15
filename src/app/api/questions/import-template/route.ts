@@ -1,12 +1,14 @@
 import { buildImportTemplate } from "@/features/practice/service";
-import { requireUser, UnauthorizedError } from "@/lib/auth";
+import { ForbiddenError, requireAdmin, UnauthorizedError } from "@/lib/auth";
 import { fail } from "@/lib/result";
 
+/** The question import template: part of question import, the admin's tool (BUG-14-b). */
 export async function GET(): Promise<Response> {
   try {
-    await requireUser();
+    await requireAdmin();
   } catch (error) {
     if (error instanceof UnauthorizedError) return Response.json(fail("Unauthorized"), { status: 401 });
+    if (error instanceof ForbiddenError) return Response.json(fail("Forbidden"), { status: 403 });
     throw error;
   }
   const file = await buildImportTemplate();

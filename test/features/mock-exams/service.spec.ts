@@ -4,7 +4,15 @@ const db = vi.hoisted(() => {
   const fn = () => vi.fn();
   return {
     course: { findFirst: fn() },
-    mockExam: { findFirst: fn(), count: fn(), findUniqueOrThrow: fn(), create: fn(), update: fn(), delete: fn() },
+    mockExam: {
+      findFirst: fn(),
+      findMany: fn(),
+      count: fn(),
+      findUniqueOrThrow: fn(),
+      create: fn(),
+      update: fn(),
+      delete: fn(),
+    },
     mockExamQuestion: { findMany: fn(), findFirst: fn(), deleteMany: fn() },
     examAttempt: {
       findFirst: fn(),
@@ -158,6 +166,9 @@ describe("attempts", () => {
     db.examAttempt.findMany.mockResolvedValue([{ id: "a1", endsAt: running.endsAt }]);
     expect(await service.startAttempt("u1", "e1", NOW)).toEqual({ id: "a1" });
     expect(db.examAttempt.create).not.toHaveBeenCalled();
+    db.mockExam.findMany.mockResolvedValue([]);
+    await service.listMockExams("s1");
+    expect(db.mockExam.findMany.mock.calls[0]?.[0].where.AND).toContainEqual({ archivedAt: null });
   });
 
   it("serves the exam screen without correct answers", async () => {
@@ -400,5 +411,12 @@ describe("pass or fail in the attempt history (BUG-04-d)", () => {
       AND: [{ id: "e9" }, { OR: [{ userId: "s1" }, { externalId: { not: null }, course: { shared: true } }] }],
     });
     await expect(service.startAttempt("s1", "e9")).rejects.toBeInstanceOf(service.NotFoundError);
+  });
+
+  it("an archived (replaced) bank mock keeps its history but takes no new attempts (BUG-14-a)", async () => {
+    db.mockExam.count.mockResolvedValue(0);
+    await expect(service.startAttempt("s1", "e-old")).rejects.toBeInstanceOf(service.NotFoundError);
+    expect(db.mockExam.count.mock.calls[0]?.[0].where.AND).toContainEqual({ archivedAt: null });
+    expect(db.examAttempt.create).not.toHaveBeenCalled();
   });
 });

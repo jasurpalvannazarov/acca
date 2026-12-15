@@ -43,7 +43,8 @@ export async function StudentList({ students }: { students: StudentRow[] }): Pro
                 {student.last ? (
                   <>
                     <span className="tabular-nums">
-                      {student.last.percent}% · {student.last.passed ? t("passed") : t("failed")}
+                      {student.last.percent}% ·{" "}
+                      {student.last.pending ? t("pending") : student.last.passed ? t("passed") : t("failed")}
                     </span>
                     <p className="text-sm text-muted-foreground">
                       {student.last.title} ·{" "}

@@ -377,7 +377,8 @@
       "pending": "{count} written to mark",
       "view": "Results",
       "continue": "Continue",
-      "infoUntimed": "{course} · {count, plural, one {# question} other {# questions}} · {marks} marks · no time limit · pass {pass}%"
+      "infoUntimed": "{course} · {count, plural, one {# question} other {# questions}} · {marks} marks · no time limit · pass {pass}%",
+      "archived": "This version of the exam was replaced by an updated one. Your results stay here; sit the new version from the list."
     },
     "exam": {
       "timeLeft": "Time left",

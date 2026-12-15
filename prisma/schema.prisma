@@ -343,6 +343,8 @@ model MockExam {
   passPercent     Int                @default(50) @map("pass_percent")
   kind            ExamKind           @default(MOCK)
   externalId      String?            @unique @map("external_id")
+  /// BUG-14-a: a bank mock replaced by a changed version; hidden from lists, its attempts and results stay
+  archivedAt      DateTime?          @map("archived_at") @db.Timestamptz
   questions       MockExamQuestion[]
   attempts        ExamAttempt[]
   createdAt       DateTime           @default(now()) @map("created_at") @db.Timestamptz

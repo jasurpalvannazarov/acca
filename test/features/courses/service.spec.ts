@@ -239,7 +239,11 @@ describe("courses service", () => {
     // FEAT-14: bank exams of the shared course, scored only by this user's own attempts.
     const exams = db.mockExam.findMany.mock.calls[0]?.[0];
     expect(exams.where).toEqual({
-      AND: [{ courseId: "c1" }, { OR: [{ userId: "u1" }, { externalId: { not: null }, course: { shared: true } }] }],
+      AND: [
+        { courseId: "c1" },
+        { OR: [{ userId: "u1" }, { externalId: { not: null }, course: { shared: true } }] },
+        { archivedAt: null },
+      ],
     });
     expect(exams.select.attempts.where).toEqual({ userId: "u1", submittedAt: { not: null } });
   });

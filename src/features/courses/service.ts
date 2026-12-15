@@ -283,7 +283,7 @@ export async function getLearningPath(userId: string, courseId: string, locale: 
       select: { isCorrect: true, question: { select: { moduleId: true } } },
     }),
     db.mockExam.findMany({
-      where: { AND: [{ courseId }, readableExam(userId)] },
+      where: { AND: [{ courseId }, readableExam(userId), { archivedAt: null }] },
       orderBy: [{ createdAt: "asc" }, { title: "asc" }],
       select: {
         id: true,

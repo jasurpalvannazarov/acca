@@ -30,7 +30,7 @@ export type StudentRow = {
   /** Finished mock exams and tests. */
   finished: number;
   /** The newest finished attempt, or null. */
-  last: { title: string; percent: number; passed: boolean; submittedAt: string } | null;
+  last: { title: string; percent: number; passed: boolean; pending: boolean; submittedAt: string } | null;
 };
 
 /** One finished attempt of a student, as the admin sees it. */

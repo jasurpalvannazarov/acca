@@ -112,7 +112,7 @@ describe("question bank seed", () => {
     expect(db.mockExamQuestion.deleteMany).not.toHaveBeenCalled();
   });
 
-  it("replaces an attempted mock whose questions changed: the old exam goes, a fresh one is seeded (FEAT-13)", async () => {
+  it("archives an attempted mock whose questions changed and seeds a fresh one, keeping every attempt (BUG-14-a)", async () => {
     db.mockExam.upsert.mockResolvedValue({ id: "e2", _count: { attempts: 0 } });
     db.mockExam.findUnique.mockResolvedValue({
       id: "e1",
@@ -121,7 +121,12 @@ describe("question bank seed", () => {
       questions: [{ questionId: "old-part" }],
     });
     await seedPaper("u1", "FA", MOCKS);
-    expect(db.mockExam.delete).toHaveBeenCalledWith({ where: { id: "e1" } });
+    // Students' attempts stay: the old exam is archived (hidden, its externalId freed for the fresh one), not deleted.
+    expect(db.mockExam.delete).not.toHaveBeenCalled();
+    const archived = db.mockExam.update.mock.calls.find((call) => call[0].where.id === "e1")?.[0];
+    expect(archived?.data.archivedAt).toBeInstanceOf(Date);
+    expect(archived?.data.externalId).toMatch(/^FA-M01#archived-\d+$/);
+    expect(archived?.data.externalId).not.toContain("-V");
     expect(db.mockExam.deleteMany).toHaveBeenCalledWith({
       where: { externalId: { startsWith: "FA-M", contains: "-V" } },
     });

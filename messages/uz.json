@@ -377,7 +377,8 @@
       "pending": "Tekshiriladigan yozma javoblar: {count}",
       "view": "Natijalar",
       "continue": "Davom ettirish",
-      "infoUntimed": "{course} · {count} ta savol · {marks} ball · vaqt cheklanmagan · o‘tish {pass}%"
+      "infoUntimed": "{course} · {count} ta savol · {marks} ball · vaqt cheklanmagan · o‘tish {pass}%",
+      "archived": "Imtihonning bu versiyasi yangilangani bilan almashtirildi. Natijalaringiz shu yerda qoladi; yangi versiyani ro‘yxatdan topshiring."
     },
     "exam": {
       "timeLeft": "Qolgan vaqt",
