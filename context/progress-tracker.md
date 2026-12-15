@@ -9,7 +9,7 @@ before finishing. Sessions resume from this file, not from chat history.
 
 > The single next action. Every stage updates this line as its last step.
 
-- Release "delete an attempt, keep the bank mock" + mock order when the developer says "push to main"; then `/review 13` — exam on 2026-12-29.
+- Released a670299 to production (delete an attempt, keep the bank mock; mocks ordered FA mock 1–10). Next: `/review 13` — exam on 2026-12-29.
 
 ---
 
