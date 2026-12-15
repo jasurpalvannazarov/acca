@@ -9,7 +9,7 @@ before finishing. Sessions resume from this file, not from chat history.
 
 > The single next action. Every stage updates this line as its last step.
 
-- Developer checks FA mock 1 Section B (FEAT-13); then rewrite mocks 2–10 the same way — exam on 2026-12-29.
+- Developer checks FA mock 1 Section B on production (released 2026-12-15); then rewrite mocks 2–10 the same way — exam on 2026-12-29.
 
 ---
 
