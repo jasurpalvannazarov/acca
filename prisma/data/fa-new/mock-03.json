@@ -1,0 +1,856 @@
+{
+  "id": "FA-N03",
+  "title": "FA new mock 3",
+  "durationMinutes": 120,
+  "passPercent": 50,
+  "sectionA": [
+    {
+      "id": "FA-N03-A01",
+      "area": "A",
+      "type": "single",
+      "marks": 2,
+      "prompt": "Which of the following is a duty of the directors of a limited liability company?",
+      "options": [
+        "To prepare financial statements that give a true and fair view",
+        "To give an independent audit opinion on the financial statements",
+        "To guarantee the company's debts personally",
+        "To set IFRS Standards"
+      ],
+      "correct": [
+        0
+      ],
+      "optionNotes": [
+        null,
+        "The audit opinion is given by the external auditors, who must be independent of the directors.",
+        "A company is a separate legal entity; directors do not normally guarantee its debts.",
+        "Standards are set by the IASB, not by a company's directors."
+      ],
+      "explanation": "Directors are responsible for preparing financial statements that give a true and fair view. Auditors report on them; the IASB sets the standards."
+    },
+    {
+      "id": "FA-N03-A02",
+      "area": "A",
+      "type": "single",
+      "marks": 2,
+      "prompt": "What is the main purpose of an external audit of a company's financial statements?",
+      "options": [
+        "To give an independent opinion on whether the financial statements give a true and fair view",
+        "To find every fraud in the company",
+        "To prepare the financial statements for the directors",
+        "To guarantee that the company will not fail"
+      ],
+      "correct": [
+        0
+      ],
+      "optionNotes": [
+        null,
+        "Auditors give reasonable, not absolute, assurance and are not expected to find every fraud.",
+        "Preparing the statements is the directors' job; the auditor must stay independent of it.",
+        "An audit opinion is not a guarantee of the company's future."
+      ],
+      "explanation": "External auditors give an independent opinion on whether the financial statements give a true and fair view, which adds credibility for users."
+    },
+    {
+      "id": "FA-N03-A03",
+      "area": "B",
+      "type": "single",
+      "marks": 2,
+      "prompt": "According to the Conceptual Framework, when is information material?",
+      "options": [
+        "When omitting, misstating or obscuring it could reasonably be expected to influence the decisions of primary users",
+        "When it is more than 5% of profit before tax",
+        "When it has been checked by the auditors",
+        "When it relates to cash"
+      ],
+      "correct": [
+        0
+      ],
+      "optionNotes": [
+        null,
+        "Percentages are only rules of thumb; the Framework defines materiality by its effect on users' decisions.",
+        "Audit does not make information material or immaterial.",
+        "Materiality applies to every item, not only cash."
+      ],
+      "explanation": "Materiality is an entity-specific aspect of relevance: information is material if leaving it out, misstating it or hiding it could influence users' decisions."
+    },
+    {
+      "id": "FA-N03-A04",
+      "area": "C",
+      "type": "multi",
+      "marks": 2,
+      "prompt": "Which TWO of the following are books of prime entry?",
+      "options": [
+        "Sales day book",
+        "Cash book",
+        "General ledger",
+        "Receivables ledger",
+        "Trial balance"
+      ],
+      "correct": [
+        0,
+        1
+      ],
+      "optionNotes": [
+        null,
+        null,
+        "The general ledger holds the accounts that the books of prime entry are posted to.",
+        "The receivables ledger holds customers' personal accounts, posted from the day books.",
+        "The trial balance is a list of ledger balances, not a book of prime entry."
+      ],
+      "explanation": "Transactions are first recorded in books of prime entry such as the day books, cash book and journal, then posted to the ledgers."
+    },
+    {
+      "id": "FA-N03-A05",
+      "area": "C",
+      "type": "number",
+      "marks": 2,
+      "prompt": "A customer's account shows debits of $12,400 and $5,600 and a credit of $9,300. What is the balance carried down, in $?",
+      "correct": 8700,
+      "commonMistakes": [
+        {
+          "answer": 27300,
+          "note": "The credit was added instead of deducted."
+        }
+      ],
+      "explanation": "Debits $18,000 − credits $9,300 = debit balance of $8,700."
+    },
+    {
+      "id": "FA-N03-A06",
+      "area": "D",
+      "type": "number",
+      "marks": 2,
+      "prompt": "A business that is NOT registered for sales tax buys a machine for $12,000 plus sales tax at 20%. At what cost, in $, is the machine recorded?",
+      "correct": 14400,
+      "commonMistakes": [
+        {
+          "answer": 12000,
+          "note": "Only a registered business recovers the tax; here it is part of the cost."
+        }
+      ],
+      "explanation": "The tax cannot be reclaimed, so it is part of the cost: $12,000 × 1.2 = $14,400."
+    },
+    {
+      "id": "FA-N03-A07",
+      "area": "D",
+      "type": "number",
+      "marks": 2,
+      "prompt": "At the year end a business holds 40 damaged units of a product that cost $25 each. After repairs costing $8 a unit they can be sold for $30 each. At what total amount, in $, should these units be included in inventory?",
+      "correct": 880,
+      "commonMistakes": [
+        {
+          "answer": 1000,
+          "note": "Cost is higher than net realisable value, so the units are written down."
+        },
+        {
+          "answer": 1200,
+          "note": "The selling price is not reduced by the repair costs, and it is above cost anyway."
+        }
+      ],
+      "explanation": "Net realisable value = $30 − $8 = $22 a unit, below cost of $25. Inventory = 40 × $22 = $880."
+    },
+    {
+      "id": "FA-N03-A08",
+      "area": "D",
+      "type": "single",
+      "marks": 2,
+      "prompt": "Which of the following inventory cost formulas is NOT permitted by IAS 2?",
+      "options": [
+        "Last in, first out (LIFO)",
+        "First in, first out (FIFO)",
+        "Weighted average cost",
+        "Specific identification for items that are not interchangeable"
+      ],
+      "correct": [
+        0
+      ],
+      "optionNotes": [
+        null,
+        "FIFO is allowed by IAS 2.",
+        "Weighted average cost is allowed by IAS 2.",
+        "Specific identification is required for items that are not ordinarily interchangeable."
+      ],
+      "explanation": "IAS 2 allows FIFO and weighted average (and specific identification where appropriate). LIFO is not allowed."
+    },
+    {
+      "id": "FA-N03-A09",
+      "area": "D",
+      "type": "number",
+      "marks": 2,
+      "prompt": "A machine cost $90,000 and has a residual value of $10,000. It is expected to run for 40,000 hours in total and is depreciated on a machine-hours basis. It ran for 6,500 hours this year. What is this year's depreciation charge, in $?",
+      "correct": 13000,
+      "commonMistakes": [
+        {
+          "answer": 14625,
+          "note": "The residual value was ignored; only cost less residual value is depreciated."
+        }
+      ],
+      "explanation": "($90,000 − $10,000) / 40,000 = $2 an hour. 6,500 hours × $2 = $13,000."
+    },
+    {
+      "id": "FA-N03-A10",
+      "area": "D",
+      "type": "number",
+      "marks": 2,
+      "prompt": "Equipment was bought on 1 January 20X3 for $60,000 and depreciated at 20% a year straight-line, with a full year's charge in the year of purchase and none in the year of disposal. It was sold on 1 July 20X6 for $30,000. What was the profit on disposal, in $?",
+      "correct": 6000,
+      "commonMistakes": [
+        {
+          "answer": 12000,
+          "note": "Depreciation was charged for six months of 20X6, but the policy charges none in the year of disposal."
+        },
+        {
+          "answer": 30000,
+          "note": "That is the sale proceeds; compare them with the carrying amount."
+        }
+      ],
+      "explanation": "Depreciation for 20X3, 20X4 and 20X5 = 3 × $12,000 = $36,000. Carrying amount $24,000. Profit = $30,000 − $24,000 = $6,000."
+    },
+    {
+      "id": "FA-N03-A11",
+      "area": "D",
+      "type": "single",
+      "marks": 2,
+      "prompt": "What is the double entry to record the depreciation charge for the year?",
+      "options": [
+        "Debit depreciation expense, credit accumulated depreciation",
+        "Debit accumulated depreciation, credit depreciation expense",
+        "Debit the asset at cost, credit cash",
+        "Debit depreciation expense, credit cash"
+      ],
+      "correct": [
+        0
+      ],
+      "optionNotes": [
+        null,
+        "That reverses the entry: the expense is a debit and the accumulated depreciation a credit.",
+        "That records buying an asset, not depreciation.",
+        "Depreciation involves no cash payment."
+      ],
+      "explanation": "Depreciation is an expense (debit) and builds up the accumulated depreciation account (credit), which is deducted from cost."
+    },
+    {
+      "id": "FA-N03-A12",
+      "area": "D",
+      "type": "number",
+      "marks": 2,
+      "prompt": "A building with a cost of $400,000 and accumulated depreciation of $80,000 is revalued to $450,000. What is the revaluation surplus, in $?",
+      "correct": 130000,
+      "commonMistakes": [
+        {
+          "answer": 50000,
+          "note": "The surplus is measured against the carrying amount, not the original cost."
+        }
+      ],
+      "explanation": "Carrying amount = $400,000 − $80,000 = $320,000. Surplus = $450,000 − $320,000 = $130,000."
+    },
+    {
+      "id": "FA-N03-A13",
+      "area": "D",
+      "type": "number",
+      "marks": 2,
+      "prompt": "During the year a business paid $7,800 for property rates. At the start of the year rates of $900 were owing (accrued), and at the end of the year $1,200 had been paid in advance. What is the rates expense for the year, in $?",
+      "correct": 5700,
+      "commonMistakes": [
+        {
+          "answer": 9900,
+          "note": "Both adjustments were added; both of them reduce this year's expense here."
+        },
+        {
+          "answer": 7800,
+          "note": "The cash paid is not the expense; adjust for the accrual and the prepayment."
+        }
+      ],
+      "explanation": "$7,800 − opening accrual $900 (an expense of last year) − closing prepayment $1,200 (next year) = $5,700."
+    },
+    {
+      "id": "FA-N03-A14",
+      "area": "D",
+      "type": "number",
+      "marks": 2,
+      "prompt": "Trade receivables are $72,500, including a debt of $2,500 that is to be written off. An allowance of 4% is needed on the remaining receivables. At what net amount, in $, are trade receivables shown in the statement of financial position?",
+      "correct": 67200,
+      "commonMistakes": [
+        {
+          "answer": 69600,
+          "note": "The bad debt was not written off before the allowance and the net amount were worked out."
+        },
+        {
+          "answer": 70000,
+          "note": "The allowance must also be deducted."
+        }
+      ],
+      "explanation": "After the write-off: $72,500 − $2,500 = $70,000. Allowance 4% = $2,800. Net = $70,000 − $2,800 = $67,200."
+    },
+    {
+      "id": "FA-N03-A15",
+      "area": "D",
+      "type": "single",
+      "marks": 2,
+      "prompt": "A company gives a one-year warranty on its products. At what amount should the provision for warranty costs be measured under IAS 37?",
+      "options": [
+        "The best estimate of the expenditure needed to settle the obligation",
+        "The highest possible cost",
+        "The lowest possible cost",
+        "Nothing, until a customer makes a claim"
+      ],
+      "correct": [
+        0
+      ],
+      "optionNotes": [
+        null,
+        "Using the highest cost would be excessive prudence; IAS 37 uses the best estimate.",
+        "The lowest cost would understate the liability.",
+        "The obligation arises when the goods are sold with the warranty, so a provision is needed at the year end."
+      ],
+      "explanation": "IAS 37 measures a provision at the best estimate of the expenditure required to settle the obligation; for many items, such as warranties, this is an expected value."
+    },
+    {
+      "id": "FA-N03-A16",
+      "area": "D",
+      "type": "number",
+      "marks": 2,
+      "prompt": "A company took out a $150,000 loan at 8% a year on 1 April 20X5. It paid interest of $4,500 on 30 September 20X5. What is the finance cost, in $, for the year ended 31 December 20X5?",
+      "correct": 9000,
+      "commonMistakes": [
+        {
+          "answer": 4500,
+          "note": "Only the interest paid was counted; the interest for October to December is accrued too."
+        },
+        {
+          "answer": 12000,
+          "note": "A full year's interest was charged; the loan was only held from 1 April."
+        }
+      ],
+      "explanation": "The loan was held for 9 months: $150,000 × 8% × 9/12 = $9,000 (of which $4,500 is accrued)."
+    },
+    {
+      "id": "FA-N03-A17",
+      "area": "D",
+      "type": "number",
+      "marks": 2,
+      "prompt": "A company with 600,000 equity shares of $0.50 each makes a 1 for 3 rights issue at $0.80 per share. All the rights are taken up. How much cash, in $, does the company receive?",
+      "correct": 160000,
+      "commonMistakes": [
+        {
+          "answer": 100000,
+          "note": "That is only the nominal value credited to share capital; the premium is received in cash too."
+        },
+        {
+          "answer": 480000,
+          "note": "The rights issue is 1 new share for every 3 held, not one for each share."
+        }
+      ],
+      "explanation": "New shares = 600,000 / 3 = 200,000. Cash = 200,000 × $0.80 = $160,000 (share capital $100,000, share premium $60,000)."
+    },
+    {
+      "id": "FA-N03-A18",
+      "area": "D",
+      "type": "multi",
+      "marks": 2,
+      "prompt": "Which TWO of the following are non-current liabilities?",
+      "options": [
+        "A bank loan repayable in four years' time",
+        "A provision expected to be settled in three years' time",
+        "A bank overdraft",
+        "Income tax payable for the year",
+        "Wages owing at the year end"
+      ],
+      "correct": [
+        0,
+        1
+      ],
+      "optionNotes": [
+        null,
+        null,
+        "An overdraft is repayable on demand, so it is current.",
+        "The tax for the year is due within 12 months, so it is current.",
+        "Accrued wages are paid within weeks, so they are current."
+      ],
+      "explanation": "Liabilities due more than 12 months after the reporting date are non-current: the four-year loan and the provision settled in three years."
+    },
+    {
+      "id": "FA-N03-A19",
+      "area": "D",
+      "type": "truefalse",
+      "marks": 2,
+      "prompt": "Carriage inwards is included in cost of sales.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correct": [
+        0
+      ],
+      "optionNotes": [
+        null,
+        "Carriage inwards is part of the cost of buying goods; it is carriage outwards that is a distribution cost."
+      ],
+      "explanation": "True. Carriage inwards is a cost of purchase and goes into cost of sales. Carriage outwards (delivering to customers) is a distribution cost."
+    },
+    {
+      "id": "FA-N03-A20",
+      "area": "E",
+      "type": "number",
+      "marks": 2,
+      "prompt": "Two errors were found: a purchase of $3,400 was debited to purchases as $4,300 (the supplier's account was correct), and a cash sale of $1,250 was credited to sales but not entered in the cash account. The trial balance difference was put to a suspense account. What is the balance, in $, on the suspense account?",
+      "correct": 350,
+      "commonMistakes": [
+        {
+          "answer": 2150,
+          "note": "The two errors were added together, but they push the difference in opposite directions."
+        },
+        {
+          "answer": 900,
+          "note": "The missing cash entry was left out."
+        }
+      ],
+      "explanation": "The purchase error adds $900 too much to debits; the cash sale leaves debits $1,250 short. Net: debits are $350 short, so the suspense account has a debit balance of $350."
+    },
+    {
+      "id": "FA-N03-A21",
+      "area": "E",
+      "type": "single",
+      "marks": 2,
+      "prompt": "A sales invoice for $1,350 was entered in the sales day book as $1,530 and posted from there. What type of error is this?",
+      "options": [
+        "Error of original entry",
+        "Transposition error causing a suspense balance",
+        "Error of principle",
+        "Compensating error"
+      ],
+      "correct": [
+        0
+      ],
+      "optionNotes": [
+        null,
+        "The wrong figure went to both sides, so debits still equal credits and there is no suspense balance.",
+        "No accounting principle was broken; the amount was simply wrong.",
+        "A compensating error is two separate errors cancelling out."
+      ],
+      "explanation": "The wrong amount was recorded in the book of prime entry, so both the debit and the credit are wrong by the same amount: an error of original entry."
+    },
+    {
+      "id": "FA-N03-A22",
+      "area": "E",
+      "type": "number",
+      "marks": 2,
+      "prompt": "The receivables ledger control account shows $48,200, but the list of customer balances totals $47,450. A credit balance of $350 was listed as a debit balance, and an irrecoverable debt of $1,450 was written off in the customer's account but not in the control account. What is the corrected receivables balance, in $?",
+      "correct": 46750,
+      "commonMistakes": [
+        {
+          "answer": 47100,
+          "note": "A credit balance listed as a debit is wrong by twice the amount."
+        },
+        {
+          "answer": 47450,
+          "note": "The list itself contains an error and must be corrected too."
+        }
+      ],
+      "explanation": "List: $47,450 − 2 × $350 = $46,750. Control account: $48,200 − $1,450 = $46,750. Both now agree."
+    },
+    {
+      "id": "FA-N03-A23",
+      "area": "E",
+      "type": "number",
+      "marks": 2,
+      "prompt": "A cash book shows a debit balance of $5,240. The bank statement shows a direct debit of $380 and bank interest received of $25, neither recorded in the cash book, and a customer's cheque for $620 that was dishonoured. What is the corrected cash book balance, in $?",
+      "correct": 4265,
+      "commonMistakes": [
+        {
+          "answer": 4885,
+          "note": "The dishonoured cheque must also be removed from the cash book."
+        },
+        {
+          "answer": 4215,
+          "note": "Interest received increases the balance."
+        }
+      ],
+      "explanation": "$5,240 − direct debit $380 − dishonoured cheque $620 + interest $25 = $4,265."
+    },
+    {
+      "id": "FA-N03-A24",
+      "area": "E",
+      "type": "single",
+      "marks": 2,
+      "prompt": "When preparing a bank reconciliation, which of the following requires an entry in the CASH BOOK?",
+      "options": [
+        "Bank charges shown on the bank statement",
+        "Unpresented cheques",
+        "Outstanding lodgements",
+        "An error made by the bank"
+      ],
+      "correct": [
+        0
+      ],
+      "optionNotes": [
+        null,
+        "Unpresented cheques are a timing difference shown in the reconciliation; the cash book is already right.",
+        "Outstanding lodgements are a timing difference; the cash book is already right.",
+        "A bank error is corrected by the bank, not in the cash book."
+      ],
+      "explanation": "Items the business did not know about, such as bank charges, are entered in the cash book. Timing differences and bank errors go in the reconciliation."
+    },
+    {
+      "id": "FA-N03-A25",
+      "area": "F",
+      "type": "number",
+      "marks": 2,
+      "prompt": "A sole trader had opening inventory of $40,000, purchases of $300,000, carriage inwards of $6,000, carriage outwards of $4,000 and closing inventory of $45,000. The owner took goods costing $2,000 for personal use. What is cost of sales, in $?",
+      "correct": 299000,
+      "commonMistakes": [
+        {
+          "answer": 303000,
+          "note": "Carriage outwards is a distribution cost, not part of cost of sales."
+        },
+        {
+          "answer": 301000,
+          "note": "Goods taken by the owner are removed from purchases."
+        }
+      ],
+      "explanation": "$40,000 + $300,000 + carriage inwards $6,000 − goods drawn $2,000 − $45,000 = $299,000. Carriage outwards is a distribution cost."
+    },
+    {
+      "id": "FA-N03-A26",
+      "area": "F",
+      "type": "single",
+      "marks": 2,
+      "prompt": "A company's statement of profit or loss and other comprehensive income has a section for other comprehensive income. Which item belongs there?",
+      "options": [
+        "A gain on the revaluation of land",
+        "A profit on the sale of a machine",
+        "Dividends paid",
+        "Interest received"
+      ],
+      "correct": [
+        0
+      ],
+      "optionNotes": [
+        null,
+        "A profit on disposal is part of profit or loss.",
+        "Dividends are a distribution to owners shown in the statement of changes in equity.",
+        "Interest received is income in profit or loss."
+      ],
+      "explanation": "Revaluation gains are unrealised and are recognised in other comprehensive income, then held in the revaluation surplus."
+    },
+    {
+      "id": "FA-N03-A27",
+      "area": "F",
+      "type": "number",
+      "marks": 2,
+      "prompt": "A company estimates its income tax for the current year at $48,000. Last year's tax liability was over-estimated by $3,000. What is the income tax expense, in $, in the statement of profit or loss for the current year?",
+      "correct": 45000,
+      "commonMistakes": [
+        {
+          "answer": 51000,
+          "note": "An over-provision reduces this year's expense; an under-provision would increase it."
+        }
+      ],
+      "explanation": "Current year $48,000 − over-provision $3,000 = $45,000."
+    },
+    {
+      "id": "FA-N03-A28",
+      "area": "F",
+      "type": "single",
+      "marks": 2,
+      "prompt": "Which of the following is a NON-adjusting event after the reporting period under IAS 10?",
+      "options": [
+        "A large fall in the market value of investments after the year end",
+        "Settlement of a court case about an obligation that existed at the year end",
+        "News that a customer owing money at the year end has become insolvent",
+        "Sale of year-end inventory below its cost"
+      ],
+      "correct": [
+        0
+      ],
+      "optionNotes": [
+        null,
+        "The court case gives evidence about an obligation at the reporting date, so it is adjusting.",
+        "The insolvency confirms that the year-end debt was already irrecoverable, so it is adjusting.",
+        "The sale gives evidence of the net realisable value at the year end, so it is adjusting."
+      ],
+      "explanation": "A fall in market value after the year end reflects conditions arising after the reporting date, so it is non-adjusting (disclosed if material)."
+    },
+    {
+      "id": "FA-N03-A29",
+      "area": "F",
+      "type": "number",
+      "marks": 2,
+      "prompt": "A company's retained earnings were $210,000 at the start of the year and $243,000 at the end. The profit for the year was $68,000. There were no other movements except dividends. How much, in $, was paid in dividends?",
+      "correct": 35000,
+      "commonMistakes": [
+        {
+          "answer": 33000,
+          "note": "That is only the increase in retained earnings; the profit for the year must be used too."
+        }
+      ],
+      "explanation": "$210,000 + $68,000 − $243,000 = $35,000."
+    },
+    {
+      "id": "FA-N03-A30",
+      "area": "G",
+      "type": "number",
+      "marks": 2,
+      "prompt": "Gull Co owns 75% of Tern Co. The non-controlling interest is measured at its proportionate share of net assets. At the year end Tern Co's net assets in its own statement of financial position are $500,000, and land in Tern Co has a fair value $40,000 above its carrying amount since acquisition. What is the non-controlling interest, in $, in the consolidated statement of financial position?",
+      "correct": 135000,
+      "commonMistakes": [
+        {
+          "answer": 125000,
+          "note": "The fair value adjustment is part of the subsidiary's net assets in the group."
+        }
+      ],
+      "explanation": "Net assets including the fair value adjustment = $500,000 + $40,000 = $540,000. NCI = 25% × $540,000 = $135,000."
+    },
+    {
+      "id": "FA-N03-A31",
+      "area": "G",
+      "type": "single",
+      "marks": 2,
+      "prompt": "Which of the following is cancelled out when preparing a consolidated statement of financial position?",
+      "options": [
+        "Amounts owed between the parent and the subsidiary",
+        "The parent's share capital",
+        "Amounts owed to external suppliers",
+        "Goodwill"
+      ],
+      "correct": [
+        0
+      ],
+      "optionNotes": [
+        null,
+        "The parent's share capital is the group's share capital and is shown in full.",
+        "Amounts owed outside the group are real liabilities of the group.",
+        "Goodwill is an asset that arises on consolidation, not something cancelled."
+      ],
+      "explanation": "The group cannot owe money to itself, so intra-group receivables and payables are cancelled against each other."
+    },
+    {
+      "id": "FA-N03-A32",
+      "area": "G",
+      "type": "number",
+      "marks": 2,
+      "prompt": "Plover Co has owned 40% of Curlew Co, an associate, for several years. Curlew Co's profit for the year is $120,000. The investment in Curlew Co was impaired by $5,000 this year. What amount, in $, is shown as share of profit of associate in the consolidated statement of profit or loss?",
+      "correct": 43000,
+      "commonMistakes": [
+        {
+          "answer": 48000,
+          "note": "The impairment of the investment in the associate is also deducted."
+        }
+      ],
+      "explanation": "40% × $120,000 = $48,000, less the impairment $5,000 = $43,000."
+    },
+    {
+      "id": "FA-N03-A33",
+      "area": "H",
+      "type": "number",
+      "marks": 2,
+      "prompt": "A company's revenue is $250,000 and its cost of sales is $175,000. What is its gross profit margin, as a percentage?",
+      "correct": 30,
+      "commonMistakes": [
+        {
+          "answer": 43,
+          "note": "That is the mark-up on cost of sales; the margin is gross profit over revenue."
+        }
+      ],
+      "explanation": "($250,000 − $175,000) / $250,000 × 100 = 30%."
+    },
+    {
+      "id": "FA-N03-A34",
+      "area": "H",
+      "type": "number",
+      "marks": 2,
+      "prompt": "A company's trade payables are $36,000 and its credit purchases for the year are $292,000. What is the trade payables payment period, in days (365-day year)?",
+      "correct": 45,
+      "commonMistakes": [
+        {
+          "answer": 8,
+          "note": "That is how many times payables turn over in a year, not the number of days."
+        }
+      ],
+      "explanation": "$36,000 / $292,000 × 365 = 45 days."
+    },
+    {
+      "id": "FA-N03-A35",
+      "area": "H",
+      "type": "single",
+      "marks": 2,
+      "prompt": "Which of the following transactions would reduce a company's current ratio, if the ratio is above 1?",
+      "options": [
+        "Buying a non-current asset for cash",
+        "Collecting cash from trade receivables",
+        "Issuing new shares for cash",
+        "Replacing a short-term loan with a long-term loan"
+      ],
+      "correct": [
+        0
+      ],
+      "optionNotes": [
+        null,
+        "Cash rises and receivables fall by the same amount, so current assets do not change.",
+        "New shares bring in cash, which increases current assets and the ratio.",
+        "Current liabilities fall, so the ratio rises."
+      ],
+      "explanation": "Paying cash for a non-current asset reduces current assets with no change in current liabilities, so the current ratio falls."
+    }
+  ],
+  "sectionB": [
+    {
+      "id": "FA-N03-B1",
+      "area": "G",
+      "title": "Cobalt Co group",
+      "scenario": "Cobalt Co acquired 60% of the equity shares of Nickel Co on 1 January 20X6 for $720,000. At that date Nickel Co's equity share capital was $500,000 and its retained earnings were $380,000; the fair value of its net assets equalled their carrying amount. The non-controlling interest was measured at its fair value of $400,000. Goodwill has been impaired by $30,000 in total since acquisition, of which $10,000 arose in the year ended 31 December 20X8.\n\nOn 1 January 20X7 Cobalt Co acquired 30% of the equity shares of Zinc Co for $180,000 and has significant influence over it. Zinc Co's profits since that date total $90,000.\n\nAt 31 December 20X8 the retained earnings of Cobalt Co were $1,240,000 and those of Nickel Co $560,000. Nickel Co's profit for the year ended 31 December 20X8 was $95,000.\n\nDuring 20X8 Nickel Co sold goods to Cobalt Co; the unrealised profit in Cobalt Co's inventory at 31 December 20X8 is $10,000.",
+      "parts": [
+        {
+          "id": "FA-N03-B1-1",
+          "type": "proforma",
+          "marks": 9,
+          "prompt": "Prepare the following figures for the Cobalt Co group consolidated statement of financial position at 31 December 20X8. Give each figure in $.",
+          "explanation": "Workings ($):\n\n- **Goodwill** = 720,000 + 400,000 − (500,000 + 380,000) = 240,000; less impairment 30,000 = **210,000**\n- **Investment in associate** = 180,000 + 30% × 90,000 = **207,000**\n- Nickel Co post-acquisition profit = 560,000 − 380,000 − unrealised profit 10,000 = 170,000\n- **Retained earnings** = 1,240,000 + 60% × 170,000 − 60% × 30,000 + 30% × 90,000 = **1,351,000**\n- **Non-controlling interest** = 400,000 + 40% × 170,000 − 40% × 30,000 = **456,000**",
+          "statements": [
+            {
+              "title": "Cobalt Co group: consolidated statement of financial position at 31 December 20X8 (extract, $)",
+              "lines": [
+                {
+                  "label": "Goodwill",
+                  "answer": 210000,
+                  "marks": 2
+                },
+                {
+                  "label": "Investment in associate",
+                  "answer": 207000,
+                  "marks": 2
+                },
+                {
+                  "label": "Retained earnings",
+                  "answer": 1351000,
+                  "marks": 3
+                },
+                {
+                  "label": "Non-controlling interest",
+                  "answer": 456000,
+                  "marks": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FA-N03-B1-2",
+          "type": "single",
+          "marks": 2,
+          "prompt": "How is Zinc Co presented in the Cobalt Co group consolidated statement of financial position?",
+          "options": [
+            "As a single line, investment in associate, measured using the equity method",
+            "Its assets and liabilities are added line by line, with a non-controlling interest",
+            "30% of each of its assets and liabilities is added line by line",
+            "At cost of $180,000, with no change since acquisition"
+          ],
+          "correct": [
+            0
+          ],
+          "optionNotes": [
+            null,
+            "Line-by-line consolidation is for subsidiaries, which the group controls; Zinc Co is only under significant influence.",
+            "Proportionate line-by-line consolidation is not used for associates.",
+            "Under the equity method the cost is increased by the group's share of the associate's post-acquisition profits."
+          ],
+          "explanation": "An associate is shown as one non-current asset, cost plus the group's share of post-acquisition profits (less any impairment)."
+        },
+        {
+          "id": "FA-N03-B1-3",
+          "type": "number",
+          "marks": 4,
+          "prompt": "What is the non-controlling interest's share of profit, in $, in the consolidated statement of profit or loss for the year ended 31 December 20X8?",
+          "correct": 30000,
+          "commonMistakes": [
+            {
+              "answer": 34000,
+              "note": "The NCI's share of this year's goodwill impairment was not deducted (NCI is at fair value)."
+            },
+            {
+              "answer": 38000,
+              "note": "Neither the unrealised profit nor the impairment was taken into account."
+            }
+          ],
+          "explanation": "40% × (95,000 − unrealised profit 10,000) − 40% × this year's impairment 10,000 = 34,000 − 4,000 = 30,000. Nickel Co made the sale, and NCI is at fair value, so both adjustments are shared."
+        }
+      ]
+    },
+    {
+      "id": "FA-N03-B2",
+      "area": "F",
+      "title": "Dana",
+      "scenario": "Dana runs a small shop as a sole trader and does not keep full accounting records. At 1 October 20X7 the business had: inventory $28,000, trade receivables $21,000, trade payables $17,000, cash at bank $30,000, equipment at a carrying amount of $70,000 and accrued expenses of $3,000.\n\nA summary of the business bank account for the year ended 30 September 20X8:\n\n| | $000 |\n| --- | ---: |\n| Receipts from credit customers | 370 |\n| Payments to suppliers | 300 |\n| Expenses paid | 40 |\n| Drawings by Dana | 30 |\n\nAdditional information:\n\n1. At 30 September 20X8 trade receivables were $26,000, trade payables were $20,000 and accrued expenses were $5,000.\n2. All sales and purchases are on credit. Dana sells goods at a mark-up of 25% on cost. Inventory was not counted at 30 September 20X8.\n3. Equipment is depreciated at 20% a year on the reducing balance basis. No equipment was bought or sold in the year.",
+      "parts": [
+        {
+          "id": "FA-N03-B2-1",
+          "type": "proforma",
+          "marks": 15,
+          "prompt": "Prepare the following figures for Dana's statement of profit or loss for the year ended 30 September 20X8 and the capital account at that date. Give each figure in $000.",
+          "explanation": "Workings ($000):\n\n- **Sales** = receipts 370 + closing receivables 26 − opening receivables 21 = **375**\n- **Purchases** = payments 300 + closing payables 20 − opening payables 17 = **303**\n- **Cost of sales** = 375 × 100/125 = **300**; **gross profit** = 375 − 300 = **75**\n- **Closing inventory** = 28 + 303 − 300 = **31**\n- **Expenses** = 40 + 5 − 3 = **42**; **depreciation** = 70 × 20% = **14**\n- **Net profit** = 75 − 42 − 14 = **19**\n- **Cash at bank** = 30 + 370 − 300 − 40 − 30 = **30**\n- Opening capital = 28 + 21 + 30 + 70 − 17 − 3 = 129; **closing capital** = 129 + 19 − 30 = **118**",
+          "statements": [
+            {
+              "title": "Dana: statement of profit or loss for the year ended 30 September 20X8 ($000)",
+              "lines": [
+                {
+                  "label": "Sales",
+                  "answer": 375,
+                  "marks": 2
+                },
+                {
+                  "label": "Purchases",
+                  "answer": 303,
+                  "marks": 2
+                },
+                {
+                  "label": "Closing inventory",
+                  "answer": 31,
+                  "marks": 2
+                },
+                {
+                  "label": "Cost of sales",
+                  "answer": 300,
+                  "marks": 1
+                },
+                {
+                  "label": "Gross profit",
+                  "answer": 75,
+                  "marks": 1
+                },
+                {
+                  "label": "Expenses",
+                  "answer": 42,
+                  "marks": 1
+                },
+                {
+                  "label": "Depreciation",
+                  "answer": 14,
+                  "marks": 1
+                },
+                {
+                  "label": "Net profit for the year",
+                  "answer": 19,
+                  "marks": 1
+                }
+              ]
+            },
+            {
+              "title": "Dana: statement of financial position at 30 September 20X8 — extract ($000)",
+              "lines": [
+                {
+                  "label": "Cash at bank",
+                  "answer": 30,
+                  "marks": 2
+                },
+                {
+                  "label": "Capital at 30 September 20X8",
+                  "answer": 118,
+                  "marks": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
