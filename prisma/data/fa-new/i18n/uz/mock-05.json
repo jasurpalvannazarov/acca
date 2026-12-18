@@ -1,0 +1,468 @@
+{
+  "questions": {
+    "FA-N05-A01": {
+      "prompt": "Yakka tadbirkorga nisbatan mas’uliyati cheklangan kompaniya shaklida faoliyat yuritishning qaysi biri kamchilik?",
+      "explanation": "Kompaniyalar cheklangan javobgarlik va uzluksizlik evaziga ko‘proq tartibga solinadi (hisobot topshirish va e’lon qilish, yiriklar uchun audit).",
+      "options": [
+        "Ko‘proq tartibga solish: hisobotni e’lon qilish, yirik kompaniyalar uchun esa audit",
+        "Egalar cheklanmagan javobgarlikka ega",
+        "Egalik huquqini o‘tkazish qiyinroq",
+        "Ega vafot etsa, biznes to‘xtaydi"
+      ],
+      "optionNotes": [
+        null,
+        "Aksiyadorlar javobgarligi cheklangan; cheklanmagan javobgarlik yakka tadbirkorga xos.",
+        "Aksiyalarni o‘tkazish mumkin, shuning uchun kompaniyada egalikni o‘tkazish osonroq.",
+        "Kompaniya alohida shaxs va aksiyador vafot etsa ham davom etadi."
+      ]
+    },
+    "FA-N05-A02": {
+      "prompt": "Kompaniyani kundalik boshqarish — uning aksiyadorlari burchi.",
+      "explanation": "Noto‘g‘ri. Kompaniyani unga egalik qiluvchi aksiyadorlar nomidan direktorlar boshqaradi.",
+      "optionNotes": [
+        "Aksiyadorlar kompaniyaga egalik qiladi, lekin boshqarish uchun direktorlarni tayinlaydi.",
+        null
+      ]
+    },
+    "FA-N05-A03": {
+      "prompt": "Auditor hisobot raqamlarini hisob-fakturalar va bank ko‘chirmalarigacha kuzata oladi. Bu qaysi kuchaytiruvchi sifat xususiyatini qo‘llab-quvvatlaydi?",
+      "explanation": "Tekshiriluvchanlik bilimli mustaqil kuzatuvchilar raqamlar haqqoniy ekaniga, masalan hujjatlar bilan solishtirib, rozi bo‘la olishini bildiradi.",
+      "options": [
+        "Tekshiriluvchanlik",
+        "O‘z vaqtidalik",
+        "Taqqoslanuvchanlik",
+        "Tushunarlilik"
+      ],
+      "optionNotes": [
+        null,
+        "O‘z vaqtidalik — ma’lumotning qaror uchun o‘z vaqtida bo‘lishi.",
+        "Taqqoslanuvchanlik — moddalarni davrlar va kompaniyalar bo‘yicha solishtirish.",
+        "Tushunarlilik — aniq taqdimot."
+      ]
+    },
+    "FA-N05-A04": {
+      "prompt": "Quyidagilardan qaysi biri odatda dastlab umumiy jurnalga yoziladi?",
+      "explanation": "Umumiy jurnal boshqa birlamchi kitoblarga tegishli bo‘lmagan yozuvlarni qayd etadi: tuzatishlar, yil oxiri tuzatishlari, uzoq muddatli aktivlarni nasiyaga olish.",
+      "options": [
+        "Hisoblardagi xatoni tuzatish",
+        "Xaridorga nasiyaga sotuv",
+        "Yetkazib beruvchiga pul to‘lovi",
+        "Xaridor qaytargan tovarlar"
+      ],
+      "optionNotes": [
+        null,
+        "Nasiya sotuvlar sotuvlar kundaligiga yoziladi.",
+        "Pul to‘lovlari kassa kitobiga yoziladi.",
+        "Qaytarishlar sotuvdan qaytarishlar kundaligiga yoziladi."
+      ]
+    },
+    "FA-N05-A05": {
+      "prompt": "Oylik sotuvlar kundaligi jami $48,000, 20% savdo solig‘i bilan. Sotuvlar hisobining kreditiga qancha, $ da, yoziladi?",
+      "explanation": "Sotuv soliqsiz: $48,000 × 100/120 = $40,000. $8,000 soliq savdo solig‘i hisobiga kreditlanadi.",
+      "commonMistakes": [
+        "Umumiy summa soliq organiga tegishli soliqni o‘z ichiga oladi; sotuv soliqsiz yoziladi."
+      ]
+    },
+    "FA-N05-A06": {
+      "prompt": "Savdo solig‘i bo‘yicha ro‘yxatdan o‘tMAGAN kompaniya qayta sotish uchun tovar sotib oladi. Xaridlar qanday summada yoziladi?",
+      "explanation": "Soliqni qoplay olmaydigan kompaniya uni qiymatga qo‘shadi, shuning uchun xaridlar to‘liq summada yoziladi.",
+      "options": [
+        "Soliq bilan birga to‘liq summada",
+        "Soliqsiz, soliq esa qoplanadigan hisobga",
+        "Soliqsiz, soliq alohida xarajatga yoziladi",
+        "Faqat soliq summasida"
+      ],
+      "optionNotes": [
+        null,
+        "Kiruvchi soliqni faqat ro‘yxatdan o‘tgan kompaniya qoplay oladi, bu yerda u debitorlik emas.",
+        "Qoplanmaydigan soliq tovar qiymatining qismi, alohida xarajat emas.",
+        "Faqat soliq emas, tovarlarning o‘zi yoziladi."
+      ]
+    },
+    "FA-N05-A07": {
+      "prompt": "Kompaniya yili 31 dekabrda tugaydi, lekin zaxira 3 yanvarda sanalgan: tannarxi $48,000. 1–3 yanvar oralig‘ida tannarxi $2,600 bo‘lgan tovar sotilgan va yetkazib beruvchilardan tannarxi $1,800 bo‘lgan tovar olingan. 31 dekabr holatiga zaxira tannarxi, $ da, qancha?",
+      "explanation": "31 dekabrga qaytib: $48,000 + keyin sotilgan $2,600 − keyin olingan $1,800 = $48,800.",
+      "commonMistakes": [
+        "Tuzatishlar teskari: sotilganni qo‘shish, olinganni ayirish kerak."
+      ]
+    },
+    "FA-N05-A08": {
+      "prompt": "Boshlang‘ich zaxira $4.50 dan 200 birlik. Xaridlar: $5.00 dan 300 birlik, so‘ng $5.20 dan 500 birlik. Davr oxirida 650 birlik sotilgan. Davr uchun o‘rtacha tortilgan tannarxda yakuniy zaxira, $ da, qancha?",
+      "explanation": "Jami tannarx = $900 + $1,500 + $2,600 = 1,000 birlik uchun $5,000, ya’ni birlik $5.00. Yakuniy zaxira = 350 × $5.00 = $1,750.",
+      "commonMistakes": [
+        "Bu FIFO (oxirgi birliklar $5.20 dan); savolda o‘rtacha tortilgan."
+      ]
+    },
+    "FA-N05-A09": {
+      "prompt": "Amortizatsiya haqidagi qaysi fikr to‘g‘ri?",
+      "explanation": "Amortizatsiya tannarxni (minus tugatish qiymati) xizmat muddatiga taqsimlaydi. U pul bermaydi va bozor qiymatini ko‘rsatmaydi; yer odatda amortizatsiya qilinmaydi.",
+      "options": [
+        "U aktivning amortizatsiyalanadigan summasini xizmat muddatiga taqsimlaydi",
+        "U aktivni almashtirish uchun pul fondi yaratadi",
+        "U aktivni bozor qiymatida ko‘rsatadi",
+        "Barcha uzoq muddatli aktivlar, shu jumladan yer, amortizatsiya qilinadi"
+      ],
+      "optionNotes": [
+        null,
+        "Amortizatsiya — pulsiz xarajat, pul ajratilmaydi.",
+        "Amortizatsiyadan keyingi balans qiymati bozor qiymati emas.",
+        "Yer odatda cheksiz muddatga ega va amortizatsiya qilinmaydi."
+      ]
+    },
+    "FA-N05-A10": {
+      "prompt": "Dastgoh 20X1 yil 1 yanvarda $72,000 ga sotib olingan va tugatish qiymatisiz 8 yil to‘g‘ri chiziqli amortizatsiya qilinadi. 20X4 yil 1 yanvarda qolgan muddat 3 yilga qayta ko‘rib chiqildi. 20X4 uchun amortizatsiya, $ da, qancha?",
+      "explanation": "20X1–20X3 amortizatsiyasi = 3 × $9,000 = $27,000. Balans qiymati $45,000 yangi 3 yilga = $15,000.",
+      "commonMistakes": [
+        "Muddat o‘zgarishi 20X4 dan qo‘llanadi, shuning uchun amortizatsiya o‘zgaradi.",
+        "Dastlabki tannarx 3 yilga bo‘lingan; o‘zgarish sanasidagi balans qiymatini olish kerak."
+      ]
+    },
+    "FA-N05-A11": {
+      "prompt": "Tannarxi $18,000 bo‘lgan uskunaning 1 yanvardagi jamg‘arilgan amortizatsiyasi $7,200. Amortizatsiya yiliga 20% to‘g‘ri chiziqli, oyma-oy. U 30 iyunda $8,500 ga sotildi. Chiqarishdan zarar, $ da, qancha?",
+      "explanation": "6 oylik amortizatsiya = $18,000 × 20% × 6/12 = $1,800. Balans qiymati = $18,000 − $7,200 − $1,800 = $9,000. Zarar = $9,000 − $8,500 = $500.",
+      "commonMistakes": [
+        "Balans qiymatida yanvar–iyun amortizatsiyasi hisobga olinmagan."
+      ]
+    },
+    "FA-N05-A12": {
+      "prompt": "IAS 16 ga ko‘ra kompaniya bitta ko‘chmas mulk ob’ektini qayta baholasa, nima qilishi kerak?",
+      "explanation": "IAS 16 asosiy vositalar sinfini butunlay qayta baholashni talab qiladi, toki kompaniya faqat qimmatlagan aktivlarni tanlamasin.",
+      "options": [
+        "U tegishli aktivlar sinfini butunlay qayta baholash",
+        "Faqat shu ob’ektni qayta baholash",
+        "Barcha uzoq muddatli aktivlarini qayta baholash",
+        "Ob’ekt amortizatsiyasini to‘xtatish"
+      ],
+      "optionNotes": [
+        null,
+        "Alohida ob’ektlarni qayta baholash tanlab buzishga imkon berardi.",
+        "Faqat tegishli sinf qayta baholanadi, hamma aktivlar emas.",
+        "Qayta baholangan aktiv qayta baholangan summadan amortizatsiya qilinishda davom etadi."
+      ]
+    },
+    "FA-N05-A13": {
+      "prompt": "Kompaniyaning yillik ijara daromadi $24,000. Yil boshida ijarachi $2,000 qarzdor edi; yil oxirida ijarachi $1,500 oldindan to‘lagan. Yil davomida qancha ijara, $ da, pul bilan olindi?",
+      "explanation": "Daromad $24,000 + boshlang‘ich qarz (endi olingan) $2,000 + yakuniy oldindan olingan $1,500 = $27,500.",
+      "commonMistakes": [
+        "Bu yerda ikkala tuzatish ham tushumni oshiradi: eski qarz to‘langan, keyingi yil ijarasi esa oldindan kelgan."
+      ]
+    },
+    "FA-N05-A14": {
+      "prompt": "Yil davomida kompaniya elektr uchun $9,300 to‘ladi. Yil boshida $400 oldindan to‘langan, yil oxirida $650 qarz bor edi. Elektr xarajati, $ da, qancha?",
+      "explanation": "$9,300 + boshlang‘ich oldindan to‘lov $400 (shu yil ishlatilgan) + yakuniy hisoblangan $650 = $10,350.",
+      "commonMistakes": [
+        "Bu yerda ikkala tuzatish ham yil xarajatini oshiradi.",
+        "Yil boshidagi oldindan to‘lov ham shu yil xarajati."
+      ]
+    },
+    "FA-N05-A15": {
+      "prompt": "Kompaniya savdo debitorlik qarzining 5% miqdorida zaxira saqlaydi. Qarz yil boshida $50,000, oxirida $64,000. Zaxira o‘zgarishi uchun foyda yoki zararga xarajat, $ da, qancha?",
+      "explanation": "Yangi zaxira $3,200 − eski $2,500 = $700 o‘sish, xarajatga yoziladi.",
+      "commonMistakes": [
+        "Faqat zaxira o‘zgarishi yoziladi, butun yakuniy zaxira emas."
+      ]
+    },
+    "FA-N05-A16": {
+      "prompt": "Kompaniyaning kafolat bo‘yicha baholangan majburiyati yil boshida $18,000. Yil oxirida kelgusi kafolat xarajatlarining eng yaxshi bahosi $14,500. Majburiyat tuzatishi foydani qanchaga, $ da, oshiradi?",
+      "explanation": "Majburiyat $18,000 dan $14,500 gacha kamayadi; $3,500 lik kamayish foydaga yoziladi.",
+      "commonMistakes": [
+        "Foydaga faqat majburiyat o‘zgarishi ta’sir qiladi, yakuniy qoldiq emas."
+      ]
+    },
+    "FA-N05-A17": {
+      "prompt": "Konseptual asoslarga ko‘ra majburiyat — bu:",
+      "explanation": "Majburiyat — o‘tgan voqealar natijasida iqtisodiy resursni berish bo‘yicha mavjud majburiyat.",
+      "options": [
+        "O‘tgan voqealar natijasida kompaniyaning iqtisodiy resursni berish bo‘yicha mavjud majburiyati",
+        "O‘tgan voqealar natijasida kompaniya nazoratidagi mavjud iqtisodiy resurs",
+        "Barcha majburiyatlar ayirilgandan keyin aktivlardagi qoldiq ulush",
+        "Kompaniya kelajakda to‘lashni kutayotgan har qanday summa"
+      ],
+      "optionNotes": [
+        null,
+        "Bu aktiv ta’rifi.",
+        "Bu kapital ta’rifi.",
+        "Mavjud majburiyatsiz kelgusi to‘lovlar, masalan keyingi yil ish haqi, majburiyat emas."
+      ]
+    },
+    "FA-N05-A18": {
+      "prompt": "Kompaniyada nominali $0.50 bo‘lgan 1,200,000 ta oddiy aksiya bor. U har aksiyaga 6 sent dividend to‘laydi. Jami dividend, $ da, qancha?",
+      "explanation": "1,200,000 × $0.06 = $72,000.",
+      "commonMistakes": [
+        "Nominalning 6% i olingan; dividend — har aksiyaga 6 sent."
+      ]
+    },
+    "FA-N05-A19": {
+      "prompt": "Ishlab chiqaruvchi tayyor mahsulot zaxirasini IAS 2 bo‘yicha baholaydi. Qaysi IKKI xarajat kiritiladi?",
+      "explanation": "Qayta ishlash xarajatlari to‘g‘ridan-to‘g‘ri mehnat va normal quvvat bo‘yicha taqsimlangan ishlab chiqarish ustamalarini o‘z ichiga oladi. Me’yordan ortiq yo‘qotish, sotish va umumiy boshqaruv — xarajatlar.",
+      "options": [
+        "To‘g‘ridan-to‘g‘ri mehnat",
+        "Normal quvvat bo‘yicha ishlab chiqarish ustama xarajatlari",
+        "Me’yordan ortiq material yo‘qotishlari",
+        "Sotish xarajatlari",
+        "Ishlab chiqarishga aloqasiz ma’muriy xarajatlar"
+      ],
+      "optionNotes": [
+        null,
+        null,
+        "Me’yordan ortiq yo‘qotishlar zaxira emas, davr xarajati.",
+        "Sotish xarajatlari hech qachon zaxira tannarxiga kirmaydi.",
+        "Umumiy boshqaruv zaxirani hozirgi holatga keltirmaydi."
+      ]
+    },
+    "FA-N05-A20": {
+      "prompt": "Sotuvlar kundaligining $16,400 jami sotuvlar hisobiga $14,600 deb o‘tkazilgan. Xaridorlar nazorat hisobi to‘g‘ri o‘tkazilgan. Qaydnomadagi farq oraliq hisobga o‘tkazilgan. Oraliq hisobdagi qoldiq, $ da, qancha?",
+      "explanation": "Kreditlar $16,400 − $14,600 = $1,800 ga kam, shuning uchun oraliq hisob $1,800 kredit qoldig‘iga ega.",
+      "commonMistakes": [
+        "Faqat bir tomon noto‘g‘ri, farq bir marta hisoblanadi."
+      ]
+    },
+    "FA-N05-A21": {
+      "prompt": "Quyidagi xatolardan qaysi birini aylanma qaydnoma tuzish ANIQLAMAYDI?",
+      "explanation": "Noto‘g‘ri xarajat hisobiga yozish (hisobni adashtirish) debet va kredit tengligini saqlaydi, qaydnoma teng bo‘ladi.",
+      "options": [
+        "Kanselyariya ofis o‘rniga transport xarajatlari debetiga yozilgan",
+        "Yetkazib beruvchiga to‘lov faqat kassa kitobiga yozilgan",
+        "$500 debet qoldig‘i qaydnomaga $50 deb kiritilgan",
+        "Bir kunlik naqd sotuvlar sotuvlar kreditiga ikki marta yozilgan"
+      ],
+      "optionNotes": [
+        null,
+        "Bir tomonlama yozuv tenglikni buzadi, shuning uchun aniqlanadi.",
+        "Noto‘g‘ri kiritilgan qoldiq jamilarni farqli qiladi.",
+        "Ikki marta yozilgan kredit kreditlarni debetlardan ko‘p qiladi."
+      ]
+    },
+    "FA-N05-A22": {
+      "prompt": "Xaridorlar nazorat hisobi qoldig‘i $54,300. Xaridor va yetkazib beruvchi hisoblari o‘rtasidagi $2,400 lik o‘zaro hisob yetkazib beruvchilar nazorat hisobiga yozilgan, lekin xaridorlar nazorat hisobiga yozilmagan. Xaridorlar nazorat hisobining tuzatilgan qoldig‘i, $ da, qancha?",
+      "explanation": "O‘zaro hisob xaridor qarzini kamaytiradi: $54,300 − $2,400 = $51,900.",
+      "commonMistakes": [
+        "O‘zaro hisob debitorlikni kreditlaydi (xaridor kamroq qarzdor)."
+      ]
+    },
+    "FA-N05-A23": {
+      "prompt": "Faqat bank ko‘chirmasida ko‘rsatilgan overdraft foizini kassa kitobiga yozish kerak.",
+      "explanation": "To‘g‘ri. Bank komissiyalari va foizlari birinchi ko‘chirmada ko‘rinadi, shuning uchun ular kassa kitobiga yoziladi.",
+      "optionNotes": [
+        null,
+        "Kompaniya ko‘chirmani ko‘rmaguncha foiz haqida bilmagan, shuning uchun kassa kitobi to‘liq emas."
+      ]
+    },
+    "FA-N05-A24": {
+      "prompt": "Bank ko‘chirmasi kompaniya foydasiga $6,450 qoldiq ko‘rsatadi. Taqdim etilmagan cheklar $2,180, kiritilmagan pullar $940. Bundan tashqari, bank boshqa mijozning $300 lik chekini xato bilan kompaniya hisobidan yechgan. Kassa kitobida qanday to‘g‘ri qoldiq, $ da, bo‘lishi kerak?",
+      "explanation": "$6,450 + bank xatosi $300 − taqdim etilmagan cheklar $2,180 + pullar $940 = $5,510.",
+      "commonMistakes": [
+        "Bank xatosini qo‘shish kerak: kompaniya puli xato yechilgan.",
+        "Vaqt farqlari teskari qo‘llangan."
+      ]
+    },
+    "FA-N05-A25": {
+      "prompt": "Kompaniyaning yalpi foydasi $182,000. Sotish xarajatlari $46,000, ma’muriy xarajatlar $58,000, moliyaviy xarajatlar $6,000. Uning operatsion foydasi, $ da, qancha?",
+      "explanation": "$182,000 − $46,000 − $58,000 = $78,000. Moliyaviy xarajatlar operatsion foydadan keyin keladi.",
+      "commonMistakes": [
+        "Moliyaviy xarajatlar operatsion foydadan pastda ayiriladi."
+      ]
+    },
+    "FA-N05-A26": {
+      "prompt": "IAS 1 moliyaviy hisobot to‘plamida quyidagilardan qaysi birini talab qiladi?",
+      "explanation": "IAS 1 barcha ko‘rsatkichlar bo‘yicha o‘tgan davr uchun taqqoslash ma’lumotini talab qiladi.",
+      "options": [
+        "O‘tgan davr uchun taqqoslash raqamlari",
+        "Keyingi yil prognozi",
+        "Kompaniya aksiyalarining bozor qiymati",
+        "Byudjetni haqiqiy natija bilan solishtirish"
+      ],
+      "optionNotes": [
+        null,
+        "Prognozlarni IAS 1 talab qilmaydi.",
+        "Aksiya narxlari moliyaviy hisobotga kirmaydi.",
+        "Byudjetlar — boshqaruv ma’lumoti, e’lon qilinadigan hisobotda talab qilinmaydi."
+      ]
+    },
+    "FA-N05-A27": {
+      "prompt": "Kompaniyaning foyda solig‘i majburiyati yil boshida $32,000, oxirida $36,000. Foyda yoki zarar hisobotidagi soliq $41,000. Yil davomida qancha soliq, $ da, to‘langan?",
+      "explanation": "$32,000 + $41,000 − $36,000 = $37,000.",
+      "commonMistakes": [
+        "Boshlang‘ich va yakuniy majburiyatlar almashtirilgan."
+      ]
+    },
+    "FA-N05-A28": {
+      "prompt": "Quyidagilardan qaysi biri moliyaviy faoliyatdan pul oqimi?",
+      "explanation": "Moliyaviy faoliyat kapital va qarzlarni o‘zgartiradi: aksiya chiqarish, kredit olish va so‘ndirish, dividend to‘lash.",
+      "options": [
+        "Obligatsiya chiqarishdan olingan pul",
+        "Yetkazib beruvchilarga to‘lovlar",
+        "Dastgohni sotishdan pul",
+        "Yangi ombor uchun to‘lov"
+      ],
+      "optionNotes": [
+        null,
+        "Yetkazib beruvchilarga to‘lov — operatsion oqim.",
+        "Uzoq muddatli aktivni sotish — investitsiya oqimi.",
+        "Uzoq muddatli aktiv xaridi — investitsiya oqimi."
+      ]
+    },
+    "FA-N05-A29": {
+      "prompt": "Kompaniyaning soliqdan oldingi foydasi $30,000 amortizatsiyadan keyin $120,000 (moliyaviy xarajatsiz). Yil davomida zaxira $8,000 ga oshdi, debitorlik qarzi $5,000 ga, kreditorlik qarzi $3,000 ga kamaydi. Operatsiyalardan olingan pul, $ da, qancha?",
+      "explanation": "$120,000 + $30,000 − zaxira o‘sishi $8,000 + debitorlik kamayishi $5,000 − kreditorlik kamayishi $3,000 = $144,000.",
+      "commonMistakes": [
+        "Aylanma kapital o‘zgarishlari teskari qo‘llangan.",
+        "Amortizatsiya — pulsiz xarajat, u qo‘shiladi."
+      ]
+    },
+    "FA-N05-A30": {
+      "prompt": "Sho‘ba kompaniyaning yil foydasi $180,000. Nazorat qilmaydigan ulushga 30% tegishli. Yil davomida sho‘ba kompaniya ona kompaniyaga tovar sotdi va ona kompaniya zaxirasida $6,000 amalga oshmagan foyda qoldi. Nazorat qilmaydigan ulushning foydadagi hissasi, $ da, qancha?",
+      "explanation": "Sho‘ba kompaniya sotgan, shuning uchun uning foydasi kamayadi: 30% × ($180,000 − $6,000) = $52,200.",
+      "commonMistakes": [
+        "Sho‘ba kompaniya sotganda amalga oshmagan foyda ulush bilan bo‘linadigan foydani kamaytiradi."
+      ]
+    },
+    "FA-N05-A31": {
+      "prompt": "Sho‘ba kompaniyaning sotib olish sanasidagi taqsimlanmagan foydasi konsolidatsiyalangan hisobotda qanday hisobga olinadi?",
+      "explanation": "Sotib olishgacha bo‘lgan taqsimlanmagan foyda to‘langan sof aktivlarning qismi, shuning uchun u guruh foydasiga emas, gudvil hisobiga kiradi.",
+      "options": [
+        "Sotib olingan sof aktivlarga kiradi va gudvilni hisoblashda ishlatiladi",
+        "Guruh taqsimlanmagan foydasiga qo‘shiladi",
+        "Guruh kapitalida alohida zaxira sifatida ko‘rsatiladi",
+        "Ona kompaniyaga dividend sifatida to‘lanadi"
+      ],
+      "optionNotes": [
+        null,
+        "Guruh foydasiga faqat sotib olishdan keyingi foyda kiradi; oldingi foyda sotib olingan.",
+        "Sotib olishgacha zaxiralar investitsiyaga qarshi chiqariladi, alohida ko‘rsatilmaydi.",
+        "Hech narsa to‘lanmaydi; bu faqat konsolidatsiya tuzatishi."
+      ]
+    },
+    "FA-N05-A32": {
+      "prompt": "Ona kompaniyaning sotish tannarxi $400,000, sho‘ba kompaniyaniki $260,000. Yil davomida ona kompaniya sho‘baga $50,000 lik tovar sotdi va sho‘ba zaxirasida $5,000 amalga oshmagan foyda qoldi. Konsolidatsiyalangan sotish tannarxi, $ da, qancha?",
+      "explanation": "$400,000 + $260,000 − guruh ichidagi xaridlar $50,000 + amalga oshmagan foyda $5,000 = $615,000.",
+      "commonMistakes": [
+        "Amalga oshmagan foyda tannarxni oshiradi (yakuniy zaxira kamayadi).",
+        "Guruh ichidagi xaridlarni tannarxdan chiqarish kerak."
+      ]
+    },
+    "FA-N05-A33": {
+      "prompt": "Kompaniyaning joriy aktivlari $138,000, qisqa muddatli majburiyatlari $92,000. Joriy likvidlik koeffitsiyenti bir kasr xonasigacha qancha?",
+      "explanation": "$138,000 / $92,000 = 1.5.",
+      "commonMistakes": [
+        "Koeffitsiyent teskari olingan; joriy aktivlarni qisqa muddatli majburiyatlarga bo‘ling."
+      ]
+    },
+    "FA-N05-A34": {
+      "prompt": "Kompaniyaning soliqdan oldingi foydasi $42,000, tushumi $600,000. Uning sof rentabelligi (soliqdan oldingi foyda / tushum) foizda qancha?",
+      "explanation": "$42,000 / $600,000 × 100 = 7%."
+    },
+    "FA-N05-A35": {
+      "prompt": "Kompaniya zaxirasi aylanmasi keskin pasaydi. Eng ehtimolli izoh qaysi?",
+      "explanation": "Aylanmaning pasayishi zaxira tannarxga nisbatan uzoqroq saqlanishini bildiradi — bu sekin aylanadigan yoki eskirgan tovarlar belgisi bo‘lishi mumkin.",
+      "options": [
+        "Zaxiraning bir qismi sekin aylanadi yoki eskirgan",
+        "Sotuv bir xil zaxira darajasida oshgan",
+        "Kompaniya «aynan o‘z vaqtida» buyurtmaga o‘tgan",
+        "Kompaniya yetkazib beruvchilarga tezroq to‘lay boshlagan"
+      ],
+      "optionNotes": [
+        null,
+        "Bir xil zaxirada sotuv o‘sishi aylanmani oshirardi.",
+        "«Aynan o‘z vaqtida» zaxirani kamaytirib, aylanmani oshiradi.",
+        "Yetkazib beruvchilarga to‘lov zaxira aylanmasiga emas, kreditorlikka ta’sir qiladi."
+      ]
+    },
+    "FA-N05-B1-1": {
+      "prompt": "Orca Co guruhining 20X9 yil 31 dekabrda tugagan yil uchun konsolidatsiyalangan foyda yoki zarar hisobotining quyidagi ko‘rsatkichlarini hisoblang. Har bir summani $ da kiriting.",
+      "explanation": "Hisob-kitoblar ($):\n\n- **Tushum** = 2,100,000 + 900,000 − 100,000 = **2,900,000**\n- Amalga oshmagan foyda = 100,000 × 20% × 25% = 5,000 (tovarni Seal Co sotgan)\n- **Sotish tannarxi** = 1,260,000 + 540,000 − 100,000 + 5,000 = **1,705,000**\n- **Operatsion xarajatlar** = 410,000 + 150,000 + qadrsizlanish 15,000 = **575,000**\n- **Assotsiatsiyalangan kompaniya foydasidagi ulush** = 25% × 80,000 = **20,000**\n- Foyda solig‘i = 90,000 + 40,000 = 130,000\n- **Yil foydasi** = 2,900,000 − 1,705,000 − 575,000 + 20,000 − 130,000 = **510,000**\n- **Nazorat qilmaydigan ulush** = 20% × (170,000 − 5,000) = **33,000**\n- **Orca Co egalari** = 510,000 − 33,000 = **477,000**",
+      "statements": {
+        "titles": [
+          "Orca Co guruhi: 20X9 yil 31 dekabrda tugagan yil uchun konsolidatsiyalangan foyda yoki zarar hisoboti (ko‘chirma, $)"
+        ],
+        "labels": [
+          "Tushum",
+          "Sotish tannarxi",
+          "Operatsion xarajatlar",
+          "Assotsiatsiyalangan kompaniya foydasidagi ulush",
+          "Yil foydasi",
+          "Nazorat qilmaydigan ulushga tegishli foyda",
+          "Orca Co egalariga tegishli foyda"
+        ]
+      }
+    },
+    "FA-N05-B1-2": {
+      "prompt": "Nazorat qilmaydigan ulushning foydadagi hissasini hisoblashda amalga oshmagan foyda nega ayiriladi?",
+      "explanation": "Amalga oshmagan foyda sotuvchi foydasida. Seal Co sotgan, uning foydasi oshirilgan, shuning uchun ulush hissasi Seal Co foydasi minus amalga oshmagan foydadan hisoblanadi.",
+      "options": [
+        "Chunki sotuvni sho‘ba kompaniya Seal Co qilgan",
+        "Chunki ulush adolatli qiymatda baholanadi",
+        "Chunki tovarlar zarar bilan sotilgan",
+        "Chunki amalga oshmagan foyda doim ulush bilan bo‘linadi"
+      ],
+      "optionNotes": [
+        null,
+        "Bu yerda ulush sof aktivlardagi hissa bo‘yicha; ayirish kim sotganiga bog‘liq.",
+        "Sotuv 20% marja bilan, ya’ni foyda bilan bo‘lgan.",
+        "Ona kompaniya sotganda ulush umuman ta’sirlanmaydi."
+      ]
+    },
+    "FA-N05-B1-3": {
+      "prompt": "Agar aksincha Orca Co tovarni Seal Co ga xuddi shu raqamlar bilan sotganida, nazorat qilmaydigan ulushning foydadagi hissasi, $ da, qancha bo‘lardi?",
+      "explanation": "Ona kompaniya sotsa, butun amalga oshmagan foyda guruhniki, ulush esa 20% × 170,000 = 34,000 oladi.",
+      "commonMistakes": [
+        "Bu sho‘ba sotgandagi javob; bu yerda ona kompaniya sotadi."
+      ]
+    },
+    "FA-N05-B1-4": {
+      "prompt": "Konsolidatsiyalangan foyda yoki zarar hisobotida Walrus Co haqidagi qaysi IKKITA fikr to‘g‘ri?",
+      "explanation": "Ulushli ishtirok usulida faqat assotsiatsiyalangan kompaniya foydasidagi guruh ulushi bitta satrda ko‘rsatiladi; uning tushum va xarajatlari qo‘shilmaydi.",
+      "options": [
+        "Uning foydasidagi guruh ulushi bitta satrda ko‘rsatiladi",
+        "Uning tushumi konsolidatsiyalangan tushumga kiritilmaydi",
+        "Uning foydasi guruh va nazorat qilmaydigan ulush o‘rtasida bo‘linadi",
+        "Guruh satrlariga uning har bir daromad va xarajat satrining 25% i qo‘shiladi",
+        "Undan olingan dividendlar konsolidatsiyalangan tushumga kiritiladi"
+      ],
+      "optionNotes": [
+        null,
+        null,
+        "Assotsiatsiyalangan kompaniyada ulush yo‘q; faqat guruh ulushi ko‘rsatiladi.",
+        "Satrma-satr (mutanosib) konsolidatsiya assotsiatsiyalangan kompaniyalarga qo‘llanmaydi.",
+        "Assotsiatsiyalangan kompaniya dividendlari foyda ulushi bilan almashtiriladi va tushum emas."
+      ]
+    },
+    "FA-N05-B2-1": {
+      "prompt": "Ibis Co ning 20X9 yil 30 sentyabr da tugagan yil uchun foyda yoki zarar hisobotini va 20X9 yil 30 sentyabr holatiga moliyaviy holat hisobotini tuzing. Har bir summani $000 da kiriting.",
+      "explanation": "Hisob-kitoblar ($000):\n\n- **Yakuniy zaxira** = 108 − (12 − 7) = 103\n- Amortizatsiya: binolar 800 × 2% = 16; uskunalar (300 − 120) × 20% = 36; jami 52\n- **Sotish tannarxi** = 92 + 740 − 103 = **729**\n- Umidsiz qarz hisobdan chiqarildi 10: debitorlar 170 − 10 = 160\n- Zaxira: 5% × 160 = 8; o‘zgarish = 8 − 6 = 2\n- **Ma’muriy xarajatlar** = 144 + amortizatsiya 52 + zaxira o‘zgarishi 2 + umidsiz qarz 10 − oldindan to‘langan sug‘urta 9 = **199**\n- **Moliyaviy xarajatlar** = 240 × 5% = **12** (6 to‘langan, 6 hisoblangan)\n- Soliqdan oldingi foyda = 1,260 − 729 − 81 − 199 − 12 = 239; **yil foydasi** = 239 − 46 = **193**\n- **Asosiy vositalar** = (800 − 160 − 16) + (300 − 120 − 36) = **768**\n- **Savdo va boshqa debitorlik qarzlari** = 160 − 8 + oldindan to‘lov 9 = **161**\n- **Taqsimlanmagan foyda** = 255 + 193 = **448**\n- **Savdo va boshqa kreditorlik qarzlari** = 88 + hisoblangan foiz 6 = **94**\n- Tekshiruv: aktivlar 768 + 103 + 161 + 406 = 1,438 = kapital va majburiyatlar 500 + 110 + 448 + 240 + 94 + 46",
+      "statements": {
+        "titles": [
+          "Ibis Co: 20X9 yil 30 sentyabr da tugagan yil uchun foyda yoki zarar hisoboti ($000)",
+          "Ibis Co: 20X9 yil 30 sentyabr holatiga moliyaviy holat hisoboti ($000)"
+        ],
+        "labels": [
+          "Tushum",
+          "Sotish tannarxi",
+          "Tijorat xarajatlari",
+          "Ma’muriy xarajatlar",
+          "Moliyaviy xarajatlar",
+          "Foyda solig‘i xarajati",
+          "Yil foydasi",
+          "Asosiy vositalar",
+          "Zaxiralar",
+          "Savdo va boshqa debitorlik qarzlari",
+          "Taqsimlanmagan foyda",
+          "Uzoq muddatli majburiyatlar: 5% li obligatsiyalar",
+          "Savdo va boshqa kreditorlik qarzlari",
+          "To‘lanadigan foyda solig‘i",
+          "Jami kapital va majburiyatlar"
+        ]
+      }
+    }
+  },
+  "cases": {
+    "FA-N05-B1": {
+      "title": "Orca Co guruhi",
+      "scenario": "Orca Co ko‘p yildan beri Seal Co ning 80% iga, 20X8 yil 1 yanvardan esa assotsiatsiyalangan Walrus Co ning 25% iga egalik qiladi. Seal Co dagi nazorat qilmaydigan ulush sof aktivlardagi mutanosib hissa bo‘yicha baholanadi.\n\n20X9 yil 31 dekabrda tugagan yil uchun foyda yoki zarar hisobotlari (ko‘chirma):\n\n| | Orca Co $ | Seal Co $ |\n| --- | ---: | ---: |\n| Tushum | 2,100,000 | 900,000 |\n| Sotish tannarxi | 1,260,000 | 540,000 |\n| Operatsion xarajatlar | 410,000 | 150,000 |\n| Foyda solig‘i xarajati | 90,000 | 40,000 |\n\nQo‘shimcha ma’lumot:\n\n1. Walrus Co ning yil foydasi $80,000.\n2. Yil davomida Seal Co Orca Co ga 20% yalpi marja bilan $100,000 lik tovar sotdi. 20X9 yil 31 dekabrda Orca Co da bu tovarlarning 25% i qolgan edi.\n3. Seal Co ni sotib olishdagi gudvil bu yil $15,000 ga qadrsizlandi; qadrsizlanish — operatsion xarajat."
+    },
+    "FA-N05-B2": {
+      "title": "Ibis Co",
+      "scenario": "Ibis Co moliyaviy hisobotini 20X9 yil 30 sentyabr holatiga tuzadi. Shu sanada bosh daftardan quyidagi sinov balansi tuzilgan:\n\n| Hisob | Dt $000 | Kt $000 |\n| --- | ---: | ---: |\n| Tushum |  | 1,260 |\n| 20X8 yil 1 oktyabr dagi zaxiralar | 92 |  |\n| Xaridlar | 740 |  |\n| Tijorat xarajatlari | 81 |  |\n| Ma’muriy xarajatlar | 144 |  |\n| Binolar qiymati | 800 |  |\n| Binolar: 20X8 yil 1 oktyabr dagi jamg‘arilgan amortizatsiya |  | 160 |\n| Uskunalar qiymati | 300 |  |\n| Uskunalar: 20X8 yil 1 oktyabr dagi jamg‘arilgan amortizatsiya |  | 120 |\n| Savdo debitorlik qarzlari | 170 |  |\n| 20X8 yil 1 oktyabr dagi shubhali qarzlar zaxirasi |  | 6 |\n| Bankdagi pul | 406 |  |\n| Savdo kreditorlik qarzlari |  | 88 |\n| 5% li obligatsiyalar, 20Y7 da so‘ndiriladi |  | 240 |\n| Obligatsiyalar bo‘yicha to‘langan foizlar | 6 |  |\n| Har biri $1 lik oddiy aksiyalar |  | 500 |\n| Emissiya daromadi |  | 110 |\n| 20X8 yil 1 oktyabr dagi taqsimlanmagan foyda |  | 255 |\n| **Jami** | **2,739** | **2,739** |\n\nQo‘shimcha ma’lumot:\n\n1. 20X9 yil 30 sentyabr dagi inventarizatsiya zaxiralarni $108,000 tannarxda baholadi. Bunga tannarxi $12,000 bo‘lgan, endi faqat $7,000 ga sotish mumkin bo‘lgan tovarlar kiradi.\n2. Binolar yiliga qiymatning 2% i miqdorida amortizatsiya qilinadi. Uskunalar yiliga 20% kamayib boruvchi qoldiq usulida amortizatsiya qilinadi. Amortizatsiya ma’muriy xarajatlarga yoziladi.\n3. Ma’muriy xarajatlarga 20Y0 yil 30 sentyabr gacha bo‘lgan davr uchun oldindan to‘langan $9,000 lik sug‘urta kiradi.\n4. $10,000 qarzdor xaridor tugatildi; qarz umidsiz sifatida hisobdan chiqariladi (ma’muriy xarajat).\n5. Shubhali qarzlar zaxirasi savdo debitorlik qarzlarining 5% i bo‘lishi kerak. O‘zgarish ma’muriy xarajatlarga yoziladi.\n6. Obligatsiyalar bo‘yicha to‘liq yil uchun foiz to‘lanishi kerak.\n7. Yil uchun foyda solig‘i $46,000 ga baholangan."
+    }
+  }
+}
