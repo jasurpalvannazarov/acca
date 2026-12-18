@@ -9,7 +9,7 @@ before finishing. Sessions resume from this file, not from chat history.
 
 > The single next action. Every stage updates this line as its last step.
 
-- FEAT-14 is done (live since 3ba649b). Next: whatever the developer asks — exam on 2026-12-29.
+- `build FEAT-15` (10 new FA mocks for the admin, in batches) when the developer says so — exam on 2026-12-29.
 
 ---
 
@@ -33,6 +33,7 @@ Statuses: `todo` · `in-progress` · `done` (derived from the capability checkbo
 | FEAT-12 | FA by chapter: parts, topics, topic tests and part tests | done | 5/5 | 0 | 2026-12-14 |
 | FEAT-13 | FA Section B as in the real exam: statement questions | done | 5/5 | 0 | 2026-12-15 |
 | FEAT-14 | Admin and student accounts: a shared question bank | done | 6/6 | 0 | 2026-12-15 |
+| FEAT-15 | "FA mocks": 10 new FA mocks for the admin only | todo | 0/5 | 0 | 2026-12-18 |
 
 
 ---
@@ -44,6 +45,7 @@ scope change), with the gates that ran.
 
 - 2026-12-15: varied Section B released. Bank mocks can no longer be deleted (only their attempts, one by one); mocks
   listed FA mock 1 … 10. Gates: lint ✓ typecheck ✓ vitest 218 ✓ playwright 43 ✓ design lint 0.
+- 2026-12-18: FEAT-15 planned — menu "FA mocks" (admin only) with 10 brand-new FA mocks (developer's decisions in the feature Notes).
 - 2026-12-15: /review 14 — 6/6, 0 bugs (login + name at first sign-in, archived mocks, admin-only import template confirmed).
 - 2026-12-15: FEAT-14 change (developer) — the admin gives only a login and a password; the student signs in with the login and must write their name first (/welcome).
 - 2026-12-15: /solve 14 — BUG-14-a (archive a changed bank mock instead of deleting it; developer's choice), BUG-14-b, BUG-14-c solved; FEAT-14 (996f92a) released to production.

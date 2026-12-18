@@ -1,0 +1,44 @@
+# Feature 15 — "FA mocks": 10 new FA mocks for the admin only
+
+- Feature ID: FEAT-15
+- Status: todo
+- Depends on: FEAT-13, FEAT-14
+- App: `acca`
+- Out of scope: showing the new mocks to students (a later decision); FR; changing FA mock 1–10 (they stay as they are, shared with students)
+
+## Goal
+
+The admin gets a separate menu item "FA mocks" with 10 brand-new FA mocks in the real exam format (35 Section A
+questions + 2 Section B questions, 120 minutes) that only the admin sees and sits. The old FA mock 1–10 stay where they
+are, in "Mock exams", for everyone.
+
+## Capabilities
+
+`[x]` = available in this app (checked by `/review`). `[ ]` = not available yet.
+
+- [ ] Data: `prisma/data/fa-new/mock-01..10.json` — 10 new mocks, all questions new (not copies of the FA bank), specimen format (A 35 × 2 marks; B: Q36 consolidation, Q37 accounts preparation as statements marked per line, structures and task types varied as in FEAT-13), with ru/uz translations and "why wrong" notes; the data tests check format, marks, answers and translations
+- [ ] Seed: the new mocks and their questions live in a private course of the admin ("FA — new mocks", never shared); idempotent; a changed mock with attempts is archived (BUG-14-a rule)
+- [ ] Menu "FA mocks" (`/fa-mocks`), visible only to the admin: FA new mock 1 … 10 in number order, each with its best score, opening the usual exam page (start, attempts, results); a student is sent to the dashboard
+- [ ] Students never see the new mocks or their questions: not in "Mock exams", courses, practice or the learning path; their pages answer 404
+- [ ] The old FA mock 1–10 stay unchanged in "Mock exams" for everyone (with their attempts); the new mocks are listed only under "FA mocks"
+
+## Contract
+
+- Prisma: no new table expected — a private `Course` (`shared = false`) owned by the admin holds the new questions and the 10 `MockExam`s (`externalId` `FA-N01` … `FA-N10`).
+- UI: `/fa-mocks` (admin only, `requirePageAdmin`), sidebar item for the admin; the exam, attempt and results pages are the existing ones.
+
+## Notes
+
+- Decided 2026-12-18 (developer): a separate menu item "FA mocks"; all questions new; only the admin sees them (students maybe later).
+- Built in batches (2–3 mocks at a time), each batch shown to the developer before the next, like FEAT-13.
+- Titles: "FA new mock 1" … "FA new mock 10" (ru/uz titles under the English, FEAT-11).
+- Every figure in Section B is computed by a generator and the statements are checked to balance (FEAT-13 method).
+
+## Implementation home
+
+`prisma/data/fa-new/`, `src/features/question-bank/` (seed), `src/features/mock-exams/` (list for the menu),
+`src/app/(app)/fa-mocks/`, `src/components/layout/AppSidebar.tsx`; tests mirrored in `test/`.
+
+## Check log
+
+<!-- Written by /review. Leave empty. -->
