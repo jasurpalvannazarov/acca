@@ -2,6 +2,7 @@ import "server-only";
 import type { Prisma } from "@/generated/prisma/client";
 import { readableExam } from "@/lib/access";
 import { db } from "@/lib/db";
+import { PRIVATE_MOCK_PREFIX } from "@/lib/private-mocks";
 import { markAnswer, parseNumberAnswer, type MarkableType } from "@/lib/marking";
 import { inLocale, localizeQuestion, titleTranslation, translationOf } from "@/lib/content-locale";
 import { bilingualMistakes } from "@/lib/mistakes";
@@ -99,9 +100,26 @@ function bestPercent(attempts: { score: number | null; total: number; submittedA
   return done.length === 0 ? null : Math.max(...done.map((a) => percentOf(a.score ?? 0, a.total)));
 }
 
-export async function listMockExams(userId: string, locale: string = "en"): Promise<MockExamSummary[]> {
+/**
+ * The exams the user may sit, in number order. `scope: "private"` (FEAT-15) lists only the admin's private mock set
+ * ("FA new mock 1…10", their own); the default lists everything else.
+ */
+export async function listMockExams(
+  userId: string,
+  locale: string = "en",
+  scope: "shared" | "private" = "shared",
+): Promise<MockExamSummary[]> {
+  const privateSet = { externalId: { startsWith: PRIVATE_MOCK_PREFIX } };
   const exams = await db.mockExam.findMany({
-    where: { AND: [readableExam(userId), { archivedAt: null }] },
+    where: {
+      AND: [
+        scope === "private"
+          ? { userId, ...privateSet }
+          : // NOT alone would also drop exams without an externalId (SQL NULL), so keep those explicitly.
+            { AND: [readableExam(userId), { OR: [{ externalId: null }, { NOT: privateSet }] }] },
+        { archivedAt: null },
+      ],
+    },
     orderBy: [{ createdAt: "asc" }, { title: "asc" }],
     select: {
       id: true,

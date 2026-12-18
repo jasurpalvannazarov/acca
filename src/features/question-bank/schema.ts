@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { PRIVATE_MOCK_PREFIX } from "@/lib/private-mocks";
 
 /** The two papers whose mock exams ship as data files, with the real exam format each file must follow. */
 export const PAPERS = {
@@ -47,8 +48,31 @@ export const PAPERS = {
 
 export type Paper = keyof typeof PAPERS;
 
+/**
+ * FEAT-15: a private set of extra mocks — same exam format as its paper, its own folder and a course that is never
+ * shared (only the admin sees it). Exam ids start with `idPrefix` (e.g. "FA-N01"), titles "FA new mock 1".
+ */
+export const PRIVATE_SETS = {
+  FAN: {
+    paper: "FA",
+    folder: "fa-new",
+    idPrefix: PRIVATE_MOCK_PREFIX,
+    courseTitle: "FA — new mocks",
+    courseTitleI18n: { ru: "FA — новые пробные экзамены", uz: "FA — yangi sinov imtihonlari" },
+  },
+} as const satisfies Record<
+  string,
+  { paper: Paper; folder: string; idPrefix: string; courseTitle: string; courseTitleI18n: Record<"ru" | "uz", string> }
+>;
+export type PrivateSet = keyof typeof PRIVATE_SETS;
+
+/** "FA new mock 3" → its ru/uz titles. */
+export function privateMockTitleI18n(number: number): Record<"ru" | "uz", string> {
+  return { ru: `FA новый пробный экзамен ${number}`, uz: `FA yangi sinov imtihoni ${number}` };
+}
+
 const text = z.string().trim().min(1);
-const id = z.string().regex(/^(FA|FR)-M\d{2}(-[ABC]\d{1,2}(-\d{1,2})?)?$/, { message: "id format" });
+const id = z.string().regex(/^(FA|FR)-[MN]\d{2}(-[ABC]\d{1,2}(-\d{1,2})?)?$/, { message: "id format" });
 
 const objectiveBase = {
   id,
@@ -559,7 +583,8 @@ export function topicPlanErrors(plan: TopicPlan, mocks: MockFile[]): string[] {
   for (const id of Object.keys(plan.assign)) if (!ids.has(id)) errors.push(`${id}: assigned but not in the bank`);
   for (const t of topics) {
     const count = topicQuestionIds(plan, mocks, t.id).length;
-    if (count < TOPIC_TEST.questions) errors.push(`${t.id}: only ${count} Section A questions (needs ${TOPIC_TEST.questions})`);
+    if (count < TOPIC_TEST.questions)
+      errors.push(`${t.id}: only ${count} Section A questions (needs ${TOPIC_TEST.questions})`);
   }
   return errors;
 }
@@ -604,7 +629,9 @@ export function pickPartTestQuestions(
   return { caseIds: cases.map((c) => c.id), caseParts, sectionA };
 }
 
-export const topicTestTitle = (topic: Pick<Topic, "title" | "titleI18n">): { title: string } & {
+export const topicTestTitle = (
+  topic: Pick<Topic, "title" | "titleI18n">,
+): { title: string } & {
   titleI18n: Record<ContentLocale, string>;
 } => ({
   title: `Test: ${topic.title}`,

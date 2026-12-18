@@ -18,7 +18,8 @@
     "courses": "Kurslar",
     "mockExams": "Mock imtihonlar",
     "openMenu": "Menyuni ochish",
-    "students": "O‘quvchilar"
+    "students": "O‘quvchilar",
+    "faMocks": "FA moklar"
   },
   "header": {
     "signOut": "Chiqish",
@@ -543,5 +544,10 @@
     "continue": "Davom etish",
     "saving": "Saqlanmoqda…",
     "failed": "Ismni saqlab bo‘lmadi. Qayta urinib ko‘ring."
+  },
+  "faMocks": {
+    "title": "FA moklar",
+    "subtitle": "Haqiqiy imtihon formatidagi o‘nta yangi FA mok — ularni faqat siz ko‘rasiz.",
+    "empty": "Yangi FA moklar tayyorlanmoqda: har bir to‘plam tayyor bo‘lgach shu yerda paydo bo‘ladi."
   }
 }

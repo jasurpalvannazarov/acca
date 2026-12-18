@@ -18,7 +18,8 @@
     "courses": "Courses",
     "mockExams": "Mock exams",
     "openMenu": "Open menu",
-    "students": "Students"
+    "students": "Students",
+    "faMocks": "FA mocks"
   },
   "header": {
     "signOut": "Sign out",
@@ -543,5 +544,10 @@
     "continue": "Continue",
     "saving": "Saving…",
     "failed": "Could not save your name. Try again."
+  },
+  "faMocks": {
+    "title": "FA mocks",
+    "subtitle": "Ten new FA mocks in the real exam format — only you see them.",
+    "empty": "The new FA mocks are on their way: they appear here as each batch is ready."
   }
 }

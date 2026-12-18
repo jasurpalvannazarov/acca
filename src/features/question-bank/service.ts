@@ -15,6 +15,9 @@ import {
   lessonErrors,
   mockFileSchema,
   PAPERS,
+  PRIVATE_SETS,
+  privateMockTitleI18n,
+  type PrivateSet,
   PART_TEST,
   partTestTitle,
   pickPartTestQuestions,
@@ -70,13 +73,17 @@ const BATCH = 100;
 const TRANSACTION_OPTIONS = { timeout: 120_000, maxWait: 20_000 } as const;
 
 /** Reads and validates every mock file of a paper (prisma/data/<paper>/mock-NN.json). */
-export function loadPaper(paper: Paper, root: string = process.cwd()): MockFile[] {
-  const dir = join(root, "prisma", "data", PAPERS[paper].folder);
+export function loadPaper(
+  paper: Paper,
+  root: string = process.cwd(),
+  folder: string = PAPERS[paper].folder,
+): MockFile[] {
+  const dir = join(root, "prisma", "data", folder);
   const files = readdirSync(dir)
     .filter((name) => /^mock-\d{2}\.json$/.test(name))
     .sort()
     .map((name) => ({
-      name: `${paper.toLowerCase()}/${name}`,
+      name: `${folder}/${name}`,
       content: JSON.parse(readFileSync(join(dir, name), "utf8")) as unknown,
     }));
   const { mocks, errors } = validateBank(paper, files);
@@ -97,13 +104,24 @@ type CourseLayout = {
   lessonTargets: Map<string, { topic: string | null; areas: string }>;
 };
 
-async function ensureCourse(userId: string, paper: Paper, topics: TopicPlan | null): Promise<CourseLayout> {
-  const { courseTitle, areas } = PAPERS[paper];
+type CourseIdentity = { title: string; titleI18n: Record<string, string>; shared: boolean };
+
+async function ensureCourse(
+  userId: string,
+  paper: Paper,
+  topics: TopicPlan | null,
+  identity: CourseIdentity = { title: PAPERS[paper].courseTitle, titleI18n: TITLE_I18N.course[paper], shared: true },
+): Promise<CourseLayout> {
+  const { areas } = PAPERS[paper];
+  const courseTitle = identity.title;
   const course =
     (await db.course.findFirst({ where: { userId, title: courseTitle }, select: { id: true } })) ??
     (await db.course.create({ data: { userId, title: courseTitle }, select: { id: true } }));
-  // FEAT-14: the bank course is shared with every student (read-only for them).
-  await db.course.update({ where: { id: course.id }, data: { titleI18n: TITLE_I18N.course[paper], shared: true } });
+  // FEAT-14: the bank course is shared with every student (read-only for them); FEAT-15: a private set's is not.
+  await db.course.update({
+    where: { id: course.id },
+    data: { titleI18n: identity.titleI18n, shared: identity.shared },
+  });
   const existing = await db.module.findMany({
     where: { courseId: course.id },
     select: { id: true, title: true, position: true },
@@ -292,6 +310,7 @@ async function upsertMocks(
   paper: Paper,
   mocks: MockFile[],
   questionIds: Map<string, string>,
+  titleI18nOf: (title: string) => Record<string, string> = (title) => examTitleI18n(paper, "MOCK", mockNumber(title)),
 ): Promise<number> {
   let locked = 0;
   for (const mock of mocks) {
@@ -299,7 +318,7 @@ async function upsertMocks(
       userId,
       courseId,
       title: mock.title,
-      titleI18n: examTitleI18n(paper, "MOCK", mockNumber(mock.title)),
+      titleI18n: titleI18nOf(mock.title),
       durationMinutes: mock.durationMinutes,
       passPercent: mock.passPercent,
     };
@@ -582,14 +601,19 @@ async function upsertTopicAndPartTests(
 export type PaperTranslations = Map<string, Partial<Record<ContentLocale, MockTranslation>>>;
 
 /** Reads and validates prisma/data/<paper>/i18n/<ru|uz>/mock-NN.json; a missing file means "not translated yet". */
-export function loadTranslations(paper: Paper, mocks: MockFile[], root: string = process.cwd()): PaperTranslations {
+export function loadTranslations(
+  paper: Paper,
+  mocks: MockFile[],
+  root: string = process.cwd(),
+  folder: string = PAPERS[paper].folder,
+): PaperTranslations {
   const result: PaperTranslations = new Map();
   const errors: string[] = [];
   for (const mock of mocks) {
     const file = `mock-${mock.id.slice(-2)}.json`;
     const entry: Partial<Record<ContentLocale, MockTranslation>> = {};
     for (const locale of CONTENT_LOCALES) {
-      const path = join(root, "prisma", "data", PAPERS[paper].folder, "i18n", locale, file);
+      const path = join(root, "prisma", "data", folder, "i18n", locale, file);
       if (!existsSync(path)) continue;
       const raw: unknown = JSON.parse(readFileSync(path, "utf8"));
       const problems = translationErrors(mock, raw, locale);
@@ -749,5 +773,51 @@ export async function seedQuestionBank(root?: string): Promise<SeedSummary[]> {
   for (const { paper, mocks, lessons, translations, topics } of banks) {
     summaries.push(await seedPaper(owner.id, paper, mocks, lessons, translations, topics));
   }
+  for (const set of Object.keys(PRIVATE_SETS) as PrivateSet[]) {
+    const summary = await seedPrivateSet(owner.id, set, root);
+    if (summary) summaries.push(summary);
+  }
   return summaries;
+}
+
+/**
+ * FEAT-15: a private set of extra mocks (e.g. prisma/data/fa-new): validated with its paper's exam format, seeded into
+ * the admin's own course that is never shared, questions laid out by syllabus area. No folder or no files → skipped.
+ */
+export async function seedPrivateSet(
+  userId: string,
+  set: PrivateSet,
+  root: string = process.cwd(),
+): Promise<SeedSummary | null> {
+  const { paper, folder, idPrefix, courseTitle, courseTitleI18n } = PRIVATE_SETS[set];
+  const dir = join(root, "prisma", "data", folder);
+  if (!existsSync(dir) || !readdirSync(dir).some((name) => /^mock-\d{2}\.json$/.test(name))) return null;
+  const mocks = loadPaper(paper, root, folder);
+  const foreign = mocks.filter((m) => !m.id.startsWith(idPrefix)).map((m) => m.id);
+  if (foreign.length > 0)
+    throw new BankInvalidError(foreign.map((id) => `${folder}: mock id ${id} must start with ${idPrefix}`));
+  const translations = loadTranslations(paper, mocks, root, folder);
+  const course = await ensureCourse(userId, paper, null, {
+    title: courseTitle,
+    titleI18n: courseTitleI18n,
+    shared: false,
+  });
+  const layout = plan(mocks, course.moduleIds);
+  const caseIds = await upsertCases(layout.cases);
+  const questionIds = await upsertQuestions(layout.questions, caseIds);
+  const lockedMocks = await upsertMocks(userId, course.courseId, paper, mocks, questionIds, (title) =>
+    privateMockTitleI18n(mockNumber(title)),
+  );
+  await removeRetiredQuestions(course.courseId, new Set(layout.questions.map((q) => q.part.id)));
+  const translatedMocks = await upsertTranslations(mocks, translations, questionIds, caseIds);
+  return {
+    paper,
+    course: courseTitle,
+    questions: layout.questions.length,
+    cases: layout.cases.length,
+    mocks: mocks.length,
+    lockedMocks,
+    sectionTests: 0,
+    translatedMocks,
+  };
 }

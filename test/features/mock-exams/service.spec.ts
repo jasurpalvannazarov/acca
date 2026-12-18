@@ -171,6 +171,21 @@ describe("attempts", () => {
     expect(db.mockExam.findMany.mock.calls[0]?.[0].where.AND).toContainEqual({ archivedAt: null });
   });
 
+  it("keeps the admin's private set out of the shared list and lists only it under FA mocks (FEAT-15)", async () => {
+    db.mockExam.findMany.mockResolvedValue([]);
+    await service.listMockExams("u1");
+    const shared = db.mockExam.findMany.mock.calls[0]?.[0].where.AND[0];
+    // Exams without an externalId (built by hand) must stay: SQL NOT on NULL would drop them.
+    expect(shared.AND[1]).toEqual({
+      OR: [{ externalId: null }, { NOT: { externalId: { startsWith: "FA-N" } } }],
+    });
+    await service.listMockExams("u1", "en", "private");
+    expect(db.mockExam.findMany.mock.calls[1]?.[0].where.AND[0]).toEqual({
+      userId: "u1",
+      externalId: { startsWith: "FA-N" },
+    });
+  });
+
   it("serves the exam screen without correct answers", async () => {
     db.examAttempt.findFirst.mockResolvedValue(running);
     db.mockExam.findUniqueOrThrow.mockResolvedValue({ id: "e1", title: "FA" });

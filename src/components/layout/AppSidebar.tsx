@@ -1,7 +1,7 @@
 "use client";
 
 // Client component: highlights the active route and uses the sidebar's open/close state.
-import { BookOpenIcon, ClipboardCheckIcon, HouseIcon, UsersIcon } from "lucide-react";
+import { BookOpenIcon, ClipboardCheckIcon, FileStackIcon, HouseIcon, UsersIcon } from "lucide-react";
 import Link from "next/link";
 import { BrandMark } from "@/components/layout/BrandMark";
 import { usePathname } from "next/navigation";
@@ -25,8 +25,11 @@ const NAV = [
   { href: "/mock-exams", key: "mockExams", icon: ClipboardCheckIcon },
 ] as const;
 
-/** FEAT-14: only the admin sees the students section. */
-const ADMIN_NAV = [{ href: "/admin/users", key: "students", icon: UsersIcon }] as const;
+/** FEAT-14: only the admin sees the students section; FEAT-15: and their own new FA mocks. */
+const ADMIN_NAV = [
+  { href: "/fa-mocks", key: "faMocks", icon: FileStackIcon },
+  { href: "/admin/users", key: "students", icon: UsersIcon },
+] as const;
 
 function initials(name: string): string {
   const parts = name.trim().split(/\s+/).filter(Boolean);

@@ -28,8 +28,12 @@ import {
   loadTopics,
   NoAccountError,
   seedPaper,
+  seedPrivateSet,
   seedQuestionBank,
 } from "@/features/question-bank/service";
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 
 const MOCKS = loadPaper("FA").slice(0, 1);
 const AREAS = "ABCDEFGH".split("");
@@ -235,5 +239,42 @@ describe("FA topics seed (FEAT-12)", () => {
 
   it("a paper without topics.json keeps its areas", () => {
     expect(loadTopics("FR", loadPaper("FR"))).toBeNull();
+  });
+});
+
+describe("private mock set (FEAT-15)", () => {
+  /** A temporary data root holding FA mock 1 renamed into the private set (FA-M01 → FA-N01, "FA new mock 1"). */
+  function privateRoot(): string {
+    const root = mkdtempSync(join(tmpdir(), "acca-fan-"));
+    const dir = join(root, "prisma", "data", "fa-new");
+    mkdirSync(dir, { recursive: true });
+    const source = readFileSync(join(process.cwd(), "prisma", "data", "fa", "mock-01.json"), "utf8");
+    writeFileSync(
+      join(dir, "mock-01.json"),
+      source.replaceAll("FA-M01", "FA-N01").replace('"FA mock 1"', '"FA new mock 1"'),
+    );
+    return root;
+  }
+
+  it("skips quietly while the set has no files", async () => {
+    expect(await seedPrivateSet("u1", "FAN", mkdtempSync(join(tmpdir(), "acca-empty-")))).toBeNull();
+    expect(db.course.create).not.toHaveBeenCalled();
+  });
+
+  it("seeds the set into the admin's own course that is never shared, with its own titles", async () => {
+    const summary = await seedPrivateSet("u1", "FAN", privateRoot());
+    expect(summary).toMatchObject({ course: "FA — new mocks", mocks: 1, cases: 2, sectionTests: 0 });
+    expect(db.course.create.mock.calls[0]?.[0].data).toEqual({ userId: "u1", title: "FA — new mocks" });
+    expect(db.course.update.mock.calls[0]?.[0].data).toMatchObject({ shared: false });
+    const exam = db.mockExam.upsert.mock.calls[0]?.[0];
+    expect(exam.where).toEqual({ externalId: "FA-N01" });
+    expect(exam.create).toMatchObject({ title: "FA new mock 1", titleI18n: { ru: "FA новый пробный экзамен 1" } });
+  });
+
+  it("refuses a file in the set whose mock id is not in the set", async () => {
+    const root = privateRoot();
+    const file = join(root, "prisma", "data", "fa-new", "mock-01.json");
+    writeFileSync(file, readFileSync(file, "utf8").replaceAll("FA-N01", "FA-M77"));
+    await expect(seedPrivateSet("u1", "FAN", root)).rejects.toBeInstanceOf(BankInvalidError);
   });
 });
