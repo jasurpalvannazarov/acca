@@ -120,6 +120,12 @@ test("the student studies the shared bank but cannot change it", async () => {
   await expect(student.getByRole("link", { name: "New mock exam" })).toHaveCount(0);
   await expect(student.getByRole("link", { name: /^Edit / })).toHaveCount(0);
 
+  // FEAT-15: the admin's new FA mocks are invisible to a student.
+  await expect(student.getByRole("link", { name: "FA new mock 1", exact: true })).toHaveCount(0);
+  await expect(student.getByRole("link", { name: "FA mocks" })).toHaveCount(0);
+  await student.goto("/fa-mocks");
+  await expect(student).toHaveURL(/\/dashboard$/);
+
   // Admin pages and content forms send a student away.
   await student.goto("/admin/users");
   await expect(student).toHaveURL(/\/dashboard$/);
@@ -168,4 +174,29 @@ test("a forgotten password: the admin sets a new one and the old one stops worki
   expect(await signIn(student, email, NEW_PASSWORD)).toBe(200);
   await student.goto("/dashboard");
   await expect(student).toHaveURL(/\/dashboard$/);
+});
+
+test("the admin has a separate FA mocks menu with the new mocks; the shared list keeps FA mock 1–10 (FEAT-15)", async () => {
+  await admin.goto("/dashboard");
+  await admin.getByRole("link", { name: "FA mocks" }).click();
+  await expect(admin.getByRole("heading", { level: 1, name: "FA mocks" })).toBeVisible();
+  const first = admin.getByRole("link", { name: "FA new mock 1", exact: true });
+  await expect(first).toBeVisible();
+  await expect(admin.getByRole("link", { name: "FA mock 1", exact: true })).toHaveCount(0);
+  await first.click();
+  await expect(admin.getByText(/37 questions · 100 marks · 120 min · pass 50%/)).toBeVisible();
+  await expect(admin.getByRole("button", { name: "Start exam" })).toBeVisible();
+  const newMockUrl = admin.url();
+
+  await admin.goto("/mock-exams");
+  await expect(admin.getByRole("link", { name: "FA mock 1", exact: true })).toBeVisible();
+  await expect(admin.getByRole("link", { name: "FA mock 10", exact: true })).toBeVisible();
+  await expect(admin.getByRole("link", { name: "FA new mock 1", exact: true })).toHaveCount(0);
+
+  // A student who guesses the address gets the not-found screen (the page streams, so the status is 200).
+  expect(await signIn(student, `${STUDENT.login}@students.invalid`, NEW_PASSWORD)).toBe(200);
+  await student.context().addCookies([{ name: "NEXT_LOCALE", value: "en", url: BASE }]);
+  await student.goto(newMockUrl);
+  await expect(student.getByRole("heading", { level: 1, name: "Not found" })).toBeVisible();
+  await expect(student.getByRole("button", { name: "Start exam" })).toHaveCount(0);
 });

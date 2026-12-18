@@ -216,6 +216,10 @@ Better Auth tables (`user`, `session`, `account`, `verification`) — generated 
   WRITTEN answer is marked. The
   attempt's `total` is the sum of the exam's question marks; pass = score ÷ total ≥ `passPercent`.
 - Seeding is idempotent: rows with an `externalId` are updated, never duplicated.
+- FEAT-15: a private mock set (`PRIVATE_SETS` in the question-bank schema, e.g. `prisma/data/fa-new`, exam ids `FA-N…`)
+  is seeded into its own admin course with `shared = false`; it uses the paper's exam format and translations, and
+  is listed only by `listMockExams(…, "private")` (the shared list excludes the `FA-N` prefix, keeping exams with no
+  externalId).
 - Every write checks the row belongs to the current user (via `userId` or its course); every read
   allows the user's own rows or the shared bank (FEAT-14), never another user's attempts or progress.
 - A mock exam only contains questions from modules of its own course.

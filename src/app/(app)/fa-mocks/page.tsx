@@ -17,7 +17,9 @@ export default async function FaMocksPage(): Promise<React.JSX.Element> {
         <p className="text-muted-foreground">{t("subtitle")}</p>
       </div>
       {exams.length === 0 ? (
-        <p className="rounded-lg border border-border bg-card p-8 text-muted-foreground">{t("empty")}</p>
+        <div className="rounded-lg border border-border bg-card p-8">
+          <p className="max-w-prose text-muted-foreground">{t("empty")}</p>
+        </div>
       ) : (
         <MockExamRows exams={exams} canEdit />
       )}

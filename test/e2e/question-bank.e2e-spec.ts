@@ -100,8 +100,16 @@ test("the seed loads both banks for the account and a second run duplicates noth
   const output = execSync("npm run -s seed", { env, encoding: "utf8" });
   expect(output).toContain("Seeded FA — Financial Accounting: 397 questions, 20 cases, 10 mock exams");
   expect(output).toContain("Seeded FR — Financial Reporting: 430 questions, 50 cases, 10 mock exams");
-  expect(await count("SELECT count(*) AS n FROM questions WHERE external_id IS NOT NULL")).toBe(827);
-  expect(await count("SELECT count(*) AS n FROM mock_exams WHERE external_id IS NOT NULL AND kind = 'MOCK'")).toBe(20);
+  // FEAT-15: the admin's private set (prisma/data/fa-new) is seeded too, into its own course.
+  expect(output).toMatch(/Seeded FA — new mocks: \d+ questions, \d+ cases, \d+ mock exams/);
+  const privateQuestions = await count("SELECT count(*) AS n FROM questions WHERE external_id LIKE 'FA-N%'");
+  expect(privateQuestions).toBeGreaterThan(0);
+  expect(await count("SELECT count(*) AS n FROM questions WHERE external_id IS NOT NULL")).toBe(827 + privateQuestions);
+  expect(
+    await count(
+      "SELECT count(*) AS n FROM mock_exams WHERE external_id IS NOT NULL AND external_id NOT LIKE 'FA-N%' AND kind = 'MOCK'",
+    ),
+  ).toBe(20);
   // FEAT-12: FA has 4 part tests and 19 topic tests; FR keeps its 2 section tests.
   expect(await count("SELECT count(*) AS n FROM mock_exams WHERE kind = 'SECTION_TEST'")).toBe(6);
   expect(await count("SELECT count(*) AS n FROM mock_exams WHERE kind = 'TOPIC_TEST'")).toBe(19);

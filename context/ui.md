@@ -114,7 +114,7 @@ Updated by the build after every new shared or feature component; checked before
 ### AppSidebar
 - Path: `src/components/layout/AppSidebar.tsx`
 - Built on: shadcn sidebar, avatar
-- Purpose: navy sidebar: Dashboard, Courses, Mock exams (+ Students for the admin, FEAT-14); profile (initials, name, email) at its foot
+- Purpose: navy sidebar: Dashboard, Courses, Mock exams (+ FA mocks and Students for the admin, FEAT-15/14); profile (initials, name, email) at its foot
 - Used by: (app) layout
 
 ### AppHeader
@@ -404,7 +404,7 @@ Updated by the build after every new shared or feature component; checked before
 - Path: `src/features/mock-exams/components/MockExamRows.tsx`
 - Built on: shadcn button; DeleteMockExamButton
 - Purpose: rows of exams (title, course, size, best score, edit/delete)
-- Used by: MockExamList (grouped: section tests / full mocks / topic tests; topic tests show "No time limit")
+- Used by: MockExamList (grouped: section tests / full mocks / topic tests; topic tests show "No time limit"); /fa-mocks (FEAT-15, the admin's private FA new mocks)
 
 ### StudentList
 - Path: `src/features/admin/components/StudentList.tsx`

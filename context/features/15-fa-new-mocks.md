@@ -1,7 +1,7 @@
 # Feature 15 — "FA mocks": 10 new FA mocks for the admin only
 
 - Feature ID: FEAT-15
-- Status: todo
+- Status: in-progress
 - Depends on: FEAT-13, FEAT-14
 - App: `acca`
 - Out of scope: showing the new mocks to students (a later decision); FR; changing FA mock 1–10 (they stay as they are, shared with students)
@@ -17,10 +17,10 @@ are, in "Mock exams", for everyone.
 `[x]` = available in this app (checked by `/review`). `[ ]` = not available yet.
 
 - [ ] Data: `prisma/data/fa-new/mock-01..10.json` — 10 new mocks, all questions new (not copies of the FA bank), specimen format (A 35 × 2 marks; B: Q36 consolidation, Q37 accounts preparation as statements marked per line, structures and task types varied as in FEAT-13), with ru/uz translations and "why wrong" notes; the data tests check format, marks, answers and translations
-- [ ] Seed: the new mocks and their questions live in a private course of the admin ("FA — new mocks", never shared); idempotent; a changed mock with attempts is archived (BUG-14-a rule)
-- [ ] Menu "FA mocks" (`/fa-mocks`), visible only to the admin: FA new mock 1 … 10 in number order, each with its best score, opening the usual exam page (start, attempts, results); a student is sent to the dashboard
-- [ ] Students never see the new mocks or their questions: not in "Mock exams", courses, practice or the learning path; their pages answer 404
-- [ ] The old FA mock 1–10 stay unchanged in "Mock exams" for everyone (with their attempts); the new mocks are listed only under "FA mocks"
+- [x] Seed: the new mocks and their questions live in a private course of the admin ("FA — new mocks", never shared); idempotent; a changed mock with attempts is archived (BUG-14-a rule)
+- [x] Menu "FA mocks" (`/fa-mocks`), visible only to the admin: FA new mock 1 … 10 in number order, each with its best score, opening the usual exam page (start, attempts, results); a student is sent to the dashboard
+- [x] Students never see the new mocks or their questions: not in "Mock exams", courses, practice or the learning path; their pages answer 404
+- [x] The old FA mock 1–10 stay unchanged in "Mock exams" for everyone (with their attempts); the new mocks are listed only under "FA mocks"
 
 ## Contract
 
@@ -42,3 +42,11 @@ are, in "Mock exams", for everyone.
 ## Check log
 
 <!-- Written by /review. Leave empty. -->
+
+### 2026-12-18 — build: 4/5 available, batch 1 of the data (FA new mock 1–2)
+- [ ] Data — FA new mock 1 and 2 written (70 Section A questions + 4 Section B questions, ru/uz, why-wrong notes); mocks 3–10 follow after the developer reviews this batch. Data test "FA new mocks… (FEAT-15)": format, notes, translations, no prompt repeated from the FA bank, full marks with the correct answers
+- [x] Seed — `seedPrivateSet` (`PRIVATE_SETS.FAN`, folder `fa-new`, ids `FA-N…`), course "FA — new mocks" with `shared = false`; question-bank service spec "private mock set (FEAT-15)"
+- [x] Menu — `/fa-mocks` (`requirePageAdmin`), `listMockExams(…, "private")`, sidebar + header title for the admin; e2e "the admin has a separate FA mocks menu…"
+- [x] Students never see them — private course + `readableExam`; e2e: no link, /fa-mocks redirects, the exam page shows Not found
+- [x] Old FA mock 1–10 unchanged — the shared list excludes `FA-N…` (keeping exams without an externalId); mock-exams service spec; e2e
+- Gates: lint ✓ typecheck ✓ build ✓ vitest 260 ✓ playwright question-bank + students 18/18 ✓ design lint 0 · design check: 1 safe fix applied

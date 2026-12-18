@@ -381,3 +381,66 @@ describe("FA topics, topic tests and part tests (FEAT-12)", () => {
     }
   });
 });
+
+describe("FA new mocks, the admin's private set (FEAT-15)", () => {
+  const dir = join(process.cwd(), "prisma", "data", "fa-new");
+  const files = readdirSync(dir)
+    .filter((name) => /^mock-\d{2}\.json$/.test(name))
+    .sort()
+    .map((name) => ({ name, content: JSON.parse(readFileSync(join(dir, name), "utf8")) as unknown }));
+
+  it("follows the real FA exam format with ids FA-N01… and titles FA new mock 1…", () => {
+    const { mocks, errors } = validateBank("FA", files);
+    expect(errors).toEqual([]);
+    expect(mocks.length).toBeGreaterThan(0);
+    mocks.forEach((m, i) => {
+      expect(m.id).toBe(`FA-N${String(i + 1).padStart(2, "0")}`);
+      expect(m.title).toBe(`FA new mock ${i + 1}`);
+    });
+  });
+
+  it("has a why-wrong note for every wrong option, and ru/uz translations with the same numbers", () => {
+    const { mocks } = validateBank("FA", files);
+    expect(missingOptionNotes(mocks)).toEqual([]);
+    const errors = (["ru", "uz"] as const).flatMap((locale) =>
+      mocks.flatMap((m) => {
+        const path = join(dir, "i18n", locale, `mock-${m.id.slice(-2)}.json`);
+        return existsSync(path)
+          ? translationErrors(m, JSON.parse(readFileSync(path, "utf8")) as unknown, locale)
+          : [`${m.id}.${locale}: missing file`];
+      }),
+    );
+    expect(errors).toEqual([]);
+  });
+
+  it("is all new: no question repeats a prompt of the shared FA bank", () => {
+    const bank = new Set(validateBank("FA", loadFiles("FA")).mocks.flatMap((m) => m.sectionA.map((q) => q.prompt)));
+    const repeats = validateBank("FA", files).mocks.flatMap((m) => m.sectionA.filter((q) => bank.has(q.prompt)));
+    expect(repeats.map((q) => q.id)).toEqual([]);
+  });
+
+  it("scores full marks with every correct answer", async () => {
+    const { markAnswer } = await import("@/lib/marking");
+    const { markStatements } = await import("@/lib/statements");
+    const parts = validateBank("FA", files).mocks.flatMap((m) => [
+      ...m.sectionA,
+      ...m.sectionB.flatMap((c) => c.parts),
+    ]);
+    const wrong = parts.filter((part) => {
+      if (part.type === "written") return true;
+      if (part.type === "proforma") {
+        const typed = part.statements.flatMap((st) => st.lines.map((l) => String(l.answer)));
+        return markStatements(part.statements, typed).points !== part.marks;
+      }
+      const stored = toStoredParts(part);
+      const correctIds = stored.options.filter((o) => o.isCorrect).map((o) => String(o.position));
+      const question = { type: stored.type, correctOptionIds: correctIds, numberAnswer: stored.numberAnswer };
+      const given =
+        part.type === "number"
+          ? { optionIds: [], number: String(part.correct) }
+          : { optionIds: correctIds, number: null };
+      return !markAnswer(question, given);
+    });
+    expect(wrong.map((p) => p.id)).toEqual([]);
+  });
+});

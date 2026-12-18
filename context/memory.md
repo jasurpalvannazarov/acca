@@ -111,3 +111,8 @@ Small implementation decisions — decision, why, date.
 - FEAT-14 change (2026-12-15): students sign in with a login stored as `<login>@students.invalid` (Better Auth only
   knows emails; `.invalid` can never receive mail). Convert with `loginToEmail` / `displayLogin` (`src/lib/login.ts`)
   wherever a login is typed or shown; the name is read from the DB in `getCurrentUser`, so `/welcome` takes effect at once.
+- FEAT-15 (2026-12-18): new FA mocks are written as trilingual Python specs and built into `prisma/data/fa-new`
+  (mock + i18n) by scratch generators (`gen/new/lib.py`, `run.py`, `nNNa.py` Section A, `nNNb.py` Section B reusing
+  `gen/b2*.py`). The generators live in the session scratchpad, not the repo — the JSON files are the source of truth.
+  The data test rejects any Section A prompt copied from the shared FA bank. In Prisma, `NOT { startsWith }` drops rows
+  whose column is NULL — add `OR: [{ col: null }, { NOT: … }]`.
