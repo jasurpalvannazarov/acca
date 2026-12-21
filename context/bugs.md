@@ -5,6 +5,7 @@ Every bug for this app. `/review` adds bugs, `/solve` fixes them, the developer 
 
 | Bug | Feature | Severity | Status |
 | --- | --- | --- | --- |
+| BUG-15-a | FEAT-15 | important | open |
 | BUG-14-c | FEAT-14 | minor | solved |
 | BUG-14-b | FEAT-14 | minor | solved |
 | BUG-14-a | FEAT-14 | important | solved |
@@ -37,6 +38,17 @@ Every bug for this app. `/review` adds bugs, `/solve` fixes them, the developer 
 | BUG-01-a | FEAT-01 | minor | wont-fix |
 
 <!-- Bug blocks go below this line, newest first. -->
+
+### BUG-15-a — In the new FA mocks the correct answer is almost always the first option
+
+- Feature: FEAT-15 · Capability: Data: `prisma/data/fa-new/mock-01..10.json` — 10 new mocks, all questions new (not copies of the FA bank), specimen format (A 35 × 2 marks; B: Q36 consolidation, Q37 accounts preparation as statements marked per line, structures and task types varied as in FEAT-13), with ru/uz translations and "why wrong" notes; the data tests check format, marks, answers and translations
+- Severity: important
+- Status: open
+- Found: 2026-12-21 by /review
+- Where: `prisma/data/fa-new/mock-01..10.json` (+ `i18n/ru|uz/mock-NN.json`), Section A `correct`; the exam UI shows options in the stored order (no shuffling in `src/`)
+- Expected: like a real exam (and like the shared FA bank, e.g. FA mock 1: correct answers spread over A–D), the position of the correct option gives no hint
+- Actual: of the 122 single-choice questions, 120 have the correct answer in position A (`correct: [0]`); all 12 two-answer questions are `[0, 1]`; Q36/Q37 multi parts too. After a few questions the learner can score full marks by always picking A, so the mocks stop measuring knowledge. The data test does not check the spread
+- Decision: needed — where to fix: (1) reorder the options in the data files once, with a fixed seed so every mock gets a mixed A–D spread, moving `optionNotes` and the ru/uz option texts and notes with them, plus a data test for the spread (recommended: matches the shared bank, no UI change); or (2) shuffle the options per attempt in the exam UI (changes behaviour for all mocks and the result review). Note: new mock 1 already has an attempt, so a reorder archives its old version (BUG-14-a rule) and the attempt stays readable
 
 ### BUG-14-c — The students list shows "Failed" for a result whose written answers are not marked yet
 
