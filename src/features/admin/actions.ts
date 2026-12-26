@@ -5,6 +5,7 @@ import { passwordInputSchema, studentIdSchema, studentInputSchema } from "@/feat
 import * as service from "@/features/admin/service";
 import { ForbiddenError, requireAdmin, UnauthorizedError } from "@/lib/auth";
 import { fail, ok, type Result } from "@/lib/result";
+import { studentsSectionOn } from "@/lib/sections";
 
 /** Error keys (under "admin.errors") the UI translates. */
 export type AdminActionError = "validation" | "unauthorized" | "forbidden" | "emailTaken" | "notFound" | "generic";
@@ -20,6 +21,7 @@ function handleError(operation: string, error: unknown): Result<never> {
 }
 
 export async function createStudentAction(input: unknown): Promise<Result<{ id: string }>> {
+  if (!studentsSectionOn()) return fail("forbidden");
   const parsed = studentInputSchema.safeParse(input);
   if (!parsed.success) return fail("validation");
   try {
@@ -33,6 +35,7 @@ export async function createStudentAction(input: unknown): Promise<Result<{ id: 
 }
 
 export async function resetStudentPasswordAction(studentId: unknown, input: unknown): Promise<Result<null>> {
+  if (!studentsSectionOn()) return fail("forbidden");
   const id = studentIdSchema.safeParse(studentId);
   const parsed = passwordInputSchema.safeParse(input);
   if (!id.success || !parsed.success) return fail("validation");

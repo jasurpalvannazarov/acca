@@ -45,6 +45,7 @@ scope change), with the gates that ran.
 
 - 2026-12-15: varied Section B released. Bank mocks can no longer be deleted (only their attempts, one by one); mocks
   listed FA mock 1 … 10. Gates: lint ✓ typecheck ✓ vitest 218 ✓ playwright 43 ✓ design lint 0.
+- 2026-12-26: students section turned off at the developer's request (`src/lib/sections.ts`, `STUDENTS_SECTION=on` to restore); menu item gone, /admin/users… Not found, admin actions refuse. vitest admin + sections ✓, e2e students 6/6 ✓ (flag on), manual check with the flag off ✓.
 - 2026-12-21: /review 15 — 4/5, 1 bug: BUG-15-a (important) correct answers bunched on option A; mocks 1–10 released to production (f15e6ed).
 - 2026-12-18: build FEAT-15 done — FA new mock 3–10 written (data batches 2–5); all 10 mocks pass the data tests. Gates: vitest 260 ✓, playwright question-bank + students 18/18 ✓, kit_check 0.
 - 2026-12-18: build FEAT-15 (part) — FA mocks menu (admin only), private seeded set; batch 1 = FA new mock 1–2 (all-new questions, ru/uz).

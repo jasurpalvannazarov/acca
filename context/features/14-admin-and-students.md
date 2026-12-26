@@ -32,6 +32,7 @@ attempts and progress. The admin resets a forgotten password and sees every stud
 
 ## Notes
 
+- 2026-12-26 (developer): the students section is turned off until the developer asks for it again — no menu item, `/admin/users…` answer Not found, the admin actions refuse (`src/lib/sections.ts`, env `STUDENTS_SECTION=on` turns it back on; the e2e suite runs with it on). The code, the accounts already created and their results stay; existing student logins still work.
 - Decided 2026-12-15 (developer): shared bank (not a copy per student); students only study and take tests; the admin creates accounts with name, email and password and gives them to the person; the admin resets a forgotten password by creating a new one; the admin sees the students and their results. Self password change, blocking and deleting were not chosen.
 - Shared content = the courses seeded from `prisma/data` (FA, FR; `courses.shared`, set by the seed) and everything in them; of their exams only the seeded ones (`externalId`) are shared, so a mock the admin builds by hand stays the admin's own. A course the admin creates by hand is not shared.
 - Every per-user record (practice attempts, module completions, exam attempts and answers, settings) keeps its `userId`; reads and writes stay checked against the signed-in user. A student opening another student's attempt gets 404.

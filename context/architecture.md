@@ -39,6 +39,7 @@ Only these. Adding any other dependency needs developer approval (`standards.md`
 - `.env` (never committed) holds `DATABASE_URL`, `REDIS_URL`, `BETTER_AUTH_SECRET` and
   `BETTER_AUTH_URL`; `.env.example` lists every
   variable with a local default. `src/lib/env.ts` validates them with Zod at startup.
+- Optional `STUDENTS_SECTION=on` turns the students section (FEAT-14) back on; unset = off (developer, 2026-12-26).
 
 ## Commands
 

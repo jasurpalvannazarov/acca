@@ -1,10 +1,13 @@
+import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { CreateStudentDialog } from "@/features/admin/components/CreateStudentDialog";
 import { StudentList } from "@/features/admin/components/StudentList";
 import { listStudents } from "@/features/admin/service";
 import { requirePageAdmin } from "@/lib/auth";
+import { studentsSectionOn } from "@/lib/sections";
 
 export default async function StudentsPage(): Promise<React.JSX.Element> {
+  if (!studentsSectionOn()) notFound();
   await requirePageAdmin();
   const [t, students] = await Promise.all([getTranslations("admin"), listStudents()]);
   return (

@@ -25,7 +25,7 @@ const NAV = [
   { href: "/mock-exams", key: "mockExams", icon: ClipboardCheckIcon },
 ] as const;
 
-/** FEAT-14: only the admin sees the students section; FEAT-15: and their own new FA mocks. */
+/** FEAT-14: only the admin sees the students section (while it is on, `@/lib/sections`); FEAT-15: and their own new FA mocks. */
 const ADMIN_NAV = [
   { href: "/fa-mocks", key: "faMocks", icon: FileStackIcon },
   { href: "/admin/users", key: "students", icon: UsersIcon },
@@ -41,7 +41,13 @@ function initials(name: string): string {
   );
 }
 
-export function AppSidebar({ user }: { user: { name: string; email: string; isAdmin: boolean } }): React.JSX.Element {
+export function AppSidebar({
+  user,
+  showStudents,
+}: {
+  user: { name: string; email: string; isAdmin: boolean };
+  showStudents: boolean;
+}): React.JSX.Element {
   const t = useTranslations("nav");
   const tApp = useTranslations("app");
   const pathname = usePathname();
@@ -57,7 +63,10 @@ export function AppSidebar({ user }: { user: { name: string; email: string; isAd
         <SidebarGroup>
           <SidebarGroupContent>
             <SidebarMenu aria-label={t("label")}>
-              {[...NAV, ...(user.isAdmin ? ADMIN_NAV : [])].map(({ href, key, icon: Icon }) => {
+              {[
+                ...NAV,
+                ...(user.isAdmin ? ADMIN_NAV.filter((item) => showStudents || item.key !== "students") : []),
+              ].map(({ href, key, icon: Icon }) => {
                 const active = pathname === href || pathname.startsWith(`${href}/`);
                 return (
                   <SidebarMenuItem key={href}>

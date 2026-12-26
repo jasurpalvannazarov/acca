@@ -7,12 +7,14 @@ import { ResultQuestionItem } from "@/features/mock-exams/components/ResultQuest
 import { ResultsSummary } from "@/features/mock-exams/components/ResultsSummary";
 import { getAttemptResult, NotFoundError } from "@/features/mock-exams/service";
 import { requirePageAdmin } from "@/lib/auth";
+import { studentsSectionOn } from "@/lib/sections";
 
 type Params = Promise<{ userId: string; attemptId: string }>;
 
 /** FEAT-14: the admin reads a student's result exactly as the student sees it, without any controls. */
 export default async function StudentAttemptPage({ params }: { params: Params }): Promise<React.JSX.Element> {
   const { userId, attemptId } = await params;
+  if (!studentsSectionOn()) notFound();
   await requirePageAdmin();
   const student = await studentOfAttempt(userId, attemptId).catch((error: unknown) => {
     if (error instanceof StudentNotFoundError) notFound();

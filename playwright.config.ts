@@ -9,6 +9,8 @@ export const E2E_ENV = {
   REDIS_URL: "redis://localhost:6379",
   BETTER_AUTH_SECRET: "e2e-secret-e2e-secret-e2e-secret-123456",
   BETTER_AUTH_URL: BASE_URL,
+  // The students section is off in production (developer, 2026-12-26); the e2e suite keeps FEAT-14 covered.
+  STUDENTS_SECTION: "on",
 };
 
 export default defineConfig({

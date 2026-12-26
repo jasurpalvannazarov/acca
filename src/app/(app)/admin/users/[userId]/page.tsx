@@ -5,11 +5,13 @@ import { ResetPasswordDialog } from "@/features/admin/components/ResetPasswordDi
 import { StudentResultsTable } from "@/features/admin/components/StudentResultsTable";
 import { getStudentResults, StudentNotFoundError } from "@/features/admin/service";
 import { requirePageAdmin } from "@/lib/auth";
+import { studentsSectionOn } from "@/lib/sections";
 
 type Params = Promise<{ userId: string }>;
 
 export default async function StudentPage({ params }: { params: Params }): Promise<React.JSX.Element> {
   const { userId } = await params;
+  if (!studentsSectionOn()) notFound();
   await requirePageAdmin();
   const [t, data] = await Promise.all([
     getTranslations("admin"),

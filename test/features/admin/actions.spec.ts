@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const errors = vi.hoisted(() => ({
   UnauthorizedError: class UnauthorizedError extends Error {},
@@ -31,7 +31,23 @@ const student = { login: "Aziza", password: "abcd1234" };
 describe("admin actions (FEAT-14)", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    vi.stubEnv("STUDENTS_SECTION", "on");
     mocks.requireAdmin.mockResolvedValue({ id: "admin1", role: "admin" });
+  });
+
+  afterEach(() => {
+    vi.unstubAllEnvs();
+  });
+
+  it("refuses everything while the students section is turned off (developer, 2026-12-26)", async () => {
+    vi.stubEnv("STUDENTS_SECTION", "");
+    expect(await createStudentAction(student)).toMatchObject({ success: false, error: "forbidden" });
+    expect(await resetStudentPasswordAction("s1", { password: "abcd1234" })).toMatchObject({
+      success: false,
+      error: "forbidden",
+    });
+    expect(mocks.service.createStudent).not.toHaveBeenCalled();
+    expect(mocks.service.resetStudentPassword).not.toHaveBeenCalled();
   });
 
   it("creates a student and refreshes the list", async () => {
